@@ -95,13 +95,13 @@ sections_html = []
 nav_buttons = []
 
 # 1. Blueprint Tab (classified as 'expl' by theme.js because it uses .lec-banner + .summary)
-nav_buttons.append(('blueprint', '🧭 نظام الامتحان'))
+nav_buttons.append(('blueprint', '🧭 Exam Blueprint'))
 sections_html.append(
     f'''<div class="section active" id="blueprint">
   <div class="lec-banner">
     <div class="lec-icon">🧭</div>
     <div>
-      <div class="lec-title">{esc(META.get("blueprint_title", "نظام لجنة العملي والشفوي وأكثر الأسئلة تكراراً"))}</div>
+      <div class="lec-title">{esc(META.get("blueprint_title", "Practical & Oral Exam Blueprint"))}</div>
       <div class="lec-sub">تحليل استطلاع دفعة PT11 ({META.get("raw_mentions", "50+")} تعليق) بعد دمج وحذف كل الأسئلة المكررة</div>
     </div>
   </div>
@@ -119,7 +119,7 @@ for sid, title, short, icon, source, quick_proto_html, questions in STATIONS:
     if quick_proto_html and quick_proto_html.strip():
         proto_block = f'''
         <details class="proto-box">
-          <summary>📖 ملخص الجهاز السريع والأرقام قبل اللجنة (اضغط للفتح/الإغلاق)</summary>
+          <summary>📖 Quick Modality Summary &amp; Key Numbers (Click to expand)</summary>
           <div class="proto-body" dir="rtl">{ltr_nums(quick_proto_html)}</div>
         </details>'''
 
@@ -210,14 +210,14 @@ for sid, title, short, icon, source, quick_proto_html, questions in STATIONS:
     <div class="station-icon">{icon}</div>
     <div class="station-info">
       <div class="station-title">{esc(title)}</div>
-      <div class="station-sub">المصدر: {esc(source)} · {len(questions)} سؤال مصفى بدون تكرار</div>
+      <div class="station-sub">Source: {esc(source)} · {len(questions)} Unique Questions</div>
     </div>
   </div>
   {proto_block}
   <div class="controls-bar">
     <div class="search-wrap" style="margin-bottom:12px;">
       <span class="search-icon">🔍</span>
-      <input class="search-input" placeholder="ابحث في أسئلة وإجابات {esc(short)}..." oninput="filterStation('{sid}')">
+      <input class="search-input" placeholder="Search {esc(short)} questions &amp; answers..." oninput="filterStation('{sid}')">
     </div>
     <div class="filter-pills" data-sec="{sid}">
       <button type="button" class="fpill active" onclick="setFilter('{sid}','all',this)">الكل ({len(questions)})</button>
@@ -234,14 +234,14 @@ for sid, title, short, icon, source, quick_proto_html, questions in STATIONS:
 </div>''')
 
 # 3. Committee Simulator Tab
-nav_buttons.append(('sim', '🎲 محاكاة اللجنة'))
+nav_buttons.append(('sim', '🎲 Committee Simulator'))
 comm_cards = []
 for idx, c in enumerate(COMMITTEES, 1):
     q_items = ''.join(f'<li>{esc(qq)}</li>' for qq in c['qs'])
     comm_cards.append(f'''
     <div class="comm-card">
       <div class="comm-head">
-        <span class="comm-num">لجنة #{idx}</span>
+        <span class="comm-num">Committee #{idx}</span>
         <span class="comm-name">{esc(c["name"])}</span>
       </div>
       <ol class="comm-qs">{q_items}</ol>
@@ -253,7 +253,7 @@ sections_html.append(f'''
   <div class="station-banner">
     <div class="station-icon">🎲</div>
     <div class="station-info">
-      <div class="station-title">محاكاة لجنة الامتحان الفعلية (Oral &amp; Practical Simulator)</div>
+      <div class="station-title">Practical &amp; Oral Committee Simulator</div>
       <div class="station-sub">{esc(SIM_CONFIG.get("subtitle", "اسحب ورقة امتحان عشوائية وجرب تجاوب بصوت عالي قبل ما تكشف الإجابة"))}</div>
     </div>
   </div>
@@ -261,26 +261,26 @@ sections_html.append(f'''
   <div class="sim-controls-card">
     <div class="sim-top">
       <div>
-        <h4>⏱️ جهز نفسك لدخول اللجنة</h4>
+        <h4>⏱️ Exam Committee Mock Draw (4-Min Timer)</h4>
         <p>{esc(SIM_CONFIG.get("desc", "الورقة المسحوبة بتجمعلك سؤال عملي/حالة + أسئلة شفوي متنوعة من أجهزة مختلفة زي نظام الدكاترة بالظبط."))}</p>
       </div>
       <div class="sim-timer-box">
         <div class="sim-clock" id="simClock">04:00</div>
         <div class="sim-timer-btns">
-          <button type="button" class="sim-btn-sm" onclick="toggleSimTimer()" id="simTimerBtn">▶ ابدأ تايمر 4 د</button>
+          <button type="button" class="sim-btn-sm" onclick="toggleSimTimer()" id="simTimerBtn">▶ Start 4m Timer</button>
           <button type="button" class="sim-btn-sm sec" onclick="resetSimTimer()">↺</button>
         </div>
       </div>
     </div>
     <div class="sim-actions">
-      <button type="button" class="draw-btn" onclick="drawExamPaper()">🎲 اسحب ورقة امتحان عشوائية</button>
-      <button type="button" class="reveal-sim-btn" onclick="revealSimAnswers()">👁️ اكشف إجابات الورقة</button>
+      <button type="button" class="draw-btn" onclick="drawExamPaper()">🎲 Draw Random Exam Paper</button>
+      <button type="button" class="reveal-sim-btn" onclick="revealSimAnswers()">👁️ Reveal Answers</button>
     </div>
   </div>
 
   <div id="simPaperArea" class="sim-paper-area"></div>
 
-  <h3 class="quiz-title" style="margin-top:34px;">📋 نماذج لجان حقيقية من استطلاع دفعة PT11</h3>
+  <h3 class="quiz-title" style="margin-top:34px;">📋 Real PT11 Practical &amp; Oral Committee Samples</h3>
   <p class="hint">دي أمثلة لأوراق/مجموعات الأسئلة اللي الدكاترة سألوها للطلبة في نفس القعدة عشان تفهم نظام التوزيع:</p>
   <div class="comm-grid">
     {''.join(comm_cards)}
@@ -290,7 +290,7 @@ sections_html.append(f'''
 # Build nav HTML
 mid_link = ''
 if META.get('midterm_href'):
-    mid_link = f'<a href="{esc(META["midterm_href"])}" class="nav-btn">{esc(META.get("midterm_label", "📘 الميدتيرم"))}</a>'
+    mid_link = f'<a href="{esc(META["midterm_href"])}" class="nav-btn">{esc(META.get("midterm_label", "📘 Midterm"))}</a>'
 
 nav_html = (
     '<a href="../../index.html" class="nav-btn">🔙 الرئيسية</a>'
@@ -444,11 +444,11 @@ TPL = f'''<!DOCTYPE html>
   <h1>{esc(META["h1"])}</h1>
   <p class="subtitle">{esc(META["subtitle"])}</p>
   <div class="stats-bar">
-    <div class="stat"><div class="stat-num">{len(STATIONS)}</div><div class="stat-label">لجان / وحدات</div></div>
-    <div class="stat"><div class="stat-num">{TOTAL_Q}</div><div class="stat-label">سؤال مصفى</div></div>
-    <div class="stat"><div class="stat-num">{HIGH_FREQ_Q}</div><div class="stat-label">متكرر جداً 🔥</div></div>
-    <div class="stat"><div class="stat-num">{PRAC_Q}</div><div class="stat-label">عملي &amp; Cases</div></div>
-    <div class="stat"><div class="stat-num" id="score-display">0/{TOTAL_Q}</div><div class="stat-label">اتقنتها ✓</div></div>
+    <div class="stat"><div class="stat-num">{len(STATIONS)}</div><div class="stat-label">Modalities</div></div>
+    <div class="stat"><div class="stat-num">{TOTAL_Q}</div><div class="stat-label">Questions</div></div>
+    <div class="stat"><div class="stat-num">{HIGH_FREQ_Q}</div><div class="stat-label">High-Freq 🔥</div></div>
+    <div class="stat"><div class="stat-num">{PRAC_Q}</div><div class="stat-label">Practical &amp; Cases</div></div>
+    <div class="stat"><div class="stat-num" id="score-display">0/{TOTAL_Q}</div><div class="stat-label">Mastered ✓</div></div>
   </div>
 </header>
 <nav class="nav">{nav_html}</nav>
@@ -603,7 +603,7 @@ TPL = f'''<!DOCTYPE html>
         const kLbl = item.kind === 'case' ? '🩺 حالة سريرية' : (item.kind === 'prac' ? '🛠️ عملي' : '🎙️ شفوي');
         return `<div class="q-card oral-card sim-card" onclick="toggleOral(this)">
           <div class="q-header">
-            <div class="q-num">سؤال ${{idx + 1}}</div>
+            <div class="q-num">Q${{idx + 1}}</div>
             <div class="q-main-head">
               <div class="o-badges">
                 <span class="o-badge badge-hot">${{item.station}}</span>
@@ -657,7 +657,7 @@ TPL = f'''<!DOCTYPE html>
     simRunning = false;
     simSec = 240;
     renderSimClock();
-    document.getElementById('simTimerBtn').textContent = '▶ ابدأ تايمر 4 د';
+    document.getElementById('simTimerBtn').textContent = '▶ Start 4m Timer';
   }}
 
   document.addEventListener('DOMContentLoaded', () => {{

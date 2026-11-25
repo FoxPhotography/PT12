@@ -3,48 +3,48 @@
 # Deduplicated & consolidated from PT11 exam feedback pages + Dr. Mahmoud Ewidea's Hydrotherapy lectures
 
 META = {
-    'title': 'Hydrotherapy — بنك أسئلة العملي والشفوي ونظام اللجنة',
+    'title': 'Hydrotherapy — Practical & Oral Exam Guide',
     'badge': '🌊 Hydrotherapy · Practical & Oral Guide',
-    'h1': 'عملي وشفوي الهيدرو — نظام الامتحان',
-    'subtitle': 'Water Properties · Immersion Physiology · Aquatic Exercise · Hydrocollator · Paraffin · Mud · Fluidotherapy · Cryotherapy',
+    'h1': 'Hydrotherapy — Practical & Oral Exam',
+    'subtitle': 'Water Properties · Immersion Physiology · Aquatic Exercise · Hydrocollator · Paraffin Wax · Mud (Peloids) · Fluidotherapy · Cryotherapy',
     'q_prefix': 'H',
-    'blueprint_title': 'خريطة لجنة عملي وشفوي الهيدرو — هتسأل في إيه بالظبط؟',
-    'raw_mentions': '120+ مشاركة طلاب PT11',
+    'blueprint_title': 'Hydrotherapy Practical & Oral Blueprint',
+    'raw_mentions': '120+ PT11 Student Reports',
     'midterm_href': 'midterm.html',
-    'midterm_label': '📘 الميدتيرم النظري',
+    'midterm_label': '📘 Midterm Review',
 }
 
 BLUEPRINT_HTML = """
-<div class="card"><h4>🎙️ 1. نظام امتحان العملي والشفوي في الهيدروثيرابي</h4>
+<div class="card"><h4>🎙️ 1. Actual Practical &amp; Oral Committee Format</h4>
 <ul>
-  <li><b>شكل اللجنة:</b> تدخل تسحب أو تُسأل في <b>وحدة / وسيلة علاجية (Modality)</b> بالتطبيق العملي والموانع والمخاطر (مثلاً: Hydrocollator أو Paraffin dip-wrap أو Mud أو Fluidotherapy) + <b>سؤال في خواص الماء والتمارين المائية (Types, Progression &amp; Modifications)</b> أو <b>التبريد Cryotherapy ومقارنة الحرارة والبرودة</b> + حالة سريرية مثل <b>ACL injury with stiffness</b>!</li>
-  <li><b>تصفية وتنقية كاملة:</b> فصلنا مادة الهيدرو تماماً عن الإلكترو والميكانيكا (Biomechanics / Muscle Test)، وشلنا كل الأسئلة المكررة بين استطلاعات الدفعة وجمعناها هنا في بطاقات مركزة بموديل الإجابة الصوتي والعملي.</li>
-  <li><b>نصيحة الدكاترة في الهيدرو:</b> لو اتسألت عن تطبيق عملي (زي Paraffin أو Hydrocollator أو Cold pack)، متنساش تقول <b>أول خطوة: فحص الجلد واختبار الإحساس</b> (Thermal/Pain sensation)، وبعدها <b>حماية الجلد (6–8 طبقات فوط أو فوطة مبللة للتلج)</b> ثم <b>الزمن والدرجة</b>!</li>
+  <li><b>شكل اللجنة:</b> تدخل تسحب أو تُسأل في <b>Modality</b> بالتطبيق العملي والموانع والمخاطر (مثلاً: Hydrocollator أو Paraffin dip-wrap أو Mud Therapy أو Fluidotherapy) + <b>سؤال في Water Properties و Aquatic Exercises (Types, Progression &amp; Modifications)</b> أو <b>Cryotherapy ومقارنة Heat vs Cold</b> + حالة سريرية مثل <b>ACL injury with stiffness</b>!</li>
+  <li><b>تصفية وتنقية كاملة:</b> فصلنا مادة Hydrotherapy تماماً عن Electrotherapy والميكانيكا (Biomechanics / Muscle Test)، وشلنا كل الأسئلة المكررة بين استطلاعات الدفعة وجمعناها هنا في بطاقات مركزة بموديل الإجابة الصوتي والعملي.</li>
+  <li><b>نصيحة الدكاترة في الهيدرو:</b> لو اتسألت عن تطبيق عملي (زي Paraffin أو Hydrocollator أو Cold pack)، متنساش تقول <b>أول خطوة: فحص الجلد واختبار الإحساس</b> (Thermal/Pain sensation)، وبعدها <b>حماية الجلد (6–8 layers of towels أو damp towel للتلج)</b> ثم <b>الزمن والدرجة</b>!</li>
 </ul></div>
 
-<div class="card"><h4>🔥 2. أكثر أسئلة الهيدرو تكراراً في اللجان (احفظهم زي اسمك!)</h4>
+<div class="card"><h4>🔥 2. Most Repeated Questions in Hydrotherapy Committees</h4>
 <table>
-  <tr><th>الترتيب</th><th>السؤال / الموضوع</th><th>تكرر مع</th></tr>
-  <tr><td><b>1</b></td><td><b>Types of Mud, Indications, Chemical Ion Transfer, Technique &amp; Contraindications</b></td><td>14+ طالب</td></tr>
-  <tr><td><b>2</b></td><td><b>Hydrocollator Packs (Principle, Indications, Contraindications, Dangers &amp; Spasm)</b></td><td>14+ طالب</td></tr>
-  <tr><td><b>3</b></td><td><b>Paraffin Wax (Physiological Effects, Dip-Wrap / Immerse / Painting, Adv &amp; Disadv)</b></td><td>13+ طالب</td></tr>
-  <tr><td><b>4</b></td><td><b>Types of Aquatic Exercises, Progression &amp; Modifications + Water Properties</b></td><td>13+ طالب</td></tr>
+  <tr><th>Rank</th><th>Question / Modality</th><th>Frequency</th></tr>
+  <tr><td><b>1</b></td><td><b>Mud Therapy (Peloids): Types, Indications, Ion Transfer &amp; Contraindications</b></td><td>14+ طالب</td></tr>
+  <tr><td><b>2</b></td><td><b>Hydrocollator Hot Packs (Principle, Indications, CI, Dangers &amp; Spasm)</b></td><td>14+ طالب</td></tr>
+  <tr><td><b>3</b></td><td><b>Paraffin Wax Bath (Physiological Effects, Dip-Wrap / Immerse / Painting, Adv &amp; Disadv)</b></td><td>13+ طالب</td></tr>
+  <tr><td><b>4</b></td><td><b>Aquatic Exercises (Types, Progression &amp; Modifications) + Water Properties</b></td><td>13+ طالب</td></tr>
   <tr><td><b>5</b></td><td><b>Cryotherapy (Definition, Local Effects / CIVD, Cooling Methods &amp; Safest Manner, CI)</b></td><td>12+ طالب</td></tr>
-  <tr><td><b>6</b></td><td><b>Comparison between Effects &amp; Indications of HEAT vs COLD</b></td><td>5+ طلاب</td></tr>
+  <tr><td><b>6</b></td><td><b>Comparison between Physiological Effects &amp; Indications of HEAT vs COLD</b></td><td>5+ طلاب</td></tr>
   <tr><td><b>7</b></td><td><b>Factors Influencing Aquatic Exercise &amp; Contraindications (+ Land vs Water)</b></td><td>6+ طلاب</td></tr>
   <tr><td><b>8</b></td><td><b>Fluidotherapy (Definition, Characteristics, Physiological Effects &amp; Advantages)</b></td><td>3 طلاب</td></tr>
-  <tr><td><b>9</b></td><td><b>Clinical Case: ACL Injury &amp; Stiffness + Pain/Spasm Relief in Hydro</b></td><td>4 طلاب</td></tr>
+  <tr><td><b>9</b></td><td><b>Clinical Case: ACL Injury &amp; Stiffness + Pain/Spasm Relief in Hydrotherapy</b></td><td>4 طلاب</td></tr>
 </table></div>
 
-<div class="card"><h4>📊 3. ورقة أرقام ودرجات الحرارة الذهبية للهيدرو</h4>
+<div class="card"><h4>📊 3. Golden Temperatures &amp; Parameters Cheat Sheet</h4>
 <table>
-  <tr><th>الوسيلة / الخاصية</th><th>الأرقام والمعايير الدقيقة في اللجنة</th></tr>
-  <tr><td><b>Water &amp; Immersion</b></td><td>كثافة الجسم <b>0.974</b> (أقل من 1.0 فيطفو) | الضغط <b>22.4 mmHg/ft</b> | التحميل: الرقبة C7 (10%)، القص Xiphoid (30–33%)، الحوض ASIS (50%) | زيادة البول <b>7 أضعاف</b> (جلسة ≤ <b>45 min</b>) | السعة الحرارية للماء <b>1000× الهواء</b> | مريض MS حرارة <b>80–84°F</b> وممنوع &gt; <b>88°F (31°C)</b>!</td></tr>
-  <tr><td><b>Hydrocollator Tank</b></td><td>حرارة الخزان <b>160–170°F (71–79°C)</b> | طبقات الفوط <b>6–8 layers</b> | المدة <b>15–20 min</b> | ارتفاع الحرارة: الجلد <b>+20°F</b>، تحت الجلد <b>+15°F</b>، العضلات <b>+6°F فقط</b>!</td></tr>
-  <tr><td><b>Paraffin Wax Bath</b></td><td>النسبة <b>4 شمع : 1 زيت معدني</b> (يخفض الانصهار من <b>54°C</b> إلى <b>45–50°C / 113–122°F</b>) | الغمس <b>8–12 مرة</b> (سمك ½ inch) ثم لف <b>20 min</b> | تنظيف الحوض مرتين سنوياً (كل 6 شهور).</td></tr>
-  <tr><td><b>Whirlpool &amp; Contrast</b></td><td>جروح Whirlpool: <b>92–96°F (33.5–35.5°C)</b> | حمام التباين Contrast: سخن <b>100–105°F (40–45°C)</b> لـ <b>4–6 min</b> : بارد <b>59–68°F (15–20°C)</b> لـ <b>1–4 min</b> (نسبة 3:1 أو 4:1، إجمالي 15–30 min، ↑ تدفق الدم <b>100%</b>).</td></tr>
-  <tr><td><b>Fluidotherapy &amp; Mud</b></td><td>Fluidotherapy: جاف بالحمل القسري (كيزان ذرة Corn cobs)، حرارة <b>100–125°F (38–51.7°C)</b> | الطمي (Mud): يُجمع من عمق <b>≥ 2 feet</b>، سُمك الكمادة <b>1–2 cm</b>، المدة <b>20–30 min</b>.</td></tr>
-  <tr><td><b>Cryotherapy</b></td><td>قانون Van 't Hoff: الأيض يقل <b>13% (1/8) لكل انخفاض 1°C</b> | الرش (Vapocoolant): زاوية <b>30°</b> مسافة <b>12 inch</b> ينزل الجلد لـ <b>-4°C</b> | Hunting response كل دورة <b>4–6 min</b>.</td></tr>
+  <tr><th>Modality / Property</th><th>Key Committee Parameters &amp; Temperatures</th></tr>
+  <tr><td><b>Water &amp; Immersion</b></td><td>Specific Gravity <b>0.974</b> (&lt;1.0) | Hydrostatic Pressure <b>22.4 mmHg/ft</b> | Weight-bearing: C7 (10%)، Xiphoid (30–33%)، ASIS (50%) | Diuresis <b>7×</b> (جلسة ≤ <b>45 min</b>) | Specific Heat <b>1000× Air</b> | MS Pool Temp <b>80–84°F</b> وممنوع &gt; <b>88°F (31°C)</b>!</td></tr>
+  <tr><td><b>Hydrocollator Tank</b></td><td>Tank Temp <b>160–170°F (71–79°C)</b> | Towels <b>6–8 layers</b> | Duration <b>15–20 min</b> | Tissue Temp Rise: Skin <b>+20°F</b>، Subcutaneous <b>+15°F</b>، Muscle <b>+6°F</b>!</td></tr>
+  <tr><td><b>Paraffin Wax Bath</b></td><td>Ratio <b>4 Wax : 1 Mineral Oil</b> (lowers melting point from <b>54°C</b> to <b>45–50°C / 113–122°F</b>) | Dip <b>8–12 times</b> (½ inch) + wrap <b>20 min</b> | Clean tank twice/year (every 6 months).</td></tr>
+  <tr><td><b>Whirlpool &amp; Contrast</b></td><td>Wounds Whirlpool: <b>92–96°F (33.5–35.5°C)</b> | Contrast Bath: Hot <b>100–105°F (40–45°C)</b> لـ <b>4–6 min</b> : Cold <b>59–68°F (15–20°C)</b> لـ <b>1–4 min</b> (3:1 or 4:1، total 15–30 min، ↑ Blood flow <b>100%</b>).</td></tr>
+  <tr><td><b>Fluidotherapy &amp; Mud (Peloids)</b></td><td>Fluidotherapy: Dry forced convection (Corn cobs)، Temp <b>100–125°F (38–51.7°C)</b> | Mud (Peloids): Collected depth <b>≥ 2 feet</b>، Pack thickness <b>1–2 cm</b>، Duration <b>20–30 min</b>.</td></tr>
+  <tr><td><b>Cryotherapy</b></td><td>Van 't Hoff Law: Metabolism ↓ <b>13% (1/8) per 1°C drop</b> | Vapocoolant Spray: Angle <b>30°</b>، Distance <b>12 inch</b> (skin temp to <b>-4°C</b>) | Hunting response cycle <b>4–6 min</b>.</td></tr>
 </table></div>
 """
 
@@ -55,11 +55,11 @@ STATIONS = [
     (
         'water',
         'Water Properties & Immersion Physiology',
-        'خواص الماء والفسيولوجيا',
+        'Water & Physiology',
         '🌊',
-        'محاضرات 1 & 2 (د. محمود عويضة) + استطلاع لجان PT11',
+        'Hydrotherapy Lectures 1 & 2 (Dr. Mahmoud Ewidea) + PT11 Committees',
         """
-<div class="card"><h4>ملخص سريع لخواص الماء وتأثيرها على الأجهزة</h4>
+<div class="card"><h4>Quick Summary: Water Properties &amp; Immersion Physiology</h4>
 <ul>
   <li><b>Buoyancy (طفو أرشميدس):</b> عكس الجاذبية، يشيل لحد 90% من الوزن عند C7 — يستخدم لتخفيف التحميل أو المساعدة/المقاومة.</li>
   <li><b>Hydrostatic Pressure (باسكال):</b> 22.4 mmHg لكل قدم — يدعم التوازن ويصرف الارتشاح (Toothpaste effect).</li>
@@ -131,11 +131,11 @@ STATIONS = [
     (
         'aquatic',
         'Aquatic Exercises, Modifications & Clinical Cases',
-        'التمارين المائية والحالات',
+        'Aquatic Exercises',
         '🏊',
-        'محاضرات 1، 2، 5 + حالات استطلاع PT11',
+        'Hydrotherapy Lectures 1, 2 & 5 + PT11 Clinical Cases',
         """
-<div class="card"><h4>ملخص سريع للتمارين المائية والتدريج</h4>
+<div class="card"><h4>Quick Summary: Aquatic Exercises &amp; Progression</h4>
 <ul>
   <li><b>الأنواع بالطفو:</b> <b>Buoyancy-Assisted</b> (لأعلى) | <b>Buoyancy-Supported</b> (أفقي موازي) | <b>Buoyancy-Resisted</b> (لأسفل ضد الطفو).</li>
   <li><b>طرق التدريج الـ 5 (Progression &amp; Modification):</b> العمق (Position/Depth) · طول الذراع (Lever arm: المثني أسهل، المفرود أصعب) · شكل الأداة ومساحة السطح (Balls/Paddles/Floats) · سرعة الحركة والتيارات الدوامية · قاعدة الاتزان (Base of support)!</li>
@@ -248,11 +248,11 @@ STATIONS = [
     (
         'thermo',
         'Hydrocollator Hot Packs & Paraffin Wax Bath',
-        'الكمادات والشمع',
+        'Hydrocollator & Paraffin',
         '♨️',
-        'محاضرة الوسائل الحرارية + استطلاع لجان PT11',
+        'Thermal Modalities Lecture + PT11 Committees',
         """
-<div class="card"><h4>ملخص سريع للهيدروكوليتور وشمع البرافين</h4>
+<div class="card"><h4>Quick Summary: Hydrocollator Packs &amp; Paraffin Wax Bath</h4>
 <ul>
   <li><b>Hydrocollator:</b> جل سيليكا في أغطية قطن ← خزان مية <b>160–170°F (71–79°C)</b> ← حرارة رطبة (<b>Moist Heat</b>) ← لف في <b>6–8 طبقات فوط جافة</b> لـ <b>15–20 دقيقة</b>! (يرفع الجلد 20°F، تحت الجلد 15°F، والعضلة 6°F فقط).</li>
   <li><b>قاعدة خطرة:</b> <b>ممنوع تماماً المريض ينام فوق الكمادة!</b> (وزنه بيعصر الميه ويعجل نقل الحرارة ← حرق مؤكد!).</li>
@@ -379,11 +379,11 @@ STATIONS = [
     (
         'peloid',
         'Peloids (Mud Therapy) & Fluidotherapy',
-        'الطمي والفلويدوثيرابي',
+        'Mud & Fluidotherapy',
         '🌿',
-        'محاضرة 4 (د. محمود عويضة) + مايندماب اللجان PT11',
+        'Lecture 4 (Dr. Mahmoud Ewidea) + Mindcraft & PT11 Committees',
         """
-<div class="card"><h4>ملخص سريع للطمي العلاجي والفلويدوثيرابي</h4>
+<div class="card"><h4>Quick Summary: Mud Therapy (Peloids) &amp; Fluidotherapy</h4>
 <ul>
   <li><b>الخواص الفيزيائية للطمي:</b> <b>High Heat Capacity + Low Thermal Conductivity</b> (يحتفظ بالحرارة وينقلها ببطء عميقاً!). يُجمع من عمق <b>≥ 2 feet</b>، سُمك الكمادة <b>1–2 cm</b> لمدة <b>20–30 min</b>.</li>
   <li><b>جدول الأيونات (حفظ 100%):</b> <b>Zinc</b> = فطريات | <b>Copper</b> = حساسية | <b>Iodine</b> = التصاقات و ROM | <b>Magnesium</b> = تورم/Edema | <b>Salicylates</b> = ألم.</li>
@@ -497,11 +497,11 @@ STATIONS = [
     (
         'cryo',
         'Cryotherapy & Heat vs Cold Comparison',
-        'التبريد ومقارنة الحرارة',
+        'Cryotherapy & Heat vs Cold',
         '❄️',
-        'محاضرة 5 (Cryotherapy) + استطلاع لجان PT11',
+        'Lecture 5 (Cryotherapy) + PT11 Committees',
         """
-<div class="card"><h4>ملخص سريع لقواعد التبريد ومقارنته بالحرارة</h4>
+<div class="card"><h4>Quick Summary: Cryotherapy &amp; Heat vs Cold</h4>
 <ul>
   <li><b>تعريف التبريد:</b> سحب الطاقة الحرارية بعيداً عن الأنسجة (Transfer of energy away from tissue).</li>
   <li><b>قانون Van 't Hoff:</b> كل انخفاض <b>1°C</b> يقلل الأيض بـ <b>13% (1/8)</b> ← يحمي من <b>Secondary Hypoxic Injury</b>!</li>
@@ -591,7 +591,7 @@ STATIONS = [
 
 COMMITTEES = [
     {
-        'name': 'لجنة 1 — طمي عويضة + كمادات + فلويدوثيرابي',
+        'name': 'Mud Therapy (Peloids) + Hydrocollator + Fluidotherapy',
         'note': 'نمط محمد علي ودينا الشاعر ومنى عز',
         'qs': [
             'Types of Therapeutic Mud (Peloids), Chemical Effects (Ion Transfer), Indications & 1 Application Technique.',
@@ -600,7 +600,7 @@ COMMITTEES = [
         ],
     },
     {
-        'name': 'لجنة 2 — التمارين المائية + خواص الماء + مقارنة الحرارة والبرودة',
+        'name': 'Aquatic Exercises + Water Properties + Heat vs Cold',
         'note': 'نمط حبيبة محمد وحنان الشحات وهاي دي وميرنا منتصر',
         'qs': [
             'Properties of Water & how to utilize them clinically in Aquatic Exercises.',
@@ -609,7 +609,7 @@ COMMITTEES = [
         ],
     },
     {
-        'name': 'لجنة 3 — شمع البرافين عملي + التبريد الآمن + حالة ACL',
+        'name': 'Paraffin Wax Practical + Safe Cryotherapy + ACL Case',
         'note': 'نمط شيماء ممدوح ورحاب حجاج ومريم بدران',
         'qs': [
             'Case Study: Patient with ACL Injury & Knee Joint Stiffness — How do you manage with Hydrotherapy?',
@@ -618,7 +618,7 @@ COMMITTEES = [
         ],
     },
     {
-        'name': 'لجنة 4 — فسيولوجيا الغمر + ألم وتقلص + موانع التبريد والبول',
+        'name': 'Immersion Physiology + Pain & Spasm + Cold Contraindications',
         'note': 'نمط سهيلة سعيد وأسماء شاهين وأميرة عثمان وأبرار محمد',
         'qs': [
             'Therapeutic & Physiological Effects of Hydrotherapy on Body Systems (CV, Pulmonary, Renal, MSK).',

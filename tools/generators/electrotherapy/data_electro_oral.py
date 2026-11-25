@@ -3,57 +3,57 @@
 # Deduplicated & consolidated from 52 PT11 exam feedback pages + Dr. Mahmoud Ewidea's slides
 
 META = {
-    'title': 'Electrotherapy — بنك أسئلة العملي والشفوي ونظام اللجنة',
+    'title': 'Electrotherapy — Practical & Oral Exam Guide',
     'badge': '⚡ Electrotherapy I & II · Practical & Oral Guide',
-    'h1': 'عملي وشفوي الإلكترو — نظام الامتحان',
-    'subtitle': 'Pain & Skin · IRR · UV · Ultrasound & Phonophoresis · Shortwave · Shockwave · Magnetic · Biofeedback',
+    'h1': 'Electrotherapy — Practical & Oral Exam',
+    'subtitle': 'Pain & Skin · IRR · UVR · Ultrasound & Phonophoresis · Shortwave (SWD) · Shockwave (ESWT) · Magnetic (PEMF) · Biofeedback',
     'q_prefix': 'E',
-    'blueprint_title': 'خريطة لجنة عملي وشفوي الإلكترو — هتسأل في إيه بالظبط؟',
-    'raw_mentions': '180+ مشاركة طلاب PT11',
+    'blueprint_title': 'Electrotherapy Practical & Oral Blueprint',
+    'raw_mentions': '180+ PT11 Student Reports',
     'midterm_href': 'midterm.html',
-    'midterm_label': '📘 الميدتيرم النظري',
+    'midterm_label': '📘 Midterm Review',
 }
 
 BLUEPRINT_HTML = """
-<div class="card"><h4>🎙️ 1. نظام الامتحان العملي والشفوي الفعلي</h4>
+<div class="card"><h4>🎙️ 1. Actual Practical &amp; Oral Committee Format</h4>
 <ul>
-  <li><b>شكل اللجنة:</b> الطالب بيدخل يمتحن في <b>ورقة / حالة سريرية + تطبيق عملي على الجهاز</b> (مثلاً: تشغل US على حالة Wrist sprain أو ترسم MED أو تطبق IR أو SWD)، والدكتور بيسألك معاها <b>2 إلى 4 أسئلة شفوي سريعة</b> في الآلية أو المقارنة أو الموانع.</li>
+  <li><b>شكل اللجنة:</b> الطالب بيدخل يمتحن في <b>ورقة / حالة سريرية + تطبيق عملي على الجهاز</b> (مثلاً: تشغل Ultrasound على حالة Wrist sprain أو ترسم MED أو تطبق IRR أو SWD)، والدكتور بيسألك معاها <b>2 إلى 4 أسئلة شفوي سريعة</b> في الآلية أو المقارنة أو الموانع.</li>
   <li><b>ملاحظة ذكية عن الملفات:</b> بعد تحليل الـ 52 صفحة من استطلاع دفعة PT11، استبعدنا أسئلة الـ <b>Muscle Test</b> ودمجنا كل سؤال متكرر في بطاقة واحدة شاملة بإجابات العملي والشفوي والبارامترات الدقيقة عشان تذاكر صح من غير تكرار أو تشتيت.</li>
   <li><b>طريقة الإجابة اللي بتقفل الدرجة:</b> ابدأ دايماً بالتعريف أو القرار المباشر في جملة أولى، وبعدين ادخل في النقط المرقمة (أو خطوات الجهاز بالترتيب: فحص الجلد والإحساس ← التجهيز والوضع ← البارامترات ← التنبيهات).</li>
 </ul></div>
 
-<div class="card"><h4>🔥 2. أكثر أسئلة الإلكترو تكراراً في اللجان (احفظهم صم!)</h4>
+<div class="card"><h4>🔥 2. Most Repeated Topics in Electrotherapy Committees</h4>
 <table>
-  <tr><th>الترتيب</th><th>السؤال / الموضوع</th><th>تكرر مع</th></tr>
-  <tr><td><b>1</b></td><td><b>Ultrasound Contraindications &amp; Epiphyseal Plate Trap (5 / 13 / 30 سنة)</b></td><td>16+ طالب</td></tr>
-  <tr><td><b>2</b></td><td><b>UV Indications, Contraindications &amp; Erythema Test (MED + E1–E4)</b></td><td>14+ طالب</td></tr>
-  <tr><td><b>3</b></td><td><b>Ultrasound Direct vs Indirect (Wrist Sprain / Achilles) &amp; Pain Solution</b></td><td>12+ طالب</td></tr>
-  <tr><td><b>4</b></td><td><b>Shortwave Capacitive vs Inductive (Compare + Electrodes &amp; Applications)</b></td><td>12+ طالب</td></tr>
-  <tr><td><b>5</b></td><td><b>Phonophoresis (Definition, Drugs, Uses, Advantages &amp; Limitations)</b></td><td>11+ طالب</td></tr>
-  <tr><td><b>6</b></td><td><b>US Non-Thermal Effects, Cavitation (Stable vs Unstable) &amp; How to Minimize It</b></td><td>11+ طالب</td></tr>
-  <tr><td><b>7</b></td><td><b>IRR Precautions, Indications, Contraindications &amp; Luminous vs Non-Luminous</b></td><td>10+ طلاب</td></tr>
-  <tr><td><b>8</b></td><td><b>5 Local Contraindications of Electrotherapy &amp; General Heat Precautions</b></td><td>10+ طلاب</td></tr>
-  <tr><td><b>9</b></td><td><b>Magnetic Therapy Indications (Knee OA) &amp; Why Used in Acute Conditions</b></td><td>9+ طلاب</td></tr>
-  <tr><td><b>10</b></td><td><b>Shockwave (Radial vs Focused, AVN Revascularization &amp; Calcaneal Spur)</b></td><td>9+ طلاب</td></tr>
+  <tr><th>Rank</th><th>Question / Modality</th><th>Frequency</th></tr>
+  <tr><td><b>1</b></td><td><b>Ultrasound Contraindications &amp; Epiphyseal Plate Trap (5 / 13 / 30 yrs)</b></td><td>16+ طلاب</td></tr>
+  <tr><td><b>2</b></td><td><b>UVR Indications, Contraindications &amp; Erythema Test (MED + E1–E4)</b></td><td>14+ طالب</td></tr>
+  <tr><td><b>3</b></td><td><b>Ultrasound Direct vs Indirect (Wrist Sprain / Achilles) &amp; Pain Management</b></td><td>12+ طالب</td></tr>
+  <tr><td><b>4</b></td><td><b>Shortwave (SWD) Capacitive vs Inductive (Compare, Electrodes &amp; Applications)</b></td><td>12+ طالب</td></tr>
+  <tr><td><b>5</b></td><td><b>Phonophoresis (Definition, Drugs, Indications, Advantages &amp; Limitations)</b></td><td>11+ طالب</td></tr>
+  <tr><td><b>6</b></td><td><b>US Non-Thermal Effects, Cavitation (Stable vs Unstable) &amp; Prevention</b></td><td>11+ طالب</td></tr>
+  <tr><td><b>7</b></td><td><b>Infra-Red (IRR) Precautions, Indications, CI &amp; Luminous vs Non-Luminous</b></td><td>10+ طلاب</td></tr>
+  <tr><td><b>8</b></td><td><b>5 Local Contraindications of Electrotherapy &amp; Heat Precautions</b></td><td>10+ طلاب</td></tr>
+  <tr><td><b>9</b></td><td><b>Magnetic Therapy (PEMF) Indications (Knee OA) &amp; Use in Acute Conditions</b></td><td>9+ طلاب</td></tr>
+  <tr><td><b>10</b></td><td><b>Shockwave (ESWT: Radial vs Focused, AVN Revascularization &amp; Calcaneal Spur)</b></td><td>9+ طلاب</td></tr>
 </table></div>
 
-<div class="card"><h4>📊 3. ورقة الأرقام والجرعات الذهبية للجنة (Cheat Sheet)</h4>
+<div class="card"><h4>📊 3. Golden Parameters &amp; Doses Cheat Sheet</h4>
 <table>
-  <tr><th>الجهاز</th><th>أهم الأرقام والبارامترات في الشفوي</th></tr>
-  <tr><td><b>IRR</b></td><td>الموجات 760–15000 nm | المسافة 50–75 cm | الزاوية 90° (Cosine) | المدة 15–20 min | تسخين Non-luminous مسبقاً 5–15 min.</td></tr>
-  <tr><td><b>UVR</b></td><td>UVA (315–400) | UVB (280–315) | UVC (100–280، تعقيم 254–280 nm) | مسافة Alpine 24–40 inch | <br>الدرجات: E1=1.25×MED (+25%)، E2=2.5×MED (+50%)، E3=5×MED (+75%)، E4=10×MED (مساحة &lt;25 cm²).</td></tr>
-  <tr><td><b>Ultrasound</b></td><td>1 MHz عميق (3–5 cm) | 3 MHz سطحي (1–2.5 cm) | Pulsed حاد 20% (1:4) | سرعة الرأس 2–4 cm/s | <br>جروح: 0.8 W/cm² Pulsed 3 MHz | كسور: 0.03 W/cm²، 1.5 MHz، Pulsed 1:4، 20 min | منع الـ Cavitation: أقل من 4 W/cm².</td></tr>
-  <tr><td><b>SWD</b></td><td>التردد القياسي 27.12 MHz (طول موجي 11.06 m) | عمق حتى 5 cm | فوط الـ Pads سمك 2 cm | المسافة بين القطبين ≥ قطر القطب | بين الجلد والقطب 2–4 cm | Cable spacing 5–10 cm.</td></tr>
-  <tr><td><b>Shockwave</b></td><td>Calcaneal spur: 8–15 Hz، 2000–3000 ضربة، ضغط 1.5–3 bar، جلسة أسبوعياً (3–5 جلسات).</td></tr>
+  <tr><th>Modality</th><th>Key Oral &amp; Practical Parameters</th></tr>
+  <tr><td><b>Infra-Red (IRR)</b></td><td>Wavelength 760–15000 nm | Distance 50–75 cm | Angle 90° (Cosine Law) | Duration 15–20 min | Pre-heat Non-luminous 5–15 min.</td></tr>
+  <tr><td><b>Ultraviolet (UVR)</b></td><td>UVA (315–400) | UVB (280–315) | UVC (100–280، تعقيم 254–280 nm) | Alpine distance 24–40 inch | <br>Doses: E1=1.25×MED (+25%)، E2=2.5×MED (+50%)، E3=5×MED (+75%)، E4=10×MED (area &lt;25 cm²).</td></tr>
+  <tr><td><b>Ultrasound (US)</b></td><td>1 MHz عميق (3–5 cm) | 3 MHz سطحي (1–2.5 cm) | Pulsed حاد 20% (1:4) | سرعة الرأس 2–4 cm/s | <br>Wounds: 0.8 W/cm² Pulsed 3 MHz | Fractures (LIPUS): 0.03 W/cm²، 1.5 MHz، Pulsed 1:4، 20 min | Safe Cavitation limit &lt; 4 W/cm².</td></tr>
+  <tr><td><b>Shortwave (SWD)</b></td><td>Standard Freq 27.12 MHz (Wavelength 11.06 m) | Penetration ≤ 5 cm | Towels/Pads 2 cm | Electrode spacing ≥ electrode diameter | Skin-electrode gap 2–4 cm | Cable spacing 5–10 cm.</td></tr>
+  <tr><td><b>Shockwave (ESWT)</b></td><td>Calcaneal spur: 8–15 Hz، 2000–3000 shocks، 1.5–3 bar، 1 session/week (3–5 sessions).</td></tr>
 </table></div>
 
-<div class="card"><h4>⚠️ 4. أشهر 5 فخاخ ومواقف بيسأل فيها الدكاترة</h4>
+<div class="card"><h4>⚠️ 4. Top 5 Examiner Traps &amp; Clinical Scenarios</h4>
 <ul>
-  <li><b>فخ 1 — سونار على Proximal Tibia لـ 5 سنين vs 13 سنة vs 30 سنة:</b> الصغيرين عندهم <b>Open Epiphyseal Plate</b> فالسونار الحراري أو العالي ممنوع تماماً (خطر توقف النمو)، إنما الـ 30 سنة عظمه مقفول وآمن مع تحريك الرأس بـ Gel كافي أو Underwater!</li>
-  <li><b>فخ 2 — Bell's Palsy + Internal Fixation في الركبة (ينفع IR؟):</b> حسب محاضرة د. عويضة، الـ <b>Deep metal implants</b> مش contraindication للـ IR السطحي على عكس الـ SWD! وعلى الوجه للـ Bell's palsy ينفع بحذر شديد <b>مع تغطية العين بقطنة مبللة / جل</b> لمنع الـ cataract!</li>
-  <li><b>فخ 3 — ليه المريض بعد جلسة UV مينفعش ياخد Shower فوراً؟</b> لأن <b>Vitamin D3</b> مركب دهني (oil-soluble) بيتكون على سطح الجلد وبيحتاج ساعات عشان يُمتص للدم — الغسيل بالماية الدافية والصابون بيشيله قبل ما يُمتص!</li>
-  <li><b>فخ 4 — احتياط الـ UV على الوجه (Acne / Face):</b> غير النظارة الواقية للمريض والمعالج، بنحط <b>قطنة مبللة أو عليها جل على جفون العين المقفولة</b>!</li>
-  <li><b>فخ 5 — وجع المريض أثناء سونار وتر أخيل (Achilles Tear):</b> سببه <b>Periosteal overheating / Shearing</b> على عظمة الكعب — تقلل الشدة فوراً، تزود سرعة الحركة، وتحول لـ Pulsed أو Underwater! ولو الدكتور قالك جهاز معاه = <b>Combination Therapy (TENS / IFC)</b>!</li>
+  <li><b>Trap 1 — Ultrasound on Proximal Tibia (5 yo vs 13 yo vs 30 yo):</b> الصغيرين عندهم <b>Open Epiphyseal Plate</b> فالسونار الحراري أو العالي ممنوع تماماً (خطر توقف النمو)، إنما الـ 30 سنة عظمه مقفول وآمن مع تحريك الرأس بـ Gel كافي أو Underwater!</li>
+  <li><b>Trap 2 — Bell's Palsy + Knee Internal Fixation (Is IRR Safe?):</b> حسب محاضرة د. عويضة، الـ <b>Deep metal implants</b> مش contraindication للـ IRR السطحي على عكس الـ SWD! وعلى الوجه للـ Bell's palsy ينفع بحذر شديد <b>مع تغطية العين بقطنة مبللة / جل</b> لمنع الـ cataract!</li>
+  <li><b>Trap 3 — No Shower Immediately After UVR Exposure:</b> لأن <b>Vitamin D3</b> مركب دهني (oil-soluble) بيتكون على سطح الجلد وبيحتاج ساعات عشان يُمتص للدم — الغسيل بالماية الدافية والصابون بيشيله قبل ما يُمتص!</li>
+  <li><b>Trap 4 — UVR Eye Protection on Face / Acne:</b> غير النظارة الواقية للمريض والمعالج، بنحط <b>قطنة مبللة أو عليها جل على جفون العين المقفولة</b>!</li>
+  <li><b>Trap 5 — Pain During Achilles Tendon / Wrist Ultrasound:</b> سببه <b>Periosteal overheating / Shearing</b> على عظمة الكعب أو الرسغ — تقلل الشدة فوراً، تزود سرعة الحركة، وتحول لـ Pulsed أو Underwater! ولو الدكتور قالك جهاز معاه = <b>Combination Therapy (TENS / IFC)</b>!</li>
 </ul></div>
 """
 
@@ -64,11 +64,11 @@ STATIONS = [
     (
         'basics',
         'Basics, Skin Histology, Pain Pathways & Heat Safety',
-        'الأساسيات والألم',
+        'Basics & Pain',
         '🧬',
-        'محاضرات الأساسيات + الألم + الأنسجة (د. عويضة)',
+        'Basics, Skin & Pain Lectures (Dr. Mahmoud Ewidea)',
         """
-<div class="card"><h4>ملخص سريع قبل أسئلة الأساسيات والألم</h4>
+<div class="card"><h4>Quick Summary: Basics, Skin Histology &amp; Pain Pathways</h4>
 <ul>
   <li><b>وظائف الجلد (7 وظائف):</b> Protection, Moisture barrier, UV filter (melanin), Sensation, Thermoregulation (sweat/vessels), Immune defense (Langerhans), Vitamin D synthesis. أعلى طبقة مقاومة للكهرباء هي الـ <b>Stratum Corneum</b>.</li>
   <li><b>ألياف الألم:</b> <b>Aδ</b> (thinly myelinated، سريع 5–36 m/s، حاد ومحدد، Glutamate) vs <b>C-fibers</b> (unmyelinated، بطيء 0.2–2 m/s، حارق ومنتشر، Substance P، بتتشابك في Substantia Gelatinosa).</li>
@@ -217,11 +217,11 @@ STATIONS = [
     (
         'ir',
         'Infra-Red Radiation (IRR)',
-        'الأشعة تحت الحمراء',
+        'Infra-Red (IRR)',
         '🔴',
-        'محاضرة IRR (د. محمود عويضة) + أسئلة لجان PT11',
+        'IRR Lecture (Dr. Mahmoud Ewidea) + PT11 Committees',
         """
-<div class="card"><h4>ملخص سريع لجهاز الـ IRR</h4>
+<div class="card"><h4>Quick Summary: Infra-Red Radiation (IRR)</h4>
 <ul>
   <li><b>الطول الموجي:</b> <b>760–15,000 nm</b> (IR-A near 760–1400 | IR-B 1400–3000 | IR-C 3000–15000).</li>
   <li><b>Luminous (سلك تنجستين/كربون):</b> 70% Short IR + 24% Long IR + 5% Visible + 1% UV، بيشتغل فوراً، اختراق 1–3 mm.</li>
@@ -350,11 +350,11 @@ STATIONS = [
     (
         'uv',
         'Ultraviolet Radiation (UVR)',
-        'الأشعة فوق البنفسجية',
+        'Ultraviolet (UVR)',
         '🟣',
-        'محاضرة UV 2025 (د. محمود عويضة) + أسئلة لجان PT11',
+        'UV 2025 Lecture (Dr. Mahmoud Ewidea) + PT11 Committees',
         """
-<div class="card"><h4>ملخص سريع لبارامترات وجرعات الـ UVR</h4>
+<div class="card"><h4>Quick Summary: UVR Parameters &amp; Erythema Doses</h4>
 <ul>
   <li><b>النطاقات:</b> <b>UV-A</b> (315–400 nm) · <b>UV-B</b> (280–315 nm، فيتامين D والصدفية والحروق) · <b>UV-C</b> (100–280 nm، قاتل للبكتيريا عند 254–280 nm).</li>
   <li><b>الأجهزة:</b> <b>Alpine Sunlamp</b> (تبريد هوائي، مسافة 24–40 inch) vs <b>Kromayer Lamp</b> (تبريد مائي، تلامس مباشر للقرح والجيوب والفم).</li>
@@ -514,11 +514,11 @@ STATIONS = [
     (
         'us',
         'Therapeutic Ultrasound & Phonophoresis',
-        'السونار والفونوفوريسيس',
+        'Ultrasound & Phonophoresis',
         '🔊',
-        'محاضرة Ultrasound 2025 (د. محمود عويضة) + أسئلة لجان PT11',
+        'Ultrasound 2025 Lecture (Dr. Mahmoud Ewidea) + PT11 Committees',
         """
-<div class="card"><h4>ملخص سريع لجهاز الـ Ultrasound والجرعات</h4>
+<div class="card"><h4>Quick Summary: Ultrasound &amp; Phonophoresis Parameters</h4>
 <ul>
   <li><b>فكرة العمل:</b> <b>Reverse Piezoelectric Effect</b> على كريستال <b>PZT (Lead Zirconate Titanate)</b>.</li>
   <li><b>التردد والعمق:</b> <b>1 MHz</b> عميق (3–5 cm) للورك والفخذ والظهر | <b>3 MHz</b> سطحي (1–2.5 cm) للوتر/الرسغ/الكوع والندبات (يمتص أسرع 3 مرات!).</li>
@@ -742,11 +742,11 @@ STATIONS = [
     (
         'swd',
         'Shortwave Diathermy (SWD)',
-        'الموجات القصيرة',
+        'Shortwave (SWD)',
         '⚡',
-        'محاضرة Shortwave 2025 (د. محمود عويضة) + أسئلة لجان PT11',
+        'Shortwave 2025 Lecture (Dr. Mahmoud Ewidea) + PT11 Committees',
         """
-<div class="card"><h4>ملخص سريع لبارامترات الموجات القصيرة SWD</h4>
+<div class="card"><h4>Quick Summary: Shortwave Diathermy (SWD)</h4>
 <ul>
   <li><b>التردد المعتمد:</b> <b>27.12 MHz</b> (طول موجي 11.06 m). يخترق حتى <b>3–5 cm</b>.</li>
   <li><b>Capacitive (مجال كهربي):</b> أقطاب Space plates أو Rubber pads ← يسخن الدهون (Fat) وواجهات العظام (عالية المقاومة: P=I²R).</li>
@@ -854,11 +854,11 @@ STATIONS = [
     (
         'adv',
         'Shockwave (ESWT), Magnetic Field & Biofeedback',
-        'الشوك ويف والمغناطيسي والبايوفيدباك',
+        'Shockwave, Magnetic & Biofeedback',
         '💥',
-        'محاضرات 12–15 + أسئلة حالات ولجان دفعة PT11',
+        'Electrotherapy II Lectures + PT11 Case Committees',
         """
-<div class="card"><h4>ملخص سريع للأجهزة المتقدمة في اللجنة</h4>
+<div class="card"><h4>Quick Summary: Shockwave (ESWT), Magnetic Field &amp; Biofeedback</h4>
 <ul>
   <li><b>Shockwave (ESWT):</b> <b>Focused</b> عميق (10–12 cm، لـ AVN و Non-union والكلس العميق) vs <b>Radial</b> سطحي واسع (3–4 cm، هوائي/Pneumatic لشوكة الكعب والـ Tendinopathy).</li>
   <li><b>ليه Shockwave في الـ Chronic وبيعمل Long-lasting Effect؟</b> ميكانوترانسداكشن ← Microtrauma مقنن يرجّع الالتهاب المتوقف لالتئام نشط + <b>Neovascularization (VEGF)</b> + استنفاد <b>Substance P</b>!</li>
@@ -1004,7 +1004,7 @@ STATIONS = [
 
 COMMITTEES = [
     {
-        'name': 'لجنة 1 — حالة عملي سونار + موانع إلكترو + UV',
+        'name': 'Ultrasound Case + Electro Contraindications + UVR',
         'note': 'نمط متكرر جداً مع عبدالله شرف وياسمين علي: تطبيق عملي لحالة كبر/صغر السن + موانع موضعية + علاج جرح',
         'qs': [
             'Case: طفل 13 أو 5 سنوات محتاج Ultrasound على الـ Proximal Tibia — تستخدمه أم لا ولماذا؟ (وإيه الوضع لو مريض 30 سنة؟)',
@@ -1013,7 +1013,7 @@ COMMITTEES = [
         ],
     },
     {
-        'name': 'لجنة 2 — سونار عملي وتر أخيل/رسغ + Combination + IR/Shockwave',
+        'name': 'Achilles / Wrist Ultrasound + Combination Therapy + IRR',
         'note': 'نمط مريم ميدان وشيرين صادق وأحمد عمران: بيسألوا لو المريض اشتكى من وجع أثناء السونار وإيه الجهاز اللي يركب معاه',
         'qs': [
             'Case Study: مريضة عندها Tear in Achilles Tendon (أو Wrist Sprain) — طبق معاها Ultrasound، ولو حست بألم تعمل إيه؟ وإيه الجهاز التاني اللي ينفع يشتغل مع الـ US؟',
@@ -1022,7 +1022,7 @@ COMMITTEES = [
         ],
     },
     {
-        'name': 'لجنة 3 — فخ الـ Bell’s Palsy + Internal Fixation & UV على الوجه',
+        'name': 'Bell’s Palsy & Knee Internal Fixation Trap + Facial UVR',
         'note': 'نمط أماني خليل وزينب الجمل: أسئلة مواقف سريرية وتفكير',
         'qs': [
             "Case Trap: مريض عنده Bell's Palsy وعامل Internal Fixation في الركبة — ينفع تطبق Infrared على الوجه/الدماغ؟ وينفع على الركبة؟ Explain.",
@@ -1031,7 +1031,7 @@ COMMITTEES = [
         ],
     },
     {
-        'name': 'لجنة 4 — الشوك ويف + الكسور + الموجات القصيرة',
+        'name': 'Shockwave (ESWT) + LIPUS Fractures + Shortwave (SWD)',
         'note': 'نمط هاجر رضا وأماني علاء ومنة حتحوت: أرقام ومقارنات دقيقة',
         'qs': [
             'Case Study: مريض عنده Calcaneal Spur — تطبيق Shockwave والـ Parameters، وليه الشوك ويف له Long-lasting effect + دوره في Avascular Necrosis؟',
@@ -1040,7 +1040,7 @@ COMMITTEES = [
         ],
     },
     {
-        'name': 'لجنة 5 — الألم والجلد والمسارات + Cavitation',
+        'name': 'Pain Pathways, Skin Histology & US Cavitation',
         'note': 'نمط سمر شعبان وهايدي عاطف وهديل حامد: تركيز على الفيسيولوجي والتريكات',
         'qs': [
             'Compare Spinothalamic vs Dorsal Column Tract + Spinocerebellar Tract palsy & movement.',
@@ -1049,7 +1049,7 @@ COMMITTEES = [
         ],
     },
     {
-        'name': 'لجنة 6 — المجال المغناطيسي والبايوفيدباك والالتصاقات',
+        'name': 'Magnetic Therapy (PEMF) + Biofeedback + US Adhesions',
         'note': 'نمط زينب النجار وكريم مصطفى وسلمى مصطفى',
         'qs': [
             'Indications of Magnetic Therapy (especially Knee OA) — and why is it used in ACUTE conditions?',
