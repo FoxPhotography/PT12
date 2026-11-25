@@ -150,7 +150,7 @@
   /* Choice cards */
   .choices {
     display:grid;
-    grid-template-columns:repeat(3, 1fr);
+    grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
     gap:24px;
     animation:fadeUp 0.6s 0.2s ease both;
   }
@@ -371,6 +371,24 @@
   <p class="subtitle">اختر امتحان الإلكتروثيرابي اللي عايز تذاكره</p>
 
   <div class="choices">
+    <a href="oral.html" class="choice-card" style="--accent:var(--green); --glow:rgba(77,90,52,0.16);">
+      <span class="choice-icon">🎙️</span>
+      <span class="choice-label">Practical &amp; Oral</span>
+      <div class="choice-title">عملي وشفوي الإلكترو</div>
+      <p class="choice-desc">نظام اللجنة الكامل + 49 سؤال مصفى بدون تكرار + محاكاة</p>
+      <div class="choice-stats">
+        <div class="choice-stat">
+          <span class="choice-stat-value">49</span>
+          <span class="choice-stat-label">سؤال مصفى</span>
+        </div>
+        <div class="choice-stat">
+          <span class="choice-stat-value">6</span>
+          <span class="choice-stat-label">محطات + محاكاة</span>
+        </div>
+      </div>
+      <div class="arrow-hint"><span>←</span> ادخل</div>
+    </a>
+
     <a href="midterm.html" class="choice-card" style="--accent:var(--amber); --glow:rgba(122,53,16,0.12);">
       <span class="choice-icon">⚡</span>
       <span class="choice-label">Midterm 2026</span>

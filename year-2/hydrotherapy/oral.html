@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hydrotherapy — بنك أسئلة العملي والشفوي ونظام اللجنة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --maroon:#590907; --maroon2:#3f0605; --beige:#e8d2b5; --sage:#a5a79b;
+    --bg:#5c5e54; --bg2:#36372f; --bg3:#43443b;
+    --card:#2b2c26; --card2:#33342d;
+    --border:rgba(232,210,181,0.10); --border2:rgba(232,210,181,0.22);
+    --text:#f4e7d4; --muted:#c7bfae; --dim:#8b8d81;
+    --ok:#c2d09f; --ok-bg:rgba(194,208,159,0.14); --ok-bd:rgba(194,208,159,0.55);
+    --accent:#ecbda6;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Cairo',sans-serif; background:linear-gradient(160deg,#6b6d62 0%,#5a5c52 45%,#45473e 100%) fixed; color:var(--text); min-height:100vh; overflow-x:hidden; }
+  body::before { content:''; position:fixed; inset:0; background-image:linear-gradient(rgba(232,210,181,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(232,210,181,0.035) 1px,transparent 1px); background-size:40px 40px; pointer-events:none; z-index:0; }
+
+  /* HEADER — maroon block */
+  header { position:relative; z-index:10; padding:50px 16px 38px; text-align:center; background:linear-gradient(135deg,#8a2a1f 0%,#590907 55%,#3a0504 100%); color:var(--beige); border-bottom:4px solid transparent; border-image:linear-gradient(90deg,#85877b,#c3c4b8,#85877b) 1; overflow:hidden; }
+  header::after { content:''; position:absolute; top:-220px; left:50%; transform:translateX(-50%); width:900px; height:440px; background:radial-gradient(ellipse,rgba(232,210,181,0.12) 0%,transparent 70%); pointer-events:none; }
+  .header-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(232,210,181,0.08); border:1px solid rgba(232,210,181,0.35); color:var(--beige); padding:6px 18px; border-radius:100px; font-size:12px; font-weight:600; letter-spacing:2px; text-transform:uppercase; margin-bottom:20px; animation:fadeDown 0.6s ease both; }
+  .header-badge::before { content:''; width:6px; height:6px; background:var(--sage); border-radius:50%; animation:pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.5;transform:scale(0.8);} }
+  h1 { font-size:clamp(26px,5vw,46px); font-weight:900; letter-spacing:-1px; line-height:1.2; color:var(--beige); animation:fadeDown 0.6s 0.1s ease both; }
+  .subtitle { color:var(--sage); margin-top:8px; font-size:13px; animation:fadeDown 0.6s 0.2s ease both; font-family:'JetBrains Mono',monospace; letter-spacing:1px; }
+  .stats-bar { display:flex; justify-content:center; gap:40px; margin-top:28px; flex-wrap:wrap; animation:fadeDown 0.6s 0.3s ease both; position:relative; z-index:1; }
+  .stat { text-align:center; }
+  .stat-num { font-size:26px; font-weight:900; color:var(--beige); font-family:'JetBrains Mono',monospace; }
+  .stat-label { font-size:11px; color:var(--sage); letter-spacing:1px; text-transform:uppercase; margin-top:2px; }
+
+  /* NAV */
+  .nav { position:sticky; top:0; z-index:100; background:linear-gradient(180deg,rgba(54,55,47,.96),rgba(43,44,38,.94)); backdrop-filter:blur(20px); border-bottom:1px solid var(--border2); padding:0 16px; display:flex; gap:4px; justify-content:center; overflow-x:auto; scrollbar-width:none; }
+  .nav::-webkit-scrollbar { display:none; }
+  .nav-btn { background:none; border:none; color:var(--muted); font-family:'Cairo',sans-serif; font-size:12.5px; font-weight:700; padding:14px 16px; cursor:pointer; white-space:nowrap; border-bottom:3px solid transparent; transition:all 0.2s; text-decoration:none; display:flex; align-items:center; gap:4px; }
+  .nav-btn:hover { color:var(--beige); }
+  .nav-btn.active { color:var(--beige); border-bottom-color:#8c1a12; }
+
+  main { position:relative; z-index:1; max-width:1100px; margin:0 auto; padding:36px 20px 80px; }
+  .section { display:none; animation:fadeIn 0.4s ease; }
+  .section.active { display:block; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(10px);} to{opacity:1;transform:translateY(0);} }
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-15px);} to{opacity:1;transform:translateY(0);} }
+
+  /* LEGEND + LECTURE BANNER */
+  .legend { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:-12px 0 28px; font-size:12px; color:var(--muted); }
+  .legend span { display:inline-flex; align-items:center; gap:6px; }
+  .lec-banner { display:flex; align-items:center; gap:14px; padding:18px 20px; background:linear-gradient(135deg,#8a2a1f 0%,#590907 55%,#3a0504 100%); box-shadow:0 8px 24px rgba(89,9,7,.18); color:var(--beige); border-radius:12px; margin-bottom:26px; }
+  .lec-icon { width:44px; height:44px; border-radius:10px; background:rgba(232,210,181,0.12); display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0; }
+  .lec-title { font-size:18px; font-weight:800; }
+  .lec-sub { font-size:12px; color:var(--sage); font-family:'JetBrains Mono',monospace; }
+
+  /* TOPIC GROUP */
+  .topic-group { margin-bottom:32px; }
+  .topic-header { display:flex; align-items:center; gap:12px; margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid var(--border2); }
+  .topic-icon { width:36px; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; font-family:'JetBrains Mono',monospace; flex-shrink:0; background:linear-gradient(135deg,#c3c4b8,#a5a79b 55%,#85877b); color:var(--maroon2); }
+  .topic-title { font-size:17px; font-weight:700; color:var(--text); }
+  .topic-count { margin-left:auto; background:var(--card); border:1px solid var(--border); color:var(--muted); font-size:11px; font-family:'JetBrains Mono',monospace; padding:3px 10px; border-radius:100px; white-space:nowrap; }
+
+  /* Q CARDS */
+  .q-card { background:linear-gradient(150deg,#33342d 0%,#25261f 100%); border:1px solid var(--border); border-radius:12px; margin-bottom:10px; overflow:hidden; transition:border-color 0.2s,box-shadow 0.2s; }
+  .q-card:hover { border-color:var(--border2); box-shadow:0 10px 28px -10px rgba(0,0,0,0.55); }
+  .q-card.is-dr { border-left:4px solid #8c1a12; }
+  .q-header { display:flex; align-items:flex-start; gap:14px; padding:16px 18px; cursor:pointer; }
+  .q-num { font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:700; color:var(--beige); background:var(--bg2); border:1px solid var(--border); border-radius:6px; padding:4px 10px; flex-shrink:0; margin-top:1px; }
+  .q-text { font-size:14px; font-weight:600; line-height:1.6; flex:1; }
+  .q-badge { display:inline-block; font-size:10.5px; font-weight:700; padding:1px 9px; border-radius:100px; margin-right:8px; vertical-align:2px; letter-spacing:0.5px; }
+  .q-badge.dr { background:linear-gradient(135deg,#8a2a1f,#590907 60%,#3a0504); color:var(--beige); }
+  .q-badge.imp { background:transparent; color:var(--beige); border:1px solid rgba(232,210,181,.6); font-family:'JetBrains Mono',monospace; }
+  .q-toggle { width:24px; height:24px; border-radius:6px; background:var(--bg2); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--muted); font-size:12px; transition:all 0.2s; margin-top:1px; }
+  .q-card.open .q-toggle { background:linear-gradient(135deg,#8a2a1f,#590907); border-color:var(--maroon); color:var(--beige); transform:rotate(180deg); }
+  .q-body { display:none; padding:0 18px 16px 18px; border-top:1px solid var(--border); }
+  .q-card.open .q-body { display:block; }
+
+  /* OPTIONS */
+  .options { display:flex; flex-direction:column; gap:8px; margin-top:14px; }
+  .option { display:flex; align-items:flex-start; gap:12px; padding:11px 13px; border-radius:8px; border:1px solid var(--border); background:var(--card2); font-size:13.5px; line-height:1.5; transition:all 0.2s; cursor:pointer; }
+  .option:hover { border-color:rgba(232,210,181,.45); }
+  .opt-letter { font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:700; width:22px; height:22px; min-width:22px; border-radius:5px; display:flex; align-items:center; justify-content:center; background:var(--bg2); border:1px solid var(--border); color:var(--muted); transition:background 0.2s,border-color 0.2s,color 0.2s; }
+
+  .q-card.answered .option, .show-all-mode .option { pointer-events:none; }
+  .q-card.answered .option.correct, .show-all-mode .option.correct { border-color:var(--ok-bd); background:linear-gradient(135deg,rgba(194,208,159,.18),rgba(165,167,155,.10)); color:var(--ok); font-weight:700; }
+  .q-card.answered .option:not(.correct):not(.wrong-selected), .show-all-mode .option:not(.correct) { opacity:0.45; }
+  .q-card.answered .option.correct .opt-letter, .show-all-mode .option.correct .opt-letter { background:var(--ok); border-color:var(--ok); color:#22231e; font-size:0; }
+  .q-card.answered .option.correct .opt-letter::after, .show-all-mode .option.correct .opt-letter::after { content:'✓'; font-size:12px; }
+  .option.wrong-selected { border-color:#b8422f; background:rgba(240,147,127,0.10); color:#f0937f; opacity:1!important; }
+  .option.wrong-selected .opt-letter { background:var(--maroon); border-color:var(--maroon); color:var(--beige); font-size:0; }
+  .option.wrong-selected .opt-letter::after { content:'✗'; font-size:12px; }
+  @keyframes popCorrect { 0%{transform:scale(1);} 50%{transform:scale(1.02);} 100%{transform:scale(1);} }
+  .pop-animation { animation:popCorrect 0.5s cubic-bezier(0.175,0.885,0.32,1.275); }
+
+  /* SEARCH */
+  .search-wrap { margin-bottom:24px; position:relative; }
+  .search-input { width:100%; background:var(--card); border:1px solid var(--border2); border-radius:10px; color:var(--text); font-family:'Cairo',sans-serif; font-size:14px; padding:13px 18px 13px 46px; outline:none; transition:border-color 0.2s; direction:rtl; }
+  .search-input::placeholder { color:var(--dim); }
+  .search-input:focus { border-color:rgba(232,210,181,.5); box-shadow:0 0 0 3px rgba(89,9,7,0.08); }
+  .search-icon { position:absolute; left:16px; top:50%; transform:translateY(-50%); color:var(--dim); font-size:16px; pointer-events:none; }
+
+  /* REVIEW */
+  .guide-section { margin-bottom:28px; }
+  .guide-title { display:flex; align-items:center; gap:12px; margin-bottom:14px; padding:14px 18px; background:var(--card); border:1px solid var(--border); border-radius:10px; }
+  .guide-emoji { font-size:20px; }
+  .guide-heading { font-size:16px; font-weight:800; flex:1; }
+  .guide-badge { font-family:'JetBrains Mono',monospace; font-size:11px; background:linear-gradient(135deg,#8a2a1f,#590907); color:var(--beige); padding:3px 10px; border-radius:100px; }
+  .table-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:10px; background:var(--card); margin-bottom:12px; }
+  .data-table { width:100%; border-collapse:collapse; font-size:13px; direction:ltr; min-width:520px; }
+  .data-table th { background:linear-gradient(135deg,#7a1e18,#590907); color:var(--beige); font-weight:700; padding:10px 12px; text-align:left; font-size:12px; }
+  .data-table td { padding:10px 12px; border-bottom:1px solid var(--border); vertical-align:top; line-height:1.55; }
+  .data-table tr:last-child td { border-bottom:none; }
+  .data-table td:first-child { font-weight:700; color:var(--accent); }
+  .data-table .hl { background:var(--ok-bg); color:var(--ok); font-weight:700; }
+  .tip { list-style:none; background:var(--card); border:1px solid var(--border); border-left:4px solid var(--sage); border-radius:10px; padding:12px 18px; font-size:13.5px; line-height:1.7; margin-bottom:12px; direction:ltr; }
+  .tip li { padding:6px 0; border-bottom:1px dashed var(--border); }
+  .tip li:last-child { border-bottom:none; }
+  .tip b { color:var(--accent); }
+  .tip code { font-family:'JetBrains Mono',monospace; font-size:12px; background:var(--bg2); border-radius:4px; padding:1px 6px; direction:ltr; display:inline-block; }
+
+  ::-webkit-scrollbar { width:6px; height:6px; }
+  ::-webkit-scrollbar-track { background:var(--bg); }
+  ::-webkit-scrollbar-thumb { background:var(--sage); border-radius:10px; }
+  @media(max-width:640px) {
+    .stats-bar{gap:20px;} .nav-btn{padding:12px 10px;font-size:11px;}
+    h1{font-size:24px;} main{padding:24px 16px 60px;} .q-header{padding:14px; gap:10px;} .q-body{padding:0 14px 14px;}
+  }
+
+  /* Station banner & proto (matching PT Hub aesthetic without colliding with theme.js kindOf .lec-banner check) */
+  .station-banner { display:flex; align-items:center; gap:14px; padding:18px 20px; background:linear-gradient(135deg,#8a2a1f 0%,#590907 55%,#3a0504 100%); box-shadow:0 8px 24px rgba(89,9,7,.18); color:var(--beige); border-radius:12px; margin-bottom:20px; direction:rtl; }
+  .station-icon { width:46px; height:46px; border-radius:10px; background:rgba(232,210,181,0.14); display:flex; align-items:center; justify-content:center; font-size:24px; flex-shrink:0; }
+  .station-title { font-size:18px; font-weight:800; color:var(--beige); }
+  .station-sub { font-size:12px; color:var(--sage); margin-top:2px; }
+
+  .proto-box { margin-bottom:22px; direction:rtl; }
+  .proto-box > summary { cursor:pointer; list-style:none; font-weight:800; font-size:14.5px; padding:12px 18px; border-radius:12px; background:linear-gradient(135deg,#43443b,#2b2c26); border:1px solid var(--border2); color:var(--beige); display:flex; align-items:center; justify-content:space-between; }
+  .proto-box > summary::-webkit-details-marker { display:none; }
+  .proto-box > summary::after { content:'▼'; font-size:11px; color:var(--muted); transition:transform .2s; }
+  .proto-box[open] > summary { border-radius:12px 12px 0 0; }
+  .proto-box[open] > summary::after { transform:rotate(180deg); }
+  .proto-body { border:1px solid var(--border2); border-top:none; border-radius:0 0 12px 12px; padding:16px; background:rgba(43,44,38,.58); font-size:13.8px; line-height:1.9; }
+  .proto-body .card { background:linear-gradient(150deg,#33342d,#26271f); border:1px solid var(--border); border-radius:12px; padding:15px 17px; margin-bottom:12px; overflow-x:auto; }
+  .proto-body h4 { font-size:15.5px; color:var(--beige); margin-bottom:8px; font-weight:800; }
+  .proto-body ul, .proto-body ol { padding-right:20px; } .proto-body li { margin-bottom:4px; }
+  .proto-body b { color:var(--accent); }
+  .proto-body table { width:100%; border-collapse:collapse; margin:8px 0; font-size:12.8px; }
+  .proto-body th { background:linear-gradient(135deg,#7a1e18,#590907); color:var(--beige); padding:8px 10px; text-align:right; }
+  .proto-body td { padding:8px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+  .proto-body .key { margin-top:8px; padding:10px 14px; border-radius:8px; background:linear-gradient(135deg,rgba(140,26,18,.32),rgba(89,9,7,.16)); border:1px solid rgba(240,147,127,.35); }
+
+  /* Blueprint Summary classes */
+  .summary { direction:rtl; }
+  .summary .card { background:linear-gradient(150deg,#33342d,#26271f); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin-bottom:16px; font-size:14px; line-height:1.95; overflow-x:auto; }
+  .summary h4 { font-size:16.5px; color:var(--beige); margin-bottom:10px; font-weight:800; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .summary ul, .summary ol { padding-right:22px; } .summary li { margin-bottom:6px; }
+  .summary b { color:var(--accent); }
+  .summary .key { margin-top:10px; padding:11px 15px; border-radius:8px; background:linear-gradient(135deg,rgba(140,26,18,.35),rgba(89,9,7,.18)); border:1px solid rgba(240,147,127,.35); }
+  .summary table { width:100%; border-collapse:collapse; margin:10px 0; font-size:13px; }
+  .summary th { background:linear-gradient(135deg,#7a1e18,#590907); color:var(--beige); padding:9px 11px; text-align:right; font-weight:700; }
+  .summary td { padding:9px 11px; border-bottom:1px solid var(--border); vertical-align:top; }
+  .summary td:first-child { color:var(--accent); font-weight:700; }
+
+  /* Search & Filter */
+  .controls-bar { margin-bottom:20px; direction:rtl; }
+  .search-wrap { margin-bottom:12px; position:relative; }
+  .search-input { width:100%; background:var(--card); border:1px solid var(--border2); border-radius:10px; color:var(--text); font-family:'Cairo',sans-serif; font-size:14px; padding:12px 18px 12px 44px; outline:none; transition:border-color .2s; direction:rtl; }
+  .search-input:focus { border-color:rgba(232,210,181,.55); }
+  .search-icon { position:absolute; left:15px; top:50%; transform:translateY(-50%); color:var(--dim); font-size:15px; pointer-events:none; }
+  .filter-pills { display:flex; flex-wrap:wrap; gap:8px; }
+  .fpill { border:1px solid var(--border2); background:var(--card); color:var(--muted); font-family:'Cairo',sans-serif; font-size:12px; font-weight:700; padding:6px 13px; border-radius:100px; cursor:pointer; transition:all .2s; }
+  .fpill:hover { color:var(--beige); border-color:rgba(232,210,181,.45); }
+  .fpill.active { background:linear-gradient(135deg,#8a2a1f,#590907); color:var(--beige); border-color:transparent; }
+
+  /* Oral Cards */
+  .q-card.oral-card { background:linear-gradient(150deg,#33342d 0%,#25261f 100%); border:1px solid var(--border); border-radius:12px; margin-bottom:12px; overflow:hidden; transition:border-color .2s, box-shadow .2s; }
+  .q-card.oral-card.is-hot { border-left:4px solid #c9473a; }
+  .q-card.oral-card.mastered { border-color:rgba(194,208,159,.45); }
+  .q-card.oral-card.needs-review { border-color:rgba(230,171,124,.5); }
+  .q-header { display:flex; align-items:flex-start; gap:12px; padding:16px 18px; cursor:pointer; }
+  .q-main-head { flex:1; min-width:0; }
+  .o-badges { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px; direction:rtl; }
+  .o-badge { font-size:11px; font-weight:700; padding:2px 9px; border-radius:100px; display:inline-flex; align-items:center; gap:4px; }
+  .badge-hot { background:linear-gradient(135deg,#8a2a1f,#590907); color:var(--beige); }
+  .badge-rpt { background:rgba(236,189,166,.15); color:var(--accent); border:1px solid rgba(236,189,166,.3); }
+  .badge-pt11 { background:rgba(165,167,155,.12); color:var(--sage); border:1px solid var(--border); }
+  .badge-prac { background:rgba(194,208,159,.14); color:#c2d09f; border:1px solid rgba(194,208,159,.35); }
+  .badge-case { background:rgba(230,171,124,.15); color:#e6ab7c; border:1px solid rgba(230,171,124,.35); }
+  .badge-oral { background:rgba(232,210,181,.08); color:var(--muted); border:1px solid var(--border); }
+  .badge-status { display:none; }
+  .q-card.mastered .badge-status { display:inline-flex; background:rgba(194,208,159,.2); color:#c2d09f; border:1px solid rgba(194,208,159,.5); }
+  .q-card.needs-review .badge-status { display:inline-flex; background:rgba(230,171,124,.2); color:#e6ab7c; border:1px solid rgba(230,171,124,.5); }
+
+  .o-hint { font-size:13px; color:#e6c88f; margin-top:6px; direction:rtl; line-height:1.6; }
+  .q-body { display:none; padding:14px 18px 18px; border-top:1px solid var(--border); direction:rtl; }
+  .q-card.open .q-body, .show-all-mode .q-card .q-body { display:block; }
+
+  .o-block { border-radius:10px; padding:12px 15px; margin-bottom:10px; font-size:13.8px; line-height:1.85; }
+  .o-block-title { font-weight:800; font-size:13.5px; margin-bottom:6px; color:var(--beige); }
+  .ans-block { background:rgba(232,210,181,.045); border:1px solid var(--border2); }
+  .steps-block { background:rgba(194,208,159,.07); border:1px solid rgba(194,208,159,.28); border-right:4px solid #8a9b68; }
+  .trap-block { background:linear-gradient(135deg,rgba(140,26,18,.28),rgba(89,9,7,.14)); border:1px solid rgba(240,147,127,.35); border-right:4px solid #c9473a; }
+  .o-block-body ul, .o-block-body ol { padding-right:20px; margin:4px 0; }
+  .o-block-body li { margin-bottom:4px; }
+  .o-block-body b, .o-block-body strong { color:var(--accent); }
+  .o-block-body table { width:100%; border-collapse:collapse; margin:8px 0; font-size:12.8px; direction:ltr; }
+  .o-block-body th { background:linear-gradient(135deg,#7a1e18,#590907); color:var(--beige); padding:7px 9px; text-align:left; }
+  .o-block-body td { padding:7px 9px; border-bottom:1px solid var(--border); vertical-align:top; }
+  .o-block-body td:first-child { color:var(--accent); font-weight:700; }
+  .ltr { direction:ltr; text-align:left; }
+
+  .self-eval { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding-top:10px; margin-top:6px; border-top:1px dashed var(--border); }
+  .eval-lbl { font-size:12.5px; color:var(--muted); font-weight:600; }
+  .eval-btns { display:flex; gap:8px; flex-wrap:wrap; }
+  .eval-btn { border:1px solid var(--border2); background:var(--card2); color:var(--text); font-family:'Cairo',sans-serif; font-size:12px; font-weight:700; padding:6px 14px; border-radius:8px; cursor:pointer; transition:all .2s; }
+  .ok-btn:hover, .q-card.mastered .ok-btn { background:rgba(194,208,159,.22); border-color:#c2d09f; color:#c2d09f; }
+  .rev-btn:hover, .q-card.needs-review .rev-btn { background:rgba(230,171,124,.22); border-color:#e6ab7c; color:#e6ab7c; }
+  .empty-msg { text-align:center; padding:30px; color:var(--muted); font-size:14px; background:var(--card); border-radius:12px; border:1px dashed var(--border2); }
+
+  /* Simulator */
+  .sim-controls-card { background:linear-gradient(150deg,#33342d,#25261f); border:1px solid var(--border2); border-radius:14px; padding:20px; direction:rtl; margin-bottom:22px; }
+  .sim-top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:16px; }
+  .sim-top h4 { font-size:17px; color:var(--beige); font-weight:800; margin-bottom:4px; }
+  .sim-top p { font-size:13.5px; color:var(--muted); max-width:650px; }
+  .sim-timer-box { background:var(--bg2); border:1px solid var(--border2); border-radius:12px; padding:10px 16px; text-align:center; min-width:150px; }
+  .sim-clock { font-family:'JetBrains Mono',monospace; font-size:22px; font-weight:800; color:var(--beige); }
+  .sim-timer-btns { display:flex; gap:6px; justify-content:center; margin-top:6px; }
+  .sim-btn-sm { background:linear-gradient(135deg,#8a2a1f,#590907); color:var(--beige); border:none; border-radius:6px; font-family:'Cairo',sans-serif; font-size:11.5px; font-weight:700; padding:4px 10px; cursor:pointer; }
+  .sim-btn-sm.sec { background:var(--card); border:1px solid var(--border2); }
+  .sim-actions { display:flex; gap:10px; flex-wrap:wrap; }
+  .draw-btn { background:linear-gradient(135deg,#8a2a1f,#590907); color:var(--beige); border:none; border-radius:10px; padding:11px 22px; font-family:'Cairo',sans-serif; font-size:14px; font-weight:800; cursor:pointer; box-shadow:0 6px 18px rgba(89,9,7,.3); }
+  .draw-btn:hover { filter:brightness(1.1); transform:translateY(-1px); }
+  .reveal-sim-btn { background:var(--card2); color:var(--beige); border:1px solid var(--border2); border-radius:10px; padding:11px 18px; font-family:'Cairo',sans-serif; font-size:13.5px; font-weight:700; cursor:pointer; }
+  .sim-paper-area { margin-bottom:24px; }
+  .sim-paper-banner { background:rgba(232,210,181,.06); border:1px dashed var(--border2); border-radius:10px; padding:10px 16px; margin-bottom:14px; direction:rtl; font-size:13.5px; color:var(--beige); font-weight:700; }
+
+  .comm-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:14px; direction:rtl; }
+  .comm-card { background:linear-gradient(150deg,#33342d,#26271f); border:1px solid var(--border); border-radius:12px; padding:16px; }
+  .comm-head { display:flex; align-items:center; gap:8px; margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid var(--border); }
+  .comm-num { font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:700; background:linear-gradient(135deg,#8a2a1f,#590907); color:var(--beige); padding:3px 9px; border-radius:100px; }
+  .comm-name { font-weight:800; font-size:14px; color:var(--beige); }
+  .comm-qs { padding-right:20px; font-size:13.2px; line-height:1.75; color:var(--text); margin-bottom:10px; }
+  .comm-note { font-size:12.5px; color:var(--muted); padding:7px 10px; border-radius:8px; background:rgba(232,210,181,.05); border:1px solid var(--border); }
+  .quiz-title { font-size:19px; font-weight:900; margin:6px 0 12px; direction:rtl; color:var(--beige); }
+  .hint { direction:rtl; color:var(--muted); font-size:13.5px; margin-bottom:14px; }
+  @media(max-width:640px) { .q-header{padding:14px;gap:10px;} .q-body{padding:12px 14px;} .sim-top{flex-direction:column;align-items:stretch;} }
+</style>
+<meta name="theme-color" content="#5c5e54">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/theme.css?v=3">
+<script src="../../assets/theme.js?v=3" defer></script>
+</head>
+<body>
+<div class="fx-band" aria-hidden="true"></div>
+<a class="fx-home" href="../../index.html" aria-label="PT Hub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>PT Hub</a>
+<header>
+  <div class="header-badge">🌊 Hydrotherapy · Practical &amp; Oral Guide</div>
+  <h1>عملي وشفوي الهيدرو — نظام الامتحان</h1>
+  <p class="subtitle">Water Properties · Immersion Physiology · Aquatic Exercise · Hydrocollator · Paraffin · Mud · Fluidotherapy · Cryotherapy</p>
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-num">5</div><div class="stat-label">لجان / وحدات</div></div>
+    <div class="stat"><div class="stat-num">23</div><div class="stat-label">سؤال مصفى</div></div>
+    <div class="stat"><div class="stat-num">17</div><div class="stat-label">متكرر جداً 🔥</div></div>
+    <div class="stat"><div class="stat-num">6</div><div class="stat-label">عملي &amp; Cases</div></div>
+    <div class="stat"><div class="stat-num" id="score-display">0/23</div><div class="stat-label">اتقنتها ✓</div></div>
+  </div>
+</header>
+<nav class="nav"><a href="../../index.html" class="nav-btn">🔙 الرئيسية</a><button class="nav-btn active" onclick="showSection('blueprint')" id="btn-blueprint">🧭 نظام الامتحان</button><button class="nav-btn" onclick="showSection('water')" id="btn-water">🌊 خواص الماء والفسيولوجيا (3)</button><button class="nav-btn" onclick="showSection('aquatic')" id="btn-aquatic">🏊 التمارين المائية والحالات (5)</button><button class="nav-btn" onclick="showSection('thermo')" id="btn-thermo">♨️ الكمادات والشمع (6)</button><button class="nav-btn" onclick="showSection('peloid')" id="btn-peloid">🌿 الطمي والفلويدوثيرابي (5)</button><button class="nav-btn" onclick="showSection('cryo')" id="btn-cryo">❄️ التبريد ومقارنة الحرارة (4)</button><button class="nav-btn" onclick="showSection('sim')" id="btn-sim">🎲 محاكاة اللجنة</button><a href="midterm.html" class="nav-btn">📘 الميدتيرم النظري</a><button class="nav-btn" onclick="showAllAnswers()">👁️ إظهار كل الإجابات</button><button class="nav-btn" onclick="retest()">🔄 تصفير التقدم</button></nav>
+<main>
+<div class="section active" id="blueprint">
+  <div class="lec-banner">
+    <div class="lec-icon">🧭</div>
+    <div>
+      <div class="lec-title">خريطة لجنة عملي وشفوي الهيدرو — هتسأل في إيه بالظبط؟</div>
+      <div class="lec-sub">تحليل استطلاع دفعة PT11 (120+ مشاركة طلاب PT11 تعليق) بعد دمج وحذف كل الأسئلة المكررة</div>
+    </div>
+  </div>
+  <div class="summary">
+<div class="card"><h4>🎙️<span dir="ltr"> 1</span>. نظام امتحان العملي والشفوي في الهيدروثيرابي</h4>
+<ul>
+  <li><b>شكل اللجنة:</b> تدخل تسحب أو تُسأل في <b>وحدة / وسيلة علاجية (Modality)</b> بالتطبيق العملي والموانع والمخاطر (مثلاً: Hydrocollator أو Paraffin dip-wrap أو Mud أو Fluidotherapy) + <b>سؤال في خواص الماء والتمارين المائية (Types, Progression &amp; Modifications)</b> أو <b>التبريد Cryotherapy ومقارنة الحرارة والبرودة</b> + حالة سريرية مثل <b>ACL injury with stiffness</b>!</li>
+  <li><b>تصفية وتنقية كاملة:</b> فصلنا مادة الهيدرو تماماً عن الإلكترو والميكانيكا (Biomechanics / Muscle Test)، وشلنا كل الأسئلة المكررة بين استطلاعات الدفعة وجمعناها هنا في بطاقات مركزة بموديل الإجابة الصوتي والعملي.</li>
+  <li><b>نصيحة الدكاترة في الهيدرو:</b> لو اتسألت عن تطبيق عملي (زي Paraffin أو Hydrocollator أو Cold pack)، متنساش تقول <b>أول خطوة: فحص الجلد واختبار الإحساس</b> (Thermal/Pain sensation)، وبعدها <b>حماية الجلد (<span dir="ltr">6–8</span> طبقات فوط أو فوطة مبللة للتلج)</b> ثم <b>الزمن والدرجة</b>!</li>
+</ul></div>
+
+<div class="card"><h4>🔥<span dir="ltr"> 2</span>. أكثر أسئلة الهيدرو تكراراً في اللجان (احفظهم زي اسمك!)</h4>
+<table>
+  <tr><th>الترتيب</th><th>السؤال / الموضوع</th><th>تكرر مع</th></tr>
+  <tr><td><b><span dir="ltr">1</span></b></td><td><b>Types of Mud, Indications, Chemical Ion Transfer, Technique &amp; Contraindications</b></td><td><span dir="ltr">14</span>+ طالب</td></tr>
+  <tr><td><b><span dir="ltr">2</span></b></td><td><b>Hydrocollator Packs (Principle, Indications, Contraindications, Dangers &amp; Spasm)</b></td><td><span dir="ltr">14</span>+ طالب</td></tr>
+  <tr><td><b><span dir="ltr">3</span></b></td><td><b>Paraffin Wax (Physiological Effects, Dip-Wrap / Immerse / Painting, Adv &amp; Disadv)</b></td><td><span dir="ltr">13</span>+ طالب</td></tr>
+  <tr><td><b><span dir="ltr">4</span></b></td><td><b>Types of Aquatic Exercises, Progression &amp; Modifications + Water Properties</b></td><td><span dir="ltr">13</span>+ طالب</td></tr>
+  <tr><td><b><span dir="ltr">5</span></b></td><td><b>Cryotherapy (Definition, Local Effects / CIVD, Cooling Methods &amp; Safest Manner, CI)</b></td><td><span dir="ltr">12</span>+ طالب</td></tr>
+  <tr><td><b><span dir="ltr">6</span></b></td><td><b>Comparison between Effects &amp; Indications of HEAT vs COLD</b></td><td><span dir="ltr">5</span>+ طلاب</td></tr>
+  <tr><td><b><span dir="ltr">7</span></b></td><td><b>Factors Influencing Aquatic Exercise &amp; Contraindications (+ Land vs Water)</b></td><td><span dir="ltr">6</span>+ طلاب</td></tr>
+  <tr><td><b><span dir="ltr">8</span></b></td><td><b>Fluidotherapy (Definition, Characteristics, Physiological Effects &amp; Advantages)</b></td><td><span dir="ltr">3</span> طلاب</td></tr>
+  <tr><td><b><span dir="ltr">9</span></b></td><td><b>Clinical Case: ACL Injury &amp; Stiffness + Pain/Spasm Relief in Hydro</b></td><td><span dir="ltr">4</span> طلاب</td></tr>
+</table></div>
+
+<div class="card"><h4>📊<span dir="ltr"> 3</span>. ورقة أرقام ودرجات الحرارة الذهبية للهيدرو</h4>
+<table>
+  <tr><th>الوسيلة / الخاصية</th><th>الأرقام والمعايير الدقيقة في اللجنة</th></tr>
+  <tr><td><b>Water &amp; Immersion</b></td><td>كثافة الجسم <b><span dir="ltr">0.974</span></b> (أقل من<span dir="ltr"> 1.0</span> فيطفو) | الضغط <b><span dir="ltr">22.4 mm</span>Hg/ft</b> | التحميل: الرقبة C<span dir="ltr">7</span> (<span dir="ltr">10%</span>)، القص Xiphoid (<span dir="ltr">30–33%</span>)، الحوض ASIS (<span dir="ltr">50%</span>) | زيادة البول <b><span dir="ltr">7</span> أضعاف</b> (جلسة ≤ <b><span dir="ltr">45 min</span></b>) | السعة الحرارية للماء <b><span dir="ltr">1000</span>× الهواء</b> | مريض MS حرارة <b><span dir="ltr">80–84°F</span></b> وممنوع &gt; <b><span dir="ltr">88°F</span> (<span dir="ltr">31°C</span>)</b>!</td></tr>
+  <tr><td><b>Hydrocollator Tank</b></td><td>حرارة الخزان <b><span dir="ltr">160–170°F</span> (<span dir="ltr">71–79°C</span>)</b> | طبقات الفوط <b><span dir="ltr">6–8</span> layers</b> | المدة <b><span dir="ltr">15–20 min</span></b> | ارتفاع الحرارة: الجلد <b>+<span dir="ltr">20°F</span></b>، تحت الجلد <b>+<span dir="ltr">15°F</span></b>، العضلات <b>+<span dir="ltr">6°F</span> فقط</b>!</td></tr>
+  <tr><td><b>Paraffin Wax Bath</b></td><td>النسبة <b><span dir="ltr">4</span> شمع :<span dir="ltr"> 1</span> زيت معدني</b> (يخفض الانصهار من <b><span dir="ltr">54°C</span></b> إلى <b><span dir="ltr">45–50°C</span> /<span dir="ltr"> 113–122°F</span></b>) | الغمس <b><span dir="ltr">8–12</span> مرة</b> (سمك ½ inch) ثم لف <b><span dir="ltr">20 min</span></b> | تنظيف الحوض مرتين سنوياً (كل<span dir="ltr"> 6</span> شهور).</td></tr>
+  <tr><td><b>Whirlpool &amp; Contrast</b></td><td>جروح Whirlpool: <b><span dir="ltr">92–96°F</span> (<span dir="ltr">33.5–35.5°C</span>)</b> | حمام التباين Contrast: سخن <b><span dir="ltr">100–105°F</span> (<span dir="ltr">40–45°C</span>)</b> لـ <b><span dir="ltr">4–6 min</span></b> : بارد <b><span dir="ltr">59–68°F</span> (<span dir="ltr">15–20°C</span>)</b> لـ <b><span dir="ltr">1–4 min</span></b> (نسبة<span dir="ltr"> 3:1</span> أو<span dir="ltr"> 4:1</span>، إجمالي<span dir="ltr"> 15–30 min</span>، ↑ تدفق الدم <b><span dir="ltr">100%</span></b>).</td></tr>
+  <tr><td><b>Fluidotherapy &amp; Mud</b></td><td>Fluidotherapy: جاف بالحمل القسري (كيزان ذرة Corn cobs)، حرارة <b><span dir="ltr">100–125°F</span> (<span dir="ltr">38–51.7°C</span>)</b> | الطمي (Mud): يُجمع من عمق <b><span dir="ltr">≥ 2</span> feet</b>، سُمك الكمادة <b><span dir="ltr">1–2 cm</span></b>، المدة <b><span dir="ltr">20–30 min</span></b>.</td></tr>
+  <tr><td><b>Cryotherapy</b></td><td>قانون Van 't Hoff: الأيض يقل <b><span dir="ltr">13%</span> (<span dir="ltr">1/8</span>) لكل انخفاض<span dir="ltr"> 1°C</span></b> | الرش (Vapocoolant): زاوية <b><span dir="ltr">30°</span></b> مسافة <b><span dir="ltr">12 inch</span></b> ينزل الجلد لـ <b>-<span dir="ltr">4°C</span></b> | Hunting response كل دورة <b><span dir="ltr">4–6 min</span></b>.</td></tr>
+</table></div>
+</div>
+</div>
+<div class="section" id="water">
+  <div class="station-banner">
+    <div class="station-icon">🌊</div>
+    <div class="station-info">
+      <div class="station-title">Water Properties &amp; Immersion Physiology</div>
+      <div class="station-sub">المصدر: محاضرات 1 &amp; 2 (د. محمود عويضة) + استطلاع لجان PT11 · 3 سؤال مصفى بدون تكرار</div>
+    </div>
+  </div>
+  
+        <details class="proto-box">
+          <summary>📖 ملخص الجهاز السريع والأرقام قبل اللجنة (اضغط للفتح/الإغلاق)</summary>
+          <div class="proto-body" dir="rtl">
+<div class="card"><h4>ملخص سريع لخواص الماء وتأثيرها على الأجهزة</h4>
+<ul>
+  <li><b>Buoyancy (طفو أرشميدس):</b> عكس الجاذبية، يشيل لحد<span dir="ltr"> 90%</span> من الوزن عند C<span dir="ltr">7</span> — يستخدم لتخفيف التحميل أو المساعدة/المقاومة.</li>
+  <li><b>Hydrostatic Pressure (باسكال):</b><span dir="ltr"> 22.4 mm</span>Hg لكل قدم — يدعم التوازن ويصرف الارتشاح (Toothpaste effect).</li>
+  <li><b>Viscosity &amp; Turbulence:</b> احتكاك داخلي (يقل بالسخونة) ودوامات (Eddy currents) — كل ما تزود السرعة أو المساحة تزيد المقاومة!</li>
+  <li><b>التأثير الفسيولوجي عند الغمر للرقبة:</b> ↑ CVP والدم المركزي (<span dir="ltr">700 ml</span>)، ↑ Cardiac Output <b><span dir="ltr">30–60%</span></b>، ↓ Vital Capacity <b><span dir="ltr">6–9%</span></b> و↑ مجهود التنفس <b><span dir="ltr">60%</span></b>، ↓ ADH ← زيادة البول <b><span dir="ltr">7</span> أضعاف</b>!</li>
+</ul></div></div>
+        </details>
+  <div class="controls-bar">
+    <div class="search-wrap" style="margin-bottom:12px;">
+      <span class="search-icon">🔍</span>
+      <input class="search-input" placeholder="ابحث في أسئلة وإجابات خواص الماء والفسيولوجيا..." oninput="filterStation('water')">
+    </div>
+    <div class="filter-pills" data-sec="water">
+      <button type="button" class="fpill active" onclick="setFilter('water','all',this)">الكل (3)</button>
+      <button type="button" class="fpill" onclick="setFilter('water','hot',this)">🔥 الأكثر تكراراً (1)</button>
+      <button type="button" class="fpill" onclick="setFilter('water','prac',this)">🛠️ عملي وحالات (0)</button>
+      <button type="button" class="fpill" onclick="setFilter('water','oral',this)">🎙️ شفوي ونظري (3)</button>
+      <button type="button" class="fpill" onclick="setFilter('water','todo',this)">⏳ لسه ماتحفظش</button>
+    </div>
+  </div>
+  <div class="empty-msg" id="empty-water" style="display:none;">مفيش أسئلة مطابقة للبحث أو الفلتر ده.</div>
+  <div class="cards-list">
+    
+        <div class="q-card oral-card is-hot" data-qid="H1" data-kind="oral" data-hot="1" onclick="toggleOral(this)">
+          <div class="q-header">
+            <div class="q-num">H1</div>
+            <div class="q-main-head">
+              <div class="o-badges">
+                <span class="o-badge badge-hot">🔥 متكرر ×7</span>
+                <span class="o-badge badge-oral">🎙️ شفوي</span>
+                <span class="o-badge badge-status" id="st-H1"></span>
+              </div>
+              <div class="q-text">Explain the Physical Properties of Water and how each property is utilized clinically in Aquatic Exercises.</div>
+              <div class="o-hint">سؤال يمنى وميرنا وإسلام وبسنت ومحمد علي: اشرح خواص الماء وإزاي بتستفيد منها في التمارين المائية</div>
+            </div>
+            <div class="q-toggle">▼</div>
+          </div>
+          <div class="q-body" onclick="event.stopPropagation()">
+            <div class="o-block ans-block">
+              <div class="o-block-title">🎙️ الإجابة النموذجية في اللجنة</div>
+              <div class="o-block-body"><ul>
+  <li><b><span dir="ltr">1</span>. Buoyancy &amp; Specific Gravity (الطفو والكثافة النوعية):</b> كثافة الجسم <b><span dir="ltr">0.974</span></b> &lt; الماء (<span dir="ltr">1.0</span>)، فبيتولد دفع لأعلى عكس الجاذبية:
+    <ul>
+      <li><i>تخفيف التحميل (Unweighting):</i><span dir="ltr"> 10%</span> عند C<span dir="ltr">7</span>،<span dir="ltr"> 33%</span> عند القص،<span dir="ltr"> 50%</span> عند الحوض (ASIS) ← حركة بدري بألم أقل لخشونة الركبة والديسك!</li>
+      <li><i>تدريج العضلات:</i> الحركة لأعلى = مساعدة (<b>Buoyancy-assisted</b>)، أفقية = مدعومة (Supported)، لأسفل بعوامة = مقاومة (<b>Buoyancy-resisted</b>)!</li>
+    </ul>
+  </li>
+  <li><b><span dir="ltr">2</span>. Hydrostatic Pressure (الضغط الهيدروستاتيكي — قانون باسكال):</b> يزيد مع العمق (<b><span dir="ltr">22.4 mm</span>Hg/ft</b>):
+    <ul>
+      <li>يعصر السوائل من القدمين لأعلى (Toothpaste effect) فيعالج <b>Edema</b> الطرف السفلي.</li>
+      <li>يدعم الجسم عمودياً أثناء تدريبات الاتزان ويمنع السقوط المفاجئ!</li>
+    </ul>
+  </li>
+  <li><b><span dir="ltr">3</span>. Viscosity (اللزوجة):</b> الاحتكاك الداخلي بين جزيئات الماء (يزيد المقاومة في كل الاتجاهات طردياً مع <b>السرعة</b> و<b>مساحة السطح</b> — وتقل اللزوجة قليلاً مع تسخين الماء).</li>
+  <li><b><span dir="ltr">4</span>. Turbulence &amp; Eddy Currents (الاضطراب والتيارات الدوامية):</b> مقاومة ديناميكية لتحدي الاتزان الأساسي + تأثير مساج يقلل الألم ويخفف تحسس الندبات!</li>
+  <li><b><span dir="ltr">5</span>. Surface Tension (التوتر السطحي):</b> مقاومة خفيفة عند كسر سطح الماء باليد أو الأصابع الضعيفة.</li>
+  <li><b><span dir="ltr">6</span>. Specific Heat (السعة الحرارية):</b> الماء يحتفظ وينقل الحرارة بمقدار <b><span dir="ltr">1</span>,<span dir="ltr">000</span> ضعف الهواء</b>، فيدفي العضلات والمفاصل بسرعة ويزيد مرونتها!</li>
+</ul></div>
+            </div>
+            
+            
+            <div class="o-block trap-block">
+              <div class="o-block-title">⚠️ لو الدكتور سألك تريكة أو "ليه؟"</div>
+              <div class="o-block-body">لو الدكتور سألك: ليه السباحة في البحر أسهل من النهر؟ لأن ماء البحر به أملاح كثيرة فتزيد كثافته وبالتالي تزيد قوة الطفو لأعلى! والعضلة المتشنجة (Spastic) كثافتها أعلى فبتميل للغوص وتحتاج عوامات دعم!</div>
+            </div>
+            <div class="self-eval">
+              <span class="eval-lbl">تقييمك لنفسك بعد ما سمّعتها:</span>
+              <div class="eval-btns">
+                <button type="button" class="eval-btn ok-btn" onclick="markOral(this, true)">✓ عرفت أجاوب صح</button>
+                <button type="button" class="eval-btn rev-btn" onclick="markOral(this, false)">↻ محتاج أراجعها</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="q-card oral-card" data-qid="H2" data-kind="oral" data-hot="0" onclick="toggleOral(this)">
+          <div class="q-header">
+            <div class="q-num">H2</div>
+            <div class="q-main-head">
+              <div class="o-badges">
+                <span class="o-badge badge-rpt">★ ورد ×3</span>
+                <span class="o-badge badge-oral">🎙️ شفوي</span>
+                <span class="o-badge badge-status" id="st-H2"></span>
+              </div>
+              <div class="q-text">Discuss the Physiological &amp; Therapeutic Effects of Hydrotherapy on Major Body Systems (Cardiovascular, Pulmonary, Renal &amp; Musculoskeletal).</div>
+              <div class="o-hint">سؤال سهيلة سعيد وزياد محمد: التأثيرات الفسيولوجية والعلاجية للغمر المائي على أجهزة الجسم</div>
+            </div>
+            <div class="q-toggle">▼</div>
+          </div>
+          <div class="q-body" onclick="event.stopPropagation()">
+            <div class="o-block ans-block">
+              <div class="o-block-title">🎙️ الإجابة النموذجية في اللجنة</div>
+              <div class="o-block-body"><ul>
+  <li><b><span dir="ltr">1</span>. Cardiovascular System (القلب والأوعية):</b> الضغط الهيدروستاتيكي يعصر حوالي <b><span dir="ltr">700 ml</span></b> دم من الأطراف نحو الصدر ← يرفع <b>CVP</b> وضغط الأذين الأيمن ← يزيد حجم الضربة (<b>Stroke Volume +<span dir="ltr">35%</span></b>) والنتاج القلبي (<b>Cardiac Output +<span dir="ltr">30%</span> إلى<span dir="ltr"> 60%</span></b> من<span dir="ltr"> 5</span> إلى<span dir="ltr"> 8.6 L/min</span>) ← يرفع تدفق الدم للعضلات بالراحة بنسبة <b><span dir="ltr">100%</span> إلى<span dir="ltr"> 225%</span></b>، والاسترخاء يميل لنشاط العصب الحائر (Vagal tone)!</li>
+  <li><b><span dir="ltr">2</span>. Pulmonary System (الجهاز التنفسي):</b> ضغط الماء على جدار الصدر والبطن + زيادة الدم بالرئة يقللان تمدد الرئة ← فتقل السعة الحيوية (<b>Vital Capacity ↓<span dir="ltr"> 6–9%</span></b>)، يقل محيط الصدر <span dir="ltr">~10%</span>، ويزيد مجهود التنفس (<b>Work of Breathing ↑<span dir="ltr"> 60%</span></b>) مما يقوي عضلات التنفس المساعدة!</li>
+  <li><b><span dir="ltr">3</span>. Renal System (الكلى وإدرار البول):</b> تمدد مستقبلات الأذين يثبط هرمون <b>ADH</b> و <b>Aldosterone</b> ويفرز <b>ANP</b> ← يرفع إدرار البول <b><span dir="ltr">7</span> أضعاف</b> (من<span dir="ltr"> 1</span> إلى<span dir="ltr"> 6.2–7.6 ml/min</span>) + إخراج الصوديوم والبوتاسيوم ← لذلك الجلسة <b><span dir="ltr">≤ 45</span> دقيقة</b>!</li>
+  <li><b><span dir="ltr">4</span>. Musculoskeletal &amp; Edema:</b> تخفيف الوزن عن الغضاريف، زيادة حرارة وليونة الأنسجة (↑ ROM)، تصريف الوذمة، وإزالة اللاكتات!</li>
+</ul></div>
+            </div>
+            
+            
+            <div class="self-eval">
+              <span class="eval-lbl">تقييمك لنفسك بعد ما سمّعتها:</span>
+              <div class="eval-btns">
+                <button type="button" class="eval-btn ok-btn" onclick="markOral(this, true)">✓ عرفت أجاوب صح</button>
+                <button type="button" class="eval-btn rev-btn" onclick="markOral(this, false)">↻ محتاج أراجعها</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="q-card oral-card" data-qid="H3" data-kind="oral" data-hot="0" onclick="toggleOral(this)">
+          <div class="q-header">
+            <div class="q-num">H3</div>
+            <div class="q-main-head">
+              <div class="o-badges">
+                <span class="o-badge badge-rpt">★ ورد ×3</span>
+                <span class="o-badge badge-oral">🎙️ شفوي</span>
+                <span class="o-badge badge-status" id="st-H3"></span>
+              </div>
+              <div class="q-text">How does Hydrotherapy reduce Muscle Spasm and relieve Pain — and what are the general Advantages &amp; Disadvantages of Hydrotherapy?</div>
+              <div class="o-hint">سؤال أسماء محمود شاهين: إزاي الهيدرو بتقلل الـ muscle spasm والألم + المميزات والعيوب</div>
+            </div>
+            <div class="q-toggle">▼</div>
+          </div>
+          <div class="q-body" onclick="event.stopPropagation()">
+            <div class="o-block ans-block">
+              <div class="o-block-title">🎙️ الإجابة النموذجية في اللجنة</div>
+              <div class="o-block-body"><p><b><span dir="ltr">1</span>️⃣ كيف يقلل التقلص العضلي ويسكن الألم؟</b></p>
+<ul>
+  <li><b>Pain Relief (Gate Control Theory):</b> حركة الماء والتيارات الدوامية والضغط الهيدروستاتيكي تنبه مستقبلات اللمس السريعة (<b>Aβ mechanoreceptors</b>) فتغلق بوابة الألم في الحبل الشوكي، مع غسيل المواد المسببة للألم وتقليل الضغط المفصلي!</li>
+  <li><b>Muscle Spasm Reduction:</b> الماء الدافئ يرفع حرارة الأنسجة السطحية ويوسع الأوعية ← يحسن تروية العضلة ويكسر حلقة (ألم ← تشنج ← نقص تروية)، ويقلل حساسية المغازل العضلية (Muscle spindles)!</li>
+</ul>
+<p style="margin-top:8px;"><b><span dir="ltr">2</span>️⃣ Advantages vs Disadvantages of Hydrotherapy:</b></p>
+<table>
+  <tr><th>Advantages (المميزات)</th><th>Disadvantages (العيوب والمخاطر)</th></tr>
+  <tr><td>• تخفيف التحميل عن المفاصل (↓ Weight bearing)<br>• حركة حرة<span dir="ltr"> 360°</span> بألم وإصابة أقل<br>• مساعدة العضلات الضعيفة (درجة<span dir="ltr"> 1–2</span>) بالطفو<br>• يؤثر إيجابياً على كل أجهزة الجسم معاً</td><td>• أرضية زلقة ← خطر السقوط حول الحمام<br>• خطر الغرق (Drowning) ومراقبة مستمرة<br>• خطر نقل العدوى (Cross-infection)<br>• صعوبة عزل وتثبيت مفصل واحد بدقة (Stabilization)</td></tr>
+</table></div>
+            </div>
+            
+            
+            <div class="self-eval">
+              <span class="eval-lbl">تقييمك لنفسك بعد ما سمّعتها:</span>
+              <div class="eval-btns">
+                <button type="button" class="eval-btn ok-btn" onclick="markOral(this, true)">✓ عرفت أجاوب صح</button>
+                <button type="button" class="eval-btn rev-btn" onclick="markOral(this, false)">↻ محتاج أراجعها</button>
+              </div>
+            </div>
+          </div>
+        </div>
+  </div>
+</div>
+<div class="section" id="aquatic">
+  <div class="station-banner">
+    <div class="station-icon">🏊</div>
+    <div class="station-info">
+      <div class="station-title">Aquatic Exercises, Modifications &amp; Clinical Cases</div>
+      <div class="station-sub">المصدر: محاضرات 1، 2، 5 + حالات استطلاع PT11 · 5 سؤال مصفى بدون تكرار</div>
+    </div>
+  </div>
+  
+        <details class="proto-box">
+          <summary>📖 ملخص الجهاز السريع والأرقام قبل اللجنة (اضغط للفتح/الإغلاق)</summary>
+          <div class="proto-body" dir="rtl">
+<div class="card"><h4>ملخص سريع للتمارين المائية والتدريج</h4>
+<ul>
+  <li><b>الأنواع بالطفو:</b> <b>Buoyancy-Assisted</b> (لأعلى) | <b>Buoyancy-Supported</b> (أفقي موازي) | <b>Buoyancy-Resisted</b> (لأسفل ضد الطفو).</li>
+  <li><b>طرق التدريج الـ<span dir="ltr"> 5</span> (Progression &amp; Modification):</b> العمق (Position/Depth) · طول الذراع (Lever arm: المثني أسهل، المفرود أصعب) · شكل الأداة ومساحة السطح (Balls/Paddles/Floats) · سرعة الحركة والتيارات الدوامية · قاعدة الاتزان (Base of support)!</li>
+  <li><b>حرارات البول:</b> التمارين <b><span dir="ltr">80–86°F</span> (<span dir="ltr">27–30°C</span>)</b> · مرضى <b>MS</b> حرارة باردة نسبياً <b><span dir="ltr">80–84°F</span></b> وممنوع فوق <b><span dir="ltr">88°F</span></b> · الجروح والتأهيل اللطيف <b><span dir="ltr">92–96°F</span></b>.</li>
+</ul></div></div>
+        </details>
+  <div class="controls-bar">
+    <div class="search-wrap" style="margin-bottom:12px;">
+      <span class="search-icon">🔍</span>
+      <input class="search-input" placeholder="ابحث في أسئلة وإجابات التمارين المائية والحالات..." oninput="filterStation('aquatic')">
+    </div>
+    <div class="filter-pills" data-sec="aquatic">
+      <button type="button" class="fpill active" onclick="setFilter('aquatic','all',this)">الكل (5)</button>
+      <button type="button" class="fpill" onclick="setFilter('aquatic','hot',this)">🔥 الأكثر تكراراً (3)</button>
+      <button type="button" class="fpill" onclick="setFilter('aquatic','prac',this)">🛠️ عملي وحالات (2)</button>
+      <button type="button" class="fpill" onclick="setFilter('aquatic','oral',this)">🎙️ شفوي ونظري (3)</button>
+      <button type="button" class="fpill" onclick="setFilter('aquatic','todo',this)">⏳ لسه ماتحفظش</button>
+    </div>
+  </div>
+  <div class="empty-msg" id="empty-aquatic" style="display:none;">مفيش أسئلة مطابقة للبحث أو الفلتر ده.</div>
+  <div class="cards-list">
+    
+        <div class="q-card oral-card is-hot" data-qid="H4" data-kind="oral" data-hot="1" onclick="toggleOral(this)">
+          <div class="q-header">
+            <div class="q-num">H4</div>
+            <div class="q-main-head">
+              <div class="o-badges">
+                <span class="o-badge badge-hot">🔥 متكرر ×7</span>
+                <span class="o-badge badge-oral">🎙️ شفوي</span>
+                <span class="o-badge badge-status" id="st-H4"></span>
+              </div>
+              <div class="q-text">Discuss the Types of Aquatic Exercises in Physical Therapy.</div>
+              <div class="o-hint">سؤال متكرر جداً (حنان، هاي دي، حبيبة، ريهام، منار، مي، هاجر): أنواع التمارين المائية</div>
+            </div>
+            <div class="q-toggle">▼</div>
+          </div>
+          <div class="q-body" onclick="event.stopPropagation()">
+            <div class="o-block ans-block">
+              <div class="o-block-title">🎙️ الإجابة النموذجية في اللجنة</div>
+              <div class="o-block-body"><ol>
+  <li><b>تصنيف حسب العلاقة بقوة الطفو (Buoyancy-Based Exercises):</b>
+    <ul>
+      <li><b>Buoyancy-Assisted Exercises:</b> تحريك الطرف <b>لأعلى</b> نحو سطح الماء (بقوة الطفو)، مثالي للعضلات الضعيفة جداً (Grade<span dir="ltr"> 1–2</span>) ولزيادة الـ ROM المبكر.</li>
+      <li><b>Buoyancy-Supported Exercises:</b> حركة <b>أفقية</b> موازية لسطح الماء، تلغي تأثير الجاذبية بالكامل (موازي لـ Gravity-eliminated على الأرض).</li>
+      <li><b>Buoyancy-Resisted Exercises:</b> دفع الطرف (أو لوح طفو/عوامة) <b>لأسفل</b> في الماء عكس اتجاه الطفو لتقوية العضلات (مثل Quadriceps/Triceps).</li>
+    </ul>
+  </li>
+  <li><b>أنواع الأنشطة والبرامج العلاجية بالماء:</b>
+    <ul>
+      <li><b>Walking &amp; Deep-Water Running (Calisthenics with Vest/Belt):</b> مشي وتمرينات في المياه العميقة مع سترة طفو لشد الظهر (Spinal traction) وتفريغ الركبة.</li>
+      <li><b>Aquatic Stretching Exercises:</b> إطالة مرنة لعضلات الحوض والضامة والكتف باستخدام عوامات الطفو.</li>
+      <li><b>Aquatic Balance &amp; Stabilization:</b> تدريبات الاتزان بتقليل قاعدة الارتكاز ومقاومة الدوامات.</li>
+      <li><b>Aerobic &amp; Functional Pool Conditioning:</b> السباحة، ركوب الدراجة المائية (Underwater cycle ergometry).</li>
+      <li><b>Specialized Methods:</b> تقنية <b>Bad Ragaz Ring Method</b> (مقاومة PNF بالعوامات) و <b>Halliwick Concept</b> و <b>Watsu</b> (استرخاء).</li>
+    </ul>
+  </li>
+</ol></div>
+            </div>
+            
+            
+            <div class="self-eval">
+              <span class="eval-lbl">تقييمك لنفسك بعد ما سمّعتها:</span>
+              <div class="eval-btns">
+                <button type="button" class="eval-btn ok-btn" onclick="markOral(this, true)">✓ عرفت أجاوب صح</button>
+                <button type="button" class="eval-btn rev-btn" onclick="markOral(this, false)">↻ محتاج أراجعها</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="q-card oral-card is-hot" data-qid="H5" data-kind="prac" data-hot="1" onclick="toggleOral(this)">
+          <div class="q-header">
+            <div class="q-num">H5</div>
+            <div class="q-main-head">
+              <div class="o-badges">
+                <span class="o-badge badge-hot">🔥 متكرر ×6</span>
+                <span class="o-badge badge-prac">🛠️ تطبيق عملي</span>
+                <span class="o-badge badge-status" id="st-H5"></span>
+              </div>
+              <div class="q-text">Explain the Progression and Modifications of Aquatic Exercises (How to make an exercise easier or harder in water).</div>
+              <div class="o-hint">سؤال يتلازم دايماً مع السؤال السابق (سلايد 23–24: إزاي تصعّب أو تدرّج التمرين في الماية؟)</div>
+            </div>
+            <div class="q-toggle">▼</div>
+          </div>
+          <div class="q-body" onclick="event.stopPropagation()">
+            <div class="o-block ans-block">
+              <div class="o-block-title">🎙️ الإجابة النموذجية في اللجنة</div>
+              <div class="o-block-body"><p>للتدريج في القوة والمقاومة والمدى الحركي داخل المسبح نتحكم في <b><span dir="ltr">5</span> متغيرات رئيسية</b>:</p>
+<ol>
+  <li><b>Changing Depth &amp; Body Position (تغيير العمق ووضع المريض):</b> النزول لعمق الرقبة C<span dir="ltr">7</span> (<span dir="ltr">10%</span> وزن) يجعل المشي والوقوف أسهل ما يمكن؛ الانتقال تدريجياً للماء الضحل (Xiphoid<span dir="ltr"> 33%</span> ← ASIS<span dir="ltr"> 50%</span> ← الخروج للأرض) يزيد التحميل والمقاومة!</li>
+  <li><b>Changing Lever Arm Length (تغيير طول ذراع الرافعة):</b> الطرف <b>المثني (Flexed limb / Short lever arm)</b> يواجه مساعدة أو مقاومة أقل من الطرف <b>المفرود (Straight limb / Long lever arm)</b>!</li>
+  <li><b>Alteration of Shape / Surface Area (تعديل الشكل بمسكة الأدوات):</b> وضع كرة (Ball) أو مضرب (Paddle) أو عوامة (Buoy/Float) في اليد أو الكاحل يزيد المساحة المواجهة للماء ← فتزداد مقاومة اللزوجة والـ Drag بشدة!</li>
+  <li><b>Speed &amp; Turbulence (تغيير السرعة والتيارات):</b> زيادة سرعة تحريك الطرف يضاعف مقاومة الاحتكاك المائي أُسياً، والحركة ضد اتجاه التوربينات أو موجات المعالج أصعب بكثير من الحركة الهادئة!</li>
+  <li><b>Base of Support &amp; Vision (لتحدي الاتزان):</b> ضم القدمين (Feet together) ← وضع Tandem ← الوقوف على رجل واحدة ← إغماض العينين!</li>
+</ol></div>
+            </div>
+            
+            
+            <div class="o-block trap-block">
+              <div class="o-block-title">⚠️ لو الدكتور سألك تريكة أو "ليه؟"</div>
+              <div class="o-block-body">قاعدة السلايد المهمة: <i>"A flexed limb is less assisted or resisted by water than a straight limb."</i> احفظ الجملة دي لأن الدكاترة بيحبوها!</div>
+            </div>
+            <div class="self-eval">
+              <span class="eval-lbl">تقييمك لنفسك بعد ما سمّعتها:</span>
+              <div class="eval-btns">
+                <button type="button" class="eval-btn ok-btn" onclick="markOral(this, true)">✓ عرفت أجاوب صح</button>
+                <button type="button" class="eval-btn rev-btn" onclick="markOral(this, false)">↻ محتاج أراجعها</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="q-card oral-card" data-qid="H6" data-kind="oral" data-hot="0" onclick="toggleOral(this)">
+          <div class="q-header">
+            <div class="q-num">H6</div>
+            <div class="q-main-head">
+              <div class="o-badges">
+                <span class="o-badge badge-rpt">★ ورد ×2</span>
+                <span class="o-badge badge-oral">🎙️ شفوي</span>
+                <span class="o-badge badge-status" id="st-H6"></span>
+              </div>
+              <div class="q-text">Compare between Water Exercise and Land Exercise.</div>
+              <div class="o-hint">سؤال هاي دي: قارن بين التمارين في الماية والتمارين على الأرض</div>
+            </div>
+            <div class="q-toggle">▼</div>
+          </div>
+          <div class="q-body" onclick="event.stopPropagation()">
+            <div class="o-block ans-block">
+              <div class="o-block-title">🎙️ الإجابة النموذجية في اللجنة</div>
+              <div class="o-block-body"><table>
+  <tr><th>وجه المقارنة</th><th>Water Exercise (في الماء)</th><th>Land Exercise (على الأرض)</th></tr>
+  <tr><td><b>الجاذبية والتحميل</b></td><td>الطفو يلغي أو يقلل الوزن (<b><span dir="ltr">10–50%</span></b> فقط) ← حماية عالية للمفاصل والعمود الفقري</td><td>تحمل وزن كامل (<b><span dir="ltr">100%</span></b> gravity) وزيادة الضغط والصدمات على الغضاريف</td></tr>
+  <tr><td><b>طبيعة المقاومة</b></td><td>مقاومة ثلاثية الأبعاد <b>متغيرة حسب السرعة (Accommodative)</b> تتوقف بمجرد توقف المريض (آمنة جداً)</td><td>مقاومة ثابتة الجاذبية (أوزان/أستك) تعتمد على زاوية الشد</td></tr>
+  <tr><td><b>نوع الانقباض</b></td><td>تعتمد على <b>Concentric Contractions</b> غالباً في الاتجاهين (DOMS ووجع عضلي أقل!)</td><td>انقباض <b>Concentric + Eccentric</b> (الأوزان تسقط بالجاذبية فتتطلب فرملة eccentric)</td></tr>
+  <tr><td><b>الأمان والسقوط</b></td><td>لا يوجد سقوط مفاجئ مؤذٍ ← مثالية للاتزان المبكر وكبار السن والسمنة</td><td>خطر السقوط والإصابة أعلى للمرضى الضعفاء</td></tr>
+  <tr><td><b>العزل والاستقرار</b></td><td>صعوبة تثبيت وعزل مفصل واحد بدقة بسبب حركة الجسم الكلية</td><td>سهولة التثبيت والعزل الموضعي لمفصل أو عضلة واحدة</td></tr>
+</table></div>
+            </div>
+            
+            
+            <div class="self-eval">
+              <span class="eval-lbl">تقييمك لنفسك بعد ما سمّعتها:</span>
+              <div class="eval-btns">
+                <button type="button" class="eval-btn ok-btn" onclick="markOral(this, true)">✓ عرفت أجاوب صح</button>
+                <button type="button" class="eval-btn rev-btn" onclick="markOral(this, false)">↻ محتاج أراجعها</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="q-card oral-card is-hot" data-qid="H7" data-kind="oral" data-hot="1" onclick="toggleOral(this)">
+          <div class="q-header">
+            <div class="q-num">H7</div>
+            <div class="q-main-head">
+              <div class="o-badges">
+                <span class="o-badge badge-hot">🔥 متكرر ×5</span>
+                <span class="o-badge badge-oral">🎙️ شفوي</span>
+                <span class="o-badge badge-status" id="st-H7"></span>
+              </div>
+              <div class="q-text">Mention the Factors Influencing Aquatic Exercise — and list its Indications &amp; Contraindications.</div>
+              <div class="o-hint">سؤال أبرار وآلاء المنيسي وأمينة ومحمد علي: العوامل المؤثرة في التمارين المائية وموانعها</div>
+            </div>
+            <div class="q-toggle">▼</div>
+          </div>
+          <div class="q-body" onclick="event.stopPropagation()">
+            <div class="o-block ans-block">
+              <div class="o-block-title">🎙️ الإجابة النموذجية في اللجنة</div>
+              <div class="o-block-body"><p><b><span dir="ltr">1</span>️⃣ Factors Influencing Aquatic Exercise:</b></p>
+<ul>
+  <li><b>Water Depth &amp; Body Immersion Level:</b> تحدد نسبة الـ Weight-bearing وضغط الصدر.</li>
+  <li><b>Water Temperature:</b> باردة (&lt;<span dir="ltr"> 80°F</span>) تبطئ عمل العضلات؛ دافئة (<span dir="ltr">87–98°F</span>) للتمارين اللطيفة والمرونة مع شرب ماء؛ مريض <b>MS</b> ممنوع فوق <b><span dir="ltr">88°F</span> (Uhthoff phenomenon)</b>!</li>
+  <li><b>Physical Properties (Speed, Lever arm, Surface area / Floats, Turbulence).</b></li>
+  <li><b>Duration:</b> بحد أقصى <b><span dir="ltr">≤ 45</span> دقيقة</b> بسبب إدرار البول<span dir="ltr"> 7</span> أضعاف وإجهاد المريض.</li>
+  <li><b>Patient Factors:</b> الخوف من الماء (Hydrophobia)، الكفاءة القلبية والتنفسية، سلامة الجلد.</li>
+</ul>
+<p style="margin-top:8px;"><b><span dir="ltr">2</span>️⃣ Absolute Contraindications for Pool Immersion:</b></p>
+<ul>
+  <li><b>Bowel or Bladder Incontinence</b> / Suprapubic catheter / Acute UTI / Vomiting.</li>
+  <li><b>Open Septic / Infected Wounds</b> (مانع لنزول المسبح الجماعي لمنع نقل العدوى!).</li>
+  <li><b>Uncontrolled Cardiac Dysfunction (Severe CHF)</b> أو <b>Unstable BP</b> أو <b>Severe Respiratory Dysfunction</b>.</li>
+  <li><b>Infectious Diseases &amp; Fever</b> / <b>Ruptured membranes in pregnancy</b> / Uncontrolled Epilepsy / Severe PVD or DVT.</li>
+  <li><b>Atopic Eczema, Hydrophobia شديد، Acute Rheumatoid Arthritis, أو Impaired thermal sensation بالحروق الشديدة.</b></li>
+</ul></div>
+            </div>
+            
+            
+            <div class="self-eval">
+              <span class="eval-lbl">تقييمك لنفسك بعد ما سمّعتها:</span>
+              <div class="eval-btns">
+                <button type="button" class="eval-btn ok-btn" onclick="markOral(this, true)">✓ عرفت أجاوب صح</button>
+                <button type="button" class="eval-btn rev-btn" onclick="markOral(this, false)">↻ محتاج أراجعها</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="q-card oral-card" data-qid="H8" data-kind="case" data-hot="0" onclick="toggleOral(this)">
+          <div class="q-header">
+            <div class="q-num">H8</div>
+            <div class="q-main-head">
+              <div class="o-badges">
+                <span class="o-badge badge-rpt">★ ورد ×2</span>
+                <span class="o-badge badge-case">🩺 حالة سريرية</span>
+                <span class="o-badge badge-status" id="st-H8"></span>
+              </div>
+              <div class="q-text">Case Study: A patient presents with ACL Injury and Knee Joint Stiffness — Design the Hydrotherapy Management Program.</div>
+              <div class="o-hint">حالة شيماء ممدوح والامتحان العملي: مريض عنده ACL injury وتيبس (stiffness) هتتعامل معاه بالهيدرو إزاي؟</div>
+            </div>
+            <div class="q-toggle">▼</div>
+          </div>
+          <div class="q-body" onclick="event.stopPropagation()">
+            <div class="o-block ans-block">
+              <div class="o-block-title">🎙️ الإجابة النموذجية في اللجنة</div>
+              <div class="o-block-body"><p>خطة التأهيل بالهيدرو بتتحدد حسب <b>المرحلة</b> وسلامة الجلد/الجرح الجراحي:</p>
+<ol>
+  <li><b>أولاً — لو فيه Acute Swelling أو Effusion بعد الإصابة/التمرين:</b> نبدأ بـ <b>Cryotherapy</b> (كمادات تلج بغطاء مبلل<span dir="ltr"> 15–20 min</span> + رفع الساق) أو <b>Cryokinetics</b> لتقليل النزيف والارتشاح والألم.</li>
+  <li><b>ثانياً — لفك الـ Stiffness واستعادة الـ ROM (بعد التئام الجرح والتأكد من عدم وجود Septic wound!):</b>
+    <ul>
+      <li><b>Heating First:</b> قبل التمرين نسخن المفصل والعضلات بـ <b>Whirlpool دافئ (Lowboy tank أو Pool دافئ<span dir="ltr"> 92–96°F</span> /<span dir="ltr"> 33–35°C</span>)</b> لزيادة مطاطية الكولاجين وفك تقلص العضلات.</li>
+      <li><b>Buoyancy-Assisted Knee ROM:</b> في الماء، المريض يثني ويفرد الركبة بمساعدة الطفو (حركة لطيفة بلا ضغط وزني على الرباط!).</li>
+      <li><b>Deep-Water Walking &amp; Squats:</b> عند مستوى الصدر (C<span dir="ltr">7</span>/Xiphoid) يمشي ويعمل ميني-سكوات بأمان لأن الطفو بيحمي الـ ACL graft من قوى القص والوزن الكامل!</li>
+    </ul>
+  </li>
+  <li><b>ثالثاً — التدريج والتقوية:</b> تقليل عمق الماية تدريجياً للوصول لنص الوزن (ASIS) ← إضافة عوامات أو زيادة السرعة لمقاومة عضلات <b>Hamstrings &amp; Quadriceps (Buoyancy-resisted)</b> + تمارين اتزان في دوامات الماء!</li>
+</ol></div>
+            </div>
+            
+            
+            <div class="o-block trap-block">
+              <div class="o-block-title">⚠️ لو الدكتور سألك تريكة أو "ليه؟"</div>
+              <div class="o-block-body">تحذير حالة امتحان<span dir="ltr"> 2021</span> بالكلية: لو جايلك مريض ACL ومعاه <b>Septic Foot/Axillary Ulcer</b> ← <b>ممنوع تماماً ينزل البول العام</b>! تعالجه بره (كمادات محلية أو تمارين جافة) أو Whirlpool معقم مخصص للجروح بعد السيطرة على العدوى!</div>
+            </div>
+            <div class="self-eval">
+              <span class="eval-lbl">تقييمك لنفسك بعد ما سمّعتها:</span>
+              <div class="eval-btns">
+                <button type="button" class="eval-btn ok-btn" onclick="markOral(this, true)">✓ عرفت أجاوب صح</button>
+                <button type="button" class="eval-btn rev-btn" onclick="markOral(this, false)">↻ محتاج أراجعها</button>
+              </div>
+            </div>
+          </div>
+        </div>
+  </div>
+</div>
+<div class="section" id="thermo">
+  <div class="station-banner">
+    <div class="station-icon">♨️</div>
+    <div class="station-info">
+      <div class="station-title">Hydrocollator Hot Packs &amp; Paraffin Wax Bath</div>
+      <div class="station-sub">المصدر: محاضرة الوسائل الحرارية + استطلاع لجان PT11 · 6 سؤال مصفى بدون تكرار</div>
+    </div>
+  </div>
+  
+        <details class="proto-box">
+          <summary>📖 ملخص الجهاز السريع والأرقام قبل اللجنة (اضغط للفتح/الإغلاق)</summary>
+          <div class="proto-body" dir="rtl">
+<div class="card"><h4>ملخص سريع للهيدروكوليتور وشمع البرافين</h4>
+<ul>
+  <li><b>Hydrocollator:</b> جل سيليكا في أغطية قطن ← خزان مية <b><span dir="ltr">160–170°F</span> (<span dir="ltr">71–79°C</span>)</b> ← حرارة رطبة (<b>Moist Heat</b>) ← لف في <b><span dir="ltr">6–8</span> طبقات فوط جافة</b> لـ <b><span dir="ltr">15–20</span> دقيقة</b>! (يرفع الجلد<span dir="ltr"> 20°F</span>، تحت الجلد<span dir="ltr"> 15°F</span>، والعضلة<span dir="ltr"> 6°F</span> فقط).</li>
+  <li><b>قاعدة خطرة:</b> <b>ممنوع تماماً المريض ينام فوق الكمادة!</b> (وزنه بيعصر الميه ويعجل نقل الحرارة ← حرق مؤكد!).</li>
+  <li><b>Paraffin Wax:</b> نسبة <b><span dir="ltr">4</span> شمع :<span dir="ltr"> 1</span> زيت برافين</b> (يقلل الانصهار من<span dir="ltr"> 54°C</span> إلى <b><span dir="ltr">45–50°C</span></b>) ←<span dir="ltr"> 3</span> طرق: <b>Dip-and-Wrap</b> (<span dir="ltr">8–12</span> غمسة + لف<span dir="ltr"> 20 min</span>) / <b>Dip-and-Immerse</b> / <b>Painting</b> (للركبة والكتف).</li>
+</ul></div></div>
+        </details>
+  <div class="controls-bar">
+    <div class="search-wrap" style="margin-bottom:12px;">
+      <span class="search-icon">🔍</span>
+      <input class="search-input" placeholder="ابحث في أسئلة وإجابات الكمادات والشمع..." oninput="filterStation('thermo')">
+    </div>
+    <div class="filter-pills" data-sec="thermo">
+      <button type="button" class="fpill active" onclick="setFilter('thermo','all',this)">الكل (6)</button>
+      <button type="button" class="fpill" onclick="setFilter('thermo','hot',this)">🔥 الأكثر تكراراً (6)</button>
+      <button type="button" class="fpill" onclick="setFilter('thermo','prac',this)">🛠️ عملي وحالات (2)</button>
+      <button type="button" class="fpill" onclick="setFilter('thermo','oral',this)">🎙️ شفوي ونظري (4)</button>
+      <button type="button" class="fpill" onclick="setFilter('thermo','todo',this)">⏳ لسه ماتحفظش</button>
+    </div>
+  </div>
+  <div class="empty-msg" id="empty-thermo" style="display:none;">مفيش أسئلة مطابقة للبحث أو الفلتر ده.</div>
+  <div class="cards-list">
+    
+        <div class="q-card oral-card is-hot" data-qid="H9" data-kind="prac" data-hot="1" onclick="toggleOral(this)">
+          <div class="q-header">
+            <div class="q-num">H9</div>
+            <div class="q-main-head">
+              <div class="o-badges">
+                <span class="o-badge badge-hot">🔥 متكرر ×5</span>
+                <span class="o-badge badge-prac">🛠️ تطبيق عملي</span>
+                <span class="o-badge badge-status" id="st-H9"></span>
+              </div>
+              <div class="q-text">Define the Hydrocollator Unit, explain its Principle of Operation, and demonstrate its Practical Application steps.</div>
+              <div class="o-hint">سؤال محمد علي وإسراء فوزي: تعريف الـ Hydrocollator ومبدأ العمل والتطبيق العملي</div>
+            </div>
+            <div class="q-toggle">▼</div>
+          </div>
+          <div class="q-body" onclick="event.stopPropagation()">
+            <div class="o-block ans-block">
+              <div class="o-block-title">🎙️ الإجابة النموذجية في اللجنة</div>
+              <div class="o-block-body"><p><b>Definition &amp; Principle:</b> وحدة تسخين أوتوماتيكية (Thermostat-controlled stainless-steel tank) تحفظ الماء عند <b><span dir="ltr">160–170°F</span> (<span dir="ltr">71–79°C</span>)</b> لتسخين كمادات قماشية محشوة بـ <b>Silica Gel granules</b>، اللي بتمتص كميات هائلة من الماء وتكوّن جل يحتفظ بالـ <b>Moist Conductive Heat</b> لفترة طويلة.</p></div>
+            </div>
+            
+            <div class="o-block steps-block">
+              <div class="o-block-title">🛠️ خطوات التطبيق العملي والبارامترات (Practical Setup)</div>
+              <div class="o-block-body"><ol>
+  <li><b>Assessment:</b> كشف المنطقة، فحص سلامة الجلد (لا قرح أو التهابات حادة)، <b>اختبار الإحساس الحراري (Hot vs Cold)</b>، وإزالة المجوهرات والكريمات.</li>
+  <li><b>Towel Wrapping:</b> إخراج الكمادة بملقط، تصفيتها ثواني، ولفها في <b><span dir="ltr">6</span> إلى<span dir="ltr"> 8</span> طبقات</b> من الفوط الجافة السميكة (أو Commercial terry cover + فوطتين).</li>
+  <li><b>Safe Placement:</b> وضع الكمادة <b>فوق المريض (On top of body part)</b> وليس تحته! وضع مريح للمريض مع <b>جرس نداء (Call bell)</b>.</li>
+  <li><b>Inspection &amp; Duration:</b> مراجعة لون الجلد بعد أول <b><span dir="ltr">5</span> دقائق</b> (احمرار مبرقش مقبول؛ لو أبيض/فقاعات أو وجع لاذع نزود فوط أو نوقف!). المدة القياسية <b><span dir="ltr">15</span> إلى<span dir="ltr"> 20</span> دقيقة</b> (أو حتى تبرد).</li>
+</ol></div>
+            </div>
+            
+            <div class="o-block trap-block">
+              <div class="o-block-title">⚠️ لو الدكتور سألك تريكة أو "ليه؟"</div>
+              <div class="o-block-body">اختراق الحرارة بالأرقام (سؤال امتحان): الجلد يرتفع حتى <b><span dir="ltr">20°F</span></b>، النسيج تحت الجلد حتى <b><span dir="ltr">15°F</span></b>، والعضلات تحته حتى <b><span dir="ltr">6°F</span> فقط</b>!</div>
+            </div>
+            <div class="self-eval">
+              <span class="eval-lbl">تقييمك لنفسك بعد ما سمّعتها:</span>
+              <div class="eval-btns">
+                <button type="button" class="eval-btn ok-btn" onclick="markOral(this, true)">✓ عرفت أجاوب صح</button>
+                <button type="button" class="eval-btn rev-btn" onclick="markOral(this, false)">↻ محتاج أراجعها</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="q-card oral-card is-hot" data-qid="H10" data-kind="oral" data-hot="1" onclick="toggleOral(this)">
+          <div class="q-header">
+            <div class="q-num">H10</div>
+            <div class="q-main-head">
+              <div class="o-badges">
+                <span class="o-badge badge-hot">🔥 متكرر ×8</span>
+                <span class="o-badge badge-oral">🎙️ شفوي</span>
+                <span class="o-badge badge-status" id="st-H10"></span>
+              </div>
+              <div class="q-text">Explain how Hydrocollator Packs reduce Pain &amp; Muscle Spasm (+ Clinical Indications).</div>
+              <div class="o-hint">سؤال الشيماء محمد: إزاي كمادات الهيدروكوليتور بتقلل الألم والتقلص العضلي + الدواعي</div>
+            </div>
+            <div class="q-toggle">▼</div>
+          </div>
+          <div class="q-body" onclick="event.stopPropagation()">
+            <div class="o-block ans-block">
+              <div class="o-block-title">🎙️ الإجابة النموذجية في اللجنة</div>
+              <div class="o-block-body"><p><b><span dir="ltr">1</span>️⃣ آلية تسكين الألم (Pain Relief):</b></p>
+<ul>
+  <li>تنبيه المستقبلات الحرارية السطحية وإغلاق بوابة الألم (<b>Gate Control Theory</b>) + ارتفاع سريع في الحرارة يخلق <b>Counter-irritant effect</b> ويرفع الـ Pain threshold.</li>
+  <li>التوسع الوعائي السطحي (Vasodilation) يزود سريان الدم فيغسل الفضلات الأيضية والوسائط المهيّجة للأعصاب (Bradykinin/Lactic acid).</li>
+</ul>
+<p style="margin-top:8px;"><b><span dir="ltr">2</span>️⃣ آلية تقليل التقلص العضلي (Muscle Spasm Reduction):</b></p>
+<ul>
+  <li>الحرارة الرطبة تزيد سريان الدم للعضلة فتكسر حلقة الـ Ischemia-Spasm، وتقلل نشاط الـ Gamma efferent &amp; Muscle spindle firing فتسترخي العضلة وتزيد مطاطية الكولاجين!</li>
+</ul>
+<p style="margin-top:8px;"><b>✅ Indications:</b> الألم وتقلص العضلات السطحية (زي Upper trapezius / Neck / LBP)، الالتهاب المزمن لامتصاص الارتشاح، تيبس المفاصل السطحية والالتصاقات قبل التمارين و Mobilization.</p></div>
+            </div>
+            
+            
+            <div class="self-eval">
+              <span class="eval-lbl">تقييمك لنفسك بعد ما سمّعتها:</span>
+              <div class="eval-btns">
+                <button type="button" class="eval-btn ok-btn" onclick="markOral(this, true)">✓ عرفت أجاوب صح</button>
+                <button type="button" class="eval-btn rev-btn" onclick="markOral(this, false)">↻ محتاج أراجعها</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="q-card oral-card is-hot" data-qid="H11" data-kind="oral" data-hot="1" onclick="toggleOral(this)">
+          <div class="q-header">
+            <div class="q-num">H11</div>
+            <div class="q-main-head">
+              <div class="o-badges">
+                <span class="o-badge badge-hot">🔥 متكرر ×9</span>
+                <span class="o-badge badge-oral">🎙️ شفوي</span>
+                <span class="o-badge badge-status" id="st-H11"></span>
+              </div>
+              <div class="q-text">List the Contraindications, Dangers, and Disadvantages of Hydrocollator Packs in detail.</div>
+              <div class="o-hint">أشهر سؤال في الكمادات الساخنة (تكرر ×9 طلاب: الموانع + المخاطر + العيوب بالتفصيل!)</div>
+            </div>
+            <div class="q-toggle">▼</div>
+          </div>
+          <div class="q-body" onclick="event.stopPropagation()">
+            <div class="o-block ans-block">
+              <div class="o-block-title">🎙️ الإجابة النموذجية في اللجنة</div>
+              <div class="o-block-body"><p><b>🚫 Contraindications:</b></p>
+<ul>
+  <li><b>Impaired skin thermal sensation</b> (خطر الحرق الصامت).</li>
+  <li><b>Open or infected wounds</b> / Skin lesions (Eczema, Athlete's foot, Severe acne).</li>
+  <li><b>Acute inflammation / Acute hemorrhage / Gross edema</b>.</li>
+  <li><b>Circulatory dysfunction:</b> DVT, Severe varicose veins, Severe PVD / Arterial disease.</li>
+  <li><b>Malignant tumors &amp; Active TB</b> / <b>Strong narcotics or analgesics</b> (ترفع عتبة الألم) / Recent deep X-ray therapy (&lt;<span dir="ltr">3</span> mo) / Unreliable patients (أطفال/كبار سن جداً).</li>
+</ul>
+<p style="margin-top:8px;"><b>⚠️ Dangers &amp; Disadvantages in Detail:</b></p>
+<ol>
+  <li><b>Risk of Severe Skin Burns:</b> خصوصاً لو الفوط أقل من<span dir="ltr"> 6–8</span> طبقات أو رطبة زيادة، أو لو <b>استلقى المريض فوق الكمادة (Supine on pack)</b> فوزن جسمه يعصر الفوط ويسرّع انتقال الماء الساخن للجلد بلا مهرب للحرارة!</li>
+  <li><b>Superficial Penetration Only:</b> تسخين سطحي (العضلة بتزيد<span dir="ltr"> 6°F</span> بس — مش مناسب للعضلات العميقة زي الـ Hip).</li>
+  <li><b>Heavy Weight of Pack:</b> وزن الكمادة المشبعة بالماء قد يضغط ويسبب ألماً على المفاصل الرقيقة أو الملتهبة (مثل الرقبة الحادة).</li>
+  <li><b>Static &amp; Cooling Modality:</b> لا تسمح للمريض بأداء التمارين أثناء وجود الكمادة، وحرارتها بتبرد تدريجياً أثناء الجلسة + ممنوع لبس Dynamic splints أثناء وضع الكمادة!</li>
+</ol></div>
+            </div>
+            
+            
+            <div class="self-eval">
+              <span class="eval-lbl">تقييمك لنفسك بعد ما سمّعتها:</span>
+              <div class="eval-btns">
+                <button type="button" class="eval-btn ok-btn" onclick="markOral(this, true)">✓ عرفت أجاوب صح</button>
+                <button type="button" class="eval-btn rev-btn" onclick="markOral(this, false)">↻ محتاج أراجعها</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="q-card oral-card is-hot" data-qid="H12" data-kind="oral" data-hot="1" onclick="toggleOral(this)">
+          <div class="q-header">
+            <div class="q-num">H12</div>
+            <div class="q-main-head">
+              <div class="o-badges">
+                <span class="o-badge badge-hot">🔥 متكرر ×6</span>
+                <span class="o-badge badge-oral">🎙️ شفوي</span>
+                <span class="o-badge badge-status" id="st-H12"></span>
+              </div>
+              <div class="q-text">Paraffin Wax: Explain its Mixing Ratio (4:1), why Mineral Oil is added, and its Physiological Effects.</div>
+              <div class="o-hint">نسبة البرافين والزيت + فائدة الزيت + التأثيرات الفسيولوجية للشمع (تكرر ×6 طلاب)</div>
+            </div>
+            <div class="q-toggle">▼</div>
+          </div>
+          <div class="q-body" onclick="event.stopPropagation()">
+            <div class="o-block ans-block">
+              <div class="o-block-title">🎙️ الإجابة النموذجية في اللجنة</div>
+              <div class="o-block-body"><p><b>النسبة وسبب إضافة الزيت (<span dir="ltr">4:1</span> Ratio):</b></p>
+<ul>
+  <li>يتكون الحوض من خليط <b><span dir="ltr">4</span> أجزاء شمع برافين :<span dir="ltr"> 1</span> جزء زيت معدني/برافين (<span dir="ltr">4:1</span>)</b>.</li>
+  <li><b>ليه بنضيف الزيت المعدني؟</b>
+    <ol>
+      <li>يخفض درجة انصهار الشمع من <b><span dir="ltr">54°C</span> (<span dir="ltr">129°F</span>)</b> إلى <b><span dir="ltr">45–50°C</span> (<span dir="ltr">113–122°F</span>)</b> ليظل الشمع سائلاً ودافئاً بلا حرق للجلد!</li>
+      <li>يجعل الشمع طرياً سهل التقشير بعد الجلسة وينعم الجلد.</li>
+    </ol>
+  </li>
+</ul>
+<p style="margin-top:8px;"><b>Physiological Effects (<span dir="ltr">4</span> تأثيرات أساسية):</b></p>
+<ul>
+  <li><b><span dir="ltr">1</span>. Heat Production (التسخين):</b> بعد<span dir="ltr"> 30</span> دقيقة لف، ترتفع حرارة الجلد <b><span dir="ltr">8–13°C</span></b>، اللفافة تحت الجلد <b><span dir="ltr">5°C</span></b>، والعضلات السطحية <b><span dir="ltr">2–3°C</span></b> (يرتفع الجلد سريعاً لكن بعد<span dir="ltr"> 15–20</span> دقيقة يبدأ يبرد).</li>
+  <li><b><span dir="ltr">2</span>. Circulatory Hyperemia:</b> توسع وعائي سطحي وزيادة سريان الدم للأنسجة الضامة السطحية.</li>
+  <li><b><span dir="ltr">3</span>. Analgesic / Sedative Effect:</b> تسكين الألم وإرخاء التقلصات باليدين والقدمين.</li>
+  <li><b><span dir="ltr">4</span>. Skin Softening &amp; Stretching:</b> يترك الجلد رطباً ناعماً طرياً (Moist, pliable)، مما يسهل فك الندبات والالتصاقات وتنفيذ Mobilization فوراً بعده!</li>
+</ul></div>
+            </div>
+            
+            
+            <div class="self-eval">
+              <span class="eval-lbl">تقييمك لنفسك بعد ما سمّعتها:</span>
+              <div class="eval-btns">
+                <button type="button" class="eval-btn ok-btn" onclick="markOral(this, true)">✓ عرفت أجاوب صح</button>
+                <button type="button" class="eval-btn rev-btn" onclick="markOral(this, false)">↻ محتاج أراجعها</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="q-card oral-card is-hot" data-qid="H13" data-kind="prac" data-hot="1" onclick="toggleOral(this)">
+          <div class="q-header">
+            <div class="q-num">H13</div>
+            <div class="q-main-head">
+              <div class="o-badges">
+                <span class="o-badge badge-hot">🔥 متكرر ×6</span>
+                <span class="o-badge badge-prac">🛠️ تطبيق عملي</span>
+                <span class="o-badge badge-status" id="st-H13"></span>
+              </div>
+              <div class="q-text">Describe the 3 Practical Techniques of Paraffin Wax application (Dip-and-Wrap vs Dip-and-Immerse vs Painting).</div>
+              <div class="o-hint">خطوات طرق تطبيق شمع البرافين عملياً (تكرر ×6 طلاب: dip-wrap / dip-immerse / painting)</div>
+            </div>
+            <div class="q-toggle">▼</div>
+          </div>
+          <div class="q-body" onclick="event.stopPropagation()">
+            <div class="o-block ans-block">
+              <div class="o-block-title">🎙️ الإجابة النموذجية في اللجنة</div>
+              <div class="o-block-body"><p>قبل أي طريقة: غسل وتجفيف اليد/القدم جيداً بالماء والصابون، فحص الإحساس والجلد (خالي من الجروح)، وخلع الخواتم والساعات. تأكد من حرارة الحوض (<span dir="ltr">45–50°C</span>).</p></div>
+            </div>
+            
+            <div class="o-block steps-block">
+              <div class="o-block-title">🛠️ خطوات التطبيق العملي والبارامترات (Practical Setup)</div>
+              <div class="o-block-body"><ol>
+  <li><b><span dir="ltr">1</span>. Dip-and-Wrap (الأكثر أماناً وشيوعاً — للأطراف البعيدة):</b>
+    <br>• غمس اليد (بأصابع مفرودة قليلاً بلا تحريك الأصابع عشان الطبقة ما تتشققش!) وإخراجها لتنشف ثواني.
+    <br>• تكرار الغمس <b><span dir="ltr">8</span> إلى<span dir="ltr"> 12</span> مرة</b> (مع الحرص إن كل غمسة تبقى تحت حرف الطبقة السابقة حتى لا يتسلل شمع ساخن للجلد!) لتكوين قفاز سميك (≈ ½ inch).
+    <br>• تغليف القفاز بكيس بلاستيك ثم فوطة سميكة لمدة <b><span dir="ltr">20</span> دقيقة</b>، ثم تقشيره وإرجاع الشمع (لو نظيف).
+  </li>
+  <li><b><span dir="ltr">2</span>. Dip-and-Immerse (الأكثر حرارة وفاعلية):</b>
+    <br>• بعد تكوين القفاز المبدئي (<span dir="ltr">8–12</span> غمسة)، يُترك الطرف <b>مغموراً جوه حمام الشمع</b> لمدة الـ <b><span dir="ltr">20</span> دقيقة</b> (تجنبه لو الإحساس ضعيف أو الحمام ساخن جداً!).
+  </li>
+  <li><b><span dir="ltr">3</span>. Painting / Brushing Technique:</b>
+    <br>• للأماكن التي يصعب غمسها (<b>الركبة، الكوع، الكتف، الظهر</b>): دهان<span dir="ltr"> 8–12</span> طبقة من الشمع بالفرشاة بالتتابع ثم التغطية بكيس وفوطة<span dir="ltr"> 20</span> دقيقة!
+  </li>
+</ol></div>
+            </div>
+            
+            <div class="o-block trap-block">
+              <div class="o-block-title">⚠️ لو الدكتور سألك تريكة أو "ليه؟"</div>
+              <div class="o-block-body">لو الدكتور سألك في اللجنة: ليه مينفعش المريض يحرك صوابعه جوه القفاز الشمعي وهو في البلاستيك؟ لأن تحريك الأصابع يكسر طبقة الشمع الصلبة فينفتح فراغ يدخل منه هواء أو يتسرب شمع ساخن يعمل حرق!</div>
+            </div>
+            <div class="self-eval">
+              <span class="eval-lbl">تقييمك لنفسك بعد ما سمّعتها:</span>
+              <div class="eval-btns">
+                <button type="button" class="eval-btn ok-btn" onclick="markOral(this, true)">✓ عرفت أجاوب صح</button>
+                <button type="button" class="eval-btn rev-btn" onclick="markOral(this, false)">↻ محتاج أراجعها</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="q-card oral-card is-hot" data-qid="H14" data-kind="oral" data-hot="1" onclick="toggleOral(this)">
+          <div class="q-header">
+            <div class="q-num">H14</div>
+            <div class="q-main-head">
+              <div class="o-badges">
+                <span class="o-badge badge-hot">🔥 متكرر ×7</span>
+                <span class="o-badge badge-oral">🎙️ شفوي</span>
+                <span class="o-badge badge-status" id="st-H14"></span>
+              </div>
+              <div class="q-text">Enumerate the Indications, Contraindications, Advantages &amp; Disadvantages of Paraffin Wax Therapy.</div>
+              <div class="o-hint">سؤال رحاب ومحمود وفاطمة ومحمد علي وريهام ودعاء: مميزات وعيوب ودواعي وموانع شمع البرافين</div>
+            </div>
+            <div class="q-toggle">▼</div>
+          </div>
+          <div class="q-body" onclick="event.stopPropagation()">
+            <div class="o-block ans-block">
+              <div class="o-block-title">🎙️ الإجابة النموذجية في اللجنة</div>
+              <div class="o-block-body"><p><b>✅ Indications:</b> تيبس المفاصل الصغيرة (اليدين والقدمين بعد الجبس)، الروماتويد في المرحلة غير الحادة (Subacute/Chronic RA)، التهاب المفاصل التنكسي (OA)، الالتصاقات وندبات الحروق (بعد اكتمال التئام الجلد)، والـ Tenosynovitis والتقلصات القديمة.</p>
+<p style="margin-top:8px;"><b>🚫 Contraindications:</b> فقدان الإحساس بالجلد، الجروح المفتوحة أو العدوى الجلدية/الإكزيما، أمراض الأوعية الدموية والدوالي والـ PVD/DVT، التورم الشديد (Gross edema)، الأورام والسل، والمسكنات القوية.</p>
+<table>
+  <tr><th>Advantages (المميزات)</th><th>Disadvantages (العيوب)</th></tr>
+  <tr><td>• يلتف بانتظام حول التضاريس المعقدة للأصابع والرسغ<br>• يترك الجلد رطباً ومرناً جداً قبل الإطالة<br>• متاح لعلاج عدة مرضى وممكن تجهيزه بالمنزل<br>• يحافظ على حرارة موحدة نسبياً</td><td>• محدود عملياً للأطراف البعيدة غالباً<br>• وسيلة سلبية (Passive — صعوبة التمرين أثناء اللف)<br>• الحرارة بتقل بعد<span dir="ltr"> 20</span> دقيقة ولا يمكن ضبطها بعد اللف<br>• فوضى وتراكم رواسب في القاع ← يحتاج تفريغ وتنظيف <b>مرتين سنوياً على الأقل (كل<span dir="ltr"> 6</span> شهور)</b>!</td></tr>
+</table></div>
+            </div>
+            
+            
+            <div class="self-eval">
+              <span class="eval-lbl">تقييمك لنفسك بعد ما سمّعتها:</span>
+              <div class="eval-btns">
+                <button type="button" class="eval-btn ok-btn" onclick="markOral(this, true)">✓ عرفت أجاوب صح</button>
+                <button type="button" class="eval-btn rev-btn" onclick="markOral(this, false)">↻ محتاج أراجعها</button>
+              </div>
+            </div>
+          </div>
+        </div>
+  </div>
+</div>
+<div class="section" id="peloid">
+  <div class="station-banner">
+    <div class="station-icon">🌿</div>
+    <div class="station-info">
+      <div class="station-title">Peloids (Mud Therapy) &amp; Fluidotherapy</div>
+      <div class="station-sub">المصدر: محاضرة 4 (د. محمود عويضة) + مايندماب اللجان PT11 · 5 سؤال مصفى بدون تكرار</div>
+    </div>
+  </div>
+  
+        <details class="proto-box">
+          <summary>📖 ملخص الجهاز السريع والأرقام قبل اللجنة (اضغط للفتح/الإغلاق)</summary>
+          <div class="proto-body" dir="rtl">
+<div class="card"><h4>ملخص سريع للطمي العلاجي والفلويدوثيرابي</h4>
+<ul>
+  <li><b>الخواص الفيزيائية للطمي:</b> <b>High Heat Capacity + Low Thermal Conductivity</b> (يحتفظ بالحرارة وينقلها ببطء عميقاً!). يُجمع من عمق <b><span dir="ltr">≥ 2</span> feet</b>، سُمك الكمادة <b><span dir="ltr">1–2 cm</span></b> لمدة <b><span dir="ltr">20–30 min</span></b>.</li>
+  <li><b>جدول الأيونات (حفظ<span dir="ltr"> 100%</span>):</b> <b>Zinc</b> = فطريات | <b>Copper</b> = حساسية | <b>Iodine</b> = التصاقات و ROM | <b>Magnesium</b> = تورم/Edema | <b>Salicylates</b> = ألم.</li>
+  <li><b>ألوان الطمي داخلياً:</b> Yellow (هضم وسكر وكبد) | White (مخ وكبد) | Black (تسمم وجلد) | Red (بطن وروماتويد وشلل).</li>
+  <li><b>Fluidotherapy:</b> حرارة <b>جافة</b> بالحمل القسري (Forced convection) ببودرة سليلوز مطحونة من <b>كيزان الذرة (Corn cobs)</b> عند <b><span dir="ltr">100–125°F</span> (<span dir="ltr">38–51.7°C</span>)</b> — ميزته الكبرى: المريض بيتمرن جواه ويزيل التحسس (Desensitization)!</li>
+</ul></div></div>
+        </details>
+  <div class="controls-bar">
+    <div class="search-wrap" style="margin-bottom:12px;">
+      <span class="search-icon">🔍</span>
+      <input class="search-input" placeholder="ابحث في أسئلة وإجابات الطمي والفلويدوثيرابي..." oninput="filterStation('peloid')">
+    </div>
+    <div class="filter-pills" data-sec="peloid">
+      <button type="button" class="fpill active" onclick="setFilter('peloid','all',this)">الكل (5)</button>
+      <button type="button" class="fpill" onclick="setFilter('peloid','hot',this)">🔥 الأكثر تكراراً (3)</button>
+      <button type="button" class="fpill" onclick="setFilter('peloid','prac',this)">🛠️ عملي وحالات (1)</button>
+      <button type="button" class="fpill" onclick="setFilter('peloid','oral',this)">🎙️ شفوي ونظري (4)</button>
+      <button type="button" class="fpill" onclick="setFilter('peloid','todo',this)">⏳ لسه ماتحفظش</button>
+    </div>
+  </div>
+  <div class="empty-msg" id="empty-peloid" style="display:none;">مفيش أسئلة مطابقة للبحث أو الفلتر ده.</div>
+  <div class="cards-list">
+    
+        <div class="q-card oral-card is-hot" data-qid="H15" data-kind="oral" data-hot="1" onclick="toggleOral(this)">
+          <div class="q-header">
+            <div class="q-num">H15</div>
+            <div class="q-main-head">
+              <div class="o-badges">
+                <span class="o-badge badge-hot">🔥 متكرر ×9</span>
+                <span class="o-badge badge-oral">🎙️ شفوي</span>
+                <span class="o-badge badge-status" id="st-H15"></span>
+              </div>
+              <div class="q-text">Classify the Types of Therapeutic Mud (Origin &amp; Composition) and state how Mud is Prepared.</div>
+              <div class="o-hint">سؤال متكرر جداً (9 طلاب: أماني، دينا، نور، هديل، عمرو، محمد جمال، نور الدين): أنواع الطمي وشروط تحضيره</div>
+            </div>
+            <div class="q-toggle">▼</div>
+          </div>
+          <div class="q-body" onclick="event.stopPropagation()">
+            <div class="o-block ans-block">
+              <div class="o-block-title">🎙️ الإجابة النموذجية في اللجنة</div>
+              <div class="o-block-body"><p><b><span dir="ltr">1</span>️⃣ أنواع الطمي حسب المنشأ (Origin-Based Types —<span dir="ltr"> 4</span> أنواع):</b></p>
+<ol>
+  <li><b>Moor Mud (Peat / طمي المستنقعات):</b> يتكون على مدار آلاف السنين من تحلل النباتات والطحالب؛ غني جداً بأحماض <b>Humic &amp; Fulvic Acids</b> القوية كمضاد التهاب ومجدد للخلايا.</li>
+  <li><b>Black Sulfurous Mud (الطمي الكبريتي الأسود):</b> يوجد في قاع البحيرات المالحة والخلجان؛ غني بالكبريت والأملاح، ممتاز للأمراض الجلدية المزمنة والمفاصل.</li>
+  <li><b>Mineral Clay (Fuller's Earth / Multani Mitti):</b> طمي معدني عالي الامتصاص، يستخدم غالباً ككمادات باردة/دافئة لسحب السموم وتهدئة الجلد.</li>
+  <li><b>Dead Sea Mud (طمي البحر الميت):</b> فائق الملوحة غني بالماغنسيوم والكالسيوم والسيليكا؛ مشهور عالمياً بعلاج <b>الصدفية (Psoriasis)</b> والإكزيما.</li>
+</ol>
+<p style="margin-top:8px;"><b><span dir="ltr">2</span>️⃣ حسب التكوين الحبيبي (Composition):</b> <b>Clay Mud</b> (ناعم ولزج جداً)، <b>Silt Mud</b> (ناعم وزلق بلا التصاق)، و <b>Sandy Mud</b> (خشن ويصرف الماء سريعاً).</p>
+<p style="margin-top:8px;"><b><span dir="ltr">3</span>️⃣ شروط التحضير (Preparation):</b> يُجمع من منطقة نقية على عمق لا يقل عن <b>قدمين (at least<span dir="ltr"> 2</span> feet depth)</b> بعيداً عن التلوث السطحي، ثم يُجفف جيداً ويُطحن ويُنخل (Sieved) لفصل الحصى والشوائب النباتية.</p></div>
+            </div>
+            
+            
+            <div class="self-eval">
+              <span class="eval-lbl">تقييمك لنفسك بعد ما سمّعتها:</span>
+              <div class="eval-btns">
+                <button type="button" class="eval-btn ok-btn" onclick="markOral(this, true)">✓ عرفت أجاوب صح</button>
+                <button type="button" class="eval-btn rev-btn" onclick="markOral(this, false)">↻ محتاج أراجعها</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="q-card oral-card is-hot" data-qid="H16" data-kind="oral" data-hot="1" onclick="toggleOral(this)">
+          <div class="q-header">
+            <div class="q-num">H16</div>
+            <div class="q-main-head">
+              <div class="o-badges">
+                <span class="o-badge badge-hot">🔥 متكرر ×5</span>
+                <span class="o-badge badge-oral">🎙️ شفوي</span>
+                <span class="o-badge badge-status" id="st-H16"></span>
+              </div>
+              <div class="q-text">Explain the Thermal, Mechanical, and CHEMICAL Effects of Mud (Ion Transfer + Internal Color Usage).</div>
+              <div class="o-hint">سؤال فاطمة الشرقاوي وفاطمة مجدي: التأثير الكيميائي للطمي وأيوناته + استخداماته حسب اللون</div>
+            </div>
+            <div class="q-toggle">▼</div>
+          </div>
+          <div class="q-body" onclick="event.stopPropagation()">
+            <div class="o-block ans-block">
+              <div class="o-block-title">🎙️ الإجابة النموذجية في اللجنة</div>
+              <div class="o-block-body"><ul>
+  <li><b><span dir="ltr">1</span>. Physical / Thermal Effect:</b> يتميز الطمي بـ <b>سعة حرارية عالية وتوصيل حراري منخفض جداً (High heat capacity &amp; low thermal conductivity)</b> فيحتفظ بالحرارة ويوصلها ببطء وثبات لأعماق الأنسجة.</li>
+  <li><b><span dir="ltr">2</span>. Mechanical Effect:</b> ضغطه اللين المتجانس ولزوجته البلاستيكية مع الأسموزية تليّن الجلد وتساعد على امتصاص التجمعات السائلة.</li>
+  <li><b><span dir="ltr">3</span>. Chemical Effect (Ion Transfer / مثل Iontophoresis):</b> المعادن والأيونات في الطمي تنتقل عبر مسام الجلد لتحقيق التأثير العلاجي:
+    <table>
+      <tr><th>الأيون / المادة</th><th>الاستخدام والتأثير العلاجي</th></tr>
+      <tr><td><b>Zinc (الزنك)</b></td><td>مضاد للفطريات (<b>Fungal infections</b>)</td></tr>
+      <tr><td><b>Copper (النحاس)</b></td><td>لحالات الحساسية (<b>Allergic conditions</b>)</td></tr>
+      <tr><td><b>Iodine (اليود)</b></td><td>تليين الالتصاقات وزيادة المدى الحركي (<b>Adhesions &amp; ↑ ROM</b>)</td></tr>
+      <tr><td><b>Magnesium (الماغنسيوم)</b></td><td>علاج التورم والارتشاح (<b>Edema treatment</b>)</td></tr>
+      <tr><td><b>Salicylates (الساليسيلات)</b></td><td>تسكين الألم وتخفيف الالتهاب (<b>Pain relief</b>)</td></tr>
+    </table>
+  </li>
+  <li><b><span dir="ltr">4</span>. الاستخدام الداخلي للطمي حسب اللون (Internal Clay Drug —<span dir="ltr"> 1–2</span> tsp مع كوب ماء):</b>
+    <br>• <b>Yellow mud:</b> أمراض الهضم والبطن والسكر (Diabetes) وتضخم الكبد والطحال.
+    <br>• <b>White mud:</b> اضطرابات المخ والكبد.
+    <br>• <b>Black mud:</b> حالات التسمم والأمراض الجلدية.
+    <br>• <b>Red mud:</b> آلام البطن، الروماتويد (RA)، والشلل (Paralysis).
+  </li>
+</ul></div>
+            </div>
+            
+            
+            <div class="self-eval">
+              <span class="eval-lbl">تقييمك لنفسك بعد ما سمّعتها:</span>
+              <div class="eval-btns">
+                <button type="button" class="eval-btn ok-btn" onclick="markOral(this, true)">✓ عرفت أجاوب صح</button>
+                <button type="button" class="eval-btn rev-btn" onclick="markOral(this, false)">↻ محتاج أراجعها</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="q-card oral-card is-hot" data-qid="H17" data-kind="prac" data-hot="1" onclick="toggleOral(this)">
+          <div class="q-header">
+            <div class="q-num">H17</div>
+            <div class="q-main-head">
+              <div class="o-badges">
+                <span class="o-badge badge-hot">🔥 متكرر ×7</span>
+                <span class="o-badge badge-prac">🛠️ تطبيق عملي</span>
+                <span class="o-badge badge-status" id="st-H17"></span>
+              </div>
+              <div class="q-text">Mud Therapy: Discuss its Indications, Contraindications, Disadvantages, and explain its Application Techniques.</div>
+              <div class="o-hint">دواعي وموانع وعيوب وتكنيك تطبيق الطمي (تكرر ×7 طلاب)</div>
+            </div>
+            <div class="q-toggle">▼</div>
+          </div>
+          <div class="q-body" onclick="event.stopPropagation()">
+            <div class="o-block ans-block">
+              <div class="o-block-title">🎙️ الإجابة النموذجية في اللجنة</div>
+              <div class="o-block-body"><p><b>✅ Indications:</b> أمراض المفاصل المزمنة (OA &amp; Chronic arthritis)، آلام أسفل الظهر المزمنة، التيبس بعد الإصابات، التهاب الأعصاب السكري (Diabetic peripheral neuritis)، النقرس (Gout)، الألم العصبي (Neuralgia)، السمنة، والأمراض الجلدية المزمنة كالصدفية.</p>
+<p style="margin-top:8px;"><b>🚫 Contraindications &amp; Disadvantages:</b></p>
+<ul>
+  <li><b>Contraindications:</b> الالتهاب الحاد، أمراض القلب وارتفاع الضغط والقصور الوعائي، أمراض الجهاز التنفسي، <b>الجروح المفتوحة المعدية</b> (إلا في استخدام فردي مخصص لمرة واحدة)، <b>السل النشط (TB)</b>، الأورام، حساسية الجلد، و<b>رهاب الأماكن المغلقة / عدم تحمل ثقل الطمي (Claustrophobia / Sensitivity to pressure)</b>!</li>
+  <li><b>Disadvantages:</b> صعوبة وفوضى التنظيف بعد الجلسة، ثقل الوزن على المريض (خاصة في الحمام الكامل على الصدر)، وخطر نقل العدوى لو تم إعادة استخدام نفس الطمي لأكثر من مريض!</li>
+</ul></div>
+            </div>
+            
+            <div class="o-block steps-block">
+              <div class="o-block-title">🛠️ خطوات التطبيق العملي والبارامترات (Practical Setup)</div>
+              <div class="o-block-body"><ol>
+  <li><b>طريقة الكمادات الموضعية (Local Mud Pack Application):</b>
+    <br>• تحضير عجينة ناعمة دافئة (أو باردة لو للالتهاب) من الطمي المنخول في وعاء غير تفاعلي.
+    <br>• فرد طبقة بسمك <b><span dir="ltr">1</span> إلى<span dir="ltr"> 2 cm</span> (<span dir="ltr">0.5–1 inch</span>)</b> مباشرة على المنطقة المصابة (الركبة، الظهر، الكتف).
+    <br>• التغطية بمفرش بلاستيك وفوطة/بطانية دافئة لحفظ الحرارة لمدة <b><span dir="ltr">20</span> إلى<span dir="ltr"> 30</span> دقيقة</b> ثم الغسل بالماء الدافئ والتجفيف!
+  </li>
+  <li><b>حمام الطمي الكامل (Full Mud Bath):</b> غمر الجسم في حوض طمي دافئ حتى الصدر/الرقبة لمدة<span dir="ltr"> 20–30</span> دقيقة (مراقبة النبض والضغط باستمرار!) ثم شطف الجسم بماء فاتر.</li>
+</ol></div>
+            </div>
+            
+            <div class="self-eval">
+              <span class="eval-lbl">تقييمك لنفسك بعد ما سمّعتها:</span>
+              <div class="eval-btns">
+                <button type="button" class="eval-btn ok-btn" onclick="markOral(this, true)">✓ عرفت أجاوب صح</button>
+                <button type="button" class="eval-btn rev-btn" onclick="markOral(this, false)">↻ محتاج أراجعها</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="q-card oral-card" data-qid="H18" data-kind="oral" data-hot="0" onclick="toggleOral(this)">
+          <div class="q-header">
+            <div class="q-num">H18</div>
+            <div class="q-main-head">
+              <div class="o-badges">
+                <span class="o-badge badge-rpt">★ ورد ×3</span>
+                <span class="o-badge badge-oral">🎙️ شفوي</span>
+                <span class="o-badge badge-status" id="st-H18"></span>
+              </div>
+              <div class="q-text">Define Fluidotherapy and mention its main Characteristics &amp; Operating Parameters.</div>
+              <div class="o-hint">سؤال محمد شوقي: تعريف الفلويدوثيرابي وخصائصه ووسط التسخين ودرجات حرارته</div>
+            </div>
+            <div class="q-toggle">▼</div>
+          </div>
+          <div class="q-body" onclick="event.stopPropagation()">
+            <div class="o-block ans-block">
+              <div class="o-block-title">🎙️ الإجابة النموذجية في اللجنة</div>
+              <div class="o-block-body"><p><b>Definition:</b> جهاز تسخين سطحي <b>جاف (Dry Superficial Heat)</b> ينقل الحرارة عبر <b>الحمل القسري (Forced Convection)</b> باستخدام تيار هواء ساخن يُدفع من أسفل عبر حبيبات دقيقة فيُعلقها بالهواء فتتصرف كالسائل!</p>
+<ul>
+  <li><b>Medium (الوسط المعلق):</b> حبيبات سليلوز ناعمة جداً مطحونة من <b>كيزان الذرة الطبيعية (Finely ground cellulose particles from corn cobs)</b>.</li>
+  <li><b>Operating Temperature:</b> <b><span dir="ltr">100°F</span> إلى<span dir="ltr"> 125°F</span> (<span dir="ltr">38°C</span> إلى<span dir="ltr"> 51.7°C</span>)</b> — الشائع سريرياً حوالي<span dir="ltr"> 115°F</span>؛ وللمرضى المعرضين للـ <b>Edema</b> بنستخدم <b>أقل حرارة (<span dir="ltr">~100–105°F</span>)</b> مع تقليل حركة الهواء لتجنب التورم!</li>
+  <li><b>Body Regions &amp; Duration:</b> مخصص للأطراف البعيدة فقط (<b>Distal extremities: اليدين، الرسغ، القدمين، الكاحل</b>) عبر فتحات كمّية محكمة، ولمدة <b><span dir="ltr">15–20</span> دقيقة</b>.</li>
+</ul></div>
+            </div>
+            
+            
+            <div class="self-eval">
+              <span class="eval-lbl">تقييمك لنفسك بعد ما سمّعتها:</span>
+              <div class="eval-btns">
+                <button type="button" class="eval-btn ok-btn" onclick="markOral(this, true)">✓ عرفت أجاوب صح</button>
+                <button type="button" class="eval-btn rev-btn" onclick="markOral(this, false)">↻ محتاج أراجعها</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="q-card oral-card" data-qid="H19" data-kind="oral" data-hot="0" onclick="toggleOral(this)">
+          <div class="q-header">
+            <div class="q-num">H19</div>
+            <div class="q-main-head">
+              <div class="o-badges">
+                <span class="o-badge badge-rpt">★ ورد ×2</span>
+                <span class="o-badge badge-oral">🎙️ شفوي</span>
+                <span class="o-badge badge-status" id="st-H19"></span>
+              </div>
+              <div class="q-text">Discuss the Physiological Effects and Therapeutic Advantages of Fluidotherapy (over Paraffin &amp; Hot Packs).</div>
+              <div class="o-hint">سؤال مني عز: التأثيرات الفسيولوجية ومميزات الفلويدوثيرابي عن الشمع والكمادات</div>
+            </div>
+            <div class="q-toggle">▼</div>
+          </div>
+          <div class="q-body" onclick="event.stopPropagation()">
+            <div class="o-block ans-block">
+              <div class="o-block-title">🎙️ الإجابة النموذجية في اللجنة</div>
+              <div class="o-block-body"><p><b>Physiological Effects:</b></p>
+<ul>
+  <li>توسع وعائي سطحي وزيادة سريان الدم والأيض بدون رطوبة.</li>
+  <li>تسكين الألم عبر آلية <b>Gate Control Theory</b> بتحفيز مستقبلات اللمس المستمر مع التسخين.</li>
+  <li><b>Tactile Desensitization (إزالة التحسس المفرط):</b> قصف الجزيئات اللينة المتحركة للجلد ممتاز للندبات المؤلمة (Hypersensitive scars) وبقايا الأطراف المبتورة (Amputation stumps) وحالات الـ CRPS!</li>
+  <li>تليين الكولاجين وتقليل تيبس مفاصل اليد والقدم.</li>
+</ul>
+<p style="margin-top:8px;"><b>✅ Key Advantages over Paraffin &amp; Hydrocollator:</b></p>
+<ol>
+  <li><b>Active Exercise During Heating:</b> الميزة الأعظم — يقدر المريض يدخل إيده ويعمل <b>تمارين نشطة ومقاومة (Active ROM &amp; Squeeze exercises)</b> وهو بيتدفى جوه الكابينة (المعالج يقدر يدخل إيده من فتحة تانية يساعده في Mobilization!).</li>
+  <li><b>Dry &amp; Hygienic:</b> حرارة جافة لا تسبب بلل أو تقشير شمعي أو وزن ثقيل على اليد الحساسة.</li>
+  <li><b>Precise Temperature &amp; Agitation Control:</b> تقدر تضبط الحرارة وسرعة الهواء بدقة في أي ثانية!</li>
+</ol></div>
+            </div>
+            
+            
+            <div class="self-eval">
+              <span class="eval-lbl">تقييمك لنفسك بعد ما سمّعتها:</span>
+              <div class="eval-btns">
+                <button type="button" class="eval-btn ok-btn" onclick="markOral(this, true)">✓ عرفت أجاوب صح</button>
+                <button type="button" class="eval-btn rev-btn" onclick="markOral(this, false)">↻ محتاج أراجعها</button>
+              </div>
+            </div>
+          </div>
+        </div>
+  </div>
+</div>
+<div class="section" id="cryo">
+  <div class="station-banner">
+    <div class="station-icon">❄️</div>
+    <div class="station-info">
+      <div class="station-title">Cryotherapy &amp; Heat vs Cold Comparison</div>
+      <div class="station-sub">المصدر: محاضرة 5 (Cryotherapy) + استطلاع لجان PT11 · 4 سؤال مصفى بدون تكرار</div>
+    </div>
+  </div>
+  
+        <details class="proto-box">
+          <summary>📖 ملخص الجهاز السريع والأرقام قبل اللجنة (اضغط للفتح/الإغلاق)</summary>
+          <div class="proto-body" dir="rtl">
+<div class="card"><h4>ملخص سريع لقواعد التبريد ومقارنته بالحرارة</h4>
+<ul>
+  <li><b>تعريف التبريد:</b> سحب الطاقة الحرارية بعيداً عن الأنسجة (Transfer of energy away from tissue).</li>
+  <li><b>قانون Van 't Hoff:</b> كل انخفاض <b><span dir="ltr">1°C</span></b> يقلل الأيض بـ <b><span dir="ltr">13%</span> (<span dir="ltr">1/8</span>)</b> ← يحمي من <b>Secondary Hypoxic Injury</b>!</li>
+  <li><b>Hunting Response (CIVD):</b> لو التبريد طال فوق<span dir="ltr"> 10–15</span> دقيقة، الجسم يفرز <b>Histamine-like</b> لعمل دورات تمدد وعائي (<span dir="ltr">4–6</span> دقائق)؛ الجلد بيبان وردي بسبب كثرة الـ <b>Oxyhemoglobin</b>!</li>
+  <li><b>قواعد الأمان:</b> دايماً فوطة مبللة عازلة بين الكمادة والجلد، المدة <b><span dir="ltr">15–20 min</span></b>، وتجنب التبريد المطول على الأعصاب السطحية (زي <b>Peroneal nerve</b> عند رأس الـ Fibula عشان مايحصلش Neuropraxia!).</li>
+</ul></div></div>
+        </details>
+  <div class="controls-bar">
+    <div class="search-wrap" style="margin-bottom:12px;">
+      <span class="search-icon">🔍</span>
+      <input class="search-input" placeholder="ابحث في أسئلة وإجابات التبريد ومقارنة الحرارة..." oninput="filterStation('cryo')">
+    </div>
+    <div class="filter-pills" data-sec="cryo">
+      <button type="button" class="fpill active" onclick="setFilter('cryo','all',this)">الكل (4)</button>
+      <button type="button" class="fpill" onclick="setFilter('cryo','hot',this)">🔥 الأكثر تكراراً (4)</button>
+      <button type="button" class="fpill" onclick="setFilter('cryo','prac',this)">🛠️ عملي وحالات (1)</button>
+      <button type="button" class="fpill" onclick="setFilter('cryo','oral',this)">🎙️ شفوي ونظري (3)</button>
+      <button type="button" class="fpill" onclick="setFilter('cryo','todo',this)">⏳ لسه ماتحفظش</button>
+    </div>
+  </div>
+  <div class="empty-msg" id="empty-cryo" style="display:none;">مفيش أسئلة مطابقة للبحث أو الفلتر ده.</div>
+  <div class="cards-list">
+    
+        <div class="q-card oral-card is-hot" data-qid="H20" data-kind="oral" data-hot="1" onclick="toggleOral(this)">
+          <div class="q-header">
+            <div class="q-num">H20</div>
+            <div class="q-main-head">
+              <div class="o-badges">
+                <span class="o-badge badge-hot">🔥 متكرر ×6</span>
+                <span class="o-badge badge-oral">🎙️ شفوي</span>
+                <span class="o-badge badge-status" id="st-H20"></span>
+              </div>
+              <div class="q-text">Define Cryotherapy and explain all Local &amp; Physiological Effects of Cold (including Van ’t Hoff Law &amp; Hunting Response CIVD).</div>
+              <div class="o-hint">سؤال نور راضي ومصطفى المرسي وخلود وسناء: تعريف التبريد وتأثيراته الموضعية والفسيولوجية</div>
+            </div>
+            <div class="q-toggle">▼</div>
+          </div>
+          <div class="q-body" onclick="event.stopPropagation()">
+            <div class="o-block ans-block">
+              <div class="o-block-title">🎙️ الإجابة النموذجية في اللجنة</div>
+              <div class="o-block-body"><p><b>Definition:</b> الاستخدام العلاجي للبرودة موضعياً أو عاماً لعلاج الإصابات والالتهابات؛ والفيزياء بتاعته هي <b>نقل وسحب الطاقة الحرارية بعيداً عن أنسجة الجسم (Transfer of energy away from tissues)</b>.</p>
+<p style="margin-top:8px;"><b>Local &amp; Physiological Effects:</b></p>
+<ol>
+  <li><b>Immediate Vasoconstriction &amp; ↓ Blood Flow:</b> انقباض فوري للأوعية الجلدية (تنبيه مباشر للعضلات الملساء + رد فعل سمبثاوي) + <b>زيادة لزوجة الدم (↑ Viscosity)</b> ← يقلل النزيف والـ Hematoma فوراً بعد الإصابة.</li>
+  <li><b>Edema Control (السيطرة على التورم):</b> تقليل الضغط الهيدروستاتيكي في الشعيرات + تقليل نفاذية جدران الشعيرات ← منع تسرب السوائل للأنسجة.</li>
+  <li><b>Cellular Metabolism &amp; Secondary Hypoxic Injury (Van 't Hoff's Law):</b> يقل معدل الأيض بـ <b><span dir="ltr">13%</span> (<span dir="ltr">1/8</span>) لكل انخفاض<span dir="ltr"> 1°C</span></b> ← فيقل استهلاك الخلايا للأكسجين وتُحمى الأنسجة المجاورة للإصابة من الموت بنقص الأكسجين الثانوي!</li>
+  <li><b>Analgesia (تسكين الألم):</b> إبطاء سرعة توصيل الأعصاب الحسية (<b>↓ NCV</b>) + رفع عتبة الألم + تأثير Counterirritant (Gate control).</li>
+  <li><b>Modulation of Muscle Spasm &amp; Spasticity:</b> التطبيق المطول (<span dir="ltr">15–20 min</span>) يقلل نشاط <b>Gamma motor neurons</b> وحساسية مغازل العضلات (<b>Muscle spindles</b>) فيكسر التشنج والسباستيستي؛ بينما التلج الخاطف (Brief icing ثواني) يحفز Alpha motor!</li>
+  <li><b>Hunting Response / CIVD:</b> مع التبريد الشديد المطول (&gt;<span dir="ltr"> 10–15 min</span>) يحصل تعاقب انقباض وتمدد (<span dir="ltr">4–6 min</span>) بفعل مواد <b>Histamine-like</b> لحماية الجلد من التجمد — ويظهر لون وردي لأن البرودة تمنع تفكك الأكسجين فيبقى الدم ممتلئاً بـ <b>Oxyhemoglobin</b>!</li>
+</ol></div>
+            </div>
+            
+            
+            <div class="self-eval">
+              <span class="eval-lbl">تقييمك لنفسك بعد ما سمّعتها:</span>
+              <div class="eval-btns">
+                <button type="button" class="eval-btn ok-btn" onclick="markOral(this, true)">✓ عرفت أجاوب صح</button>
+                <button type="button" class="eval-btn rev-btn" onclick="markOral(this, false)">↻ محتاج أراجعها</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="q-card oral-card is-hot" data-qid="H21" data-kind="prac" data-hot="1" onclick="toggleOral(this)">
+          <div class="q-header">
+            <div class="q-num">H21</div>
+            <div class="q-main-head">
+              <div class="o-badges">
+                <span class="o-badge badge-hot">🔥 متكرر ×6</span>
+                <span class="o-badge badge-prac">🛠️ تطبيق عملي</span>
+                <span class="o-badge badge-status" id="st-H21"></span>
+              </div>
+              <div class="q-text">What are the different Methods of Tissue Cooling, and how do you apply Cold in the Safest Practical Manner?</div>
+              <div class="o-hint">سؤال أميرة وآلاء وسارة وندى ومريم بدران: طرق التبريد وإزاي تطبق التلج بأأمن طريقة (safest manner)؟</div>
+            </div>
+            <div class="q-toggle">▼</div>
+          </div>
+          <div class="q-body" onclick="event.stopPropagation()">
+            <div class="o-block ans-block">
+              <div class="o-block-title">🎙️ الإجابة النموذجية في اللجنة</div>
+              <div class="o-block-body"><p><b>طرق التبريد الفيزيائية الـ<span dir="ltr"> 3</span> (Methods of Cooling):</b></p>
+<ol>
+  <li><b>Conductive Cooling (التوصيل المباشر):</b> مثل <b>Crushed Ice Packs</b>، Frozen gel packs، Ice massage (كوباية تلج)، Wet iced towels.</li>
+  <li><b>Convective Cooling (الحمل الحراري):</b> مثل <b>Cold Whirlpool / Ice immersion bath</b> أو مروحة هواء بارد لتقليل الحرارة العالية.</li>
+  <li><b>Evaporative Cooling (التبخير):</b> سوائل متطايرة باردة مثل <b>Vapocoolant Sprays (Ethyl chloride &amp; Fluoromethane)</b> تنزل حرارة الجلد حتى <b>-<span dir="ltr">4°C</span></b> (تُرش بزاوية<span dir="ltr"> 30°</span> على بعد<span dir="ltr"> 12 inch</span> في خطوط متوازية من الـ Trigger point لمنطقة الألم).</li>
+</ol></div>
+            </div>
+            
+            <div class="o-block steps-block">
+              <div class="o-block-title">🛠️ خطوات التطبيق العملي والبارامترات (Practical Setup)</div>
+              <div class="o-block-body"><ol>
+  <li><b>Check Contraindications:</b> استبعاد حساسية البرد، رينود، الجروح المكشوفة، وضعف الإحساس/الدورة الدموية.</li>
+  <li><b>Damp Barrier Towel Rule (الأهم عملياً!):</b> خاصة مع <b>Frozen Gel Packs</b> (اللي حرارتها تحت الصفر ممكن تعمل Frostbite!) — ممنوع تلامس الجلد عاري؛ لازم تضع <b>فوطة مبللة (Damp towel)</b> بين الكمادة والجلد لأنها تنقل البرودة وتحمي الجلد من حرق الصقيع!</li>
+  <li><b>Nerve Protection:</b> تجنب وضع التلج لمدة طويلة مباشرة فوق الأعصاب السطحية (زي <b>Common Peroneal Nerve</b> عند رأس الـ Fibula أو Ulnar nerve عند الكوع) لمنع شلل العصب المؤقت (<b>Cold-induced Neuropraxia</b>).</li>
+  <li><b>Duration Monitoring:</b> الجلسة <b><span dir="ltr">15–20</span> دقيقة فقط</b>، وراقب لون الجلد في أول<span dir="ltr"> 5</span> دقائق لو ظهر لون شاحب/أزرق شديد أو تنميل مستمر أوقف فوراً! (حالات <b>CBAN stages</b>: Cold ← Burning ← Aching ← Numbness!).</li>
+</ol></div>
+            </div>
+            
+            <div class="o-block trap-block">
+              <div class="o-block-title">⚠️ لو الدكتور سألك تريكة أو "ليه؟"</div>
+              <div class="o-block-body">سؤال مريم بدران وندى أحمد ("كان سؤال صدمة: apply cold in safest manner"): السر في كلمتين قدام الدكتور هما <b>Damp barrier towel (عشان الـ Frostbite من الـ Gel pack) +<span dir="ltr"> 15–20 min</span> limit + Avoid superficial peroneal/ulnar nerves</b>!</div>
+            </div>
+            <div class="self-eval">
+              <span class="eval-lbl">تقييمك لنفسك بعد ما سمّعتها:</span>
+              <div class="eval-btns">
+                <button type="button" class="eval-btn ok-btn" onclick="markOral(this, true)">✓ عرفت أجاوب صح</button>
+                <button type="button" class="eval-btn rev-btn" onclick="markOral(this, false)">↻ محتاج أراجعها</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="q-card oral-card is-hot" data-qid="H22" data-kind="oral" data-hot="1" onclick="toggleOral(this)">
+          <div class="q-header">
+            <div class="q-num">H22</div>
+            <div class="q-main-head">
+              <div class="o-badges">
+                <span class="o-badge badge-hot">🔥 متكرر ×5</span>
+                <span class="o-badge badge-oral">🎙️ شفوي</span>
+                <span class="o-badge badge-status" id="st-H22"></span>
+              </div>
+              <div class="q-text">List the Indications (including Cryokinetics &amp; Cryostretch), Contraindications &amp; Precautions of Cryotherapy.</div>
+              <div class="o-hint">سؤال أميرة عثمان وسارة وآلاء: دواعي التلج والموانع والاحتياطات</div>
+            </div>
+            <div class="q-toggle">▼</div>
+          </div>
+          <div class="q-body" onclick="event.stopPropagation()">
+            <div class="o-block ans-block">
+              <div class="o-block-title">🎙️ الإجابة النموذجية في اللجنة</div>
+              <div class="o-block-body"><p><b>✅ Indications:</b></p>
+<ul>
+  <li><b>Acute Soft Tissue Trauma (أول<span dir="ltr"> 24–48</span> ساعة):</b> التواءات، تمزق عضلي، كدمات، نزيف حاد وتورم مفصلي (Effusion).</li>
+  <li><b>Acute Tendinitis / Bursitis &amp; Acute Pain/Spasm</b> (ما عدا التقلص بسبب Ischemia!).</li>
+  <li><b>Spasticity Reduction:</b> تبريد مطول<span dir="ltr"> 15–20</span> دقيقة لمرضى UMN lesions / Stroke.</li>
+  <li><b>Cryokinetics:</b> تبريد حتى التخدير ← يليه <b>Active pain-free exercise</b> لاستعادة الحركة والمدى بدري!</li>
+  <li><b>Cryostretch:</b> تبريد حتى التخدير ← Static stretch ← Isometric contraction ← تكرار!</li>
+</ul>
+<p style="margin-top:8px;"><b>🚫 Contraindications &amp; Precautions:</b></p>
+<ul>
+  <li><b>Raynaud's Disease / Phenomenon</b> (انقباض شرياني عنيف يسبب زرقة وغرغرينا!).</li>
+  <li><b>Cold Hypersensitivity (Cold urticaria / Cryoglobulinemia / Hemoglobinuria).</b></li>
+  <li><b>Regenerating Peripheral Nerves</b> (بيأخر تجديد العصب!) &amp; <b>Over superficial nerves</b> لمدة طويلة (Neuropraxia).</li>
+  <li><b>Severe Arterial Insufficiency / PVD / Impaired Thermal Sensation / Uncovered open wounds.</b></li>
+  <li><b>Ischemic Muscle Spasm</b> (في نقص التروية البرودة تزيد الألم والـ Ischemia سوءاً!) وبعض حالات RA لو التلج يزود تيبسهم.</li>
+</ul></div>
+            </div>
+            
+            
+            <div class="self-eval">
+              <span class="eval-lbl">تقييمك لنفسك بعد ما سمّعتها:</span>
+              <div class="eval-btns">
+                <button type="button" class="eval-btn ok-btn" onclick="markOral(this, true)">✓ عرفت أجاوب صح</button>
+                <button type="button" class="eval-btn rev-btn" onclick="markOral(this, false)">↻ محتاج أراجعها</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="q-card oral-card is-hot" data-qid="H23" data-kind="oral" data-hot="1" onclick="toggleOral(this)">
+          <div class="q-header">
+            <div class="q-num">H23</div>
+            <div class="q-main-head">
+              <div class="o-badges">
+                <span class="o-badge badge-hot">🔥 متكرر ×5</span>
+                <span class="o-badge badge-oral">🎙️ شفوي</span>
+                <span class="o-badge badge-status" id="st-H23"></span>
+              </div>
+              <div class="q-text">Compare in full between the Physiological Effects and Clinical Indications of HEAT vs COLD.</div>
+              <div class="o-hint">سؤال أحمد النحاس وسلمى وعنان وإبراهيم وعبدالعزيز: مقارنة كاملة بين تأثير ودواعي الحرارة vs البرودة</div>
+            </div>
+            <div class="q-toggle">▼</div>
+          </div>
+          <div class="q-body" onclick="event.stopPropagation()">
+            <div class="o-block ans-block">
+              <div class="o-block-title">🎙️ الإجابة النموذجية في اللجنة</div>
+              <div class="o-block-body"><table>
+  <tr><th>المعيار</th><th>Heat (Thermotherapy)</th><th>Cold (Cryotherapy)</th></tr>
+  <tr><td><b>الأوعية وسريان الدم</b></td><td><b>Vasodilation (تمدد وعائي)</b> و ↑ سريان الدم الموضعي</td><td><b>Vasoconstriction (انقباض وعائي)</b> أولاً و ↑ لزوجة الدم و ↓ سريان الدم</td></tr>
+  <tr><td><b>معدل الأيض (Metabolism)</b></td><td><b>يزيد (↑<span dir="ltr"> 10–13%</span> لكل +<span dir="ltr">1°C</span>)</b> واستهلاك الأكسجين</td><td><b>يقل (↓<span dir="ltr"> 13%</span> لكل -<span dir="ltr">1°C</span> — Van 't Hoff)</b> ← يحمي من Secondary hypoxia</td></tr>
+  <tr><td><b>الوذمة والنزيف (Edema)</b></td><td><b>يزيد النزيف والارتشاح في الحاد</b> (يستخدم فقط لتصريف الـ Chronic edema)</td><td><b>يقلل النزيف والـ Hematoma والوذمة الحادة</b> بتقليل نفاذية وضغط الشعيرات</td></tr>
+  <tr><td><b>الألم (Pain Relief)</b></td><td>يسكن الألم بـ Gate control، غسيل الفضلات، وتهدئة الأعصاب</td><td>يسكن الألم بـ Gate control، <b>إبطاء NCV</b>، وتخدير المستقبلات</td></tr>
+  <tr><td><b>التقلص والتشنج</b></td><td>يرخي الـ <b>Myofascial spasm (والمزمن/نقص التروية)</b></td><td>يقلل التقلص الحاد و<b>يخفض الـ Spasticity</b> بتقليل الـ Gamma و Spindles</td></tr>
+  <tr><td><b>الكولاجين والتيبس</b></td><td><b>يزيد مرونة الكولاجين (↑ Extensibility) ويقلل التيبس</b></td><td><b>يزيد تيبس المفصل (↑ Stiffness)</b> ويقلل مطاطية الأنسجة الضامة!</td></tr>
+  <tr><td><b>أهم الدواعي (Indications)</b></td><td>• الآلام المزمنة وتحت الحادة<br>• تيبس المفاصل والندبات (قبل الإطالة!)<br>• تشنج العضلات المزمن / نقص التروية<br>• تسريع التئام الأنسجة المزمنة</td><td>• <b>أول<span dir="ltr"> 24–48</span> ساعة للإصابات الحادة</b><br>• تقليل الوذمة الحادة والارتشاح والنزيف<br>• السيطرة على الـ Spasticity الحركية<br>• بروتوكولات <b>Cryokinetics &amp; Cryostretch</b></td></tr>
+</table></div>
+            </div>
+            
+            
+            <div class="self-eval">
+              <span class="eval-lbl">تقييمك لنفسك بعد ما سمّعتها:</span>
+              <div class="eval-btns">
+                <button type="button" class="eval-btn ok-btn" onclick="markOral(this, true)">✓ عرفت أجاوب صح</button>
+                <button type="button" class="eval-btn rev-btn" onclick="markOral(this, false)">↻ محتاج أراجعها</button>
+              </div>
+            </div>
+          </div>
+        </div>
+  </div>
+</div>
+<div class="section" id="sim">
+  <div class="station-banner">
+    <div class="station-icon">🎲</div>
+    <div class="station-info">
+      <div class="station-title">محاكاة لجنة الامتحان الفعلية (Oral &amp; Practical Simulator)</div>
+      <div class="station-sub">سحب ورقة لجنة هيدرو عشوائية (وسيلة عملي / حالة + تمارين مائية / فسيولوجيا / تبريد) مع تايمر 4 دقائق</div>
+    </div>
+  </div>
+
+  <div class="sim-controls-card">
+    <div class="sim-top">
+      <div>
+        <h4>⏱️ جهز نفسك لدخول اللجنة</h4>
+        <p>كل ضغطة بتطلعلك ورقة امتحان مصغرة تحاكي لجنة عملي وشفوي الهيدرو بالظبط. جاوب بصوت عالي واشرح الخطوات بالبارامترات قبل ما تكشف الإجابة!</p>
+      </div>
+      <div class="sim-timer-box">
+        <div class="sim-clock" id="simClock">04:00</div>
+        <div class="sim-timer-btns">
+          <button type="button" class="sim-btn-sm" onclick="toggleSimTimer()" id="simTimerBtn">▶ ابدأ تايمر 4 د</button>
+          <button type="button" class="sim-btn-sm sec" onclick="resetSimTimer()">↺</button>
+        </div>
+      </div>
+    </div>
+    <div class="sim-actions">
+      <button type="button" class="draw-btn" onclick="drawExamPaper()">🎲 اسحب ورقة امتحان عشوائية</button>
+      <button type="button" class="reveal-sim-btn" onclick="revealSimAnswers()">👁️ اكشف إجابات الورقة</button>
+    </div>
+  </div>
+
+  <div id="simPaperArea" class="sim-paper-area"></div>
+
+  <h3 class="quiz-title" style="margin-top:34px;">📋 نماذج لجان حقيقية من استطلاع دفعة PT11</h3>
+  <p class="hint">دي أمثلة لأوراق/مجموعات الأسئلة اللي الدكاترة سألوها للطلبة في نفس القعدة عشان تفهم نظام التوزيع:</p>
+  <div class="comm-grid">
+    
+    <div class="comm-card">
+      <div class="comm-head">
+        <span class="comm-num">لجنة #1</span>
+        <span class="comm-name">لجنة 1 — طمي عويضة + كمادات + فلويدوثيرابي</span>
+      </div>
+      <ol class="comm-qs"><li>Types of Therapeutic Mud (Peloids), Chemical Effects (Ion Transfer), Indications &amp; 1 Application Technique.</li><li>Hydrocollator Unit: Definition, Principle, Application Steps, Contraindications &amp; Dangers.</li><li>Fluidotherapy: Definition, Medium, Physiological Effects &amp; Advantages over Paraffin/Packs.</li></ol>
+      <div class="comm-note">💡 نمط محمد علي ودينا الشاعر ومنى عز</div>
+    </div>
+    <div class="comm-card">
+      <div class="comm-head">
+        <span class="comm-num">لجنة #2</span>
+        <span class="comm-name">لجنة 2 — التمارين المائية + خواص الماء + مقارنة الحرارة والبرودة</span>
+      </div>
+      <ol class="comm-qs"><li>Properties of Water &amp; how to utilize them clinically in Aquatic Exercises.</li><li>Types of Aquatic Exercises, their Progression and Modifications (+ Water vs Land exercise).</li><li>Compare between Physiological Effects and Indications of Heat vs Cold.</li></ol>
+      <div class="comm-note">💡 نمط حبيبة محمد وحنان الشحات وهاي دي وميرنا منتصر</div>
+    </div>
+    <div class="comm-card">
+      <div class="comm-head">
+        <span class="comm-num">لجنة #3</span>
+        <span class="comm-name">لجنة 3 — شمع البرافين عملي + التبريد الآمن + حالة ACL</span>
+      </div>
+      <ol class="comm-qs"><li>Case Study: Patient with ACL Injury &amp; Knee Joint Stiffness — How do you manage with Hydrotherapy?</li><li>Paraffin Wax: 4:1 Ratio, Physiological Effects, Advantages/Disadvantages &amp; Dip-and-Wrap Technique.</li><li>Different Methods of Tissue Cooling &amp; How to Apply Cold in the Safest Manner.</li></ol>
+      <div class="comm-note">💡 نمط شيماء ممدوح ورحاب حجاج ومريم بدران</div>
+    </div>
+    <div class="comm-card">
+      <div class="comm-head">
+        <span class="comm-num">لجنة #4</span>
+        <span class="comm-name">لجنة 4 — فسيولوجيا الغمر + ألم وتقلص + موانع التبريد والبول</span>
+      </div>
+      <ol class="comm-qs"><li>Therapeutic &amp; Physiological Effects of Hydrotherapy on Body Systems (CV, Pulmonary, Renal, MSK).</li><li>How does Hydrotherapy reduce Muscle Spasm &amp; Pain (+ Advantages &amp; Disadvantages)?</li><li>Cryotherapy Local Effects (Van 't Hoff &amp; CIVD/Hunting) + Contraindications &amp; Precautions.</li></ol>
+      <div class="comm-note">💡 نمط سهيلة سعيد وأسماء شاهين وأميرة عثمان وأبرار محمد</div>
+    </div>
+  </div>
+</div>
+</main>
+<script>
+  const TOTAL = 23;
+  const ALL_QS = [{"id": "H1", "station": "خواص الماء والفسيولوجيا", "stationId": "water", "q": "Explain the Physical Properties of Water and how each property is utilized clinically in Aquatic Exercises.", "ar_hint": "سؤال يمنى وميرنا وإسلام وبسنت ومحمد علي: اشرح خواص الماء وإزاي بتستفيد منها في التمارين المائية", "kind": "oral", "freq": 7, "ans": "<ul>\n  <li><b><span dir=\"ltr\">1</span>. Buoyancy &amp; Specific Gravity (الطفو والكثافة النوعية):</b> كثافة الجسم <b><span dir=\"ltr\">0.974</span></b> &lt; الماء (<span dir=\"ltr\">1.0</span>)، فبيتولد دفع لأعلى عكس الجاذبية:\n    <ul>\n      <li><i>تخفيف التحميل (Unweighting):</i><span dir=\"ltr\"> 10%</span> عند C<span dir=\"ltr\">7</span>،<span dir=\"ltr\"> 33%</span> عند القص،<span dir=\"ltr\"> 50%</span> عند الحوض (ASIS) ← حركة بدري بألم أقل لخشونة الركبة والديسك!</li>\n      <li><i>تدريج العضلات:</i> الحركة لأعلى = مساعدة (<b>Buoyancy-assisted</b>)، أفقية = مدعومة (Supported)، لأسفل بعوامة = مقاومة (<b>Buoyancy-resisted</b>)!</li>\n    </ul>\n  </li>\n  <li><b><span dir=\"ltr\">2</span>. Hydrostatic Pressure (الضغط الهيدروستاتيكي — قانون باسكال):</b> يزيد مع العمق (<b><span dir=\"ltr\">22.4 mm</span>Hg/ft</b>):\n    <ul>\n      <li>يعصر السوائل من القدمين لأعلى (Toothpaste effect) فيعالج <b>Edema</b> الطرف السفلي.</li>\n      <li>يدعم الجسم عمودياً أثناء تدريبات الاتزان ويمنع السقوط المفاجئ!</li>\n    </ul>\n  </li>\n  <li><b><span dir=\"ltr\">3</span>. Viscosity (اللزوجة):</b> الاحتكاك الداخلي بين جزيئات الماء (يزيد المقاومة في كل الاتجاهات طردياً مع <b>السرعة</b> و<b>مساحة السطح</b> — وتقل اللزوجة قليلاً مع تسخين الماء).</li>\n  <li><b><span dir=\"ltr\">4</span>. Turbulence &amp; Eddy Currents (الاضطراب والتيارات الدوامية):</b> مقاومة ديناميكية لتحدي الاتزان الأساسي + تأثير مساج يقلل الألم ويخفف تحسس الندبات!</li>\n  <li><b><span dir=\"ltr\">5</span>. Surface Tension (التوتر السطحي):</b> مقاومة خفيفة عند كسر سطح الماء باليد أو الأصابع الضعيفة.</li>\n  <li><b><span dir=\"ltr\">6</span>. Specific Heat (السعة الحرارية):</b> الماء يحتفظ وينقل الحرارة بمقدار <b><span dir=\"ltr\">1</span>,<span dir=\"ltr\">000</span> ضعف الهواء</b>، فيدفي العضلات والمفاصل بسرعة ويزيد مرونتها!</li>\n</ul>", "steps": "", "trap": "لو الدكتور سألك: ليه السباحة في البحر أسهل من النهر؟ لأن ماء البحر به أملاح كثيرة فتزيد كثافته وبالتالي تزيد قوة الطفو لأعلى! والعضلة المتشنجة (Spastic) كثافتها أعلى فبتميل للغوص وتحتاج عوامات دعم!"}, {"id": "H2", "station": "خواص الماء والفسيولوجيا", "stationId": "water", "q": "Discuss the Physiological & Therapeutic Effects of Hydrotherapy on Major Body Systems (Cardiovascular, Pulmonary, Renal & Musculoskeletal).", "ar_hint": "سؤال سهيلة سعيد وزياد محمد: التأثيرات الفسيولوجية والعلاجية للغمر المائي على أجهزة الجسم", "kind": "oral", "freq": 3, "ans": "<ul>\n  <li><b><span dir=\"ltr\">1</span>. Cardiovascular System (القلب والأوعية):</b> الضغط الهيدروستاتيكي يعصر حوالي <b><span dir=\"ltr\">700 ml</span></b> دم من الأطراف نحو الصدر ← يرفع <b>CVP</b> وضغط الأذين الأيمن ← يزيد حجم الضربة (<b>Stroke Volume +<span dir=\"ltr\">35%</span></b>) والنتاج القلبي (<b>Cardiac Output +<span dir=\"ltr\">30%</span> إلى<span dir=\"ltr\"> 60%</span></b> من<span dir=\"ltr\"> 5</span> إلى<span dir=\"ltr\"> 8.6 L/min</span>) ← يرفع تدفق الدم للعضلات بالراحة بنسبة <b><span dir=\"ltr\">100%</span> إلى<span dir=\"ltr\"> 225%</span></b>، والاسترخاء يميل لنشاط العصب الحائر (Vagal tone)!</li>\n  <li><b><span dir=\"ltr\">2</span>. Pulmonary System (الجهاز التنفسي):</b> ضغط الماء على جدار الصدر والبطن + زيادة الدم بالرئة يقللان تمدد الرئة ← فتقل السعة الحيوية (<b>Vital Capacity ↓<span dir=\"ltr\"> 6–9%</span></b>)، يقل محيط الصدر <span dir=\"ltr\">~10%</span>، ويزيد مجهود التنفس (<b>Work of Breathing ↑<span dir=\"ltr\"> 60%</span></b>) مما يقوي عضلات التنفس المساعدة!</li>\n  <li><b><span dir=\"ltr\">3</span>. Renal System (الكلى وإدرار البول):</b> تمدد مستقبلات الأذين يثبط هرمون <b>ADH</b> و <b>Aldosterone</b> ويفرز <b>ANP</b> ← يرفع إدرار البول <b><span dir=\"ltr\">7</span> أضعاف</b> (من<span dir=\"ltr\"> 1</span> إلى<span dir=\"ltr\"> 6.2–7.6 ml/min</span>) + إخراج الصوديوم والبوتاسيوم ← لذلك الجلسة <b><span dir=\"ltr\">≤ 45</span> دقيقة</b>!</li>\n  <li><b><span dir=\"ltr\">4</span>. Musculoskeletal &amp; Edema:</b> تخفيف الوزن عن الغضاريف، زيادة حرارة وليونة الأنسجة (↑ ROM)، تصريف الوذمة، وإزالة اللاكتات!</li>\n</ul>", "steps": "", "trap": ""}, {"id": "H3", "station": "خواص الماء والفسيولوجيا", "stationId": "water", "q": "How does Hydrotherapy reduce Muscle Spasm and relieve Pain — and what are the general Advantages & Disadvantages of Hydrotherapy?", "ar_hint": "سؤال أسماء محمود شاهين: إزاي الهيدرو بتقلل الـ muscle spasm والألم + المميزات والعيوب", "kind": "oral", "freq": 3, "ans": "<p><b><span dir=\"ltr\">1</span>️⃣ كيف يقلل التقلص العضلي ويسكن الألم؟</b></p>\n<ul>\n  <li><b>Pain Relief (Gate Control Theory):</b> حركة الماء والتيارات الدوامية والضغط الهيدروستاتيكي تنبه مستقبلات اللمس السريعة (<b>Aβ mechanoreceptors</b>) فتغلق بوابة الألم في الحبل الشوكي، مع غسيل المواد المسببة للألم وتقليل الضغط المفصلي!</li>\n  <li><b>Muscle Spasm Reduction:</b> الماء الدافئ يرفع حرارة الأنسجة السطحية ويوسع الأوعية ← يحسن تروية العضلة ويكسر حلقة (ألم ← تشنج ← نقص تروية)، ويقلل حساسية المغازل العضلية (Muscle spindles)!</li>\n</ul>\n<p style=\"margin-top:8px;\"><b><span dir=\"ltr\">2</span>️⃣ Advantages vs Disadvantages of Hydrotherapy:</b></p>\n<table>\n  <tr><th>Advantages (المميزات)</th><th>Disadvantages (العيوب والمخاطر)</th></tr>\n  <tr><td>• تخفيف التحميل عن المفاصل (↓ Weight bearing)<br>• حركة حرة<span dir=\"ltr\"> 360°</span> بألم وإصابة أقل<br>• مساعدة العضلات الضعيفة (درجة<span dir=\"ltr\"> 1–2</span>) بالطفو<br>• يؤثر إيجابياً على كل أجهزة الجسم معاً</td><td>• أرضية زلقة ← خطر السقوط حول الحمام<br>• خطر الغرق (Drowning) ومراقبة مستمرة<br>• خطر نقل العدوى (Cross-infection)<br>• صعوبة عزل وتثبيت مفصل واحد بدقة (Stabilization)</td></tr>\n</table>", "steps": "", "trap": ""}, {"id": "H4", "station": "التمارين المائية والحالات", "stationId": "aquatic", "q": "Discuss the Types of Aquatic Exercises in Physical Therapy.", "ar_hint": "سؤال متكرر جداً (حنان، هاي دي، حبيبة، ريهام، منار، مي، هاجر): أنواع التمارين المائية", "kind": "oral", "freq": 7, "ans": "<ol>\n  <li><b>تصنيف حسب العلاقة بقوة الطفو (Buoyancy-Based Exercises):</b>\n    <ul>\n      <li><b>Buoyancy-Assisted Exercises:</b> تحريك الطرف <b>لأعلى</b> نحو سطح الماء (بقوة الطفو)، مثالي للعضلات الضعيفة جداً (Grade<span dir=\"ltr\"> 1–2</span>) ولزيادة الـ ROM المبكر.</li>\n      <li><b>Buoyancy-Supported Exercises:</b> حركة <b>أفقية</b> موازية لسطح الماء، تلغي تأثير الجاذبية بالكامل (موازي لـ Gravity-eliminated على الأرض).</li>\n      <li><b>Buoyancy-Resisted Exercises:</b> دفع الطرف (أو لوح طفو/عوامة) <b>لأسفل</b> في الماء عكس اتجاه الطفو لتقوية العضلات (مثل Quadriceps/Triceps).</li>\n    </ul>\n  </li>\n  <li><b>أنواع الأنشطة والبرامج العلاجية بالماء:</b>\n    <ul>\n      <li><b>Walking &amp; Deep-Water Running (Calisthenics with Vest/Belt):</b> مشي وتمرينات في المياه العميقة مع سترة طفو لشد الظهر (Spinal traction) وتفريغ الركبة.</li>\n      <li><b>Aquatic Stretching Exercises:</b> إطالة مرنة لعضلات الحوض والضامة والكتف باستخدام عوامات الطفو.</li>\n      <li><b>Aquatic Balance &amp; Stabilization:</b> تدريبات الاتزان بتقليل قاعدة الارتكاز ومقاومة الدوامات.</li>\n      <li><b>Aerobic &amp; Functional Pool Conditioning:</b> السباحة، ركوب الدراجة المائية (Underwater cycle ergometry).</li>\n      <li><b>Specialized Methods:</b> تقنية <b>Bad Ragaz Ring Method</b> (مقاومة PNF بالعوامات) و <b>Halliwick Concept</b> و <b>Watsu</b> (استرخاء).</li>\n    </ul>\n  </li>\n</ol>", "steps": "", "trap": ""}, {"id": "H5", "station": "التمارين المائية والحالات", "stationId": "aquatic", "q": "Explain the Progression and Modifications of Aquatic Exercises (How to make an exercise easier or harder in water).", "ar_hint": "سؤال يتلازم دايماً مع السؤال السابق (سلايد 23–24: إزاي تصعّب أو تدرّج التمرين في الماية؟)", "kind": "prac", "freq": 6, "ans": "<p>للتدريج في القوة والمقاومة والمدى الحركي داخل المسبح نتحكم في <b><span dir=\"ltr\">5</span> متغيرات رئيسية</b>:</p>\n<ol>\n  <li><b>Changing Depth &amp; Body Position (تغيير العمق ووضع المريض):</b> النزول لعمق الرقبة C<span dir=\"ltr\">7</span> (<span dir=\"ltr\">10%</span> وزن) يجعل المشي والوقوف أسهل ما يمكن؛ الانتقال تدريجياً للماء الضحل (Xiphoid<span dir=\"ltr\"> 33%</span> ← ASIS<span dir=\"ltr\"> 50%</span> ← الخروج للأرض) يزيد التحميل والمقاومة!</li>\n  <li><b>Changing Lever Arm Length (تغيير طول ذراع الرافعة):</b> الطرف <b>المثني (Flexed limb / Short lever arm)</b> يواجه مساعدة أو مقاومة أقل من الطرف <b>المفرود (Straight limb / Long lever arm)</b>!</li>\n  <li><b>Alteration of Shape / Surface Area (تعديل الشكل بمسكة الأدوات):</b> وضع كرة (Ball) أو مضرب (Paddle) أو عوامة (Buoy/Float) في اليد أو الكاحل يزيد المساحة المواجهة للماء ← فتزداد مقاومة اللزوجة والـ Drag بشدة!</li>\n  <li><b>Speed &amp; Turbulence (تغيير السرعة والتيارات):</b> زيادة سرعة تحريك الطرف يضاعف مقاومة الاحتكاك المائي أُسياً، والحركة ضد اتجاه التوربينات أو موجات المعالج أصعب بكثير من الحركة الهادئة!</li>\n  <li><b>Base of Support &amp; Vision (لتحدي الاتزان):</b> ضم القدمين (Feet together) ← وضع Tandem ← الوقوف على رجل واحدة ← إغماض العينين!</li>\n</ol>", "steps": "", "trap": "قاعدة السلايد المهمة: <i>\"A flexed limb is less assisted or resisted by water than a straight limb.\"</i> احفظ الجملة دي لأن الدكاترة بيحبوها!"}, {"id": "H6", "station": "التمارين المائية والحالات", "stationId": "aquatic", "q": "Compare between Water Exercise and Land Exercise.", "ar_hint": "سؤال هاي دي: قارن بين التمارين في الماية والتمارين على الأرض", "kind": "oral", "freq": 2, "ans": "<table>\n  <tr><th>وجه المقارنة</th><th>Water Exercise (في الماء)</th><th>Land Exercise (على الأرض)</th></tr>\n  <tr><td><b>الجاذبية والتحميل</b></td><td>الطفو يلغي أو يقلل الوزن (<b><span dir=\"ltr\">10–50%</span></b> فقط) ← حماية عالية للمفاصل والعمود الفقري</td><td>تحمل وزن كامل (<b><span dir=\"ltr\">100%</span></b> gravity) وزيادة الضغط والصدمات على الغضاريف</td></tr>\n  <tr><td><b>طبيعة المقاومة</b></td><td>مقاومة ثلاثية الأبعاد <b>متغيرة حسب السرعة (Accommodative)</b> تتوقف بمجرد توقف المريض (آمنة جداً)</td><td>مقاومة ثابتة الجاذبية (أوزان/أستك) تعتمد على زاوية الشد</td></tr>\n  <tr><td><b>نوع الانقباض</b></td><td>تعتمد على <b>Concentric Contractions</b> غالباً في الاتجاهين (DOMS ووجع عضلي أقل!)</td><td>انقباض <b>Concentric + Eccentric</b> (الأوزان تسقط بالجاذبية فتتطلب فرملة eccentric)</td></tr>\n  <tr><td><b>الأمان والسقوط</b></td><td>لا يوجد سقوط مفاجئ مؤذٍ ← مثالية للاتزان المبكر وكبار السن والسمنة</td><td>خطر السقوط والإصابة أعلى للمرضى الضعفاء</td></tr>\n  <tr><td><b>العزل والاستقرار</b></td><td>صعوبة تثبيت وعزل مفصل واحد بدقة بسبب حركة الجسم الكلية</td><td>سهولة التثبيت والعزل الموضعي لمفصل أو عضلة واحدة</td></tr>\n</table>", "steps": "", "trap": ""}, {"id": "H7", "station": "التمارين المائية والحالات", "stationId": "aquatic", "q": "Mention the Factors Influencing Aquatic Exercise — and list its Indications & Contraindications.", "ar_hint": "سؤال أبرار وآلاء المنيسي وأمينة ومحمد علي: العوامل المؤثرة في التمارين المائية وموانعها", "kind": "oral", "freq": 5, "ans": "<p><b><span dir=\"ltr\">1</span>️⃣ Factors Influencing Aquatic Exercise:</b></p>\n<ul>\n  <li><b>Water Depth &amp; Body Immersion Level:</b> تحدد نسبة الـ Weight-bearing وضغط الصدر.</li>\n  <li><b>Water Temperature:</b> باردة (&lt;<span dir=\"ltr\"> 80°F</span>) تبطئ عمل العضلات؛ دافئة (<span dir=\"ltr\">87–98°F</span>) للتمارين اللطيفة والمرونة مع شرب ماء؛ مريض <b>MS</b> ممنوع فوق <b><span dir=\"ltr\">88°F</span> (Uhthoff phenomenon)</b>!</li>\n  <li><b>Physical Properties (Speed, Lever arm, Surface area / Floats, Turbulence).</b></li>\n  <li><b>Duration:</b> بحد أقصى <b><span dir=\"ltr\">≤ 45</span> دقيقة</b> بسبب إدرار البول<span dir=\"ltr\"> 7</span> أضعاف وإجهاد المريض.</li>\n  <li><b>Patient Factors:</b> الخوف من الماء (Hydrophobia)، الكفاءة القلبية والتنفسية، سلامة الجلد.</li>\n</ul>\n<p style=\"margin-top:8px;\"><b><span dir=\"ltr\">2</span>️⃣ Absolute Contraindications for Pool Immersion:</b></p>\n<ul>\n  <li><b>Bowel or Bladder Incontinence</b> / Suprapubic catheter / Acute UTI / Vomiting.</li>\n  <li><b>Open Septic / Infected Wounds</b> (مانع لنزول المسبح الجماعي لمنع نقل العدوى!).</li>\n  <li><b>Uncontrolled Cardiac Dysfunction (Severe CHF)</b> أو <b>Unstable BP</b> أو <b>Severe Respiratory Dysfunction</b>.</li>\n  <li><b>Infectious Diseases &amp; Fever</b> / <b>Ruptured membranes in pregnancy</b> / Uncontrolled Epilepsy / Severe PVD or DVT.</li>\n  <li><b>Atopic Eczema, Hydrophobia شديد، Acute Rheumatoid Arthritis, أو Impaired thermal sensation بالحروق الشديدة.</b></li>\n</ul>", "steps": "", "trap": ""}, {"id": "H8", "station": "التمارين المائية والحالات", "stationId": "aquatic", "q": "Case Study: A patient presents with ACL Injury and Knee Joint Stiffness — Design the Hydrotherapy Management Program.", "ar_hint": "حالة شيماء ممدوح والامتحان العملي: مريض عنده ACL injury وتيبس (stiffness) هتتعامل معاه بالهيدرو إزاي؟", "kind": "case", "freq": 2, "ans": "<p>خطة التأهيل بالهيدرو بتتحدد حسب <b>المرحلة</b> وسلامة الجلد/الجرح الجراحي:</p>\n<ol>\n  <li><b>أولاً — لو فيه Acute Swelling أو Effusion بعد الإصابة/التمرين:</b> نبدأ بـ <b>Cryotherapy</b> (كمادات تلج بغطاء مبلل<span dir=\"ltr\"> 15–20 min</span> + رفع الساق) أو <b>Cryokinetics</b> لتقليل النزيف والارتشاح والألم.</li>\n  <li><b>ثانياً — لفك الـ Stiffness واستعادة الـ ROM (بعد التئام الجرح والتأكد من عدم وجود Septic wound!):</b>\n    <ul>\n      <li><b>Heating First:</b> قبل التمرين نسخن المفصل والعضلات بـ <b>Whirlpool دافئ (Lowboy tank أو Pool دافئ<span dir=\"ltr\"> 92–96°F</span> /<span dir=\"ltr\"> 33–35°C</span>)</b> لزيادة مطاطية الكولاجين وفك تقلص العضلات.</li>\n      <li><b>Buoyancy-Assisted Knee ROM:</b> في الماء، المريض يثني ويفرد الركبة بمساعدة الطفو (حركة لطيفة بلا ضغط وزني على الرباط!).</li>\n      <li><b>Deep-Water Walking &amp; Squats:</b> عند مستوى الصدر (C<span dir=\"ltr\">7</span>/Xiphoid) يمشي ويعمل ميني-سكوات بأمان لأن الطفو بيحمي الـ ACL graft من قوى القص والوزن الكامل!</li>\n    </ul>\n  </li>\n  <li><b>ثالثاً — التدريج والتقوية:</b> تقليل عمق الماية تدريجياً للوصول لنص الوزن (ASIS) ← إضافة عوامات أو زيادة السرعة لمقاومة عضلات <b>Hamstrings &amp; Quadriceps (Buoyancy-resisted)</b> + تمارين اتزان في دوامات الماء!</li>\n</ol>", "steps": "", "trap": "تحذير حالة امتحان<span dir=\"ltr\"> 2021</span> بالكلية: لو جايلك مريض ACL ومعاه <b>Septic Foot/Axillary Ulcer</b> ← <b>ممنوع تماماً ينزل البول العام</b>! تعالجه بره (كمادات محلية أو تمارين جافة) أو Whirlpool معقم مخصص للجروح بعد السيطرة على العدوى!"}, {"id": "H9", "station": "الكمادات والشمع", "stationId": "thermo", "q": "Define the Hydrocollator Unit, explain its Principle of Operation, and demonstrate its Practical Application steps.", "ar_hint": "سؤال محمد علي وإسراء فوزي: تعريف الـ Hydrocollator ومبدأ العمل والتطبيق العملي", "kind": "prac", "freq": 5, "ans": "<p><b>Definition &amp; Principle:</b> وحدة تسخين أوتوماتيكية (Thermostat-controlled stainless-steel tank) تحفظ الماء عند <b><span dir=\"ltr\">160–170°F</span> (<span dir=\"ltr\">71–79°C</span>)</b> لتسخين كمادات قماشية محشوة بـ <b>Silica Gel granules</b>، اللي بتمتص كميات هائلة من الماء وتكوّن جل يحتفظ بالـ <b>Moist Conductive Heat</b> لفترة طويلة.</p>", "steps": "<ol>\n  <li><b>Assessment:</b> كشف المنطقة، فحص سلامة الجلد (لا قرح أو التهابات حادة)، <b>اختبار الإحساس الحراري (Hot vs Cold)</b>، وإزالة المجوهرات والكريمات.</li>\n  <li><b>Towel Wrapping:</b> إخراج الكمادة بملقط، تصفيتها ثواني، ولفها في <b><span dir=\"ltr\">6</span> إلى<span dir=\"ltr\"> 8</span> طبقات</b> من الفوط الجافة السميكة (أو Commercial terry cover + فوطتين).</li>\n  <li><b>Safe Placement:</b> وضع الكمادة <b>فوق المريض (On top of body part)</b> وليس تحته! وضع مريح للمريض مع <b>جرس نداء (Call bell)</b>.</li>\n  <li><b>Inspection &amp; Duration:</b> مراجعة لون الجلد بعد أول <b><span dir=\"ltr\">5</span> دقائق</b> (احمرار مبرقش مقبول؛ لو أبيض/فقاعات أو وجع لاذع نزود فوط أو نوقف!). المدة القياسية <b><span dir=\"ltr\">15</span> إلى<span dir=\"ltr\"> 20</span> دقيقة</b> (أو حتى تبرد).</li>\n</ol>", "trap": "اختراق الحرارة بالأرقام (سؤال امتحان): الجلد يرتفع حتى <b><span dir=\"ltr\">20°F</span></b>، النسيج تحت الجلد حتى <b><span dir=\"ltr\">15°F</span></b>، والعضلات تحته حتى <b><span dir=\"ltr\">6°F</span> فقط</b>!"}, {"id": "H10", "station": "الكمادات والشمع", "stationId": "thermo", "q": "Explain how Hydrocollator Packs reduce Pain & Muscle Spasm (+ Clinical Indications).", "ar_hint": "سؤال الشيماء محمد: إزاي كمادات الهيدروكوليتور بتقلل الألم والتقلص العضلي + الدواعي", "kind": "oral", "freq": 8, "ans": "<p><b><span dir=\"ltr\">1</span>️⃣ آلية تسكين الألم (Pain Relief):</b></p>\n<ul>\n  <li>تنبيه المستقبلات الحرارية السطحية وإغلاق بوابة الألم (<b>Gate Control Theory</b>) + ارتفاع سريع في الحرارة يخلق <b>Counter-irritant effect</b> ويرفع الـ Pain threshold.</li>\n  <li>التوسع الوعائي السطحي (Vasodilation) يزود سريان الدم فيغسل الفضلات الأيضية والوسائط المهيّجة للأعصاب (Bradykinin/Lactic acid).</li>\n</ul>\n<p style=\"margin-top:8px;\"><b><span dir=\"ltr\">2</span>️⃣ آلية تقليل التقلص العضلي (Muscle Spasm Reduction):</b></p>\n<ul>\n  <li>الحرارة الرطبة تزيد سريان الدم للعضلة فتكسر حلقة الـ Ischemia-Spasm، وتقلل نشاط الـ Gamma efferent &amp; Muscle spindle firing فتسترخي العضلة وتزيد مطاطية الكولاجين!</li>\n</ul>\n<p style=\"margin-top:8px;\"><b>✅ Indications:</b> الألم وتقلص العضلات السطحية (زي Upper trapezius / Neck / LBP)، الالتهاب المزمن لامتصاص الارتشاح، تيبس المفاصل السطحية والالتصاقات قبل التمارين و Mobilization.</p>", "steps": "", "trap": ""}, {"id": "H11", "station": "الكمادات والشمع", "stationId": "thermo", "q": "List the Contraindications, Dangers, and Disadvantages of Hydrocollator Packs in detail.", "ar_hint": "أشهر سؤال في الكمادات الساخنة (تكرر ×9 طلاب: الموانع + المخاطر + العيوب بالتفصيل!)", "kind": "oral", "freq": 9, "ans": "<p><b>🚫 Contraindications:</b></p>\n<ul>\n  <li><b>Impaired skin thermal sensation</b> (خطر الحرق الصامت).</li>\n  <li><b>Open or infected wounds</b> / Skin lesions (Eczema, Athlete's foot, Severe acne).</li>\n  <li><b>Acute inflammation / Acute hemorrhage / Gross edema</b>.</li>\n  <li><b>Circulatory dysfunction:</b> DVT, Severe varicose veins, Severe PVD / Arterial disease.</li>\n  <li><b>Malignant tumors &amp; Active TB</b> / <b>Strong narcotics or analgesics</b> (ترفع عتبة الألم) / Recent deep X-ray therapy (&lt;<span dir=\"ltr\">3</span> mo) / Unreliable patients (أطفال/كبار سن جداً).</li>\n</ul>\n<p style=\"margin-top:8px;\"><b>⚠️ Dangers &amp; Disadvantages in Detail:</b></p>\n<ol>\n  <li><b>Risk of Severe Skin Burns:</b> خصوصاً لو الفوط أقل من<span dir=\"ltr\"> 6–8</span> طبقات أو رطبة زيادة، أو لو <b>استلقى المريض فوق الكمادة (Supine on pack)</b> فوزن جسمه يعصر الفوط ويسرّع انتقال الماء الساخن للجلد بلا مهرب للحرارة!</li>\n  <li><b>Superficial Penetration Only:</b> تسخين سطحي (العضلة بتزيد<span dir=\"ltr\"> 6°F</span> بس — مش مناسب للعضلات العميقة زي الـ Hip).</li>\n  <li><b>Heavy Weight of Pack:</b> وزن الكمادة المشبعة بالماء قد يضغط ويسبب ألماً على المفاصل الرقيقة أو الملتهبة (مثل الرقبة الحادة).</li>\n  <li><b>Static &amp; Cooling Modality:</b> لا تسمح للمريض بأداء التمارين أثناء وجود الكمادة، وحرارتها بتبرد تدريجياً أثناء الجلسة + ممنوع لبس Dynamic splints أثناء وضع الكمادة!</li>\n</ol>", "steps": "", "trap": ""}, {"id": "H12", "station": "الكمادات والشمع", "stationId": "thermo", "q": "Paraffin Wax: Explain its Mixing Ratio (4:1), why Mineral Oil is added, and its Physiological Effects.", "ar_hint": "نسبة البرافين والزيت + فائدة الزيت + التأثيرات الفسيولوجية للشمع (تكرر ×6 طلاب)", "kind": "oral", "freq": 6, "ans": "<p><b>النسبة وسبب إضافة الزيت (<span dir=\"ltr\">4:1</span> Ratio):</b></p>\n<ul>\n  <li>يتكون الحوض من خليط <b><span dir=\"ltr\">4</span> أجزاء شمع برافين :<span dir=\"ltr\"> 1</span> جزء زيت معدني/برافين (<span dir=\"ltr\">4:1</span>)</b>.</li>\n  <li><b>ليه بنضيف الزيت المعدني؟</b>\n    <ol>\n      <li>يخفض درجة انصهار الشمع من <b><span dir=\"ltr\">54°C</span> (<span dir=\"ltr\">129°F</span>)</b> إلى <b><span dir=\"ltr\">45–50°C</span> (<span dir=\"ltr\">113–122°F</span>)</b> ليظل الشمع سائلاً ودافئاً بلا حرق للجلد!</li>\n      <li>يجعل الشمع طرياً سهل التقشير بعد الجلسة وينعم الجلد.</li>\n    </ol>\n  </li>\n</ul>\n<p style=\"margin-top:8px;\"><b>Physiological Effects (<span dir=\"ltr\">4</span> تأثيرات أساسية):</b></p>\n<ul>\n  <li><b><span dir=\"ltr\">1</span>. Heat Production (التسخين):</b> بعد<span dir=\"ltr\"> 30</span> دقيقة لف، ترتفع حرارة الجلد <b><span dir=\"ltr\">8–13°C</span></b>، اللفافة تحت الجلد <b><span dir=\"ltr\">5°C</span></b>، والعضلات السطحية <b><span dir=\"ltr\">2–3°C</span></b> (يرتفع الجلد سريعاً لكن بعد<span dir=\"ltr\"> 15–20</span> دقيقة يبدأ يبرد).</li>\n  <li><b><span dir=\"ltr\">2</span>. Circulatory Hyperemia:</b> توسع وعائي سطحي وزيادة سريان الدم للأنسجة الضامة السطحية.</li>\n  <li><b><span dir=\"ltr\">3</span>. Analgesic / Sedative Effect:</b> تسكين الألم وإرخاء التقلصات باليدين والقدمين.</li>\n  <li><b><span dir=\"ltr\">4</span>. Skin Softening &amp; Stretching:</b> يترك الجلد رطباً ناعماً طرياً (Moist, pliable)، مما يسهل فك الندبات والالتصاقات وتنفيذ Mobilization فوراً بعده!</li>\n</ul>", "steps": "", "trap": ""}, {"id": "H13", "station": "الكمادات والشمع", "stationId": "thermo", "q": "Describe the 3 Practical Techniques of Paraffin Wax application (Dip-and-Wrap vs Dip-and-Immerse vs Painting).", "ar_hint": "خطوات طرق تطبيق شمع البرافين عملياً (تكرر ×6 طلاب: dip-wrap / dip-immerse / painting)", "kind": "prac", "freq": 6, "ans": "<p>قبل أي طريقة: غسل وتجفيف اليد/القدم جيداً بالماء والصابون، فحص الإحساس والجلد (خالي من الجروح)، وخلع الخواتم والساعات. تأكد من حرارة الحوض (<span dir=\"ltr\">45–50°C</span>).</p>", "steps": "<ol>\n  <li><b><span dir=\"ltr\">1</span>. Dip-and-Wrap (الأكثر أماناً وشيوعاً — للأطراف البعيدة):</b>\n    <br>• غمس اليد (بأصابع مفرودة قليلاً بلا تحريك الأصابع عشان الطبقة ما تتشققش!) وإخراجها لتنشف ثواني.\n    <br>• تكرار الغمس <b><span dir=\"ltr\">8</span> إلى<span dir=\"ltr\"> 12</span> مرة</b> (مع الحرص إن كل غمسة تبقى تحت حرف الطبقة السابقة حتى لا يتسلل شمع ساخن للجلد!) لتكوين قفاز سميك (≈ ½ inch).\n    <br>• تغليف القفاز بكيس بلاستيك ثم فوطة سميكة لمدة <b><span dir=\"ltr\">20</span> دقيقة</b>، ثم تقشيره وإرجاع الشمع (لو نظيف).\n  </li>\n  <li><b><span dir=\"ltr\">2</span>. Dip-and-Immerse (الأكثر حرارة وفاعلية):</b>\n    <br>• بعد تكوين القفاز المبدئي (<span dir=\"ltr\">8–12</span> غمسة)، يُترك الطرف <b>مغموراً جوه حمام الشمع</b> لمدة الـ <b><span dir=\"ltr\">20</span> دقيقة</b> (تجنبه لو الإحساس ضعيف أو الحمام ساخن جداً!).\n  </li>\n  <li><b><span dir=\"ltr\">3</span>. Painting / Brushing Technique:</b>\n    <br>• للأماكن التي يصعب غمسها (<b>الركبة، الكوع، الكتف، الظهر</b>): دهان<span dir=\"ltr\"> 8–12</span> طبقة من الشمع بالفرشاة بالتتابع ثم التغطية بكيس وفوطة<span dir=\"ltr\"> 20</span> دقيقة!\n  </li>\n</ol>", "trap": "لو الدكتور سألك في اللجنة: ليه مينفعش المريض يحرك صوابعه جوه القفاز الشمعي وهو في البلاستيك؟ لأن تحريك الأصابع يكسر طبقة الشمع الصلبة فينفتح فراغ يدخل منه هواء أو يتسرب شمع ساخن يعمل حرق!"}, {"id": "H14", "station": "الكمادات والشمع", "stationId": "thermo", "q": "Enumerate the Indications, Contraindications, Advantages & Disadvantages of Paraffin Wax Therapy.", "ar_hint": "سؤال رحاب ومحمود وفاطمة ومحمد علي وريهام ودعاء: مميزات وعيوب ودواعي وموانع شمع البرافين", "kind": "oral", "freq": 7, "ans": "<p><b>✅ Indications:</b> تيبس المفاصل الصغيرة (اليدين والقدمين بعد الجبس)، الروماتويد في المرحلة غير الحادة (Subacute/Chronic RA)، التهاب المفاصل التنكسي (OA)، الالتصاقات وندبات الحروق (بعد اكتمال التئام الجلد)، والـ Tenosynovitis والتقلصات القديمة.</p>\n<p style=\"margin-top:8px;\"><b>🚫 Contraindications:</b> فقدان الإحساس بالجلد، الجروح المفتوحة أو العدوى الجلدية/الإكزيما، أمراض الأوعية الدموية والدوالي والـ PVD/DVT، التورم الشديد (Gross edema)، الأورام والسل، والمسكنات القوية.</p>\n<table>\n  <tr><th>Advantages (المميزات)</th><th>Disadvantages (العيوب)</th></tr>\n  <tr><td>• يلتف بانتظام حول التضاريس المعقدة للأصابع والرسغ<br>• يترك الجلد رطباً ومرناً جداً قبل الإطالة<br>• متاح لعلاج عدة مرضى وممكن تجهيزه بالمنزل<br>• يحافظ على حرارة موحدة نسبياً</td><td>• محدود عملياً للأطراف البعيدة غالباً<br>• وسيلة سلبية (Passive — صعوبة التمرين أثناء اللف)<br>• الحرارة بتقل بعد<span dir=\"ltr\"> 20</span> دقيقة ولا يمكن ضبطها بعد اللف<br>• فوضى وتراكم رواسب في القاع ← يحتاج تفريغ وتنظيف <b>مرتين سنوياً على الأقل (كل<span dir=\"ltr\"> 6</span> شهور)</b>!</td></tr>\n</table>", "steps": "", "trap": ""}, {"id": "H15", "station": "الطمي والفلويدوثيرابي", "stationId": "peloid", "q": "Classify the Types of Therapeutic Mud (Origin & Composition) and state how Mud is Prepared.", "ar_hint": "سؤال متكرر جداً (9 طلاب: أماني، دينا، نور، هديل، عمرو، محمد جمال، نور الدين): أنواع الطمي وشروط تحضيره", "kind": "oral", "freq": 9, "ans": "<p><b><span dir=\"ltr\">1</span>️⃣ أنواع الطمي حسب المنشأ (Origin-Based Types —<span dir=\"ltr\"> 4</span> أنواع):</b></p>\n<ol>\n  <li><b>Moor Mud (Peat / طمي المستنقعات):</b> يتكون على مدار آلاف السنين من تحلل النباتات والطحالب؛ غني جداً بأحماض <b>Humic &amp; Fulvic Acids</b> القوية كمضاد التهاب ومجدد للخلايا.</li>\n  <li><b>Black Sulfurous Mud (الطمي الكبريتي الأسود):</b> يوجد في قاع البحيرات المالحة والخلجان؛ غني بالكبريت والأملاح، ممتاز للأمراض الجلدية المزمنة والمفاصل.</li>\n  <li><b>Mineral Clay (Fuller's Earth / Multani Mitti):</b> طمي معدني عالي الامتصاص، يستخدم غالباً ككمادات باردة/دافئة لسحب السموم وتهدئة الجلد.</li>\n  <li><b>Dead Sea Mud (طمي البحر الميت):</b> فائق الملوحة غني بالماغنسيوم والكالسيوم والسيليكا؛ مشهور عالمياً بعلاج <b>الصدفية (Psoriasis)</b> والإكزيما.</li>\n</ol>\n<p style=\"margin-top:8px;\"><b><span dir=\"ltr\">2</span>️⃣ حسب التكوين الحبيبي (Composition):</b> <b>Clay Mud</b> (ناعم ولزج جداً)، <b>Silt Mud</b> (ناعم وزلق بلا التصاق)، و <b>Sandy Mud</b> (خشن ويصرف الماء سريعاً).</p>\n<p style=\"margin-top:8px;\"><b><span dir=\"ltr\">3</span>️⃣ شروط التحضير (Preparation):</b> يُجمع من منطقة نقية على عمق لا يقل عن <b>قدمين (at least<span dir=\"ltr\"> 2</span> feet depth)</b> بعيداً عن التلوث السطحي، ثم يُجفف جيداً ويُطحن ويُنخل (Sieved) لفصل الحصى والشوائب النباتية.</p>", "steps": "", "trap": ""}, {"id": "H16", "station": "الطمي والفلويدوثيرابي", "stationId": "peloid", "q": "Explain the Thermal, Mechanical, and CHEMICAL Effects of Mud (Ion Transfer + Internal Color Usage).", "ar_hint": "سؤال فاطمة الشرقاوي وفاطمة مجدي: التأثير الكيميائي للطمي وأيوناته + استخداماته حسب اللون", "kind": "oral", "freq": 5, "ans": "<ul>\n  <li><b><span dir=\"ltr\">1</span>. Physical / Thermal Effect:</b> يتميز الطمي بـ <b>سعة حرارية عالية وتوصيل حراري منخفض جداً (High heat capacity &amp; low thermal conductivity)</b> فيحتفظ بالحرارة ويوصلها ببطء وثبات لأعماق الأنسجة.</li>\n  <li><b><span dir=\"ltr\">2</span>. Mechanical Effect:</b> ضغطه اللين المتجانس ولزوجته البلاستيكية مع الأسموزية تليّن الجلد وتساعد على امتصاص التجمعات السائلة.</li>\n  <li><b><span dir=\"ltr\">3</span>. Chemical Effect (Ion Transfer / مثل Iontophoresis):</b> المعادن والأيونات في الطمي تنتقل عبر مسام الجلد لتحقيق التأثير العلاجي:\n    <table>\n      <tr><th>الأيون / المادة</th><th>الاستخدام والتأثير العلاجي</th></tr>\n      <tr><td><b>Zinc (الزنك)</b></td><td>مضاد للفطريات (<b>Fungal infections</b>)</td></tr>\n      <tr><td><b>Copper (النحاس)</b></td><td>لحالات الحساسية (<b>Allergic conditions</b>)</td></tr>\n      <tr><td><b>Iodine (اليود)</b></td><td>تليين الالتصاقات وزيادة المدى الحركي (<b>Adhesions &amp; ↑ ROM</b>)</td></tr>\n      <tr><td><b>Magnesium (الماغنسيوم)</b></td><td>علاج التورم والارتشاح (<b>Edema treatment</b>)</td></tr>\n      <tr><td><b>Salicylates (الساليسيلات)</b></td><td>تسكين الألم وتخفيف الالتهاب (<b>Pain relief</b>)</td></tr>\n    </table>\n  </li>\n  <li><b><span dir=\"ltr\">4</span>. الاستخدام الداخلي للطمي حسب اللون (Internal Clay Drug —<span dir=\"ltr\"> 1–2</span> tsp مع كوب ماء):</b>\n    <br>• <b>Yellow mud:</b> أمراض الهضم والبطن والسكر (Diabetes) وتضخم الكبد والطحال.\n    <br>• <b>White mud:</b> اضطرابات المخ والكبد.\n    <br>• <b>Black mud:</b> حالات التسمم والأمراض الجلدية.\n    <br>• <b>Red mud:</b> آلام البطن، الروماتويد (RA)، والشلل (Paralysis).\n  </li>\n</ul>", "steps": "", "trap": ""}, {"id": "H17", "station": "الطمي والفلويدوثيرابي", "stationId": "peloid", "q": "Mud Therapy: Discuss its Indications, Contraindications, Disadvantages, and explain its Application Techniques.", "ar_hint": "دواعي وموانع وعيوب وتكنيك تطبيق الطمي (تكرر ×7 طلاب)", "kind": "prac", "freq": 7, "ans": "<p><b>✅ Indications:</b> أمراض المفاصل المزمنة (OA &amp; Chronic arthritis)، آلام أسفل الظهر المزمنة، التيبس بعد الإصابات، التهاب الأعصاب السكري (Diabetic peripheral neuritis)، النقرس (Gout)، الألم العصبي (Neuralgia)، السمنة، والأمراض الجلدية المزمنة كالصدفية.</p>\n<p style=\"margin-top:8px;\"><b>🚫 Contraindications &amp; Disadvantages:</b></p>\n<ul>\n  <li><b>Contraindications:</b> الالتهاب الحاد، أمراض القلب وارتفاع الضغط والقصور الوعائي، أمراض الجهاز التنفسي، <b>الجروح المفتوحة المعدية</b> (إلا في استخدام فردي مخصص لمرة واحدة)، <b>السل النشط (TB)</b>، الأورام، حساسية الجلد، و<b>رهاب الأماكن المغلقة / عدم تحمل ثقل الطمي (Claustrophobia / Sensitivity to pressure)</b>!</li>\n  <li><b>Disadvantages:</b> صعوبة وفوضى التنظيف بعد الجلسة، ثقل الوزن على المريض (خاصة في الحمام الكامل على الصدر)، وخطر نقل العدوى لو تم إعادة استخدام نفس الطمي لأكثر من مريض!</li>\n</ul>", "steps": "<ol>\n  <li><b>طريقة الكمادات الموضعية (Local Mud Pack Application):</b>\n    <br>• تحضير عجينة ناعمة دافئة (أو باردة لو للالتهاب) من الطمي المنخول في وعاء غير تفاعلي.\n    <br>• فرد طبقة بسمك <b><span dir=\"ltr\">1</span> إلى<span dir=\"ltr\"> 2 cm</span> (<span dir=\"ltr\">0.5–1 inch</span>)</b> مباشرة على المنطقة المصابة (الركبة، الظهر، الكتف).\n    <br>• التغطية بمفرش بلاستيك وفوطة/بطانية دافئة لحفظ الحرارة لمدة <b><span dir=\"ltr\">20</span> إلى<span dir=\"ltr\"> 30</span> دقيقة</b> ثم الغسل بالماء الدافئ والتجفيف!\n  </li>\n  <li><b>حمام الطمي الكامل (Full Mud Bath):</b> غمر الجسم في حوض طمي دافئ حتى الصدر/الرقبة لمدة<span dir=\"ltr\"> 20–30</span> دقيقة (مراقبة النبض والضغط باستمرار!) ثم شطف الجسم بماء فاتر.</li>\n</ol>", "trap": ""}, {"id": "H18", "station": "الطمي والفلويدوثيرابي", "stationId": "peloid", "q": "Define Fluidotherapy and mention its main Characteristics & Operating Parameters.", "ar_hint": "سؤال محمد شوقي: تعريف الفلويدوثيرابي وخصائصه ووسط التسخين ودرجات حرارته", "kind": "oral", "freq": 3, "ans": "<p><b>Definition:</b> جهاز تسخين سطحي <b>جاف (Dry Superficial Heat)</b> ينقل الحرارة عبر <b>الحمل القسري (Forced Convection)</b> باستخدام تيار هواء ساخن يُدفع من أسفل عبر حبيبات دقيقة فيُعلقها بالهواء فتتصرف كالسائل!</p>\n<ul>\n  <li><b>Medium (الوسط المعلق):</b> حبيبات سليلوز ناعمة جداً مطحونة من <b>كيزان الذرة الطبيعية (Finely ground cellulose particles from corn cobs)</b>.</li>\n  <li><b>Operating Temperature:</b> <b><span dir=\"ltr\">100°F</span> إلى<span dir=\"ltr\"> 125°F</span> (<span dir=\"ltr\">38°C</span> إلى<span dir=\"ltr\"> 51.7°C</span>)</b> — الشائع سريرياً حوالي<span dir=\"ltr\"> 115°F</span>؛ وللمرضى المعرضين للـ <b>Edema</b> بنستخدم <b>أقل حرارة (<span dir=\"ltr\">~100–105°F</span>)</b> مع تقليل حركة الهواء لتجنب التورم!</li>\n  <li><b>Body Regions &amp; Duration:</b> مخصص للأطراف البعيدة فقط (<b>Distal extremities: اليدين، الرسغ، القدمين، الكاحل</b>) عبر فتحات كمّية محكمة، ولمدة <b><span dir=\"ltr\">15–20</span> دقيقة</b>.</li>\n</ul>", "steps": "", "trap": ""}, {"id": "H19", "station": "الطمي والفلويدوثيرابي", "stationId": "peloid", "q": "Discuss the Physiological Effects and Therapeutic Advantages of Fluidotherapy (over Paraffin & Hot Packs).", "ar_hint": "سؤال مني عز: التأثيرات الفسيولوجية ومميزات الفلويدوثيرابي عن الشمع والكمادات", "kind": "oral", "freq": 2, "ans": "<p><b>Physiological Effects:</b></p>\n<ul>\n  <li>توسع وعائي سطحي وزيادة سريان الدم والأيض بدون رطوبة.</li>\n  <li>تسكين الألم عبر آلية <b>Gate Control Theory</b> بتحفيز مستقبلات اللمس المستمر مع التسخين.</li>\n  <li><b>Tactile Desensitization (إزالة التحسس المفرط):</b> قصف الجزيئات اللينة المتحركة للجلد ممتاز للندبات المؤلمة (Hypersensitive scars) وبقايا الأطراف المبتورة (Amputation stumps) وحالات الـ CRPS!</li>\n  <li>تليين الكولاجين وتقليل تيبس مفاصل اليد والقدم.</li>\n</ul>\n<p style=\"margin-top:8px;\"><b>✅ Key Advantages over Paraffin &amp; Hydrocollator:</b></p>\n<ol>\n  <li><b>Active Exercise During Heating:</b> الميزة الأعظم — يقدر المريض يدخل إيده ويعمل <b>تمارين نشطة ومقاومة (Active ROM &amp; Squeeze exercises)</b> وهو بيتدفى جوه الكابينة (المعالج يقدر يدخل إيده من فتحة تانية يساعده في Mobilization!).</li>\n  <li><b>Dry &amp; Hygienic:</b> حرارة جافة لا تسبب بلل أو تقشير شمعي أو وزن ثقيل على اليد الحساسة.</li>\n  <li><b>Precise Temperature &amp; Agitation Control:</b> تقدر تضبط الحرارة وسرعة الهواء بدقة في أي ثانية!</li>\n</ol>", "steps": "", "trap": ""}, {"id": "H20", "station": "التبريد ومقارنة الحرارة", "stationId": "cryo", "q": "Define Cryotherapy and explain all Local & Physiological Effects of Cold (including Van ’t Hoff Law & Hunting Response CIVD).", "ar_hint": "سؤال نور راضي ومصطفى المرسي وخلود وسناء: تعريف التبريد وتأثيراته الموضعية والفسيولوجية", "kind": "oral", "freq": 6, "ans": "<p><b>Definition:</b> الاستخدام العلاجي للبرودة موضعياً أو عاماً لعلاج الإصابات والالتهابات؛ والفيزياء بتاعته هي <b>نقل وسحب الطاقة الحرارية بعيداً عن أنسجة الجسم (Transfer of energy away from tissues)</b>.</p>\n<p style=\"margin-top:8px;\"><b>Local &amp; Physiological Effects:</b></p>\n<ol>\n  <li><b>Immediate Vasoconstriction &amp; ↓ Blood Flow:</b> انقباض فوري للأوعية الجلدية (تنبيه مباشر للعضلات الملساء + رد فعل سمبثاوي) + <b>زيادة لزوجة الدم (↑ Viscosity)</b> ← يقلل النزيف والـ Hematoma فوراً بعد الإصابة.</li>\n  <li><b>Edema Control (السيطرة على التورم):</b> تقليل الضغط الهيدروستاتيكي في الشعيرات + تقليل نفاذية جدران الشعيرات ← منع تسرب السوائل للأنسجة.</li>\n  <li><b>Cellular Metabolism &amp; Secondary Hypoxic Injury (Van 't Hoff's Law):</b> يقل معدل الأيض بـ <b><span dir=\"ltr\">13%</span> (<span dir=\"ltr\">1/8</span>) لكل انخفاض<span dir=\"ltr\"> 1°C</span></b> ← فيقل استهلاك الخلايا للأكسجين وتُحمى الأنسجة المجاورة للإصابة من الموت بنقص الأكسجين الثانوي!</li>\n  <li><b>Analgesia (تسكين الألم):</b> إبطاء سرعة توصيل الأعصاب الحسية (<b>↓ NCV</b>) + رفع عتبة الألم + تأثير Counterirritant (Gate control).</li>\n  <li><b>Modulation of Muscle Spasm &amp; Spasticity:</b> التطبيق المطول (<span dir=\"ltr\">15–20 min</span>) يقلل نشاط <b>Gamma motor neurons</b> وحساسية مغازل العضلات (<b>Muscle spindles</b>) فيكسر التشنج والسباستيستي؛ بينما التلج الخاطف (Brief icing ثواني) يحفز Alpha motor!</li>\n  <li><b>Hunting Response / CIVD:</b> مع التبريد الشديد المطول (&gt;<span dir=\"ltr\"> 10–15 min</span>) يحصل تعاقب انقباض وتمدد (<span dir=\"ltr\">4–6 min</span>) بفعل مواد <b>Histamine-like</b> لحماية الجلد من التجمد — ويظهر لون وردي لأن البرودة تمنع تفكك الأكسجين فيبقى الدم ممتلئاً بـ <b>Oxyhemoglobin</b>!</li>\n</ol>", "steps": "", "trap": ""}, {"id": "H21", "station": "التبريد ومقارنة الحرارة", "stationId": "cryo", "q": "What are the different Methods of Tissue Cooling, and how do you apply Cold in the Safest Practical Manner?", "ar_hint": "سؤال أميرة وآلاء وسارة وندى ومريم بدران: طرق التبريد وإزاي تطبق التلج بأأمن طريقة (safest manner)؟", "kind": "prac", "freq": 6, "ans": "<p><b>طرق التبريد الفيزيائية الـ<span dir=\"ltr\"> 3</span> (Methods of Cooling):</b></p>\n<ol>\n  <li><b>Conductive Cooling (التوصيل المباشر):</b> مثل <b>Crushed Ice Packs</b>، Frozen gel packs، Ice massage (كوباية تلج)، Wet iced towels.</li>\n  <li><b>Convective Cooling (الحمل الحراري):</b> مثل <b>Cold Whirlpool / Ice immersion bath</b> أو مروحة هواء بارد لتقليل الحرارة العالية.</li>\n  <li><b>Evaporative Cooling (التبخير):</b> سوائل متطايرة باردة مثل <b>Vapocoolant Sprays (Ethyl chloride &amp; Fluoromethane)</b> تنزل حرارة الجلد حتى <b>-<span dir=\"ltr\">4°C</span></b> (تُرش بزاوية<span dir=\"ltr\"> 30°</span> على بعد<span dir=\"ltr\"> 12 inch</span> في خطوط متوازية من الـ Trigger point لمنطقة الألم).</li>\n</ol>", "steps": "<ol>\n  <li><b>Check Contraindications:</b> استبعاد حساسية البرد، رينود، الجروح المكشوفة، وضعف الإحساس/الدورة الدموية.</li>\n  <li><b>Damp Barrier Towel Rule (الأهم عملياً!):</b> خاصة مع <b>Frozen Gel Packs</b> (اللي حرارتها تحت الصفر ممكن تعمل Frostbite!) — ممنوع تلامس الجلد عاري؛ لازم تضع <b>فوطة مبللة (Damp towel)</b> بين الكمادة والجلد لأنها تنقل البرودة وتحمي الجلد من حرق الصقيع!</li>\n  <li><b>Nerve Protection:</b> تجنب وضع التلج لمدة طويلة مباشرة فوق الأعصاب السطحية (زي <b>Common Peroneal Nerve</b> عند رأس الـ Fibula أو Ulnar nerve عند الكوع) لمنع شلل العصب المؤقت (<b>Cold-induced Neuropraxia</b>).</li>\n  <li><b>Duration Monitoring:</b> الجلسة <b><span dir=\"ltr\">15–20</span> دقيقة فقط</b>، وراقب لون الجلد في أول<span dir=\"ltr\"> 5</span> دقائق لو ظهر لون شاحب/أزرق شديد أو تنميل مستمر أوقف فوراً! (حالات <b>CBAN stages</b>: Cold ← Burning ← Aching ← Numbness!).</li>\n</ol>", "trap": "سؤال مريم بدران وندى أحمد (\"كان سؤال صدمة: apply cold in safest manner\"): السر في كلمتين قدام الدكتور هما <b>Damp barrier towel (عشان الـ Frostbite من الـ Gel pack) +<span dir=\"ltr\"> 15–20 min</span> limit + Avoid superficial peroneal/ulnar nerves</b>!"}, {"id": "H22", "station": "التبريد ومقارنة الحرارة", "stationId": "cryo", "q": "List the Indications (including Cryokinetics & Cryostretch), Contraindications & Precautions of Cryotherapy.", "ar_hint": "سؤال أميرة عثمان وسارة وآلاء: دواعي التلج والموانع والاحتياطات", "kind": "oral", "freq": 5, "ans": "<p><b>✅ Indications:</b></p>\n<ul>\n  <li><b>Acute Soft Tissue Trauma (أول<span dir=\"ltr\"> 24–48</span> ساعة):</b> التواءات، تمزق عضلي، كدمات، نزيف حاد وتورم مفصلي (Effusion).</li>\n  <li><b>Acute Tendinitis / Bursitis &amp; Acute Pain/Spasm</b> (ما عدا التقلص بسبب Ischemia!).</li>\n  <li><b>Spasticity Reduction:</b> تبريد مطول<span dir=\"ltr\"> 15–20</span> دقيقة لمرضى UMN lesions / Stroke.</li>\n  <li><b>Cryokinetics:</b> تبريد حتى التخدير ← يليه <b>Active pain-free exercise</b> لاستعادة الحركة والمدى بدري!</li>\n  <li><b>Cryostretch:</b> تبريد حتى التخدير ← Static stretch ← Isometric contraction ← تكرار!</li>\n</ul>\n<p style=\"margin-top:8px;\"><b>🚫 Contraindications &amp; Precautions:</b></p>\n<ul>\n  <li><b>Raynaud's Disease / Phenomenon</b> (انقباض شرياني عنيف يسبب زرقة وغرغرينا!).</li>\n  <li><b>Cold Hypersensitivity (Cold urticaria / Cryoglobulinemia / Hemoglobinuria).</b></li>\n  <li><b>Regenerating Peripheral Nerves</b> (بيأخر تجديد العصب!) &amp; <b>Over superficial nerves</b> لمدة طويلة (Neuropraxia).</li>\n  <li><b>Severe Arterial Insufficiency / PVD / Impaired Thermal Sensation / Uncovered open wounds.</b></li>\n  <li><b>Ischemic Muscle Spasm</b> (في نقص التروية البرودة تزيد الألم والـ Ischemia سوءاً!) وبعض حالات RA لو التلج يزود تيبسهم.</li>\n</ul>", "steps": "", "trap": ""}, {"id": "H23", "station": "التبريد ومقارنة الحرارة", "stationId": "cryo", "q": "Compare in full between the Physiological Effects and Clinical Indications of HEAT vs COLD.", "ar_hint": "سؤال أحمد النحاس وسلمى وعنان وإبراهيم وعبدالعزيز: مقارنة كاملة بين تأثير ودواعي الحرارة vs البرودة", "kind": "oral", "freq": 5, "ans": "<table>\n  <tr><th>المعيار</th><th>Heat (Thermotherapy)</th><th>Cold (Cryotherapy)</th></tr>\n  <tr><td><b>الأوعية وسريان الدم</b></td><td><b>Vasodilation (تمدد وعائي)</b> و ↑ سريان الدم الموضعي</td><td><b>Vasoconstriction (انقباض وعائي)</b> أولاً و ↑ لزوجة الدم و ↓ سريان الدم</td></tr>\n  <tr><td><b>معدل الأيض (Metabolism)</b></td><td><b>يزيد (↑<span dir=\"ltr\"> 10–13%</span> لكل +<span dir=\"ltr\">1°C</span>)</b> واستهلاك الأكسجين</td><td><b>يقل (↓<span dir=\"ltr\"> 13%</span> لكل -<span dir=\"ltr\">1°C</span> — Van 't Hoff)</b> ← يحمي من Secondary hypoxia</td></tr>\n  <tr><td><b>الوذمة والنزيف (Edema)</b></td><td><b>يزيد النزيف والارتشاح في الحاد</b> (يستخدم فقط لتصريف الـ Chronic edema)</td><td><b>يقلل النزيف والـ Hematoma والوذمة الحادة</b> بتقليل نفاذية وضغط الشعيرات</td></tr>\n  <tr><td><b>الألم (Pain Relief)</b></td><td>يسكن الألم بـ Gate control، غسيل الفضلات، وتهدئة الأعصاب</td><td>يسكن الألم بـ Gate control، <b>إبطاء NCV</b>، وتخدير المستقبلات</td></tr>\n  <tr><td><b>التقلص والتشنج</b></td><td>يرخي الـ <b>Myofascial spasm (والمزمن/نقص التروية)</b></td><td>يقلل التقلص الحاد و<b>يخفض الـ Spasticity</b> بتقليل الـ Gamma و Spindles</td></tr>\n  <tr><td><b>الكولاجين والتيبس</b></td><td><b>يزيد مرونة الكولاجين (↑ Extensibility) ويقلل التيبس</b></td><td><b>يزيد تيبس المفصل (↑ Stiffness)</b> ويقلل مطاطية الأنسجة الضامة!</td></tr>\n  <tr><td><b>أهم الدواعي (Indications)</b></td><td>• الآلام المزمنة وتحت الحادة<br>• تيبس المفاصل والندبات (قبل الإطالة!)<br>• تشنج العضلات المزمن / نقص التروية<br>• تسريع التئام الأنسجة المزمنة</td><td>• <b>أول<span dir=\"ltr\"> 24–48</span> ساعة للإصابات الحادة</b><br>• تقليل الوذمة الحادة والارتشاح والنزيف<br>• السيطرة على الـ Spasticity الحركية<br>• بروتوكولات <b>Cryokinetics &amp; Cryostretch</b></td></tr>\n</table>", "steps": "", "trap": ""}];
+  const STORAGE_KEY = 'pt_oral_state:' + location.pathname;
+  let showAllMode = false;
+  let filterState = {};
+  let simSec = 240, simInterval = null, simRunning = false;
+
+  function loadOralState() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch (e) { return {}; }
+  }
+  function saveOralState(st) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (e) {}
+  }
+
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    const sec = document.getElementById(id);
+    if (sec) sec.classList.add('active');
+    document.getElementById('btn-' + id)?.classList.add('active');
+    const navEl = document.querySelector('.nav');
+    if (navEl) window.scrollTo({ top: navEl.offsetTop, behavior: 'smooth' });
+  }
+
+  function toggleOral(card) {
+    card.classList.toggle('open');
+  }
+
+  function markOral(btn, ok) {
+    const card = btn.closest('.q-card');
+    const qid = card.dataset.qid;
+    card.classList.add('answered', 'open');
+    card.classList.toggle('mastered', ok);
+    card.classList.toggle('needs-review', !ok);
+    const ws = card.querySelector('.wrong-selected');
+    if (ws) ws.style.display = ok ? 'none' : 'none';
+    const badge = document.getElementById('st-' + qid);
+    if (badge) badge.textContent = ok ? '✓ متقن' : '↻ مراجعة';
+
+    // Persist in localStorage
+    const st = loadOralState();
+    st[qid] = ok ? 'ok' : 'rev';
+    saveOralState(st);
+
+    // Sync compatibility with theme.js sidebar counter (if ok, leave no .wrong-selected inside; if rev, add .wrong-selected class to marker)
+    const dummy = card.querySelector('.eval-lbl');
+    if (dummy) dummy.classList.toggle('wrong-selected', !ok);
+
+    updateScoreDisplay();
+  }
+
+  function updateScoreDisplay() {
+    const mastered = document.querySelectorAll('.section:not(#sim) .q-card.mastered').length;
+    const el = document.getElementById('score-display');
+    if (el) el.textContent = mastered + '/' + TOTAL;
+  }
+
+  function showAllAnswers() {
+    showAllMode = !showAllMode;
+    document.body.classList.toggle('show-all-mode', showAllMode);
+    document.querySelectorAll('.q-card').forEach(c => c.classList.toggle('open', showAllMode));
+  }
+
+  function retest() {
+    showAllMode = false;
+    document.body.classList.remove('show-all-mode');
+    localStorage.removeItem(STORAGE_KEY);
+    document.querySelectorAll('.q-card').forEach(c => {
+      c.classList.remove('answered', 'open', 'mastered', 'needs-review');
+      const badge = document.getElementById('st-' + c.dataset.qid);
+      if (badge) badge.textContent = '';
+      c.querySelector('.eval-lbl')?.classList.remove('wrong-selected');
+    });
+    updateScoreDisplay();
+  }
+
+  function setFilter(sid, kind, btn) {
+    filterState[sid] = kind;
+    const grp = btn.closest('.filter-pills');
+    if (grp) grp.querySelectorAll('.fpill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    filterStation(sid);
+  }
+
+  function filterStation(sid) {
+    const sec = document.getElementById(sid);
+    if (!sec) return;
+    const qInput = sec.querySelector('.search-input');
+    const term = (qInput ? qInput.value : '').trim().toLowerCase();
+    const mode = filterState[sid] || 'all';
+    let visible = 0;
+
+    sec.querySelectorAll('.oral-card').forEach(card => {
+      const kind = card.dataset.kind;
+      const hot = card.dataset.hot === '1';
+      const isMastered = card.classList.contains('mastered');
+      let matchMode = true;
+      if (mode === 'hot') matchMode = hot;
+      else if (mode === 'prac') matchMode = (kind === 'prac' || kind === 'case');
+      else if (mode === 'oral') matchMode = (kind === 'oral');
+      else if (mode === 'todo') matchMode = !isMastered;
+
+      const matchText = !term || card.textContent.toLowerCase().includes(term);
+      const show = matchMode && matchText;
+      card.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    const empty = document.getElementById('empty-' + sid);
+    if (empty) empty.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  function drawExamPaper() {
+    const pracs = ALL_QS.filter(q => q.kind === 'prac' || q.kind === 'case');
+    const orals = ALL_QS.filter(q => q.kind === 'oral');
+    const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+    const picked = [];
+    const usedIds = new Set();
+    const usedStations = new Set();
+
+    // 1. Pick 1 Practical / Case question
+    if (pracs.length) {
+      const p = pick(pracs);
+      picked.push(p);
+      usedIds.add(p.id);
+      usedStations.add(p.stationId);
+    }
+    // 2. Pick 2 Oral questions from diverse stations if available
+    const pool1 = orals.filter(q => !usedIds.has(q.id) && !usedStations.has(q.stationId));
+    const q2 = pick(pool1.length ? pool1 : orals.filter(q => !usedIds.has(q.id)));
+    if (q2) { picked.push(q2); usedIds.add(q2.id); usedStations.add(q2.stationId); }
+
+    const pool2 = orals.filter(q => !usedIds.has(q.id) && !usedStations.has(q.stationId));
+    const q3 = pick(pool2.length ? pool2 : ALL_QS.filter(q => !usedIds.has(q.id)));
+    if (q3) { picked.push(q3); usedIds.add(q3.id); }
+
+    // Extra hot question
+    const hots = ALL_QS.filter(q => q.freq >= 4 && !usedIds.has(q.id));
+    if (hots.length && picked.length < 4) {
+      picked.push(pick(hots));
+    }
+
+    const area = document.getElementById('simPaperArea');
+    area.innerHTML = '<div class="sim-paper-banner">📄 ورقتك المسحوبة — جاوب بصوت عالي الأول أو طبّق عملي قبل ما تفتح أي سؤال (' + picked.length + ' أسئلة من محطات متنوعة):</div>' +
+      picked.map((item, idx) => {
+        const kLbl = item.kind === 'case' ? '🩺 حالة سريرية' : (item.kind === 'prac' ? '🛠️ عملي' : '🎙️ شفوي');
+        return `<div class="q-card oral-card sim-card" onclick="toggleOral(this)">
+          <div class="q-header">
+            <div class="q-num">سؤال ${idx + 1}</div>
+            <div class="q-main-head">
+              <div class="o-badges">
+                <span class="o-badge badge-hot">${item.station}</span>
+                <span class="o-badge badge-prac">${kLbl}</span>
+              </div>
+              <div class="q-text">${item.q}</div>
+              ${item.ar_hint ? `<div class="o-hint">${item.ar_hint}</div>` : ''}
+            </div>
+            <div class="q-toggle">▼</div>
+          </div>
+          <div class="q-body" onclick="event.stopPropagation()">
+            <div class="o-block ans-block"><div class="o-block-title">🎙️ الإجابة النموذجية</div><div class="o-block-body">${item.ans}</div></div>
+            ${item.steps ? `<div class="o-block steps-block"><div class="o-block-title">🛠️ خطوات العملي والبارامترات</div><div class="o-block-body">${item.steps}</div></div>` : ''}
+            ${item.trap ? `<div class="o-block trap-block"><div class="o-block-title">⚠️ متابعة وتريكة الدكتور</div><div class="o-block-body">${item.trap}</div></div>` : ''}
+          </div>
+        </div>`;
+      }).join('');
+  }
+
+  function revealSimAnswers() {
+    document.querySelectorAll('#simPaperArea .sim-card').forEach(c => c.classList.add('open'));
+  }
+
+  function renderSimClock() {
+    const m = String(Math.floor(simSec / 60)).padStart(2, '0');
+    const s = String(simSec % 60).padStart(2, '0');
+    document.getElementById('simClock').textContent = m + ':' + s;
+  }
+
+  function toggleSimTimer() {
+    const btn = document.getElementById('simTimerBtn');
+    if (simRunning) {
+      clearInterval(simInterval);
+      simRunning = false;
+      btn.textContent = '▶ استكمل';
+    } else {
+      simRunning = true;
+      btn.textContent = '⏸ إيقاف';
+      simInterval = setInterval(() => {
+        if (simSec > 0) { simSec--; renderSimClock(); }
+        else {
+          clearInterval(simInterval); simRunning = false;
+          btn.textContent = '⏰ انتهى الوقت';
+        }
+      }, 1000);
+    }
+  }
+
+  function resetSimTimer() {
+    clearInterval(simInterval);
+    simRunning = false;
+    simSec = 240;
+    renderSimClock();
+    document.getElementById('simTimerBtn').textContent = '▶ ابدأ تايمر 4 د';
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    // Restore saved state
+    const st = loadOralState();
+    Object.entries(st).forEach(([qid, val]) => {
+      const card = document.querySelector(`.q-card[data-qid="${qid}"]`);
+      if (!card) return;
+      const ok = val === 'ok';
+      card.classList.add('answered', ok ? 'mastered' : 'needs-review');
+      const badge = document.getElementById('st-' + qid);
+      if (badge) badge.textContent = ok ? '✓ متقن' : '↻ مراجعة';
+      card.querySelector('.eval-lbl')?.classList.toggle('wrong-selected', !ok);
+    });
+    updateScoreDisplay();
+    drawExamPaper();
+  });
+</script>
+</body>
+</html>
