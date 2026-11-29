@@ -52,8 +52,9 @@ pnpm-debug.log*
 *.mp4
 
 # Study Data & Materials (PDFs, PPTXs, Lecture notes, Images)
-data/
-**/data/
+/data/
+!/src/data/
+!/public/data/
 materials/
 **/materials/
 raw_data/

@@ -1,8 +1,10 @@
 # Source materials & tooling stay in the repo but are not deployed
-data/
-tools/
-archive/
-.vscode/
+/data/
+!/src/data/
+!/public/data/
+/tools/
+/archive/
+/.vscode/
 *.md
 *.rar
 *.zip
