@@ -45,6 +45,8 @@ EXTRA_CSS = """
   .summary th { background:linear-gradient(135deg,#7a1e18,#590907); color:var(--beige); padding:8px 10px; text-align:left; font-weight:700; }
   .summary td { padding:8px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
   .summary td:first-child { color:var(--accent); font-weight:700; }
+  .summary table.rtl { direction:rtl; text-align:right; }
+  .summary table.rtl th { text-align:right; }
 
   .w-card { background:linear-gradient(150deg,#33342d 0%,#25261f 100%); border:1px solid var(--border2); border-radius:14px; margin-bottom:12px; overflow:hidden; transition:border-color .2s, box-shadow .2s; }
   .w-card:hover { border-color:rgba(232,210,181,.36); }

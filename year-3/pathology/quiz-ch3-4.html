@@ -147,6 +147,8 @@
   .summary th { background:linear-gradient(135deg,#7a1e18,#590907); color:var(--beige); padding:8px 10px; text-align:left; font-weight:700; }
   .summary td { padding:8px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
   .summary td:first-child { color:var(--accent); font-weight:700; }
+  .summary table.rtl { direction:rtl; text-align:right; }
+  .summary table.rtl th { text-align:right; }
 
   .w-card { background:linear-gradient(150deg,#33342d 0%,#25261f 100%); border:1px solid var(--border2); border-radius:14px; margin-bottom:12px; overflow:hidden; transition:border-color .2s, box-shadow .2s; }
   .w-card:hover { border-color:rgba(232,210,181,.36); }
@@ -195,10 +197,10 @@
 <nav class="nav"><a href="../../index.html" class="nav-btn">🔙 الرئيسية</a><button class="nav-btn active" onclick="showSection('blueprint')" id="btn-blueprint">🎯 خطة الليلة</button><button class="nav-btn" onclick="showSection('sum-ch3')" id="btn-sum-ch3">🦠 Ch 3 الخلاصة</button><button class="nav-btn" onclick="showSection('sum-tb')" id="btn-sum-tb">🫁 TB &amp; Leprosy</button><button class="nav-btn" onclick="showSection('sum-schisto')" id="btn-sum-schisto">🪱 Schistosomiasis</button><button class="nav-btn" onclick="showSection('sum-syph')" id="btn-sum-syph">🧬 Syphilis</button><button class="nav-btn" onclick="showSection('q-top')" id="btn-q-top">🔥 توب التوقعات</button><button class="nav-btn" onclick="showSection('q-ch3')" id="btn-q-ch3">🦠 Ch 3 الأسئلة</button><button class="nav-btn" onclick="showSection('q-ch4')" id="btn-q-ch4">🪱 Ch 4 الأسئلة</button><button class="nav-btn" onclick="showAllAnswers()">👁️ فتح كل الإجابات</button><button class="nav-btn" onclick="retest()">🙈 إخفاء الإجابات</button></nav>
 <main>
 <div class="section active" id="blueprint"><div class="lec-banner"><div class="lec-icon">🎯</div><div><div class="lec-title">🎯 خطة الليلة + الجداول الذهبية</div><div class="lec-sub">تحليل الـ 5 ريكوردات المرفوعة + تعليمات ورقة الكويز</div></div></div><details class="summary-box" open><summary>📖 الملخص السريع</summary><div class="summary">
-<div class="summary-box">
-  <h3>1) خريطة ملفات الأوديو الـ 5 الحقيقية vs المنهج المطلوب</h3>
-  <p>بعد تفريغ الـ <span dir="ltr">5</span> ريكوردات اللي نزلتهم بالكامل، دي الخريطة الفعلية لكل تسجيل — ودي حاجة مهمة جداً عشان ما تضيعش وقتك ليلة الكويز في شابتر بره الامتحان:</p>
-  <table>
+<div class="card">
+  <h4>1) خريطة ملفات الأوديو الـ 5 الحقيقية vs المنهج المطلوب</h4>
+  <p>بعد تفريغ تسجيلات المحاضرات الصوتية الـ <span dir="ltr">5</span> بالكامل، دي الخريطة الفعلية لكل تسجيل — عشان تركز وقتك في شابتر الكويز وما تذاكرش أجزاء بره امتحان الإثنين:</p>
+  <table class="rtl">
     <thead>
       <tr>
         <th>ملف التسجيل</th>
@@ -241,18 +243,18 @@
   </table>
 </div>
 
-<div class="summary-box">
-  <h3>2) تكتيك الإجابة في اللجنة (كلام الدكتورة في lec 3 و lec 7)</h3>
+<div class="card">
+  <h4>2) تكتيك الإجابة في اللجنة (كلام الدكتورة في lec 3 و lec 7)</h4>
   <ul>
-    <li><strong>ورقة وقلم جاهزين من البيت:</strong> الدكتورة هتقول السؤال شفهي أو تعرضه على الشاشة، وتكتب عليه فوراً: <strong>الاسم بالكامل + الكلية (العلاج الطبيعي) + رقمك في الكشف</strong> (أنت رقم <span dir="ltr">2</span> في الكشف ← غالباً <strong>Shift 1</strong>).</li>
+    <li><strong>ورقة وقلم جاهزين من البيت:</strong> الدكتورة هتقول السؤال شفهي أو تعرضه على الشاشة، وتكتب عليه فوراً: <strong>الاسم بالكامل + الكلية (العلاج الطبيعي) + رقمك في الكشف</strong> بدقة حسب الشيفت بتاعك.</li>
     <li><strong>ممنوع تكتب سطر شرح:</strong> الدكتورة أكدت بالنص: <em>"سؤال Enumerate بسيط، نقط بس من غير شرح ولا تفاصيل"</em>. المصحح بيدوّر على الكلمات المفتاحية الإنجليزية (<strong>Keywords</strong>) مرقّمة <span dir="ltr">1, 2, 3...</span></li>
     <li><strong>قاعدة الشيفتين:</strong> كل شيفت له سؤال مختلف (مثلاً شيفت ياخد نقطة من <code>Ch 3</code> والتاني من <code>Ch 4</code>، أو واحد Urinary/Amebiasis والتاني Intestinal/Syphilis). لازم تقفل الاتنين.</li>
   </ul>
 </div>
 
-<div class="summary-box">
-  <h3>3) الجداول الذهبية للمراجعة في آخر 10 دقايق</h3>
-  <table>
+<div class="card">
+  <h4>3) الجداول الذهبية للمراجعة في آخر 10 دقايق</h4>
+  <table class="rtl">
     <thead>
       <tr>
         <th>الموضوع</th>
@@ -300,8 +302,8 @@
   </table>
 </div>
 </div></details></div><div class="section" id="sum-ch3"><div class="lec-banner"><div class="lec-icon">🦠</div><div><div class="lec-title">🦠 Ch 3: Infectious Diseases</div><div class="lec-sub">الجزء الأول (lec 3 المفرّغ بالكامل) + الجزء الثاني (توقع Infectious 1 المفقود)</div></div></div><details class="summary-box" open><summary>📖 الملخص السريع</summary><div class="summary">
-<div class="summary-box">
-  <h3>الجزء الأول — من ريكورد الدكتورة فعلياً (<span dir="ltr">patho lec 3.aac</span>)</h3>
+<div class="card">
+  <h4>الجزء الأول — من ريكورد الدكتورة فعلياً (<span dir="ltr">patho lec 3.aac</span>)</h4>
   <p><strong>1) AIDS (Acquired Immunodeficiency Syndrome):</strong></p>
   <ul>
     <li><strong>Causative virus:</strong> RNA virus (HIV), belongs to <strong>HTLV</strong> family (Human T-cell Leukemia/Lymphoma Virus).</li>
@@ -310,7 +312,7 @@
     <li><strong>Pathological manifestations (<span dir="ltr">4</span>):</strong> (1) <strong>Opportunistic infections</strong> (bacterial e.g. TB; fungal e.g. Candidiasis; viral e.g. Herpes simplex), (2) <strong>Malignant tumors</strong> (<strong>Non-Hodgkin B-cell lymphoma</strong> &amp; <strong>Kaposi sarcoma</strong> [vascular tumor]), (3) <strong>CNS pathology</strong> (meningitis, peripheral neuropathy, progressive encephalopathy / <strong>AIDS dementia complex</strong>), (4) <strong>Generalized lymphadenopathy</strong>.</li>
   </ul>
 
-  <p><strong>2) Candidiasis / Moniliasis (*Candida albicans* — Fungal):</strong></p>
+  <p><strong>2) Candidiasis / Moniliasis (<em>Candida albicans</em> — Fungal):</strong></p>
   <ul>
     <li><strong>Predisposing conditions (impaired immunity):</strong> Congenital (defective neutrophil function), drugs (corticosteroids, chemotherapy), pregnancy, obesity, diabetes mellitus, chronic debilitating diseases.</li>
     <li><strong>Pathological / Clinical forms (<span dir="ltr">4</span>):</strong>
@@ -320,22 +322,22 @@
       <br>4. <strong>Systemic candidiasis:</strong> Terminal event affecting multiple organs in severely immunocompromised patients — <em>endogenous or exogenous iatrogenic</em> (contaminated IV cannula or urinary catheterization).</li>
   </ul>
 
-  <p><strong>3) Amebiasis (*Entamoeba histolytica* — "histolytica = tissue lysis"):</strong></p>
+  <p><strong>3) Amebiasis (<em>Entamoeba histolytica</em> — "histolytica = tissue lysis"):</strong></p>
   <ul>
     <li><strong>Mode of infection:</strong> Ingestion of <strong>mature amebic cyst</strong> (infective stage) in contaminated food/water (food handlers, poor sanitation).</li>
     <li><strong>Why colon only?</strong> Mouth/esophagus protected by <strong>stratified squamous epithelium</strong>; stomach protected by <strong>HCl</strong>; small intestine protected by <strong>bile</strong> → colon gets <strong>Amebic colitis</strong> (amebic ulcers).</li>
     <li><strong>Complications of Amebic colitis (<span dir="ltr">6</span>):</strong> (1) <strong>Ameboma</strong> (tumor-like inflammatory mass, <em>misdiagnosed clinically as carcinoma</em> — biopsy distinguishes it), (2) <strong>Fibrosis &amp; stricture → intestinal obstruction</strong>, (3) <strong>Secondary bacterial infection</strong>, (4) <strong>Perforation &amp; peritonitis</strong> (<em>fatal complication</em>), (5) <strong>Rectal prolapse</strong> (from dysentery + straining/tenesmus), (6) <strong>Portal venous spread → Amebic liver abscess</strong> (commonest site: <strong>upper right lobe</strong>; filled with <strong>chocolate-colored / anchovy sauce</strong> necrotic material; enlarged tender liver; complicates by secondary bacterial infection, rupture, direct/distant spread).</li>
   </ul>
 
-  <p><strong>4) Malaria (*Plasmodium*) &amp; 5) Toxoplasmosis (*Toxoplasma gondii*):</strong></p>
+  <p><strong>4) Malaria (<em>Plasmodium</em>) &amp; 5) Toxoplasmosis (<em>Toxoplasma gondii</em>):</strong></p>
   <ul>
     <li><strong>Malaria — <span dir="ltr">4</span> species:</strong> <em>P. vivax</em>, <em>P. falciparum</em> (<strong>most dangerous</strong>), <em>P. ovale</em>, <em>P. malariae</em>. Vector: bite of <strong>female <em>Anopheles</em> mosquito</strong>. Pathology: RBC destruction → <strong>anemia</strong>; <strong>malaria pigment</strong> → <strong>hepatomegaly, splenomegaly, lymphadenopathy</strong>. <em>P. falciparum</em> causes <strong>Malignant malaria / Blackwater fever</strong> (renal pathology → <strong>black urine</strong>; brain → <strong>microhemorrhage &amp; microinfarcts</strong>).</li>
     <li><strong>Toxoplasmosis ("مرض القطط") — <span dir="ltr">2</span> forms:</strong> <strong>Congenital</strong> (transplacental → <strong>repeated abortion</strong>) &amp; <strong>Acquired</strong> (ingestion of <strong>oocyst</strong> via undercooked meat or cat stool). Pathology: <strong>Lymphadenopathy (especially cervical)</strong>, <strong>hepatosplenomegaly</strong>, <strong>microgranulomas</strong>. Diagnosis: Serology + <strong>Giemsa stain</strong>.</li>
   </ul>
 </div>
 
-<div class="summary-box">
-  <h3>الجزء الثاني — توقع الجزء المفقود (<span dir="ltr">Infectious Diseases 1</span> — غير مرفوع أوديو)</h3>
+<div class="card">
+  <h4>الجزء الثاني — توقع الجزء المفقود (<span dir="ltr">Infectious Diseases 1</span> — غير مرفوع أوديو)</h4>
   <p>لو شيفت خد سؤال من المحاضرة الأولى، الأسئلة الكلاسيكية في المنهج المصري هي:</p>
   <ul>
     <li><strong>Portals of entry (<span dir="ltr">5</span>):</strong> Respiratory (inhalation), GIT (ingestion), Skin/mucous breaks, Genitourinary/sexual, Parenteral/vector/transplacental.</li>
@@ -350,9 +352,9 @@
     <li><strong>Exotoxins vs Endotoxins:</strong> Exotoxins = secreted proteins from Gram (+), heat-labile, highly antigenic/toxoids, specific action; Endotoxins = LPS cell wall of Gram (−), heat-stable, poorly antigenic, non-specific (fever, shock, DIC).</li>
   </ul>
 </div>
-</div></details></div><div class="section" id="sum-tb"><div class="lec-banner"><div class="lec-icon">🫁</div><div><div class="lec-title">🫁 Ch 4: TB &amp; Leprosy (توقع)</div><div class="lec-sub">توقع المنهج القياسي — غير مرفوع في أوديوهات Telegram Desktop (مؤكدة الشرح قبل lec 4)</div></div></div><details class="summary-box" open><summary>📖 الملخص السريع</summary><div class="summary">
-<div class="summary-box">
-  <h3>1) Chronic Specific (Granulomatous) Inflammation — Overview</h3>
+</div></details></div><div class="section" id="sum-tb"><div class="lec-banner"><div class="lec-icon">🫁</div><div><div class="lec-title">🫁 Ch 4: TB &amp; Leprosy (توقع)</div><div class="lec-sub">توقع المنهج القياسي — تسجيلها الصوتي مش ضمن الريكوردات المتاحة (مؤكدة الشرح قبل lec 4)</div></div></div><details class="summary-box" open><summary>📖 الملخص السريع</summary><div class="summary">
+<div class="card">
+  <h4>1) Chronic Specific (Granulomatous) Inflammation — Overview</h4>
   <p>في نهاية <span dir="ltr">pathology 5.aac</span> وبداية <span dir="ltr">Pathology lec 4.aac</span> الدكتورة لخصت إن الـ <strong>Granulomatous diseases</strong> في الشابتر أربعة أمراض: <strong>Tuberculosis, Leprosy, Bilharziasis (Schistosomiasis), Syphilis</strong>.</p>
   <ul>
     <li><strong>Granuloma definition:</strong> Focal aggregation of activated macrophages (<strong>epithelioid cells</strong>), <strong>multinucleated giant cells</strong> (Langhans or foreign body), lymphocytes, plasma cells &amp; fibroblasts.</li>
@@ -362,8 +364,8 @@
   </ul>
 </div>
 
-<div class="summary-box">
-  <h3>2) Tuberculosis (<em>Mycobacterium tuberculosis</em> — Acid-fast bacilli)</h3>
+<div class="card">
+  <h4>2) Tuberculosis (<em>Mycobacterium tuberculosis</em> — Acid-fast bacilli)</h4>
   <ul>
     <li><strong>Routes of infection:</strong> Inhalation (pulmonary — commonest), Ingestion (milk/bovine TB → intestinal/tonsillar), Inoculation (skin), Congenital (rare).</li>
     <li><strong>Components of Primary TB Complex (Ghon's Complex — lung):</strong> (1) <strong>Ghon focus</strong> (subpleural caseating lesion at lower upper / upper lower lobe), (2) <strong>Tuberculous lymphangitis</strong>, (3) <strong>Caseating hilar lymphadenitis</strong>.</li>
@@ -373,10 +375,10 @@
   </ul>
 </div>
 
-<div class="summary-box">
-  <h3>3) Leprosy / Hansen Disease (<em>Mycobacterium leprae</em>)</h3>
+<div class="card">
+  <h4>3) Leprosy / Hansen Disease (<em>Mycobacterium leprae</em>)</h4>
   <p>ثبت في أول <span dir="ltr">Pathology lec 4.aac</span> إن الدكتورة شرحت <strong>Leprosy</strong> مع الـ TB في المحاضرة السابقة:</p>
-  <table>
+  <table class="rtl">
     <thead>
       <tr>
         <th>المقارنة</th>
@@ -410,8 +412,8 @@
   <p><strong>Complications of Leprosy:</strong> Peripheral nerve destruction → trophic ulcers &amp; auto-amputation of digits, blindness (corneal/uveal involvement), saddle nose &amp; palatal perforation, testicular atrophy → sterility/gynecomastia, secondary amyloidosis.</p>
 </div>
 </div></details></div><div class="section" id="sum-schisto"><div class="lec-banner"><div class="lec-icon">🪱</div><div><div class="lec-title">🪱 Ch 4: Schistosomiasis</div><div class="lec-sub">مفرّغ 100% من ريكورد الدكتورة (Pathology lec 4.aac)</div></div></div><details class="summary-box" open><summary>📖 الملخص السريع</summary><div class="summary">
-<div class="summary-box">
-  <h3>1) أساسيات وردود فعل الجسم (<span dir="ltr">Pathology lec 4.aac</span>)</h3>
+<div class="card">
+  <h4>1) أساسيات وردود فعل الجسم (<span dir="ltr">Pathology lec 4.aac</span>)</h4>
   <ul>
     <li><strong>Species in Egypt (<span dir="ltr">2</span>):</strong> <em>Schistosoma haematobium</em> (urinary tract) &amp; <em>Schistosoma mansoni</em> (GIT / colon).</li>
     <li><strong>Stages causing lesions in human (<span dir="ltr">3</span>):</strong> (1) <strong>Cercaria</strong> (infective stage, penetrates skin in stagnant water → <strong>Swimmer's itch</strong>: acute allergic dermatitis with red itchy papules &amp; eosinophils), (2) <strong>Adult worm</strong> (inside veins), (3) <strong>Ova</strong> (bear spine → trauma &amp; hemorrhage).</li>
@@ -423,9 +425,9 @@
   </ul>
 </div>
 
-<div class="summary-box">
-  <h3>2) مقارنة الشاملة: Urinary vs Intestinal Bilharziasis (كلام الدكتورة بالنص)</h3>
-  <table>
+<div class="card">
+  <h4>2) مقارنة الشاملة: Urinary vs Intestinal Bilharziasis (كلام الدكتورة بالنص)</h4>
+  <table class="rtl">
     <thead>
       <tr>
         <th>وجه المقارنة</th>
@@ -458,8 +460,8 @@
   </table>
 </div>
 
-<div class="summary-box">
-  <h3>3) Bilharzial Hepatic Fibrosis, Portal HTN &amp; Diagnosis</h3>
+<div class="card">
+  <h4>3) Bilharzial Hepatic Fibrosis, Portal HTN &amp; Diagnosis</h4>
   <ul>
     <li><strong>Pathogenesis:</strong> Ova from colon travel via portal circulation → deposited in <strong>portal tracts</strong> of liver → granulomas → heal by <strong>fibrosis</strong> → compresses portal vein radicles → <strong>Portal hypertension</strong>.</li>
     <li><strong>Consequences of Portal Hypertension (<span dir="ltr">4</span>):</strong> (1) <strong>Splenomegaly</strong> (bilharzial/congestive), (2) <strong>Ascites</strong>, (3) <strong>Opening of portosystemic anastomoses (<span dir="ltr">3</span> sites):</strong> <strong>Esophageal varices</strong> (hematemesis &amp; melena), <strong>Piles</strong> (bleeding per rectum), <strong>Caput medusae</strong> (dilated veins around umbilicus), (4) Portal vein thrombosis.</li>
@@ -467,8 +469,8 @@
   </ul>
 </div>
 </div></details></div><div class="section" id="sum-syph"><div class="lec-banner"><div class="lec-icon">🧬</div><div><div class="lec-title">🧬 Ch 4: Syphilis (من ريكورد lec 5)</div><div class="lec-sub">مفرّغ 100% من ريكورد الدكتورة (pathology 5.aac)</div></div></div><details class="summary-box" open><summary>📖 الملخص السريع</summary><div class="summary">
-<div class="summary-box">
-  <h3>1) الميكروب وطرق العدوى (<span dir="ltr">pathology 5.aac</span>)</h3>
+<div class="card">
+  <h4>1) الميكروب وطرق العدوى (<span dir="ltr">pathology 5.aac</span>)</h4>
   <ul>
     <li><strong>Definition:</strong> Chronic specific granulomatous venereal (<strong>STD</strong>) disease caused by spirochete <strong><em>Treponema pallidum</em></strong> (spiral bacteria).</li>
     <li><strong>Modes of transmission:</strong>
@@ -477,9 +479,9 @@
   </ul>
 </div>
 
-<div class="summary-box">
-  <h3>2) المراحل الثلاثة للـ Acquired Syphilis (بالتفصيل المذكور في المحاضرة)</h3>
-  <table>
+<div class="card">
+  <h4>2) المراحل الثلاثة للـ Acquired Syphilis (بالتفصيل المذكور في المحاضرة)</h4>
+  <table class="rtl">
     <thead>
       <tr>
         <th>المرحلة والتوقيت</th>
@@ -507,8 +509,8 @@
   </table>
 </div>
 
-<div class="summary-box">
-  <h3>3) Congenital Syphilis — 4 Outcomes &amp; Signs (<span dir="ltr">pathology 5.aac</span>)</h3>
+<div class="card">
+  <h4>3) Congenital Syphilis — 4 Outcomes &amp; Signs (<span dir="ltr">pathology 5.aac</span>)</h4>
   <ul>
     <li><strong>4 Possible Outcomes:</strong> (1) <strong>Abortion</strong>, (2) <strong>Stillbirth</strong>, (3) <strong>Early congenital syphilis (<span dir="ltr">&lt; 2 years</span>)</strong>, (4) <strong>Late congenital syphilis (<span dir="ltr">&gt; 2 years</span>)</strong>.</li>
     <li><strong>Early Congenital (<span dir="ltr">&lt; 2 yrs</span>):</strong> Resembles secondary acquired (skin rash, condyloma lata, mucous patches, painless generalized lymphadenopathy — <em>NO alopecia or leukoderma</em>) <strong>PLUS <span dir="ltr">4</span> characteristic lesions:</strong> <strong>Syphilitic rhagades</strong> (radiating fissured scars at mouth/ear angles), <strong>Pneumonia alba</strong>, <strong>Syphilitic liver cirrhosis</strong>, <strong>Syphilitic epiphysitis</strong>.</li>
