@@ -721,6 +721,7 @@ export default function ExamPage({
                       spread={0.4}
                       depth={0.5}
                       radius={24}
+                      threshold={55}
                       sendToBackOnClick={false}
                       onChange={idx => {
                         setDeckIdx(idx);
@@ -738,7 +739,7 @@ export default function ExamPage({
                               فكر في الإجابة الأول، وبعدين دوس على «اعرض الإجابة» فوق أو اسحب الكارت.
                             </div>
                           ) : (
-                            <div className="rich-html" dangerouslySetInnerHTML={{ __html: fc.backHtml }} />
+                            <div className="flash-face-scroll rich-html" dangerouslySetInnerHTML={{ __html: fc.backHtml }} />
                           )}
                         </div>
                       ))}

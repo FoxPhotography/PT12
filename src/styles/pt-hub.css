@@ -910,11 +910,19 @@ body {
 }
 
 .deck-box {
-  width: min(460px, calc(100vw - 56px));
-  height: 365px;
+  width: min(460px, calc(100vw - 40px));
+  height: 325px;
   position: relative;
   direction: ltr;
-  margin: 26px auto 0;
+  margin: 20px auto 0;
+  touch-action: none;
+}
+
+@media (min-width: 640px) {
+  .deck-box {
+    height: 365px;
+    margin: 26px auto 0;
+  }
 }
 
 .flash-face {
@@ -927,8 +935,16 @@ body {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  overflow-y: auto;
+  overflow: hidden;
+  touch-action: none;
   box-shadow: 0 22px 44px -18px rgba(0, 0, 0, 0.8);
+}
+
+.flash-face-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  touch-action: pan-y;
 }
 
 .flash-controls {

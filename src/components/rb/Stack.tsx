@@ -531,7 +531,7 @@ export default function Stack({
   };
 
   const onDown = (event: ReactPointerEvent<HTMLDivElement>, index: number) => {
-    if (event.button !== 0 || dragRef.current) return;
+    if ((event.pointerType === 'mouse' && event.button !== 0) || dragRef.current) return;
     if (orderRef.current[0] !== index || flyingRef.current.has(index)) return;
     const s = settingsRef.current!;
     const values = valuesFor(index);
@@ -653,7 +653,7 @@ export default function Stack({
               originX,
               originY,
               cursor: isTop ? (dragging ? 'grabbing' : 'grab') : 'default',
-              touchAction: isTop ? 'pan-y' : 'auto'
+              touchAction: isTop ? 'none' : 'auto'
             }}
             onPointerDown={event => onDown(event, index)}
           >
