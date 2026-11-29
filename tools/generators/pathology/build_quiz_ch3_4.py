@@ -25,6 +25,13 @@ BASE_CSS = re.search(
 ).group(1)
 
 EXTRA_CSS = """
+  header { direction:rtl; padding:42px 18px 36px; }
+  .header-badge { direction:rtl; letter-spacing:0; text-transform:none; margin-bottom:16px; }
+  header h1 { direction:rtl; font-size:clamp(24px,4.3vw,40px); line-height:1.42 !important; letter-spacing:0 !important; padding:4px 0 10px; }
+  .subtitle { direction:rtl; font-family:'Cairo',sans-serif !important; letter-spacing:0 !important; font-size:14.5px; line-height:1.85; color:#dcd1be; margin:6px auto 0; max-width:760px; }
+  .stats-bar { direction:rtl; margin-top:22px; gap:36px; }
+  .stat-label { letter-spacing:0; text-transform:none; font-size:12px; color:var(--muted); }
+
   .info-banner { background:linear-gradient(135deg,rgba(89,9,7,.55),rgba(43,44,38,.92)); border:1px solid var(--border2); border-right:4px solid #8c1a12; border-radius:12px; padding:14px 18px; font-size:14px; line-height:1.9; margin-bottom:22px; direction:rtl; }
   .info-banner b { color:var(--beige); }
   .info-banner code { font-family:'JetBrains Mono',monospace; font-size:12px; background:rgba(0,0,0,.3); padding:1px 6px; border-radius:4px; color:var(--accent); }
