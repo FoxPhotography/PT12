@@ -122,7 +122,7 @@ for tid, title, short, icon, desc, q_list in QUESTION_TABS:
     sec = (
         f'<div class="section" id="{tid}">'
         f'<div class="info-banner"><b>{esc(title)}</b><br>{esc(desc)}<br>'
-        f'<span style="color:var(--sage);font-size:12.5px">اضغط على أي سؤال لتتأكد من نقط الإجابة، واضغط <b>حفظته</b> لمتابعة تقدمك.</span></div>'
+        f'<span style="color:var(--sage);font-size:12.5px">دوس على أي سؤال عشان تشوف نقط الإجابة، وعلّم على <b>حفظته</b> عشان تتابع اللي خلصته.</span></div>'
         f'{search_box(tid)}'
         f'<div class="topic-group"><div class="topic-header"><div class="topic-icon">{len(q_list):02d}</div>'
         f'<div class="topic-title">{esc(short)}</div><div class="topic-count">{len(q_list)} سؤال Enumerate</div></div>'
