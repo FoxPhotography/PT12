@@ -1,5 +1,7 @@
 {
-  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ':(exclude)tools' ':(exclude)data' ':(exclude)*.md' ':(exclude).vscode'",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
@@ -122,6 +124,12 @@
       "source": "/Rivision",
       "destination": "/year-2/exercise-physiology/revision",
       "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ]
 }

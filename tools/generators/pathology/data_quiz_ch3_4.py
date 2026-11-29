@@ -107,7 +107,7 @@ SUMMARY_TABS = [
       <tr>
         <td><strong>Bilharziasis</strong> (<span dir="ltr">Ch 4</span>)</td>
         <td>Worm vs Ovum · Urinary (5+6) · Intestinal · Portal HTN</td>
-        <td>Swimmer's itch · Living worm coat vs Dead verminous pneumonia · Living ovum granuloma (Bilharzioma) vs Dead calcification · Urinary: posterior wall/trigone, lamina propria, sandy patches, SCC + AdenoCA, lung · Intestinal: rectosigmoid, submucosa, polyps, closed bilharziasis (rectal snip), NO CA, liver -> Portal HTN (splenomegaly, ascites, esophageal varices, piles, caput medusae)</td>
+        <td>Swimmer's itch · Living worm coat vs Dead verminous pneumonia · Living ovum granuloma (Bilharzioma) vs Dead calcification · Urinary: posterior wall/trigone, lamina propria, sandy patches, SCC + AdenoCA, lung · Intestinal: rectosigmoid, submucosa, polyps, closed bilharziasis (rectal snip), NO CA, liver → Portal HTN (splenomegaly, ascites, esophageal varices, piles, caput medusae)</td>
       </tr>
       <tr>
         <td><strong>Syphilis</strong> (<span dir="ltr">Ch 4</span>)</td>
