@@ -1,0 +1,2561 @@
+{
+  "route": "/year-2/hydrotherapy/sections",
+  "dataId": "year-2__hydrotherapy__sections",
+  "courseId": "y2-hydro",
+  "courseName": "Hydrotherapy",
+  "year": 2,
+  "term": 1,
+  "type": "oral",
+  "title": "Hydrotherapy — سكاشن د. نورهان الشاملة (6 سكاشن)",
+  "badge": "🌊 Hydrotherapy · سكاشن د. نورهان",
+  "h1": "سكاشن الهيدروثيرابي — د. نورهان",
+  "subtitle": "Hydrocollator · Mud · Fluidotherapy · Paraffin · Whirlpool · Contrast · Cryotherapy · Aquatic Principles · Halliwick · Specific Disorders",
+  "sections": [
+    {
+      "id": "overview",
+      "label": "الخريطة الشاملة لسكاشن د. نورهان (6 سكاشن)",
+      "shortLabel": "الخريطة الشاملة",
+      "icon": "🧭",
+      "source": "تجميع شامل ومُصفّى للـ 6 سكاشن كاملةً لـ د. نورهان (النظري التطبيقي + العملي + الشفوي + فخاخ الامتحان)",
+      "summaryCards": [
+        {
+          "id": "ov-c1",
+          "title": "📊 الجدول المرجعي الشامل لكل الأجهزة الحرارية والباردة (Heat & Cold Modalities)",
+          "badge": "High-Yield Master Table",
+          "tone": "hot",
+          "nodes": [
+            {
+              "kind": "compare",
+              "title": "",
+              "headers": [
+                "الـ Modality",
+                "النوع وآلية الانتقال",
+                "الحرارة والبارامترات الذهبية",
+                "المدة (Duration)",
+                "التريكاية / Signature Case & Trap"
+              ],
+              "rows": [
+                [
+                  "<b>Hydrocollator Pack</b>",
+                  "<b>Moist Heat</b><br/>Conduction",
+                  "تسخين الجهاز ≥ <span dir=\"ltr\">2 hrs</span> | حد أقصى للجلد <span dir=\"ltr\">≤ 45°C</span> | لف في <span dir=\"ltr\">6 layers</span> فوط | افحص الماية لو <b>Murky</b> = Leak!",
+                  "<span dir=\"ltr\">20–30 min</span><br/>(فحص كل <span dir=\"ltr\">10 min</span>)",
+                  "<b>Chronic Low Back Pain (LBP)</b>.<br/>الـ <b>Silica Gel</b> تمتص مياه ضخمة وتوصل أعمق للعضلة."
+                ],
+                [
+                  "<b>Mud (Classical)</b>",
+                  "<b>Moist Heat</b><br/>(Mainly <b>Thermal</b>)",
+                  "تحت: Heating pad + Blanket + Oil sheet + Mud sheet + طين <span dir=\"ltr\">4–5 cm</span>.<br/>فوق: طين <span dir=\"ltr\">3–4 cm</span> (<span dir=\"ltr\">2–3 cm</span>) أقل عشان التنفس!",
+                  "<span dir=\"ltr\">10–20 min</span><br/>(عشان مفيش رؤية للجلد)",
+                  "<b>Gout</b> (بيعمل <b>Control للـ inflammation</b> مش بيمتص الأملاح!). الـ Minerals بتعدي بـ <b>Passive diffusion</b>."
+                ],
+                [
+                  "<b>Mud (Disposable / Bath)</b>",
+                  "<b>Moist Heat</b>",
+                  "Disposable: شيل <b>Aluminum film</b> من على <b>Permeable membrane</b>.<br/>Bath: <b>Thick</b> <span dir=\"ltr\">2:1</span> · <b>Half</b> <span dir=\"ltr\">1:1</span> · <b>Thin</b> <span dir=\"ltr\">1:2</span> · <b>Mash</b> <span dir=\"ltr\">1:20</span>",
+                  "<span dir=\"ltr\">~30 min</span>",
+                  "لو سُخِن بزيادة في الـ Bath ← اقعد العيان وأديله <b>كوباية ماية</b> الأول عشان الـ Systemic effect قبل الـ Shower."
+                ],
+                [
+                  "<b>Fluidotherapy</b>",
+                  "<b>Dry Heat</b><br/>Mainly <b>Convection</b> (+ Conduction)",
+                  "<b>Cellulose particles</b> (Corn cobs).<br/>حرارة آمنة لـ <span dir=\"ltr\">47–48°C</span> (MSK: Max؛ Desensitization: Least Temp & Agitation).",
+                  "<span dir=\"ltr\">30 min</span><br/>(العملي <span dir=\"ltr\">15–25 min</span>)",
+                  "<b>الاستثناء الوحيد للـ Hypersensitive patient</b> (<b>Desensitization</b> / Habituation) + تمارين متزامنة + غطي Open wound."
+                ],
+                [
+                  "<b>Paraffin Wax</b>",
+                  "<b>Moist Heat</b><br/>Conduction",
+                  "نسبة <b><span dir=\"ltr\">4:1</span></b> (Wax : Mineral oil) لخفض الانصهار + زيادة الليونة + أمان.<br/>Dip & Wrap: <span dir=\"ltr\">10–12</span> مرة + فوطة | Immerse: <span dir=\"ltr\">5–6</span>.",
+                  "<span dir=\"ltr\">15–20 min</span>",
+                  "<b>Scar Tissue</b> + <b>Rheumatoid Arthritis (RA)</b> (لازم تتأكد مفيش <b>Acute on chronic flare-up</b>!). للركبة/الكوع: <b>Bandage wrapping</b>."
+                ],
+                [
+                  "<b>Whirlpool</b>",
+                  "<b>Thermal</b> (Hot/Cold) + <b>Mechanical</b> (Agitation/Buoyancy/Drag)",
+                  "Low Boy (Long sitting) / High Boy (Sitting للصدر) / Extremity.<br/>افحص <b>GFCI</b> + شيل الـ Dead tissue كل <span dir=\"ltr\">10 min</span>!",
+                  "<span dir=\"ltr\">20–45 min</span>",
+                  "<b>الموداليتي الوحيدة المسموحة مع Open Wounds / Ulcers / Diabetic Foot</b> (Disinfection + Debridement بالـ Agitation)."
+                ],
+                [
+                  "<b>Contrast Bath</b>",
+                  "<b>Alternating Hot/Cold</b><br/>(Vascular Pump)",
+                  "Hot <span dir=\"ltr\">40–45°C</span> : Cold <span dir=\"ltr\">15–20°C</span>.<br/>نسبة <b><span dir=\"ltr\">3:1</span></b> (<span dir=\"ltr\">3 min</span> Hot : <span dir=\"ltr\">1 min</span> Cold) × <span dir=\"ltr\">4 cycles</span>.",
+                  "حسب الـ Cycles",
+                  "<b>Chronic Edema فقط</b> (↑ Circulation <span dir=\"ltr\">100%</span> لمنع الـ Plateau). ابدأ بـ <b>Hot</b> دايماً؛ أنهي بـ <b>Cold</b> للإيديما أو <b>Hot</b> قبل التمرين."
+                ],
+                [
+                  "<b>Cold Pack vs Ice Pack</b>",
+                  "<b>Cryotherapy</b><br/>Conduction",
+                  "Cold Pack: Silica gel (<span dir=\"ltr\">-5°C</span>، <b><span dir=\"ltr\">1 towel</span></b>).<br/>Ice Pack: Crushed ice (<span dir=\"ltr\">0°C</span> ثابتة بالذوبان، <b><span dir=\"ltr\">2 towels</span></b> — أشد تبريداً!).",
+                  "<span dir=\"ltr\">10–15 min</span> صارمة<br/>(تُكرر كل <span dir=\"ltr\">1–2 hr</span>)",
+                  "شك في <b>Cold hypersensitivity</b> ← اختار <b>Cold Pack</b>. منطقة كبيرة وتورم حاد ← <b>Ice/Cold Pack</b>."
+                ],
+                [
+                  "<b>Ice Massage</b>",
+                  "<b>Cryotherapy</b><br/>Conduction (Direct)",
+                  "Ice popsicle / Paper cup مقشّرة.<br/><b><span dir=\"ltr\">3–5 small overlapping circles</span></b>.",
+                  "<span dir=\"ltr\">≤ 5 min</span><br/>(حتى <span dir=\"ltr\">5–10 min</span> أقصى حد)",
+                  "<b>مرئية باستمرار + Active participation</b>. ممتازة للمفاصل الصغيرة (MCP) والاستخدام المنزلي."
+                ],
+                [
+                  "<b>Cold Compression Unit</b>",
+                  "<b>Cryotherapy</b><br/>Convection + Conduction",
+                  "Pneumatic sleeve + <b>Stockinette</b> لمنع العدوى.<br/><b>Intermittent</b> مع Tenderness | <b>Continuous</b> بدون Tenderness.",
+                  "حسب البروتوكول",
+                  "<b>Post-operative edema (ICU)</b>: تجمع <b>Cold + Compression + Elevation</b> في جهاز واحد."
+                ],
+                [
+                  "<b>Vapocoolant Spray</b>",
+                  "<b>Cryotherapy</b><br/>Evaporation",
+                  "Fluoromethane / Ethyl chloride. مسافة <b><span dir=\"ltr\">45 cm</span></b> · زاوية <b><span dir=\"ltr\">30°</span></b> · <span dir=\"ltr\">3–5 sweeps</span> موازية للألياف.",
+                  "ثوانٍ (Spray & Stretch)",
+                  "<b>Acute Muscle Spasm</b> + <b>Myofascial Trigger Points</b> (Upper Trap / Levator). لف وش المريض (No inhalation)."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ov-c2",
+          "title": "🏊 خريطة التمارين المائية والـ Halliwick في نظرة واحدة",
+          "badge": "Aquatic Blueprint",
+          "tone": "green",
+          "nodes": [
+            {
+              "kind": "compare",
+              "title": "",
+              "headers": [
+                "المحور",
+                "الأرقام والقواعد الحاكمة"
+              ],
+              "rows": [
+                [
+                  "<b>نسب الـ Weight-Bearing حسب الغمر</b>",
+                  "على الأرض (Knee): حتى <b><span dir=\"ltr\">10× BW</span></b> | عند <b>C7</b>: <b><span dir=\"ltr\">10% BW</span></b> | عند <b>Xiphoid</b>: <b><span dir=\"ltr\">33% BW</span></b> | عند <b>ASIS</b>: <b><span dir=\"ltr\">50% BW</span></b>."
+                ],
+                [
+                  "<b>قاعدة الـ Depth Paradox & Wolff's Law</b>",
+                  "كلما زاد العمق ← <b>Weight-bearing ↓</b> (أسهل على المفصل) لكن <b>Hydrostatic Pressure & Resistance ↑</b>.<br/>الماية مرحلة انتقالية للـ <b>Conditioning</b> ثم لازم المريض يطلع يتمرن <b>On Land</b> لتحسين الـ <b>BMD</b> (<b>Wolff's Law</b>)."
+                ],
+                [
+                  "<b>تسهيل vs تصعيب التمرين (Progression)</b>",
+                  "<b>أسهل:</b> C7 | With Buoyancy | <b>Agitation ON</b> | Warmer water (↓ Viscosity) | Slow | <b>No Turbulence</b> | Small surface area.<br/><b>أصعب:</b> Xiphoid → ASIS | Against Buoyancy (+ Weights/Floats) | <b>Agitation OFF</b> | Cooler water | Fast | <b>With Turbulence</b> | Whole limb."
+                ],
+                [
+                  "<b>Types (Settings) vs Forms (Exercises)</b>",
+                  "<b>Types:</b> Deep water (Feet off + Neck float للخوف) · Shallow water (Feet on + <b>Aquatic mat</b> ضد التزحلق) · Water calisthenics (Shallow + Body weight + Bars) · Underwater treadmill.<br/><b>Forms:</b> Resistive (Strength & Endurance/Fitness) · Assistive (مع الطفو) · Balance (Shallow / Xiphoid أسهل من ASIS) · Stretching (Quadriceps vs Hip flexors)."
+                ],
+                [
+                  "<b>Halliwick 10-Step Program</b>",
+                  "اسمه <b>Swimmer</b> · <b>ممنوع أي Flotation Devices</b> (عكس Watsu & Bad Ragaz) · 1-on-1 → Group · Fun/Games/Songs.<br/>الترتيب: <b>2 Ongoing</b> (1. Mental Adjustment, 2. Disengagement) → <b>3 Axes</b> (3. Transversal/ML, 4. AP, 5. Longitudinal) → <b>6. Combined</b> → <b>7. Upthrust</b> (Vertical, Horizontal, Mushroom Float) → <b>8. Balance (Stillness & Turbulence)</b> → <b>9. Glide in Turbulence</b> (Zero effort) → <b>10. Simple Progression & Swimming</b>."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ov-c3",
+          "title": "🚨 قاعدة الـ 4 خطوات الإلزامية وأخطر تحذيرات الأمان الإكلينيكية",
+          "badge": "Clinical Safety & Oral Traps",
+          "tone": "hot",
+          "nodes": [
+            {
+              "kind": "html",
+              "html": "<p><b>مفيش Modality في العملي أو الشفوي تاخد فيها الدرجة النهائية من غير الـ 4 خطوات بالترتيب:</b></p><ol><li><b>Patient Preparation:</b> Explain procedure & expected sensation + Instructions · Remove Jewelry/Metals · Skin Sensation Test (Hot vs Cold) · Inspect Skin (Wounds / Rash) · Bare Skin + Preserve Patient Dignity.</li><li><b>Modality Preparation:</b> Specific للحالة (مش إجابة General!) + فحوصات الأمان (Murky water, GFCI, 4:1 & اختبار الحرارة على إيدك, Least temp/agitation للـ Desensitization).</li><li><b>Actual Application:</b> الوضع المناسب، العزل/التثبيت، المتابعة أثناء الجلسة، والمدة الدقيقة.</li><li><b>Post-Application Patient Care:</b> إطفاء الجهاز أولاً، فحص الجلد، النظافة والتعقيم (Scrubbing للـ Whirlpool)، وكوباية الماية والراحة لو <b>Systemic Heat</b> (عكس الـ Fluidotherapy الـ Local!).</li></ol>"
+            },
+            {
+              "kind": "callout",
+              "label": "أخطر 7 تحذيرات إكلينيكية حذرت منها د. نورهان",
+              "html": "<b>1) DVT:</b> ممنوع في كل العلاج الطبيعي لمدة 5 سنين! علامات الشك في الـ Calf: <b>Bruised/Bluish + Warm/Hot</b> ← اطلب <b>Doppler</b> فوراً.<br/><b>2) الكسور بدون X-ray:</b> ما تلمسش عيان كسر من غير ما تشوف الأشعة وتتأكد من الالتئام.<br/><b>3) RA Flare-up:</b> افحص كل جلسة إن مفيش <b>Hotness/Redness/Swelling</b> قبل البرافين.<br/><b>4) Cold Hypersensitivity:</b> احمرار + <b>Small bumps</b> ← وقف التبريد وسيبه يهدى (وما تسخّنش لو Acute).<br/><b>5) الحمل:</b> الماية آمنة الـ 9 شهور بس الحرارة <b><span dir=\"ltr\">≤ 38°C</span></b>.<br/><b>6) Hemiplegia Spasticity:</b> لو الـ Spasticity بتعمل <b>Function</b> (زي Extensor tone للمشي) <b>ما تفكهاش!</b> وركّب <b>AFO</b>.<br/><b>7) Fluidotherapy Shut-off:</b> اطفي الجهاز الأول ← نفّض الإيد جوه ← افتح الـ Strap ← طلّع الإيد (وما تديش كوباية ماية)."
+            }
+          ]
+        }
+      ],
+      "mcqGroups": [],
+      "writtenQuestions": [],
+      "oralGroups": [],
+      "flashcards": [],
+      "simulatorEnabled": false
+    },
+    {
+      "id": "heat1",
+      "label": "سكشن 1: Hydrocollator · Mud · Fluidotherapy",
+      "shortLabel": "Heat I",
+      "icon": "🔥",
+      "source": "تفريغ سكشن Hydro Dr.Norhan.mp3 (Superficial Heat Modalities I)",
+      "summaryCards": [
+        {
+          "id": "heat1-c1",
+          "title": "1️⃣ مقارنة Moist Heat vs. Dry Heat والقواعد الثابتة للـ Heat",
+          "badge": "Foundation",
+          "tone": "hot",
+          "nodes": [
+            {
+              "kind": "compare",
+              "title": "",
+              "headers": [
+                "وجه المقارنة",
+                "Moist Heat (رطبة)",
+                "Dry Heat (جافة)"
+              ],
+              "rows": [
+                [
+                  "<b>الوسيط وطريقة الانتقال</b>",
+                  "تعتمد على وجود مياه (أو Silica gel ممتص للماء) — غالباً <b>Conduction</b>",
+                  "هواء سخن بدون مياه — غالباً <b>Convection</b> أو Radiation"
+                ],
+                [
+                  "<b>السرعة والعمق</b>",
+                  "توصيل <b>سريع جداً</b> · تحتفظ بالحرارة أطول · توصل <b>أعمق شوية للعضلات</b>",
+                  "توصيل <b>بطيء</b> (تأخذ وقتاً لتسخين الأنسجة)"
+                ],
+                [
+                  "<b>الأمان وأقصى حرارة</b>",
+                  "<b>خطر حرق عالٍ</b> (تحتاج عزل مثلاً <span dir=\"ltr\">6 layers</span>) · الحد الأقصى <b><span dir=\"ltr\">45°C</span></b>",
+                  "<b>أمان أعلى ضد الحروق</b> · تتحمل رفع الحرارة لـ <b><span dir=\"ltr\">47–48°C</span></b>"
+                ]
+              ]
+            },
+            {
+              "kind": "html",
+              "html": "<p><b>موانع الـ Heat الثابتة مع السبب (\"ليه؟\"):</b></p><ul><li><b>Unreliable / Lack of comprehension:</b> طفل/كبير/تأخر عقلي — <b>Absolute CI</b> في الأجهزة التي لا نرى الجلد تحتها (<b>Classical Mud / Fluidotherapy</b>).</li><li><b>Gross Edema:</b> الجلد <b>Very fragile</b> بدون عزل دهني تحته ← يتحرق بسهولة (عكس <b>Chronic Pitting Edema</b> المسموح لها).</li><li><b>Malignancy:</b> الحرارة تزود الـ Metabolism وCell proliferation ← <b>Spread / Metastasis</b>.</li><li><b>DVT:</b> <b>قاعدة الـ 5 سنين</b> — ممنوع تماماً خوفاً من <b>Detachment → Embolism</b>.</li><li><b>X-ray / Radiotherapy:</b> الجلد Fragile ومقاومته قليلة.</li><li><b>Anesthetic drugs / Strong analgesics & Impaired sensation & Metal implants & Skin rash/open wounds.</b></li></ul>"
+            }
+          ]
+        },
+        {
+          "id": "heat1-c2",
+          "title": "2️⃣ Hydrocollator Packs & Muds & Peloids",
+          "badge": "Thermal Core",
+          "tone": "neutral",
+          "nodes": [
+            {
+              "kind": "html",
+              "html": "<p><b>Hydrocollator Packs:</b> مملوءة بـ <b>Silica Gel</b> (ليه؟ High heat capacity · تحتفظ بالحرارة أطول · تمتص مياه ضخمة · توصل حرارة أعمق للـ Muscle). الجهاز يحتاج <b><span dir=\"ltr\">≥ 2 hours</span></b> للتسخين، نمسكها بـ <b>Tongs</b>، لف في <b><span dir=\"ltr\">≥ 6 layers</span></b>، المدة <b><span dir=\"ltr\">20–30 min</span></b> مع فحص الجلد كل <b><span dir=\"ltr\">10 min</span></b>، وأشهر حالة هي <b>Chronic Low Back Pain (LBP)</b>. <b>تحذير أمان:</b> لو الماية في الحوض <b>Murky</b> = <b>Leak</b> في الـ Pack ← ممنوع استخدامها!</p><p><b>Muds & Peloids:</b> نوعها <b>Moist Heat</b> ولها 3 تأثيرات (Thermal, Mechanical, Chemical)، و<b>الأساس (`Main Effect`) هو الـ Thermal Effect</b> (لأن المعادن بتعدي بـ <b>Passive Diffusion</b> فقط عكس الـ Active في الـ <b>Iontophoresis</b>). أشهر حالة: <b>Gout</b> (لتقليل الـ <b>Inflammation</b> مش لسحب الأملاح!). لو حالة <b>High area / Systemic heat</b> في الـ Hydrocollator أو Mud Bath ← كوباية ماية وراحة لمنع هبوط الضغط.</p>"
+            },
+            {
+              "kind": "compare",
+              "title": "طرق تطبيق الـ Mud الثلاثة وقوامات الـ Mud Bath",
+              "headers": [
+                "الطريقة / القوام",
+                "التكوين والبارامترات",
+                "ملاحظات وتريكات الامتحان"
+              ],
+              "rows": [
+                [
+                  "<b>1. Classical Mud</b>",
+                  "تحت: Electrical heating pad → Blanket → Oil sheet → Mud sheet → طين <b><span dir=\"ltr\">4–5 cm</span></b>.<br/>فوق: طين <b><span dir=\"ltr\">3–4 cm</span></b> (<span dir=\"ltr\">2–3 cm</span>) → Sheets → Extra blanket.",
+                  "المدة <b><span dir=\"ltr\">10–20 min</span></b> بس (لعدم التحكم بالحرارة وعدم رؤية الجلد). فوق أرق من تحت لمنع <b>Breathing difficulty</b>. ينتهي بـ Shower."
+                ],
+                [
+                  "<b>2. Disposable Mud Pack</b>",
+                  "<b>Vacuum sealed</b>: وجه خارجي <b>Multi-layered film</b> · وجه للمريض <b>Permeable membrane</b> مغطى بـ <b>Aluminum film</b>.",
+                  "تُسخن مسبقاً في Cupboard (ولا تُسخن على المريض). شيل الـ Aluminum film قبل التطبيق. المدة <b><span dir=\"ltr\">~30 min</span></b>."
+                ],
+                [
+                  "<b>3. Mud Bath (Thick / Half / Thin / Mash)</b>",
+                  "<b>Thick</b> <span dir=\"ltr\">2:1</span> · <b>Half-thick</b> <span dir=\"ltr\">1:1</span> · <b>Thin</b> <span dir=\"ltr\">1:2</span> · <b>Suspension Mash</b> <span dir=\"ltr\">1:20</span>",
+                  "Thick لـ Mechanical relaxation (بشرط مفيش Respiratory problem أو Claustrophobia) · Thin للـ Exercises · Mash للـ Heat/Minerals بس."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "heat1-c3",
+          "title": "3️⃣ Fluidotherapy — Dry Heat & Desensitization",
+          "badge": "Signature Exception",
+          "tone": "green",
+          "nodes": [
+            {
+              "kind": "html",
+              "html": "<ul><li><b>التكوين والآلية:</b> حاوية ستانلس بها <b>Cellulose particles</b> (مطحون قوالح الذرة — ناعمة لا تجرح الجلد)، يضخ فيها هواء ساخن بتوربينات فتحدث لها <b>Suspension</b> تعطي إحساس الماء (Dry Heat، أساساً <b>Convection</b> + Conduction).</li><li><b>ميزة ذهبية:</b> فتحات 1 أو 2 أو Opposite ports تسمح بعمل <b>Stretches & Exercises Simultaneously</b> أثناء التسخين على الـ <b>Extremities</b>.</li><li><b>الفرق الحاسم في Modality Preparation:</b><br/>• <b>حالة MSK عادية (Stiffness):</b> حرارة <b><span dir=\"ltr\">47–48°C</span></b> + <b>Max Agitation</b>.<br/>• <b>حالة Hypersensitive (Desensitization):</b> تبدأ بـ <b>Lowest Temperature & Lowest Agitation</b> لحدوث <b>Sensory Habituation</b> ثم نرفع تدريجياً.</li><li><b>إنهاء الجلسة (بالترتيب!):</b> اطفي الجهاز (Turn OFF) ← ينفض إيده جوه الجهاز ← افتح الـ Strap ← طلّع إيده. <b>ولا نحتاج كوباية ماية</b> لأنه Local!</li></ul>"
+            }
+          ]
+        }
+      ],
+      "mcqGroups": [
+        {
+          "title": "أسئلة تطبيقية وامتحانية على السكشن الأول",
+          "questions": [
+            {
+              "id": "h1-q1",
+              "num": 1,
+              "text": "Why can Fluidotherapy safely reach 47–48°C while Moist Heat modalities (like Hydrocollator) are limited to ≤ 45°C?",
+              "options": [
+                "Fluidotherapy uses dry heat (mainly convection) which transfers heat slowly",
+                "Cellulose particles absorb all the heat before reaching skin",
+                "Fluidotherapy cools the skin simultaneously",
+                "Moist heat uses radiation instead of conduction"
+              ],
+              "correctIndex": 0,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "explanation": "الـ Fluidotherapy عبارة عن Dry Heat (أساساً Convection) فتوصيلها للحرارة بطيء وأمانها أعلى، عكس الـ Moist Heat (Conduction) السريعة اللي بتعمل حرق فوق 45°C."
+            },
+            {
+              "id": "h1-q2",
+              "num": 2,
+              "text": "While inspecting the Hydrocollator unit before treatment, you notice the water inside is murky. What does this indicate?",
+              "options": [
+                "The thermostat is set too low",
+                "A pack has leaked silica gel into the water and must NOT be used",
+                "The water needs more salt to raise boiling point",
+                "Normal appearance after 2 hours of heating"
+              ],
+              "correctIndex": 1,
+              "badge": "dr",
+              "badgeLabel": "★ تنبيه د. نورهان",
+              "explanation": "المياه المتعكرة (Murky water) معناها إن في Pack اتخرمت وبتسرب Silica gel؛ ولو اتسربت على جلد المريض هتعمل حرق محترم حتى لو ملفوفة في 6 طبقات."
+            },
+            {
+              "id": "h1-q3",
+              "num": 3,
+              "text": "Why is Silica Gel used inside Hydrocollator packs instead of filling packs with plain hot water?",
+              "options": [
+                "It conducts dry heat by radiation",
+                "It lowers water freezing point to -5°C",
+                "High heat capacity, absorbs large water volume, retains heat longer, and reaches deeper (muscle)",
+                "It produces passive diffusion of uric acid crystals"
+              ],
+              "correctIndex": 2,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "explanation": "الـ Silica gel بتتميز بـ High heat capacity، بتمتص كمية مياه كبيرة، بتحتفظ بالسخونة لفترة أطول، وبتوصل تسخين أعمق نسبياً للعضلات."
+            },
+            {
+              "id": "h1-q4",
+              "num": 4,
+              "text": "Which of the following is the MAIN physiological effect relied upon in Mud (Peloid) therapy?",
+              "options": [
+                "Chemical effect (active mineral transport)",
+                "Thermal effect",
+                "Mechanical effect only",
+                "Evaporative cooling"
+              ],
+              "correctIndex": 1,
+              "badge": "dr",
+              "badgeLabel": "★ فخ شفوي",
+              "explanation": "أغلب الطلبة بيغلطوا ويقولوا Chemical! الأساس هو الـ Thermal effect لأن دخول الـ Minerals في الطين بيحصل بـ Passive diffusion بس وكميته محدودة (عكس الـ Iontophoresis)."
+            },
+            {
+              "id": "h1-q5",
+              "num": 5,
+              "text": "A patient with Gout at the 1st MTP joint is prescribed Mud therapy. What is the true mechanism of Mud in Gout?",
+              "options": [
+                "It actively draws out and absorbs uric acid salts through skin",
+                "Its minerals help control the local inflammation",
+                "It freezes the joint via solid-to-liquid phase change",
+                "It causes deep tendon stretching without heat"
+              ],
+              "correctIndex": 1,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "explanation": "تريكة مهمة: الـ Mud مش بيمتص الأملاح! الـ Gout عبارة عن Inflammation، فالمعادن والحرارة بتساعد في السيطرة على الـ Inflammation فقط."
+            },
+            {
+              "id": "h1-q6",
+              "num": 6,
+              "text": "In the Classical Mud Technique, why is the upper mud layer thinner (3–4 cm or 2–3 cm) than the lower mud layer (4–5 cm)?",
+              "options": [
+                "To prevent the heavy mechanical weight of mud from causing breathing difficulty",
+                "Because the upper surface has an electrical heating pad",
+                "To allow direct skin inspection every 5 minutes",
+                "Because the patient sits upright in the bath"
+              ],
+              "correctIndex": 0,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "explanation": "عشان الـ Mechanical effect (تقل الطين على الصدر والبطن) ما يعملش صعوبة في التنفس (Breathing difficulty)."
+            },
+            {
+              "id": "h1-q7",
+              "num": 7,
+              "text": "Why is the duration of the Classical Mud Technique limited to 10–20 minutes (shorter than 30 minutes)?",
+              "options": [
+                "Because dry heat cools down in 10 minutes",
+                "To avoid hypothermia",
+                "Because it is uncontrolled moist heat with an underlying heating pad and the skin cannot be lifted for inspection",
+                "Because mud evaporates within 15 minutes"
+              ],
+              "correctIndex": 2,
+              "explanation": "لأنه Moist heat غير متحكم في حرارته مع وجود Electrical heating pad من تحت، ومش بنقدر نفك الطبقات ونبص على الجلد؛ فبنقصر المدة لتجنب الحرق."
+            },
+            {
+              "id": "h1-q8",
+              "num": 8,
+              "text": "Which Mud Bath consistency has a 1 Mud : 2 Water ratio and allows the patient to perform exercises inside the bath?",
+              "options": [
+                "Thick",
+                "Half-thick",
+                "Thin",
+                "Suspension Mash"
+              ],
+              "correctIndex": 2,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "explanation": "النسب بالترتيب: Thick (2:1)، Half-thick (1:1)، Thin (1:2 للتمارين)، Suspension Mash (1:20 للمعادن/الحرارة فقط)."
+            },
+            {
+              "id": "h1-q9",
+              "num": 9,
+              "text": "What is the key preparation step immediately before applying a Disposable Mud Pack to the patient?",
+              "options": [
+                "Place it directly on an electrical heating pad on the skin",
+                "Peel off the aluminum protective film covering the permeable membrane",
+                "Mix it with 20 parts water",
+                "Wrap it in 6 dry towel layers"
+              ],
+              "correctIndex": 1,
+              "explanation": "الكيس مسخن مسبقاً في Cupboard؛ خطوة التحضير الأساسية هي إزالة طبقة الألومنيوم الحافظة من على الـ Permeable membrane ووضعها على الجلد."
+            },
+            {
+              "id": "h1-q10",
+              "num": 10,
+              "text": "Why is Gross Edema a contraindication for superficial heat, whereas mild/chronic pitting edema may be treated?",
+              "options": [
+                "Gross edema blocks all heat conduction",
+                "In gross edema the skin is stretched very fragile with poor fatty tissue insulation, risking burns",
+                "Heat increases venous return too rapidly",
+                "Chronic edema is always acute inflammation"
+              ],
+              "correctIndex": 1,
+              "badge": "dr",
+              "badgeLabel": "★ فخ امتحان",
+              "explanation": "في الـ Gross edema الجلد بيكون مشدود ورقيق جداً (Very fragile) وما فيش تحته دهون عازلة كفاية، فبيتحرق بسهولة."
+            },
+            {
+              "id": "h1-q11",
+              "num": 11,
+              "text": "Which active electrical modality pushes positively or negatively charged ions across the skin by charge repulsion (unlike passive diffusion in Mud)?",
+              "options": [
+                "Fluidotherapy",
+                "Iontophoresis",
+                "Whirlpool",
+                "Hydrocollator"
+              ],
+              "correctIndex": 1,
+              "explanation": "الـ Iontophoresis هي الطريقة الـ Active لإدخال الأيونات بالتنافر الكهربي (Positive تحت Positive و Negative تحت Negative)."
+            },
+            {
+              "id": "h1-q12",
+              "num": 12,
+              "text": "Which condition is the signature exception where a Heat Modality (Fluidotherapy) is indicated for a hypersensitive patient?",
+              "options": [
+                "Desensitization via sensory habituation",
+                "Deep venous thrombosis (DVT)",
+                "Malignant tumor heating",
+                "Uncontrolled acute hemorrhage"
+              ],
+              "correctIndex": 0,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "explanation": "الـ Fluidotherapy هو الاستثناء الوحيد لحالات الـ Hypersensitivity لأنها Dry heat وبتعمل Desensitization بالتدرج (Sensory habituation)."
+            },
+            {
+              "id": "h1-q13",
+              "num": 13,
+              "text": "What is the correct sequence at the end of a Fluidotherapy session?",
+              "options": [
+                "Open strap → Pull hand out → Turn unit off → Give cup of water",
+                "Turn unit off → Shake hand inside unit → Open strap → Remove hand",
+                "Pull hand out while unit is on → Brush particles off on floor",
+                "Increase agitation to max → Open opposite port"
+              ],
+              "correctIndex": 1,
+              "badge": "dr",
+              "badgeLabel": "★ عملي",
+              "explanation": "لازم تطفي الجهاز الأول، ينفّض إيده جوه عشان الجزيئات ما تطيرش، وبعدين تفتح الـ Strap وتطلّع إيده (ومفيش كوباية ماية عشان ده Local)."
+            },
+            {
+              "id": "h1-q14",
+              "num": 14,
+              "text": "Which precaution applies specifically after treating a large area (like LBP) with Hydrocollator Packs or a hot Mud Bath?",
+              "options": [
+                "Immediately perform vigorous jumping exercises",
+                "Seat the patient, give a cup of water, and allow rest before standing due to systemic hypotension risk",
+                "Apply vapocoolant spray directly afterward",
+                "Keep the patient prone for 2 more hours"
+              ],
+              "correctIndex": 1,
+              "explanation": "تسخين مساحة كبيرة بيعمل Systemic effect وممكن يوطي الضغط (Orthostatic hypotension)، فلازم يرتاح وياخد كوباية ماية الأول."
+            }
+          ]
+        }
+      ],
+      "writtenQuestions": [],
+      "oralGroups": [
+        {
+          "title": "أسئلة الشفوي والعملي — سكشن 1 (Hydrocollator · Mud · Fluidotherapy)",
+          "questions": [
+            {
+              "id": "h1-o1",
+              "num": "S1-Q1",
+              "question": "Compare Moist Heat vs Dry Heat — and explain why Fluidotherapy can reach 47–48°C safely.",
+              "answerHtml": "<div class=\"o-block ans-block\"><div class=\"o-block-title\">🎙️ الإجابة النموذجية</div><div class=\"o-block-body\"><ul><li><b>Moist Heat:</b> تعتمد على المياه (أو Silica gel)، تنتقل أساساً بـ <b>Conduction</b>، تسخن بسرعة جداً، تحتفظ بالحرارة أطول وتصل أعمق للعضلة، لكن خطر الحرق عالٍ والحد الأقصى <b><span dir=\"ltr\">≤ 45°C</span></b> مع عزل (<span dir=\"ltr\">6 layers</span>).</li><li><b>Dry Heat:</b> هواء ساخن (بدون مياه)، تنتقل بـ <b>Convection</b> أو Radiation، أبطأ في التسخين، وأكثر أماناً ضد الحروق.</li><li><b>Fluidotherapy (<span dir=\"ltr\">47–48°C</span>):</b> لأنها <b>Dry Heat</b> فانتقال الحرارة للأنسجة بطيء، فعلى ما الأنسجة تسخن لا تصل فعلياً لـ <span dir=\"ltr\">48°C</span> ولا تحترق!</li></ul></div></div>",
+              "isHot": true,
+              "badges": ["🔥 أساسي", "🎙️ شفوي"]
+            },
+            {
+              "id": "h1-o2",
+              "num": "S1-Q2",
+              "question": "List the universal 4-step practical protocol for applying ANY modality, and demonstrate it for Hydrocollator Packs in Chronic LBP.",
+              "answerHtml": "<div class=\"o-block steps-block\"><div class=\"o-block-title\">🛠️ الخطوات الأربعة بالترتيب (سر الدرجة النهائية)</div><div class=\"o-block-body\"><ol><li><b>Patient Preparation:</b> Explain & instructions (ما تشيلش الفوطة/ما تلعبش في الـ Thermostat) · Remove Jewelry/Metals · Skin Sensation Test (2 test tubes: hot vs cold) · Inspect Skin (rash/wounds) · Bare Skin مع حفظ الـ <b>Dignity</b>.</li><li><b>Modality Preparation:</b> تسخين الجهاز ≥ <b><span dir=\"ltr\">2 hours</span></b> (حد <span dir=\"ltr\">≤ 45°C</span>) · فحص المياه لو <b>Murky</b> = Leak ممنوع! · اختيار المقاس · تجهيز <b>Tongs</b> و <b><span dir=\"ltr\">6 layers</span></b> فوط جافة.</li><li><b>Actual Application:</b> لف تام (مفيش حتة طالعة!) · الوضع: <b>Prone</b> (يريح الـ Lumbar) أو <b>Supine</b> (لو مشاكل تنفس) · المدة <b><span dir=\"ltr\">20–30 min</span></b> · فحص الجلد كل <b><span dir=\"ltr\">10 min</span></b>.</li><li><b>Post-Application Care:</b> إزالة الـ Pack، تغطية الجلد، <b>كوباية ماية وراحة</b> قبل التمارين بسبب الـ <b>Systemic hypotension risk</b> على مساحة كبيرة!</li></ol></div></div>",
+              "isHot": true,
+              "badges": ["🛠️ عملي إجباري", "🎙️ شفوي"]
+            },
+            {
+              "id": "h1-o3",
+              "num": "S1-Q3",
+              "question": "Why is Silica Gel used in Hydrocollator Packs, and what does Murky Water in the tank mean?",
+              "answerHtml": "<div class=\"o-block ans-block\"><div class=\"o-block-title\">🎙️ الإجابة النموذجية</div><div class=\"o-block-body\"><ul><li><b>Silica Gel (4 أسباب):</b> (1) High heat capacity، (2) تحتفظ بالحرارة لفترة أطول، (3) تمتص كميات ضخمة من المياه وتتحول لجل، (4) توصل تسخين أعمق نسبياً للعضلات (<b>More deep heat</b>).</li><li><b>Murky Water:</b> تعني أن إحدى الكمادات فيها <b>Leak</b> وتسرّب Silica gel في الماء؛ استخدامها يعرض المريض لحرق شديد حتى مع وجود 6 طبقات فوط!</li></ul></div></div>",
+              "isHot": false,
+              "badges": ["🎙️ شفوي"]
+            },
+            {
+              "id": "h1-o4",
+              "num": "S1-Q4",
+              "question": "What is the MAIN physiological effect of Mud (Peloids)? And how does Mud help a patient with Gout?",
+              "answerHtml": "<div class=\"o-block ans-block\"><div class=\"o-block-title\">🎙️ الإجابة النموذجية</div><div class=\"o-block-body\"><ul><li><b>Main Effect:</b> <b>Thermal Effect</b> (وليس Chemical! لأن المعادن تعبر بـ <b>Passive diffusion</b> فقط بكمية محدودة، بعكس الـ Active transport في <b>Iontophoresis</b>).</li><li><b>Gout:</b> الطين لا يمتص أو يسحب أملاح اليوريك أسيد! الـ Gout عبارة عن <b>Inflammation</b>، والمينرالز + الحرارة بتعمل <b>Control للـ inflammation</b> وتخففه.</li></ul></div></div>",
+              "isHot": true,
+              "badges": ["🔥 فخ امتحان", "🩺 Case Study"]
+            },
+            {
+              "id": "h1-o5",
+              "num": "S1-Q5",
+              "question": "Describe the layers and rationale of the Classical Mud Technique, and the 4 consistencies of Mud Bath.",
+              "answerHtml": "<div class=\"o-block steps-block\"><div class=\"o-block-title\">🛠️ الطبقات والقوامات</div><div class=\"o-block-body\"><p><b>Classical Mud (من تحت لفوق):</b> (1) Electrical heating pad (لغياب Thermostat في الطين)، (2) Wool/Cotton blanket (عزل حراري)، (3) Oil sheet (منع البهدلة)، (4) Mud sheet، (5) Lower mud layer <b><span dir=\"ltr\">4–5 cm</span></b> ← المريض ← Upper mud layer <b><span dir=\"ltr\">3–4 cm</span></b> (<span dir=\"ltr\">2–3 cm</span>) ثم لف الطبقات + Extra blanket لمدة <b><span dir=\"ltr\">10–20 min</span></b> فقط ثم Shower.</p><p><b>ليه فوق أرق والمدة أقصر؟</b> فوق أرق لمنع صعوبة التنفس (Mechanical effect)، والمدة أقصر لأنها Moist heat غير متحكم فيها مع Heating pad ولا نقدر نفك الطبقات لرؤية الجلد.</p><p><b>قوامات Mud Bath:</b> Thick (<span dir=\"ltr\">2:1</span>) · Half-thick (<span dir=\"ltr\">1:1</span>) · Thin (<span dir=\"ltr\">1:2</span> للتمارين) · Suspension Mash (<span dir=\"ltr\">1:20</span> للحرارة/المعادن).</p></div></div>",
+              "isHot": false,
+              "badges": ["🎙️ شفوي"]
+            },
+            {
+              "id": "h1-o6",
+              "num": "S1-Q6",
+              "question": "Explain Fluidotherapy composition, ports, and how its preparation differs between Desensitization vs MSK Stiffness.",
+              "answerHtml": "<div class=\"o-block ans-block\"><div class=\"o-block-title\">🎙️ الإجابة النموذجية</div><div class=\"o-block-body\"><ul><li><b>التكوين:</b> <b>Cellulose particles</b> (قوالح ذرة مطحونة ناعمة لمنع Abrasion) معلقة بتيارات هواء ساخن (<b>Dry heat / Mainly Convection</b>).</li><li><b>الفتحات (Ports):</b> 1 extremity · 2 extremities (Self-stretch/exercise) · Opposite ports (المعالج من الناحية التانية يعمل Passive stretch/exercise أثناء التسخين).</li><li><b>فرق التحضير:</b> لـ <b>Desensitization (Hypersensitive)</b>: نبدأ بـ <b>Least Temp & Least Agitation</b> (Sensory habituation) وندرج؛ لـ <b>MSK Stiffness</b>: نضبط على <b><span dir=\"ltr\">47–48°C</span> و Max Agitation</b> + تمارين!</li></ul></div></div><div class=\"o-block trap-block\"><div class=\"o-block-title\">⚠️ ترتيب الإنهاء الإجباري</div><div class=\"o-block-body\">Turn OFF unit → Shake hand inside → Open strap → Remove hand (ولا ندي كوباية ماية لأنها Local).</div></div>",
+              "isHot": true,
+              "badges": ["🔥 متكرر", "🛠️ عملي"]
+            }
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "h1-f1",
+          "category": "Heat Physics",
+          "front": "أقصى حرارة آمنة للـ Moist Heat vs Fluidotherapy (Dry Heat)؟",
+          "backHtml": "Moist Heat: <b><span dir=\"ltr\">≤ 45°C</span></b> (سريعة التوصيل).<br/>Fluidotherapy: <b><span dir=\"ltr\">47–48°C</span></b> (Dry Heat بطيئة التوصيل بـ Convection)."
+        },
+        {
+          "id": "h1-f2",
+          "category": "Hydrocollator",
+          "front": "ليه Silica Gel + مدة التسخين + عدد الفوط + معنى Murky water؟",
+          "backHtml": "<b>Silica gel:</b> High heat capacity، تمتص ماء ضخم، تحتفظ بالحرارة، وتوصل أعمق للعضلة.<br/>تسخين ≥ <span dir=\"ltr\">2 hrs</span> · فوط ≥ <span dir=\"ltr\">6 layers</span> · <b>Murky water</b> = Pack leak (حرق!)."
+        },
+        {
+          "id": "h1-f3",
+          "category": "Mud Therapy",
+          "front": "Main effect of Mud + دوره في الـ Gout؟",
+          "backHtml": "الـ Main effect هو <b>Thermal Effect</b> (المعادن تعبر بـ Passive diffusion فقط). في الـ <b>Gout</b>: يقلل الـ <b>Inflammation</b> ولا يسحب الأملاح!"
+        },
+        {
+          "id": "h1-f4",
+          "category": "Mud Bath",
+          "front": "نسب قوامات الـ Mud Bath الأربعة؟",
+          "backHtml": "<b>Thick:</b> <span dir=\"ltr\">2:1</span> · <b>Half-thick:</b> <span dir=\"ltr\">1:1</span> · <b>Thin:</b> <span dir=\"ltr\">1:2</span> (تمارين) · <b>Suspension Mash:</b> <span dir=\"ltr\">1:20</span>."
+        },
+        {
+          "id": "h1-f5",
+          "category": "Fluidotherapy",
+          "front": "مادة جزيئات Fluidotherapy وترتيب إنهاء الجلسة؟",
+          "backHtml": "<b>Cellulose particles</b> (Corn cobs) لمنع Abrasion.<br/>الإنهاء: <b>Turn OFF → Shake inside → Open strap → Remove hand</b>."
+        },
+        {
+          "id": "h1-f6",
+          "category": "Contraindications",
+          "front": "ليه Gross Edema ممنوعة مع Heat، وإيه أضمن CI لمدة 5 سنين؟",
+          "backHtml": "<b>Gross Edema:</b> الجلد Very fragile بلا عزل دهني ← يتحرق.<br/>أضمن CI: <b>DVT</b> (خشية Detachment → Embolism)."
+        }
+      ],
+      "simulatorEnabled": true
+    },
+    {
+      "id": "heat2",
+      "label": "سكشن 2: Paraffin · Whirlpool · Contrast",
+      "shortLabel": "Heat II",
+      "icon": "♨️",
+      "source": "تفريغ سكشن sec Hydro Dr.Norhan.mp3 (Thermal Modalities II + OA Case Study)",
+      "summaryCards": [
+        {
+          "id": "heat2-c1",
+          "title": "1️⃣ Paraffin Wax — النسبة (4:1)، الـ RA/Scars، والطرق السبعة",
+          "badge": "Extremities Specialist",
+          "tone": "hot",
+          "nodes": [
+            {
+              "kind": "html",
+              "html": "<p><b>التركيب (`<span dir=\"ltr\">4:1</span>` Paraffin Wax : Mineral Oil) — ليه بنضيف Mineral Oil؟ (3 أسباب):</b></p><ol><li>يخفض درجة الانصهار (<b>Lowers melting point</b>) لنستخدمه بدرجة آمنة.</li><li>يمنع هشاشته (<b>Brittle</b>) ويجعله <b>More Flexible & Pliable</b> ليشكّل قفازاً متماسكاً (Glove).</li><li>يقلل الـ Heating capacity فيحتفظ بالحرارة <b>at low temperature for prolonged time</b> بأمان.</li></ol><p><b>أهم 2 Indications:</b> (1) <b>Scar Tissue / Adhesions</b> (Thermal + Moisturizing ← <b>Pliable</b> قبل الـ Deep Friction Massage)، (2) <b>Rheumatoid Arthritis (RA)</b> في <b>Small Joints of Hand</b> (لازم فحص كل جلسة لاستبعاد <b>Acute on Chronic Flare-up</b>: Hotness/Redness/Swelling!).</p><p><b>تحضير المريض والجهاز:</b> تحديد الـ <b>Limit</b> (Ulnar styloid process) + إبعاد الصوابع شوية + عدم تحريك اليد · خلع المجوهرات · تنظيف الجلد لأن نفس الحوض لمستخدمين كثر · اختبار الحرارة على إيدك الأول + فحص الـ <b>Sedimentation</b> في القاع.</p>"
+            },
+            {
+              "kind": "compare",
+              "title": "الطرق السبعة لتطبيق شمع البرافين",
+              "headers": [
+                "الطريقة",
+                "الخطوات والبارامترات",
+                "الاستخدام الخاص"
+              ],
+              "rows": [
+                [
+                  "<b>1. Dip & Wrap</b>",
+                  "غمس <b><span dir=\"ltr\">10–12</span> مرة</b> ← لف بفوطة <b><span dir=\"ltr\">15–20 min</span></b>",
+                  "الطريقة القياسية للـ Extremities"
+                ],
+                [
+                  "<b>2. Modified Dip & Wrap</b>",
+                  "نفس الخطوات (<span dir=\"ltr\">10–12</span> + Wrap) + <b>Elevation</b> (أو Hot Cupboard)",
+                  "<b>حالات الـ Edema</b> في اليد/القدم"
+                ],
+                [
+                  "<b>3. Dip & Immerse</b>",
+                  "غمس <b><span dir=\"ltr\">5–6</span> مرات</b> ثم ترك الطرف <b>Immersed</b> جوه الحوض",
+                  "تسخين أقوى وأعمق للأطراف"
+                ],
+                [
+                  "<b>4. Brushing / Painting</b>",
+                  "دهان بالفرشاة <span dir=\"ltr\">10–12</span> طبقة + Wrap",
+                  "ينفع <b>لأي جزء في الجسم</b> (مش للـ Extremities بس)"
+                ],
+                [
+                  "<b>5. Pouring</b>",
+                  "صب الشمع بالكوباية على الجزء",
+                  "طريقة مقررة لـ Non-extremity"
+                ],
+                [
+                  "<b>6. Bandage Wrapping</b>",
+                  "غمس شاش/رباط في الشمع ولفه على المفصل",
+                  "ممتازة للـ <b>Knee & Elbow Joints</b> (توسع الاستخدام)"
+                ],
+                [
+                  "<b>7. Dipping + Exercise</b>",
+                  "غمس <span dir=\"ltr\">2–4</span> ← Immerse <span dir=\"ltr\">15 min</span> ← Stretch ← تشكيل <b>Semi-solid Wax</b> في Tray",
+                  "<b>قاعدة ذهبية:</b> لازم <b>Active Exercise</b> في الـ New ROM بعد أي Stretch للحفاظ عليه!"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "heat2-c2",
+          "title": "2️⃣ Whirlpool — فخ الـ Physiological Effect والـ Open Wounds",
+          "badge": "Open Wounds Exclusive",
+          "tone": "green",
+          "nodes": [
+            {
+              "kind": "compare",
+              "title": "أنواع الـ Whirlpool الثلاثة",
+              "headers": [
+                "النوع",
+                "وضع المريض",
+                "الاستخدام"
+              ],
+              "rows": [
+                [
+                  "<b>Low Boy</b>",
+                  "قاعد <b>Long Sitting</b> (رجليه مفرودة)",
+                  "تمارين Lower Limb (Knee / Ankle ROM)"
+                ],
+                [
+                  "<b>High Boy</b>",
+                  "قاعد على كرسي (<b>Hip & Knee Flexion</b>) للصدر",
+                  "تمارين <b>Upper & Lower Limbs</b>"
+                ],
+                [
+                  "<b>Extremity Whirlpool</b>",
+                  "غمر <b>1 أو 2 Extremities</b> فقط",
+                  "علاج اليد أو القدم (مثل <b>Diabetic Foot</b>)"
+                ]
+              ]
+            },
+            {
+              "kind": "html",
+              "html": "<ul><li><b>فخ الـ Physiological Effects:</b> لا تقل Vasodilation فقط! ينقسم إلى: (1) <b>Thermal Effect</b> (حسب ماء ساخن = Vasodilation، أو ساقع = Vasoconstriction)، (2) <b>Mechanical Effect</b> (<b>Agitation</b> = Micro-massage / Relaxation · <b>Buoyancy</b> = Assist · <b>Drag</b> = Resist).</li><li><b>الاستخدام الحصري (Open Wounds / Ulcers / Diabetic Foot):</b> الموداليتي الوحيدة المسموحة مع الجروح المفتوحة لسببين: (1) إذابة <b>Disinfectant</b> في الماء، (2) الـ <b>Agitation</b> تعمل <b>Debridement</b> للجلد الميت (Crusty dead tissue) بنعومة بدون نزيف.</li><li><b>تنبيه Case Study:</b> مريض السكر عنده <b>Glove & Stocking Syndrome</b> (فقدان إحساس ← قرحة ← غرغرينا ← بتر).</li><li><b>أمان العملي:</b> فحص <b>Ground Fault Circuit (GFCI)</b> · تنبيه المريض عدم الطرطشة وعدم إخراج الطرف قبل فصل الفيشة · إيقاف الـ Agitation كل <b><span dir=\"ltr\">10 min</span></b> لإزالة أي <b>Dead tissue</b> عايم · المدة <b><span dir=\"ltr\">20–45 min</span></b> · بعد الجلسة: تصريف الماء تماماً + <b>Scrubbing & Disinfection</b> للتانك!</li></ul>"
+            }
+          ]
+        },
+        {
+          "id": "heat2-c3",
+          "title": "3️⃣ Contrast Bath & قاعدة علاج الـ Edema & كويز الـ OA",
+          "badge": "Vascular Pump",
+          "tone": "neutral",
+          "nodes": [
+            {
+              "kind": "html",
+              "html": "<ul><li><b>درجات الحرارة والنسبة:</b> ماء ساخن <b><span dir=\"ltr\">40–45°C</span></b> : ماء بارد <b><span dir=\"ltr\">15–20°C</span></b> · النسبة <b><span dir=\"ltr\">3:1</span></b> (<span dir=\"ltr\">3 min</span> Hot : <span dir=\"ltr\">1 min</span> Cold) × <b><span dir=\"ltr\">4 cycles</span></b>.</li><li><b>ليه بيزوّد الـ Circulation <span dir=\"ltr\">100%</span> أكتر من Heat لوحده؟</b> لأن الـ Heat لوحده بيوصل لـ <b>Plateau</b>، أما الـ Contrast بيعمل <b>Vascular Pump</b> (تمدد وانقباض متبادل) فيمنع الـ Plateau! *(مختلف عن CIVD اللي مع Cold > 20 min).*</li><li><b>أبدأ بإيه وأنهي بإيه (Chronic Edema فقط — ممنوع في Acute!):</b><br/>• <b>نبدأ دائماً بـ Hot:</b> لفتح الأوعية وتنظيف الـ Waste products.<br/>• <b>ننهي بـ Cold:</b> لو الهدف <b>Chronic Edema فقط</b> (نقفل الأوعية لمنع تراكم السوائل تاني).<br/>• <b>ننهي بـ Hot:</b> لو بعدها <b>Stretching أو Exercise</b>.</li><li><b>قاعدة د. نورهان لعلاج أي Edema:</b> <b>Pump</b> (Vascular زي Contrast / Muscular زي Circulatory exercise) + <b>Pressure</b> (Stocking / Cold compression) + <b>Elevation</b>.</li><li><b>حل كويز OA في اليد والركبة معاً بـ Modality واحدة:</b> <b>Paraffin Wax</b> (Dip & Wrap لليد + <b>Bandage Wrapping</b> للركبة)، أو <b>Warm High Boy Whirlpool</b>، أو <b>Mud</b> بقوام <b>Half-thick / Thin</b> (بلاش Hydrocollator لعدم أخذ Contour الركبة واليد).</li></ul>"
+            }
+          ]
+        }
+      ],
+      "mcqGroups": [
+        {
+          "title": "أسئلة تطبيقية وامتحانية على السكشن الثاني",
+          "questions": [
+            {
+              "id": "h2-q1",
+              "num": 1,
+              "text": "What is the standard ratio of Paraffin Wax to Mineral Oil, and why is mineral oil added?",
+              "options": [
+                "4:1 — lowers melting point, makes wax flexible/pliable (not brittle), and safely retains low-temp heat",
+                "1:4 — increases melting point above 70°C",
+                "3:1 — induces vascular pumping",
+                "2:1 — prevents water evaporation"
+              ],
+              "correctIndex": 0,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "explanation": "النسبة 4 شمع : 1 زيت معدني، لخفض درجة الانصهار، ومنع تكسر الشمع (Brittle → Pliable)، والاحتفاظ بالحرارة الآمنة فترة أطول."
+            },
+            {
+              "id": "h2-q2",
+              "num": 2,
+              "text": "A chronic Rheumatoid Arthritis (RA) patient comes for a routine Paraffin Wax session for her hands, but today her MCP joints look red, swollen, and hot. What should you do?",
+              "options": [
+                "Use Dip and Immerse for stronger heating",
+                "Proceed with Dip and Wrap for 20 minutes",
+                "Hold Paraffin Wax — she is in an acute-on-chronic flare-up",
+                "Switch to Hydrocollator Pack directly on the hand"
+              ],
+              "correctIndex": 2,
+              "badge": "dr",
+              "badgeLabel": "★ فخ إكلينيكي",
+              "explanation": "لازم كل جلسة نفحص مريض الـ RA؛ وجود Hotness/Redness/Swelling معناه Acute-on-chronic flare-up والحرارة ممنوعة تماماً."
+            },
+            {
+              "id": "h2-q3",
+              "num": 3,
+              "text": "Which Paraffin Wax application method is specifically used to manage Edema of the extremity?",
+              "options": [
+                "Dip and Immerse (5–6 times)",
+                "Modified Dip and Wrap (10–12 dips + wrap + elevation)",
+                "Paraffin Wax Pouring",
+                "Semi-solid tray exercise only"
+              ],
+              "correctIndex": 1,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "explanation": "الـ Modified Dip and Wrap بتضيف Elevation (أو Hot Cupboard) بعد الغمس واللف، وهي المخصصة لحالات الـ Edema."
+            },
+            {
+              "id": "h2-q4",
+              "num": 4,
+              "text": "Which Paraffin Wax method expands its use beyond small hand joints to larger joints like the Knee or Elbow?",
+              "options": [
+                "Dip and Immerse",
+                "Bandage Wrapping (gauze strips soaked in wax)",
+                "Dip and Wrap at ulnar styloid",
+                "Ice massage"
+              ],
+              "correctIndex": 1,
+              "explanation": "الـ Bandage Wrapping (والـ Brushing/Painting) بتخلّي البرافين مش مقتصر على الأطراف الصغيرة، وممتازة للـ Knee والـ Elbow."
+            },
+            {
+              "id": "h2-q5",
+              "num": 5,
+              "text": "In the 'Dipping Followed by Exercise' method, why must the patient perform active exercises in the semi-solid wax tray right after stretching?",
+              "options": [
+                "To cool the skin down to 15°C",
+                "To maintain the newly gained ROM; otherwise the patient loses it by the next day",
+                "To increase mineral diffusion",
+                "To avoid using the thermostat"
+              ],
+              "correctIndex": 1,
+              "badge": "dr",
+              "badgeLabel": "★ قاعدة عامة",
+              "explanation": "أي Stretch لـ Tissue لازم يتبعه Active exercise في الـ New range فوراً وإلا المريض هيرجع تاني يوم لنفس الـ Limitation."
+            },
+            {
+              "id": "h2-q6",
+              "num": 6,
+              "text": "Why is stating 'Whirlpool causes vasodilation' as its complete physiological effect considered a classic exam trap?",
+              "options": [
+                "Whirlpool is an empty tank whose thermal effect depends on water temp (hot or cold), PLUS mechanical effects (agitation, buoyancy, drag)",
+                "Whirlpool only uses cold water",
+                "Whirlpool works purely by radiation",
+                "Whirlpool has no mechanical effect"
+              ],
+              "correctIndex": 0,
+              "badge": "dr",
+              "badgeLabel": "★ فخ امتحان",
+              "explanation": "التانك ينفع يتحط فيه ماء ساخن أو ساقع؛ فتأثيره مقسوم لـ Thermal effect (حسب حرارة الماء) + Mechanical effects (Agitation, Buoyancy, Drag)."
+            },
+            {
+              "id": "h2-q7",
+              "num": 7,
+              "text": "Which Whirlpool type seats the patient in a 'Long Sitting' position to exercise the knee or ankle?",
+              "options": [
+                "High Boy",
+                "Low Boy",
+                "Extremity Whirlpool",
+                "Hubbard Tank only"
+              ],
+              "correctIndex": 1,
+              "explanation": "الـ Low Boy للمريض وهو قاعد Long sitting، بينما الـ High Boy قاعد على كرسي (Hip & Knee flexion) ومغمور للصدر."
+            },
+            {
+              "id": "h2-q8",
+              "num": 8,
+              "text": "Which modality is uniquely indicated for Open Wounds, Ulcers, and Diabetic Foot (Glove & Stocking neuropathy), and why?",
+              "options": [
+                "Paraffin Wax — seals the wound",
+                "Whirlpool — allows water disinfection and gentle debridement via agitation",
+                "Hydrocollator Pack — provides deep moist heat",
+                "Classical Mud — draws out infection"
+              ],
+              "correctIndex": 1,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "explanation": "الـ Whirlpool هي الوحيدة المسموحة مع الجروح المفتوحة عشان بتسمح بتذويب Disinfectant وعمل Debridement بالـ Agitation للجلد الميت بدون نزيف."
+            },
+            {
+              "id": "h2-q9",
+              "num": 9,
+              "text": "During an open wound Whirlpool session (20–45 min), what safety/hygiene action must be repeated every 10 minutes?",
+              "options": [
+                "Add 4 parts mineral oil",
+                "Stop agitation and remove any floating dead tissue so it does not clog the agitator ports",
+                "Ask the patient to step out while the plug is still connected",
+                "Switch to cold water immediately"
+              ],
+              "correctIndex": 1,
+              "badge": "dr",
+              "badgeLabel": "★ عملي",
+              "explanation": "كل 10 دقائق نوقف الـ Agitation ونشيل الـ Dead tissue العايم عشان ما يدخلش في أخرام الـ Agitator؛ وبعد الجلسة نصرف المياه ونعمل Scrubbing + Disinfection."
+            },
+            {
+              "id": "h2-q10",
+              "num": 10,
+              "text": "What safety circuit must ALWAYS be checked on a Whirlpool plug before starting treatment?",
+              "options": [
+                "Ground Fault Circuit Interrupter (GFCI) to prevent electrical shock",
+                "Vacuum seal valve",
+                "Silica gel pressure gauge",
+                "Evaporative spray nozzle"
+              ],
+              "correctIndex": 0,
+              "explanation": "الـ Whirlpool فيه مياه وكهربا؛ لازم نتأكد من الـ Ground Fault Circuit عشان تفصل تلقائياً لو طرطشت مياه وتمنع الصعق الكهربي."
+            },
+            {
+              "id": "h2-q11",
+              "num": 11,
+              "text": "Why does a Contrast Bath increase local circulation by 100% MORE than using Heat alone?",
+              "options": [
+                "Because cold water turns solid into liquid",
+                "Alternating vasodilation and vasoconstriction (vascular pump) prevents the vascular plateau seen with heat alone",
+                "It uses 47°C dry air",
+                "It stimulates CIVD after 5 minutes"
+              ],
+              "correctIndex": 1,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "explanation": "الحرارة لوحدها بتوصل لمرحلة Plateau وتثبت، إنما التبادل (Vascular pump) في الـ Contrast بيمنع الـ Plateau فيرفع الـ Circulation بنسبة 100%."
+            },
+            {
+              "id": "h2-q12",
+              "num": 12,
+              "text": "In Contrast Bath for Chronic Edema ONLY (with no stretching or exercise afterward), how should you start and end?",
+              "options": [
+                "Start Cold (15–20°C) and end Hot (40–45°C)",
+                "Start Hot (40–45°C) to flush waste products, and end Cold (15–20°C) to vasoconstrict and prevent re-accumulation",
+                "Start Hot and end Hot always",
+                "Use 1:3 cold-to-hot ratio in acute edema"
+              ],
+              "correctIndex": 1,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "explanation": "نبدأ دايماً بـ Hot (Vasodilation وتنظيف الفضلات)، وننهي بـ Cold لو هدفنا Chronic Edema بس، أو ننهي بـ Hot لو هنعمل بعدها Stretching/Exercise."
+            },
+            {
+              "id": "h2-q13",
+              "num": 13,
+              "text": "Which three keywords summarize Dr. Norhan's golden rule for treating ANY Edema?",
+              "options": [
+                "Heat, Stretch, Massage",
+                "Pump (Vascular/Muscular), Pressure, Elevation",
+                "Turbulence, Speed, Surface area",
+                "Conduction, Evaporation, Radiation"
+              ],
+              "correctIndex": 1,
+              "badge": "dr",
+              "badgeLabel": "★ قاعدة ذهبية",
+              "explanation": "علاج أي Edema يعتمد على 3 كلمات: Pump (زي Contrast أو Circulatory exercise) + Pressure (زي Stocking/Compression) + Elevation."
+            },
+            {
+              "id": "h2-q14",
+              "num": 14,
+              "text": "A patient has Osteoarthritis (OA) in BOTH the small joints of the hand and the knee joint, and you must pick ONE single modality. Which choice is INCORRECT?",
+              "options": [
+                "Paraffin Wax (Dip & Wrap for hand + Bandage wrapping for knee)",
+                "Warm High Boy Whirlpool",
+                "Mud with Half-thick or Thin consistency",
+                "Hydrocollator Pack"
+              ],
+              "correctIndex": 3,
+              "badge": "dr",
+              "badgeLabel": "★ كويز السكشن",
+              "explanation": "الـ Hydrocollator مخصص للـ Large flat areas زي الـ Low back ومش بياخد Contour الركبة ولا مفاصل الأصابع."
+            }
+          ]
+        }
+      ],
+      "writtenQuestions": [],
+      "oralGroups": [
+        {
+          "title": "أسئلة الشفوي والعملي — سكشن 2 (Paraffin · Whirlpool · Contrast)",
+          "questions": [
+            {
+              "id": "h2-o1",
+              "num": "S2-Q1",
+              "question": "Why is Mineral Oil added to Paraffin Wax (4:1 ratio), and what are the 2 key clinical indications + RA trap?",
+              "answerHtml": "<div class=\"o-block ans-block\"><div class=\"o-block-title\">🎙️ الإجابة النموذجية</div><div class=\"o-block-body\"><p><b>Mineral Oil (<span dir=\"ltr\">4:1</span>):</b> (1) يخفض الـ Melting point، (2) يجعل الشمع <b>Flexible & Pliable</b> بدل ما يتكسر (Brittle)، (3) يقلل الـ Heating capacity ليحتفظ بالحرارة بأمان في درجة حرارة منخفضة.</p><p><b>Key Indications:</b> (1) <b>Scar tissue / Adhesions</b> (Thermal + Moisturizing قبل الـ Deep friction massage)، (2) <b>Rheumatoid Arthritis (RA)</b> لأنه يغطي كل الـ Small joints of hand (Contours).</p></div></div><div class=\"o-block trap-block\"><div class=\"o-block-title\">⚠️ فخ الـ RA</div><div class=\"o-block-body\">لازم في <b>كل جلسة</b> تاخد History وتفحص إن مفيش <b>Hotness, Redness, Swelling</b> (Acute-on-chronic flare-up)؛ لو موجودة ممنوع البرافين!</div></div>",
+              "isHot": true,
+              "badges": ["🔥 أساسي", "🎙️ شفوي"]
+            },
+            {
+              "id": "h2-o2",
+              "num": "S2-Q2",
+              "question": "Compare the 7 methods of Paraffin Wax application (and patient prep rules).",
+              "answerHtml": "<div class=\"o-block steps-block\"><div class=\"o-block-title\">🛠️ التحضير والطرق السبعة</div><div class=\"o-block-body\"><p><b>Prep:</b> حدد الـ <b>Limit</b> (Ulnar styloid) + فرّق الصوابع شوية + ما تحركش إيدك · نضّف الجلد · اختبر الحرارة على إيدك الأول + افحص الـ Sedimentation.</p><ol><li><b>Dip & Wrap:</b> غمس <span dir=\"ltr\">10–12</span> مرة + لف بفوطة <span dir=\"ltr\">15–20 min</span>.</li><li><b>Modified Dip & Wrap:</b> نفس الخطوات + <b>Elevation</b> (للـ <b>Edema</b>).</li><li><b>Dip & Immerse:</b> غمس <span dir=\"ltr\">5–6</span> مرات ثم إبقاء اليد مغمورة.</li><li><b>Brushing / Painting:</b> دهان <span dir=\"ltr\">10–12</span> مرة بالفرشاة (لأي جزء).</li><li><b>Pouring:</b> صب بالكوباية.</li><li><b>Bandage Wrapping:</b> شاش مشبع بالشمع للـ <b>Knee / Elbow</b>.</li><li><b>Dipping + Exercise:</b> غمس <span dir=\"ltr\">2–4</span> + Immerse <span dir=\"ltr\">15 min</span> + Stretch + تشكيل <b>Semi-solid wax</b> في Tray (للحفاظ على الـ New ROM بـ Active exercise).</li></ol></div></div>",
+              "isHot": false,
+              "badges": ["🛠️ عملي"]
+            },
+            {
+              "id": "h2-o3",
+              "num": "S2-Q3",
+              "question": "Explain the Physiological Effects of Whirlpool and why it is the ONLY modality allowed for Open Wounds / Diabetic Foot.",
+              "answerHtml": "<div class=\"o-block ans-block\"><div class=\"o-block-title\">🎙️ الإجابة النموذجية</div><div class=\"o-block-body\"><ul><li><b>Physiological Effects:</b> (1) <b>Thermal</b> (حسب حرارة الماء: Hot = Vasodilation، Cold = Vasoconstriction)، (2) <b>Mechanical</b> (<b>Agitation</b> = Micro-massage/Relaxation، <b>Buoyancy</b> = Assist، <b>Drag</b> = Resist).</li><li><b>Open Wounds / Diabetic Foot:</b> الموداليتي الوحيدة المسموحة بسبب: (1) إذابة <b>Disinfectant</b> في الماء، (2) <b>Debridement</b> للجلد الميت بالـ Agitation بنعومة بدون نزيف.</li></ul></div></div><div class=\"o-block trap-block\"><div class=\"o-block-title\">⚠️ خطوات الأمان والنظافة في اللجنة</div><div class=\"o-block-body\">افحص <b>GFCI</b> قبل التشغيل · المريض ما يطرطش ولا يطلع رجله قبل فصل الفيشة · اوقف Agitation كل <b><span dir=\"ltr\">10 min</span></b> لإزالة الـ Dead tissue · المدة <span dir=\"ltr\">20–45 min</span> · بعد الجلسة اصرف الماء واعمل <b>Scrubbing & Disinfection</b> للتانك!</div></div>",
+              "isHot": true,
+              "badges": ["🔥 متكرر", "🩺 Diabetic Foot"]
+            },
+            {
+              "id": "h2-o4",
+              "num": "S2-Q4",
+              "question": "Contrast Bath: State temperatures, ratio, why it increases circulation by 100%, and whether to start/end Hot or Cold.",
+              "answerHtml": "<div class=\"o-block ans-block\"><div class=\"o-block-title\">🎙️ الإجابة النموذجية</div><div class=\"o-block-body\"><ul><li><b>الحرارة والنسبة:</b> Hot <b><span dir=\"ltr\">40–45°C</span></b> · Cold <b><span dir=\"ltr\">15–20°C</span></b> · نسبة <b><span dir=\"ltr\">3:1</span></b> (<span dir=\"ltr\">3 min</span> Hot : <span dir=\"ltr\">1 min</span> Cold) × <span dir=\"ltr\">4 cycles</span>.</li><li><b>سر الـ <span dir=\"ltr\">100%</span>:</b> الحرارة وحدها تصل لـ <b>Plateau</b>، بينما التبادل يصنع <b>Vascular Pump</b> فيمنع الـ Plateau (أأمن وأقوى من CIVD).</li><li><b>Start vs End (في Chronic Edema فقط):</b> نبدأ بـ <b>Hot</b> دائماً لتنظيف الفضلات. ننهي بـ <b>Cold</b> لو الهدف Chronic Edema فقط (تقفل الأوعية)، أو بـ <b>Hot</b> لو هنعمل بعدها Stretching/Exercises.</li></ul></div></div>",
+              "isHot": true,
+              "badges": ["🔥 أساسي", "🎙️ شفوي"]
+            },
+            {
+              "id": "h2-o5",
+              "num": "S2-Q5",
+              "question": "Case Quiz: An elderly patient has OA in BOTH the Small Joints of the Hand and the Knee Joint. Choose ONE modality and explain how.",
+              "answerHtml": "<div class=\"o-block ans-block\"><div class=\"o-block-title\">🎙️ الحلول الثلاثة الصحيحة</div><div class=\"o-block-body\"><ol><li><b>Paraffin Wax:</b> Dip & Wrap/Immerse لليد + <b>Bandage Wrapping</b> للركبة.</li><li><b>Warm/Hot Whirlpool (High Boy):</b> Agitation (Micro-massage) + Buoyancy تشيل الحمل عن الركبة + تسخين مفاصل اليد.</li><li><b>Mud:</b> بقوام <b>Half-thick أو Thin</b> (تجنب Thick حتى لا يضغط على المفصل المؤلم).</li></ol><p><i>(Hydrocollator غير مناسب لأنه للـ Large flat areas كالظهر ولا يأخذ Contour الركبة واليد.)</i></p></div></div>",
+              "isHot": false,
+              "badges": ["🩺 Case Study"]
+            }
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "h2-f1",
+          "category": "Paraffin Wax",
+          "front": "نسبة البرافين والزيت + 3 فوائد لإضافة الـ Mineral Oil؟",
+          "backHtml": "<b><span dir=\"ltr\">4:1</span></b> (Wax:Oil) ← يخفض Melting point، يمنع الهشاشة (Flexible/Pliable)، ويحتفظ بحرارة آمنة فترة أطول."
+        },
+        {
+          "id": "h2-f2",
+          "category": "Paraffin Wax",
+          "front": "طريقة البرافين للـ Edema vs للـ Knee/Elbow vs للـ Active Exercise؟",
+          "backHtml": "Edema: <b>Modified Dip & Wrap</b> (+ Elevation).<br/>Knee/Elbow: <b>Bandage Wrapping</b>.<br/>Exercise: <b>Semi-solid wax tray</b> بعد الـ Stretch."
+        },
+        {
+          "id": "h2-f3",
+          "category": "Whirlpool",
+          "front": "الفرق بين Low Boy و High Boy و Extremity Whirlpool؟",
+          "backHtml": "<b>Low Boy:</b> Long sitting (Lower limb).<br/><b>High Boy:</b> Sitting على كرسي للصدر (Upper & Lower).<br/><b>Extremity:</b> طرف أو طرفين (Diabetic foot)."
+        },
+        {
+          "id": "h2-f4",
+          "category": "Whirlpool Safety",
+          "front": "3 قواعد أمان ذهبية في الـ Whirlpool لعيان Open Wound / Diabetic Foot؟",
+          "backHtml": "1) فحص <b>GFCI</b>.<br/>2) وقف الـ Agitation كل <span dir=\"ltr\">10 min</span> لإزالة Dead tissue.<br/>3) صرف الماء + <b>Scrubbing & Disinfection</b> بعد كل عيان."
+        },
+        {
+          "id": "h2-f5",
+          "category": "Contrast Bath",
+          "front": "درجات حرارة ونسبة Contrast Bath ومتى ننهي بـ Cold vs Hot؟",
+          "backHtml": "Hot <span dir=\"ltr\">40–45°C</span> : Cold <span dir=\"ltr\">15–20°C</span> بنسبة <span dir=\"ltr\">3:1</span> × <span dir=\"ltr\">4 cycles</span>.<br/>نبدأ بـ <b>Hot</b> دائماً؛ ننهي بـ <b>Cold</b> للـ Chronic edema فقط، أو بـ <b>Hot</b> قبل التمارين."
+        },
+        {
+          "id": "h2-f6",
+          "category": "Edema Rule",
+          "front": "الثلاث كلمات المفتاحية لعلاج أي Edema في الهيدرو؟",
+          "backHtml": "<b>Pump</b> (Vascular / Muscular) + <b>Pressure</b> (Stocking / Compression) + <b>Elevation</b>."
+        }
+      ],
+      "simulatorEnabled": true
+    },
+    {
+      "id": "cryo",
+      "label": "سكشن 3: Cryotherapy Modalities",
+      "shortLabel": "Cryotherapy",
+      "icon": "🧊",
+      "source": "تفريغ سكشن Sec 5 Hydro Dr.Norhan.mp3 (Cryotherapy Modalities)",
+      "summaryCards": [
+        {
+          "id": "cryo-c1",
+          "title": "1️⃣ جدول المقارنة الشامل لأجهزة التبريد (Cryotherapy Modalities)",
+          "badge": "Complete Comparison",
+          "tone": "hot",
+          "nodes": [
+            {
+              "kind": "compare",
+              "title": "",
+              "headers": [
+                "الأداة",
+                "التركيب / الدرجة",
+                "آلية الانتقال",
+                "العزل والتلامس",
+                "المدة والمساحة",
+                "الرؤية والاستخدام المميز"
+              ],
+              "rows": [
+                [
+                  "<b>Cold Pack</b>",
+                  "Silica gel مجمدة عند <b><span dir=\"ltr\">-5°C</span></b> (تسخن مع الامتصاص ← تبريد أخف)",
+                  "<b>Conduction</b>",
+                  "فوطة واحدة (<b><span dir=\"ltr\">1 towel</span></b>)",
+                  "<span dir=\"ltr\">10–15 min</span><br/>(كل <span dir=\"ltr\">1–2 hr</span>) · Large area",
+                  "❌ غير مرئية · Passive.<br/>ممتازة لو شك في <b>Cold hypersensitivity</b>."
+                ],
+                [
+                  "<b>Ice Pack</b>",
+                  "تلج مجروش (<b><span dir=\"ltr\">0°C</span> ثابتة</b> أثناء الذوبان Solid→Liquid ← <b>تبريد أشد!</b>)",
+                  "<b>Conduction</b>",
+                  "فوطتين (<b><span dir=\"ltr\">2 towels</span></b>) + Strap",
+                  "<span dir=\"ltr\">10–15 min</span><br/>(كل <span dir=\"ltr\">1–2 hr</span>) · Large area",
+                  "❌ غير مرئية · Passive.<br/>للـ <b>More aggressive cooling</b> (مثل Acute ankle sprain)."
+                ],
+                [
+                  "<b>Ice Massage</b>",
+                  "Ice popsicle أو Paper cup مقشّرة",
+                  "<b>Conduction</b>",
+                  "<b>Direct contact</b><br/>(<span dir=\"ltr\">3–5 small overlapping circles</span>)",
+                  "<b><span dir=\"ltr\">≤ 5 min</span></b> (حد أقصى)<br/>Small areas (MCP)",
+                  "✅ <b>مرئية باستمرار</b> · Active.<br/>ممتازة للمفاصل الصغيرة والاستخدام المنزلي."
+                ],
+                [
+                  "<b>Controlled Cold Compression</b>",
+                  "وحدة ستانلس (ماء + تلج) + Pneumatic Sleeve",
+                  "<b>Convection + Conduction</b>",
+                  "<b>Stockinette</b> تحت الـ Sleeve لمنع العدوى",
+                  "حسب البروتوكول · طرف كامل",
+                  "❌ غير مرئية · <b>Post-op Edema (ICU)</b>.<br/>Intermittent (مع Tenderness) / Continuous (بدون)."
+                ],
+                [
+                  "<b>Vapocoolant Spray</b>",
+                  "Fluoromethane أو Ethyl chloride",
+                  "<b>Evaporation</b>",
+                  "مسافة <b><span dir=\"ltr\">45 cm</span></b> · زاوية <b><span dir=\"ltr\">30°</span></b> · <span dir=\"ltr\">3–5 sweeps</span> موازية للألياف",
+                  "ثوانٍ (Spray & Stretch) · عضلة محددة",
+                  "✅ مرئية · <b>Acute spasm & Myofascial Trigger Points</b>."
+                ],
+                [
+                  "<b>Cold Whirlpool</b>",
+                  "ماء بارد في Low/High Boy أو Extremity",
+                  "Convection + Conduction",
+                  "غمر الطرف",
+                  "حسب الحالة",
+                  "نفس استخدامات وتنبيهات الـ Whirlpool."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cryo-c2",
+          "title": "2️⃣ الفيزياء الإكلينيكية والتنبيهات الصارمة من د. نورهان",
+          "badge": "Physics & Red Flags",
+          "tone": "neutral",
+          "nodes": [
+            {
+              "kind": "html",
+              "html": "<ul><li><b>سؤال فيزيائي شهير: ليه Ice Pack (<span dir=\"ltr\">0°C</span>) أشد تبريداً من Cold Pack (<span dir=\"ltr\">-5°C</span>) وتحتاج فوطتين بدل واحدة؟</b><br/>لأن السيليكا جيل تسخن تدريجياً كلما امتصت حرارة من الجلد؛ بينما الثلج يستهلك الحرارة الممتصة في <b>Phase change (Solid → Liquid)</b> وتظل حرارته ثابتة عند <b><span dir=\"ltr\">0°C</span></b> فيسحب حرارة بشراسة أكبر!</li><li><b>تسلسل الإحساس المتوقع بالـ Cold (لازم تشرحه للمريض قبل البدء!):</b> <b>Cold sensation → Burning/Aching → Numbness</b>.</li><li><b>ملاحظة ذكية:</b> الـ Contraindications الخاصة بالمريض ما تتقالش كـ Disadvantages للجهاز نفسه!</li><li><b>Trigger Points & Acute Spasm (Spray & Stretch):</b> لو لاعب كورة اتشد فجأة ممنوع تاخد عضلته في Stretch عنيف فوراً (هيحصل Guarding أو Tearing) — نكسر الحلقة بـ Spray الأول بوضع Mild stretch وبعد لف وش المريض (No inhalation). في العيادة الـ Trigger points بتتفك كمان بـ Ischemic compression + Deep friction massage.</li></ul>"
+            },
+            {
+              "kind": "callout",
+              "label": "أحمر × أحمر — تحذيرات أمان في التبريد والعيادة",
+              "html": "• <b>Cold Hypersensitivity:</b> لو ظهر بعد التبريد احمرار شديد + <b>Small bumps (Wheals)</b> ← شيل التبريد فوراً وسيبه يهدى (وما تسخّنش لو الحالة Acute!).<br/>• <b>DVT:</b> لو شفت الـ Calf <b>Bruised/Bluish + Warm/Hot</b> ← اطلب <b>Doppler Ultrasound</b> فوراً، ولو رفض ما تشتغلش معاه!<br/>• <b>الكسور بدون X-ray:</b> ما تلمسش مريض كسر قالك الدكتور سمحلي علاج طبيعي من غير ما تشوف الأشعة بنفسك وتتأكد من الالتئام."
+            }
+          ]
+        }
+      ],
+      "mcqGroups": [
+        {
+          "title": "أسئلة تطبيقية وامتحانية على سكشن التبريد (Cryotherapy)",
+          "questions": [
+            {
+              "id": "cr-q1",
+              "num": 1,
+              "text": "Why does an Ice Pack (0°C) require MORE towel insulation (2 towels) and cause more aggressive cooling than a Cold Pack (-5°C)?",
+              "options": [
+                "Ice pack transfers heat by evaporation",
+                "Ice absorbs heat to melt (solid → liquid) while staying at a constant 0°C, whereas silica gel warms up as it absorbs heat",
+                "Silica gel freezes the skin faster",
+                "Ice pack has a lower specific heat than air"
+              ],
+              "correctIndex": 1,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "explanation": "لأن الثلج بيستهلك الحرارة في الذوبان من Solid لـ Liquid ويفضل ثابت عند 0°C يسحب حرارة بنفس القوة، عكس السيليكا جيل اللي بتدفي تدريجياً."
+            },
+            {
+              "id": "cr-q2",
+              "num": 2,
+              "text": "Which cooling modality is safest to choose if you suspect the patient has mild Cold Hypersensitivity on a large area?",
+              "options": [
+                "Ice Pack directly on skin",
+                "Cold Pack (with towel)",
+                "Ice Massage for 10 minutes",
+                "Vapocoolant Spray"
+              ],
+              "correctIndex": 1,
+              "badge": "dr",
+              "badgeLabel": "★ اختيار إكلينيكي",
+              "explanation": "الـ Cold Pack تبريدها أخف (Gentler cooling) من الـ Ice Pack أو التلج المباشر."
+            },
+            {
+              "id": "cr-q3",
+              "num": 3,
+              "text": "If a patient develops redness plus small bumps (wheals) after cold pack removal for an acute sprain, what is this and what should you do?",
+              "options": [
+                "Normal hunting response — apply hot pack immediately",
+                "Cold hypersensitivity — remove cold immediately and let skin calm down (do NOT heat an acute injury)",
+                "DVT — perform vigorous calf massage",
+                "Frostbite — rub with crushed ice"
+              ],
+              "correctIndex": 1,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "explanation": "الاحمرار + Small bumps علامة Cold Hypersensitivity؛ توقف التبريد وتسيب الجلد يهدى، وطالما الحالة Acute ممنوع تحط ساخن!"
+            },
+            {
+              "id": "cr-q4",
+              "num": 4,
+              "text": "What is the correct expected sequence of sensations you must explain to the patient before applying Cryotherapy?",
+              "options": [
+                "Numbness → Warmth → Cold",
+                "Cold → Burning / Aching → Numbness",
+                "Burning → Sweating → Itching",
+                "Pain only throughout the session"
+              ],
+              "correctIndex": 1,
+              "explanation": "التسلسل المعروف: سقوعية (Cold) ← حرقان/وجع خفيف (Burning/Aching) ← تنميل (Numbness)."
+            },
+            {
+              "id": "cr-q5",
+              "num": 5,
+              "text": "How should Ice Massage be applied to a small joint (like an MCP joint), and what is its maximum duration?",
+              "options": [
+                "1–2 large wide circles for 20 minutes",
+                "3–5 small overlapping circles with direct skin contact for ≤ 5 minutes",
+                "Static hold with 2 towels for 15 minutes",
+                "Sprayed from 45 cm at 30° angle"
+              ],
+              "correctIndex": 1,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "explanation": "Overlapping عشان ما نسيبش حتت بدون تبريد، وSmall عشان نركّز البرودة، و≤ 5 دقائق عشان التلامس المباشر مع الجلد."
+            },
+            {
+              "id": "cr-q6",
+              "num": 6,
+              "text": "Which heat transfer mechanisms operate in the Controlled Cold Compression Unit?",
+              "options": [
+                "Evaporation and Radiation",
+                "Convection (circulating cold water) and Conduction (sleeve contacting skin)",
+                "Conversion only",
+                "Radiation only"
+              ],
+              "correctIndex": 1,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "explanation": "الماء الساقع بيلف جوه الـ Sleeve (Convection) والـ Sleeve ملامس الجلد (Conduction)."
+            },
+            {
+              "id": "cr-q7",
+              "num": 7,
+              "text": "When using a Controlled Cold Compression Unit, when should you select Intermittent Mode vs Continuous Mode?",
+              "options": [
+                "Intermittent when tenderness is present (pumping effect); Continuous when there is no tenderness (e.g., post-op ICU)",
+                "Continuous when severe tenderness is present",
+                "Intermittent only for open infected wounds",
+                "Both modes are identical"
+              ],
+              "correctIndex": 0,
+              "badge": "dr",
+              "badgeLabel": "★ مهم",
+              "explanation": "لو فيه Tenderness نستخدم Intermittent عشان الضغط المستمر ما يوجعش المريض؛ ولو مفيش Tenderness (زي حالات بعد العملية) نستخدم Continuous."
+            },
+            {
+              "id": "cr-q8",
+              "num": 8,
+              "text": "What barrier must be placed under the pneumatic sleeve of a Controlled Cold Compression Unit to prevent cross-contamination?",
+              "options": [
+                "6 dry wool blankets",
+                "Stockinette",
+                "Aluminum foil",
+                "Oil sheet"
+              ],
+              "correctIndex": 1,
+              "explanation": "نلبّس المريض Stockinette تحت الـ Sleeve لمنع انتقال العدوى بين المرضى."
+            },
+            {
+              "id": "cr-q9",
+              "num": 9,
+              "text": "During lower limb inspection before cold compression, you notice the calf looks bruised/bluish and feels warm/hot. What is your immediate clinical action?",
+              "options": [
+                "Apply cold compression on continuous mode",
+                "Suspect DVT — stop treatment and request a Doppler Ultrasound (do not treat if patient refuses)",
+                "Apply hot hydrocollator pack",
+                "Stretch the calf aggressively"
+              ],
+              "correctIndex": 1,
+              "badge": "dr",
+              "badgeLabel": "★ أمان حرج",
+              "explanation": "زرقة + سخونة في السمانة = اشتباه DVT فوراً ← توقف العلاج وتطلب Doppler Ultrasound؛ ولو المريض رفض لا تشتغل معاه."
+            },
+            {
+              "id": "cr-q10",
+              "num": 10,
+              "text": "Which heat transfer mechanism does Vapocoolant Spray rely on, and what are its distance, angle, and sweep direction?",
+              "options": [
+                "Conduction — 10 cm, 90°, circular sweeps",
+                "Evaporation — 45 cm, 30° angle, 3–5 sweeps parallel to muscle fibers",
+                "Convection — 100 cm, 45°, perpendicular to fibers",
+                "Radiation — 30 cm, 60°, 10 sweeps"
+              ],
+              "correctIndex": 1,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "explanation": "يعتمد على التبخير السريع (Evaporation) من مسافة 45 cm بزاوية 30°، 3–5 رشات موازية لألياف العضلة مع إبعاد وجه المريض."
+            },
+            {
+              "id": "cr-q11",
+              "num": 11,
+              "text": "Why should you NOT force an aggressive stretch immediately during an acute football muscle cramp before breaking the pain-spasm cycle?",
+              "options": [
+                "It increases protective muscle guarding and risks muscle tearing",
+                "It raises core temperature to 48°C",
+                "It causes bone demineralization",
+                "It triggers cold-induced vasodilation"
+              ],
+              "correctIndex": 0,
+              "explanation": "الشد المفاجئ وقت الـ Acute spasm بيزوّد الـ Protective muscle guarding وممكن يقطّع العضلة؛ نكسر الحلقة بـ Spray الأول أو نهدّيها."
+            },
+            {
+              "id": "cr-q12",
+              "num": 12,
+              "text": "A patient presents after a bone fracture without an X-ray, claiming the orthopedist allowed physical therapy. What is Dr. Norhan's rule?",
+              "options": [
+                "Start resistive exercises immediately",
+                "Do NOT touch or treat the fracture until you personally inspect the X-ray and confirm union",
+                "Apply cold pack only for 30 minutes",
+                "Take verbal consent and start passive ROM"
+              ],
+              "correctIndex": 1,
+              "badge": "dr",
+              "badgeLabel": "★ قصة الامتياز",
+              "explanation": "لو الكسر طلع مش ملتئم واتحرك، المريض هيتكسر تاني والمعالج هيشيل المسؤولية كاملة — ما تلمسوش من غير الأشعة!"
+            }
+          ]
+        }
+      ],
+      "writtenQuestions": [],
+      "oralGroups": [
+        {
+          "title": "أسئلة الشفوي والعملي — سكشن 3 (Cryotherapy Modalities)",
+          "questions": [
+            {
+              "id": "cr-o1",
+              "num": "S3-Q1",
+              "question": "Explain the physics behind why Ice Pack (-0°C) is more aggressive and requires 2 towels compared to Cold Pack (-5°C).",
+              "answerHtml": "<div class=\"o-block ans-block\"><div class=\"o-block-title\">🎙️ الإجابة النموذجية</div><div class=\"o-block-body\"><p>التبريد يعني <b>امتصاص حرارة من الجلد</b> (وليس نقل برودة). السيليكا جيل في الـ <b>Cold Pack</b> بتسخن مع الامتصاص فتبريدها يخف (<b>Gentler</b> ← 1 فوطة). أما الثلج في الـ <b>Ice Pack</b> فبيستهلك الحرارة في التحول من <b>Solid ← Liquid</b> ويفضل ثابت عند <b><span dir=\"ltr\">0°C</span></b> لحد ما يسيح كله، فيسحب حرارة بأقصى شدة (<b>More aggressive cooling</b> ← 2 فوطة).</p></div></div>",
+              "isHot": true,
+              "badges": ["🔥 متكرر", "🎙️ شفوي"]
+            },
+            {
+              "id": "cr-o2",
+              "num": "S3-Q2",
+              "question": "Demonstrate the practical application of Ice Pack for an Acute Ankle Sprain, and compare it to Ice Massage.",
+              "answerHtml": "<div class=\"o-block steps-block\"><div class=\"o-block-title\">🛠️ التطبيق العملي والمقارنة</div><div class=\"o-block-body\"><ul><li><b>Ice Pack (Acute Ankle Sprain):</b> اشرح تسلسل الإحساس (Cold → Burning/Aching → Numbness)، افحص Sensation و Tenderness (لو بيوجعه اسند الـ Pack بإيدك)، لف في <b><span dir=\"ltr\">2 towels</span></b> + Strap، لمدة <b><span dir=\"ltr\">10–15 min</span></b> (تتكرر كل <span dir=\"ltr\">1–2 hr</span>) + Elevation + Compression، وافحص الجلد بعد الجلسة. <i>عيبه: المساحة غير مرئية.</i></li><li><b>Ice Massage:</b> Ice popsicle / Paper cup مقشّرة، <b>Direct skin contact</b> بحركة <b><span dir=\"ltr\">3–5 small overlapping circles</span></b>، لمدة <b><span dir=\"ltr\">≤ 5 min</span></b>. <i>ميزته: المنطقة مرئية باستمرار + ممتازة للمفاصل الصغيرة (MCP) والاستخدام المنزلي.</i></li></ul></div></div>",
+              "isHot": true,
+              "badges": ["🛠️ عملي", "🎙️ شفوي"]
+            },
+            {
+              "id": "cr-o3",
+              "num": "S3-Q3",
+              "question": "Controlled Cold Compression Unit: Explain heat transfer, modes (Intermittent vs Continuous), primary indication, and hygiene.",
+              "answerHtml": "<div class=\"o-block ans-block\"><div class=\"o-block-title\">🎙️ الإجابة النموذجية</div><div class=\"o-block-body\"><ul><li><b>انتقال الحرارة:</b> <b>Convection</b> (دوران الماء البارد في الـ Sleeve) + <b>Conduction</b> (ملامسة الـ Sleeve للجلد).</li><li><b>Modes:</b> <b>Intermittent</b> (Pumping effect) عند وجود <b>Tenderness</b>؛ <b>Continuous</b> عند غياب الـ Tenderness (مثل مرضى العمليات في الـ ICU).</li><li><b>Primary Indication:</b> <b>Post-operative Edema (ICU)</b> — يجمع <b>Cold + Compression + Elevation</b>.</li><li><b>النظافة:</b> لبس <b>Stockinette</b> تحت الـ Sleeve لمنع العدوى، وفحص الجلد بعد الجلسة لأن المنطقة غير مرئية.</li></ul></div></div>",
+              "isHot": true,
+              "badges": ["🔥 أساسي", "🎙️ شفوي"]
+            },
+            {
+              "id": "cr-o4",
+              "num": "S3-Q4",
+              "question": "Demonstrate the Spray & Stretch protocol (Vapocoolant Spray) and its main indications.",
+              "answerHtml": "<div class=\"o-block steps-block\"><div class=\"o-block-title\">🛠️ بروتوكول Spray & Stretch</div><div class=\"o-block-body\"><p><b>Indications:</b> Acute muscle spasm + <b>Myofascial Trigger Points</b> (مثل Upper trapezius & Levator scapulae). <b>المادة:</b> Fluoromethane / Ethyl chloride (<b>Evaporation</b>).</p><ol><li>المريض جالس والعضلة في وضع <b>Mild stretch</b>.</li><li>يلف وشه الناحية التانية (<b>No inhalation</b>).</li><li>رش من مسافة <b><span dir=\"ltr\">45 cm</span></b> بزاوية <b><span dir=\"ltr\">30°</span></b>، من <b><span dir=\"ltr\">3–5 sweeps</span></b> موازية لألياف العضلة.</li><li>عمل Stretch فور ظهور التأثير المسكن (أو Self-stretch).</li></ol></div></div>",
+              "isHot": false,
+              "badges": ["🛠️ عملي"]
+            },
+            {
+              "id": "cr-o5",
+              "num": "S3-Q5",
+              "question": "What are the 3 urgent clinical red flags Dr. Norhan warned about in the Cryotherapy section?",
+              "answerHtml": "<div class=\"o-block trap-block\"><div class=\"o-block-title\">⚠️ 3 تحذيرات أمان قاتلة في العيادة واللجنة</div><div class=\"o-block-body\"><ol><li><b>DVT:</b> Calf لونها <b>Bruised/Bluish + Warm/Hot</b> ← أوقف العلاج واطلب <b>Doppler Ultrasound</b> (لو رفض لا تعالجه).</li><li><b>Cold Hypersensitivity:</b> احمرار + <b>Small bumps (Wheals)</b> ← أوقف التبريد فوراً واترك الجلد يهدى (لا تسخّن لو الحالة Acute).</li><li><b>الكسور بدون X-ray:</b> ممنوع لمس أو علاج أي كسر قبل رؤية الأشعة والتأكد من الالتئام.</li></ol></div></div>",
+              "isHot": true,
+              "badges": ["🔥 أمان حرج"]
+            }
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "cr-f1",
+          "category": "Physics",
+          "front": "ليه Ice Pack (<span dir=\"ltr\">0°C</span>) أشد تبريداً من Cold Pack (<span dir=\"ltr\">-5°C</span>)؟",
+          "backHtml": "الـ Cold Pack تسخن مع الامتصاص، أما الثلج فيستهلك الحرارة في الذوبان (Solid→Liquid) ويفضل عند <b><span dir=\"ltr\">0°C</span> ثابتة</b> ← 2 فوطة بدل واحدة."
+        },
+        {
+          "id": "cr-f2",
+          "category": "Ice Massage",
+          "front": "طريقة حركة Ice Massage ومدتها القصوى؟",
+          "backHtml": "<b><span dir=\"ltr\">3–5 small overlapping circles</span></b> بـ Direct contact لمدة <b><span dir=\"ltr\">≤ 5 min</span></b> (مرئية باستمرار)."
+        },
+        {
+          "id": "cr-f3",
+          "category": "Cold Compression",
+          "front": "آلية نقل الحرارة + Intermittent vs Continuous + Barrier؟",
+          "backHtml": "<b>Convection + Conduction</b>.<br/>Intermittent = مع Tenderness · Continuous = بدون Tenderness.<br/>Barrier: <b>Stockinette</b>."
+        },
+        {
+          "id": "cr-f4",
+          "category": "Vapocoolant Spray",
+          "front": "أرقام وزاوية واتجاه رش Vapocoolant Spray؟",
+          "backHtml": "<b>Evaporation</b> · مسافة <b><span dir=\"ltr\">45 cm</span></b> · زاوية <b><span dir=\"ltr\">30°</span></b> · <span dir=\"ltr\">3–5 sweeps</span> <b>موازية لألياف العضلة</b> + لف الوجه."
+        },
+        {
+          "id": "cr-f5",
+          "category": "Adverse Effect",
+          "front": "علامة Cold Hypersensitivity والتصرف الصحيح؟",
+          "backHtml": "احمرار شديد + <b>Small bumps (Wheals)</b> ← أوقف التبريد وسيبه يهدى (ممنوع تسخين لو Acute)."
+        },
+        {
+          "id": "cr-f6",
+          "category": "Clinical Safety",
+          "front": "علامات الشك في DVT والإجراء الطبي المطلوب؟",
+          "backHtml": "Calf <b>Bruised/Bluish + Warm/Hot</b> ← أوقف الجلسة واطلب <b>Doppler Ultrasound</b> فوراً."
+        }
+      ],
+      "simulatorEnabled": true
+    },
+    {
+      "id": "aquatic",
+      "label": "سكشن 4: Principles, Types & Forms of Aquatic",
+      "shortLabel": "Aquatic Core",
+      "icon": "🏊",
+      "source": "تفريغ سكشن sec 6 Hydro Dr Norhan (1).mp3 (Pre-Midterm Case + Aquatic Principles, Types & Forms)",
+      "summaryCards": [
+        {
+          "id": "aq-c1",
+          "title": "1️⃣ حالة ما قبل الميدتيرم (Fluidotherapy Desensitization) & نسب الغمر",
+          "badge": "Pre-Midterm & Depth",
+          "tone": "hot",
+          "nodes": [
+            {
+              "kind": "html",
+              "html": "<p><b>الحالة:</b> مريضة <b>Hand Stiffness</b>، الإحساس الحراري سليم (<b>Intact</b>) لكن اللمس الخفيف مؤلم (<b>Tactile Hypersensitivity</b> — لأن الحرارة والـ Fine Touch في <b>Spinal tracts</b> مختلفة!). <b>الأصح:</b> <b>Fluidotherapy</b> (يليه Whirlpool، وممنوع Paraffin). نبدأ بـ <b>Least Temp & Least Agitation</b> (وليس إجابة General!)، نغطي الـ Open wound بـ Cover (الماء يتسلل لكن الهواء الجاف لا)، ونطفي الجهاز قبل فتح الـ Strap، وبدون كوباية ماء! <i>مقارنة Duration:</i> Heat <span dir=\"ltr\">15–25 min</span> · Ice/Cold Pack أقصاه <span dir=\"ltr\">15 min</span> · Ice Massage <span dir=\"ltr\">5–10 min</span> أقصى حد.</p>"
+            },
+            {
+              "kind": "compare",
+              "title": "نسب التحميل (Weight-Bearing) وقاعدة Wolff's Law",
+              "headers": [
+                "مستوى الغمر",
+                "الوزن على المفاصل السفلية",
+                "القاعدة الإكلينيكية"
+              ],
+              "rows": [
+                [
+                  "<b>On Land (Knee)</b>",
+                  "حتى <b><span dir=\"ltr\">10× Body Weight</span></b>",
+                  "حمل عالٍ جداً على المفاصل مع OA أو السمنة"
+                ],
+                [
+                  "<b>عند مستوى C7</b>",
+                  "<b><span dir=\"ltr\">10% BW</span></b>",
+                  "الأسهل للمفاصل (أول مرحلة تأهيل)"
+                ],
+                [
+                  "<b>عند مستوى Xiphoid</b>",
+                  "<b><span dir=\"ltr\">~33% BW</span></b>",
+                  "مرحلة متوسطة في التدرج"
+                ],
+                [
+                  "<b>عند مستوى ASIS</b>",
+                  "<b><span dir=\"ltr\">50% BW</span></b>",
+                  "أعلى تحميل في الماية قبل الخروج لـ <b>Land</b> (تطبيق <b>Wolff's Law</b>)"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "aq-c2",
+          "title": "2️⃣ خصائص المياه وجدول التسهيل والتصعيب (Progression Cheat Sheet)",
+          "badge": "Mechanical Properties",
+          "tone": "green",
+          "nodes": [
+            {
+              "kind": "html",
+              "html": "<p><b>أقسام الخصائص:</b> (1) <b>Chemical:</b> Polarity, Ionization (<span dir=\"ltr\">H⁺/OH⁻</span>), Metal reactivity, Solvent · (2) <b>Physical:</b> Specific gravity=1, High Specific Heat (يفسر قسوة Ice Pack عند <span dir=\"ltr\">0°C</span>), Density, 0–100°C · (3) <b>Mechanical (الأساس في شغلنا):</b> Hydrostatic pressure (يزيد بالعمق ويعالج Edema؛ ويُحذّر في أمراض التنفس — <b>Depth Paradox:</b> العمق ↑ يقلل Weight-bearing لكن يرفع الضغط والمقاومة!), Buoyancy, Cohesion/Surface tension, Viscosity, Speed, Turbulence, Surface area.</p>"
+            },
+            {
+              "kind": "compare",
+              "title": "جدول التسهيل والتصعيب (Progression Cheat Sheet)",
+              "headers": [
+                "المعامل (Parameter)",
+                "الأسهل (Easier / Start)",
+                "الأصعب (Harder / Progress)"
+              ],
+              "rows": [
+                [
+                  "<b>Immersion Depth</b>",
+                  "<b>C7</b> (<span dir=\"ltr\">10% BW</span>)",
+                  "<b>Xiphoid</b> (<span dir=\"ltr\">33%</span>) → <b>ASIS</b> (<span dir=\"ltr\">50%</span>)"
+                ],
+                [
+                  "<b>Buoyancy Direction</b>",
+                  "<b>With Buoyancy</b>",
+                  "<b>Against Buoyancy</b> → + Weights / Floats"
+                ],
+                [
+                  "<b>Agitation (Cohesion)</b>",
+                  "<b>Agitation ON</b> (هواء يبعد الجزيئات ← يقلل Cohesion والمقاومة!)",
+                  "<b>Agitation OFF</b> (تماسك طبيعي ومقاومة أعلى)"
+                ],
+                [
+                  "<b>Water Temp (Viscosity)</b>",
+                  "<b>Warmer water</b> (لزوجة أقل)",
+                  "<b>Cooler water</b> (لزوجة أعلى)"
+                ],
+                [
+                  "<b>Speed of Movement</b>",
+                  "<b>Slow</b> movement",
+                  "<b>Fast</b> movement"
+                ],
+                [
+                  "<b>Turbulence (الأمواج حول المريض)</b>",
+                  "<b>No Turbulence</b>",
+                  "<b>With Turbulence</b> (يتحدى الـ Balance)"
+                ],
+                [
+                  "<b>Surface Area / Task</b>",
+                  "<b>Small area / Joint-by-joint</b>",
+                  "<b>Large area / Whole limb</b>"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "aq-c3",
+          "title": "3️⃣ الفرق بين Types (البيئة) و Forms (أنواع التمارين)",
+          "badge": "Types vs Forms",
+          "tone": "neutral",
+          "nodes": [
+            {
+              "kind": "compare",
+              "title": "Types of Aquatic Exercise (4 Settings)",
+              "headers": [
+                "النوع (Setting)",
+                "الوصف والشرط",
+                "الأداة المطلوبة وأمانها"
+              ],
+              "rows": [
+                [
+                  "<b>1. Deep Water</b>",
+                  "القدم <b>لا تلمس الأرضية</b>",
+                  "<b>Flotation Devices</b> (و<b>Neck float</b> لمنع خوف الغرق!)"
+                ],
+                [
+                  "<b>2. Shallow Water</b>",
+                  "القدم <b>لامسة الأرضية</b>",
+                  "<b>Aquatic Mat</b> (High friction زي Yoga mat لمنع التزحلق!)"
+                ],
+                [
+                  "<b>3. Water Calisthenics</b>",
+                  "غالباً في Shallow water بدون أوزان خارجية (Body weight فقط)",
+                  "عند حافة البول ماسك في <b>Parallel bars</b> أو <b>Pool wall</b>"
+                ],
+                [
+                  "<b>4. Underwater Treadmill</b>",
+                  "مشّاية تحت الماية (بول أو كابينة زجاج شبه الشاور)",
+                  "تحكم مرن في العمق (C7 / Xiphoid / ASIS)"
+                ]
+              ]
+            },
+            {
+              "kind": "html",
+              "html": "<p><b>Forms of Aquatic Exercise (الـ 4 أشكال):</b></p><ol><li><b>Resistive (Strength vs Endurance):</b> Strength (High weight + Low reps) · Endurance (Low weight + High reps + <b>أي Fitness exercise</b> زي Underwater treadmill, Swimming, Walking, Running, Jogging, Jumping).<br/>• <b>Aquatic Dumbbells:</b> الـ Specific gravity &lt; 1 (تطفو) لكن بتقاوم بالوزن في أي اتجاه.<br/>• <b>Flotation Devices & Pool Noodles:</b> تقاوم فقط عند التحرك <b>Against Buoyancy</b>.</li><li><b>Assistive:</b> مع اتجاه <b>Buoyancy (لفوق)</b> — مثال <b>Knee Extension:</b> نوم <b>Supine</b> على Buoyancy board والركبة متنية ← تطلع لفوق مع الطفو (+ Ankle float).</li><li><b>Balance (الأفضل في Shallow — عند Xiphoid <span dir=\"ltr\">33%</span> أسهل من ASIS <span dir=\"ltr\">50%</span>):</b> تسهيل (Wide BOS, Eyes open, Bars, Static, Simple) ← تصعيب (Feet together → <b>Tandem</b> → Single-leg · Dynamic sideways/backward · <b>Eyes closed في الآخر</b> · ترك الـ Bars · Turbulence · <b>Perturbations</b> ومراقبة Step vs Sway · تعقيد المهمة كرمي كورة من قدام → الجنب → كورتين، أو تدرج Quadruped من شولدر/رجل واحد لـ Ipsilateral لـ <b>Contralateral</b>).</li><li><b>Stretching:</b> بـ <b>Ankle Flotation Device</b>: يسيب الركبة تتني ← <b>Quadriceps stretch</b> | يقوله <b>\"Don't flex your knee\"</b> فتطلع لورا مفرودة ← <b>Hip flexors stretch</b>!</li></ol>"
+            }
+          ]
+        }
+      ],
+      "mcqGroups": [
+        {
+          "title": "أسئلة تطبيقية وامتحانية على السكشن الرابع",
+          "questions": [
+            {
+              "id": "aq-q1",
+              "num": 1,
+              "text": "A patient with hand stiffness has intact thermal sensation (hot/cold) yet perceives light touch with a feather as painful (tactile hypersensitivity). Which modality is best and WHY can both sensations differ?",
+              "options": [
+                "Paraffin wax — same spinal tract",
+                "Fluidotherapy (for desensitization) — temperature and fine touch travel in different spinal cord tracts",
+                "Hydrocollator pack — heat blocks fine touch tracts",
+                "Ice massage — desensitizes via evaporation"
+              ],
+              "correctIndex": 1,
+              "badge": "dr",
+              "badgeLabel": "★ حالة الميد",
+              "explanation": "الأصح للـ Desensitization هي الـ Fluidotherapy (ويليها Whirlpool)، واختلاف الإحساس لأن الحرارة والـ Fine touch ماشيين في Spinal tracts مختلفة."
+            },
+            {
+              "id": "aq-q2",
+              "num": 2,
+              "text": "When preparing Fluidotherapy specifically for a Desensitization case, how should Modality Preparation be stated?",
+              "options": [
+                "Set temperature to 47–48°C and max agitation from day one",
+                "Start with the least temperature and least agitation, then progress after sensory adaptation/habituation",
+                "Heat the tank for 2 hours and use 6 towels",
+                "Give the patient a cup of water after the session"
+              ],
+              "correctIndex": 1,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "explanation": "ممنوع تقول إجابة General! في الـ Desensitization نبدأ بـ Least temp & Least agitation ونرفعهم تدريجياً بعد الـ Habituation."
+            },
+            {
+              "id": "aq-q3",
+              "num": 3,
+              "text": "Which strict maximum durations apply to Heat modalities vs Ice/Cold Pack vs Ice Massage?",
+              "options": [
+                "Heat 15–25 min · Ice/Cold Pack max 15 min · Ice Massage max 5–10 min",
+                "All are 30 minutes",
+                "Heat 5 min · Ice Pack 30 min · Ice Massage 20 min",
+                "Ice Massage 15–20 min · Heat 5 min"
+              ],
+              "correctIndex": 0,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "explanation": "في الـ Cryotherapy المدة صارمة: Ice/Cold pack أقصاه 15 دقيقة، وIce massage 5–10 دقائق كحد أقصى عشان التلامس المباشر."
+            },
+            {
+              "id": "aq-q4",
+              "num": 4,
+              "text": "What percentage of Body Weight is borne by the lower limbs when immersed to C7, Xiphoid process, and ASIS respectively?",
+              "options": [
+                "C7: 50%, Xiphoid: 33%, ASIS: 10%",
+                "C7: 10%, Xiphoid: 33%, ASIS: 50%",
+                "C7: 33%, Xiphoid: 50%, ASIS: 90%",
+                "C7: 10%, Xiphoid: 25%, ASIS: 75%"
+              ],
+              "correctIndex": 1,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "explanation": "أرقام أساسية حفظ صم: C7 = 10%، Xiphoid = ~33%، ASIS = 50% (مقارنة بـ 10 أضعاف الوزن على الركبة على الأرض)."
+            },
+            {
+              "id": "aq-q5",
+              "num": 5,
+              "text": "Why must an obese or post-fracture patient eventually transition from aquatic exercise to land weight-bearing exercise?",
+              "options": [
+                "Because water increases bone mineral density more than land",
+                "According to Wolff's Law, bones, muscles, and cartilage require full mechanical weight-bearing stress for remodeling",
+                "Because deep water causes muscle hypertrophy",
+                "To avoid hydrostatic pressure on the ankle"
+              ],
+              "correctIndex": 1,
+              "badge": "dr",
+              "badgeLabel": "★ مهم",
+              "explanation": "طبقاً لـ Wolff's Law العضم محتاج Mechanical stress / Weight-bearing؛ فالماية جسر للـ Conditioning بس ولازم نطلع للأرض."
+            },
+            {
+              "id": "aq-q6",
+              "num": 6,
+              "text": "How does turning Pool Agitation ON affect aquatic exercise difficulty, and why?",
+              "options": [
+                "Makes it HARDER by increasing water cohesion",
+                "Makes it EASIER by pushing molecules apart, reducing cohesion and resistance",
+                "Has no effect on resistance, only temperature",
+                "Always causes drowning risk"
+              ],
+              "correctIndex": 1,
+              "badge": "dr",
+              "badgeLabel": "★ فخ امتحان",
+              "explanation": "تشغيل الـ Agitation (ضخ الهواء) يبعد الجزيئات عن بعض فيقلل الـ Cohesion والمقاومة ← فيسهّل التمرين! (بعكس Turbulence اللي بيعمل أمواج تصعّب التوازن)."
+            },
+            {
+              "id": "aq-q7",
+              "num": 7,
+              "text": "How does increasing water temperature affect viscosity and exercise difficulty?",
+              "options": [
+                "Warmer water decreases viscosity, making movement easier",
+                "Warmer water increases viscosity, making movement harder",
+                "Temperature has zero effect on viscosity",
+                "Cooler water eliminates buoyancy"
+              ],
+              "correctIndex": 0,
+              "explanation": "الماء الدافئ يقلل اللزوجة (Viscosity) ← يسهّل الحركة؛ والماء الأبرد نسبياً (Cool) يزود اللزوجة ← يصعّبها."
+            },
+            {
+              "id": "aq-q8",
+              "num": 8,
+              "text": "Which safety equipment is essential in Shallow Water Exercise vs Deep Water Exercise for a fearful patient?",
+              "options": [
+                "Shallow: neck float · Deep: aquatic mat",
+                "Shallow: Aquatic Mat (high friction against slipping) · Deep: Neck Flotation Device (against fear of drowning)",
+                "Both require heavy dumbbells on the feet",
+                "Neither requires safety gear"
+              ],
+              "correctIndex": 1,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "explanation": "في الـ Shallow الخوف من التزحلق ← نضع Aquatic Mat؛ وفي الـ Deep الخوف من الغرق ← نستخدم Neck Flotation Device."
+            },
+            {
+              "id": "aq-q9",
+              "num": 9,
+              "text": "What distinguishes Water Calisthenics among the Types of Aquatic Exercise?",
+              "options": [
+                "Uses a treadmill inside a glass shower chamber",
+                "Performed at the pool edge holding parallel bars/wall using body weight only (no external weights)",
+                "Feet never touch the pool floor",
+                "Performed strictly with mineral mud"
+              ],
+              "correctIndex": 1,
+              "explanation": "الـ Water Calisthenics غالباً في Shallow water عند حافة البول بالتمسك بالـ Parallel bars أو Pool wall وبدون أوزان خارجية."
+            },
+            {
+              "id": "aq-q10",
+              "num": 10,
+              "text": "Which statement accurately compares Aquatic Dumbbells vs Pool Noodles / Flotation Devices in Resistive Exercise?",
+              "options": [
+                "Aquatic dumbbells have specific gravity < 1 (float if released) but provide weight resistance in any direction; noodles/floats resist only against buoyancy",
+                "Aquatic dumbbells sink to the pool floor like iron weights",
+                "Pool noodles resist even when moving upward with buoyancy",
+                "Neither can be used in deep water"
+              ],
+              "correctIndex": 0,
+              "badge": "dr",
+              "badgeLabel": "★ مقارنة دقيقة",
+              "explanation": "الـ Dumbbells كثافتها أقل من 1 فتطفو لو سبتها لكن ليها وزن يعمل مقاومة في أي اتجاه؛ أما الـ Noodles/Floats فبتعمل مقاومة ضد الـ Buoyancy فقط."
+            },
+            {
+              "id": "aq-q11",
+              "num": 11,
+              "text": "How can you position a patient to use Buoyancy as an ASSISTIVE force for weak Knee Extension?",
+              "options": [
+                "Standing at ASIS with ankle weights",
+                "Supine on a buoyancy board with the knee flexed — releasing it lets buoyancy lift the leg into knee extension",
+                "Prone on the pool floor pushing downward",
+                "Holding a pool noodle under the chin while kicking down"
+              ],
+              "correctIndex": 1,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "explanation": "الـ Buoyancy دايماً لفوق؛ فلما ينام Supine على لوح طفو وركبته متنية، الطفو هيرفع الساق لفوق ويساعد في الـ Knee extension."
+            },
+            {
+              "id": "aq-q12",
+              "num": 12,
+              "text": "Standing on one leg with feet touching the floor, at which immersion depth is Balance EASIER?",
+              "options": [
+                "Xiphoid (33% BW) is easier than ASIS (50% BW)",
+                "ASIS (50% BW) is easier than Xiphoid (33% BW)",
+                "Deep water (feet off floor) is easiest for standing balance",
+                "Balance does not change with depth"
+              ],
+              "correctIndex": 0,
+              "explanation": "في الـ Shallow water طالما رجله لامسة الأرض، عند Xiphoid شايل 33% من وزنه فقط فالتوازن أسهل من عند ASIS (50%)."
+            },
+            {
+              "id": "aq-q13",
+              "num": 13,
+              "text": "Which Balance progression step should ONLY be introduced at a late stage once the patient is well-controlled?",
+              "options": [
+                "Widening base of support",
+                "Holding parallel bars",
+                "Closing the eyes (removing visual input)",
+                "Moving slowly in still water"
+              ],
+              "correctIndex": 2,
+              "explanation": "لا تلغي الـ Visual input (Eyes closed) إلا بعد ما المريض يتطور ويبقى آمن ومتمكن."
+            },
+            {
+              "id": "aq-q14",
+              "num": 14,
+              "text": "Standing at the pool wall with an ankle flotation device, instructing the patient 'Do NOT flex your knee' turns the stretch from Quadriceps into:",
+              "options": [
+                "Hamstrings stretch",
+                "Hip Flexors stretch (hip extension)",
+                "Gastrocnemius stretch",
+                "Biceps stretch"
+              ],
+              "correctIndex": 1,
+              "badge": "dr",
+              "badgeLabel": "★ تطبيق عملي",
+              "explanation": "لو تني ركبته ← Quadriceps stretch؛ لو قاله 'Don't flex your knee' الرجل المفرودة هتطلع لورا في Hip extension ← Hip flexors stretch!"
+            }
+          ]
+        }
+      ],
+      "writtenQuestions": [],
+      "oralGroups": [
+        {
+          "title": "أسئلة الشفوي والعملي — سكشن 4 (Aquatic Principles, Types & Forms)",
+          "questions": [
+            {
+              "id": "aq-o1",
+              "num": "S4-Q1",
+              "question": "Case Drill: Hand stiffness + Intact thermal sensation + Tactile hypersensitivity — Choose the modality and detail ALL 4 steps (especially Modality Prep & Ending).",
+              "answerHtml": "<div class=\"o-block ans-block\"><div class=\"o-block-title\">🎙️ الإجابة النموذجية</div><div class=\"o-block-body\"><p><b>Modality:</b> <b>Fluidotherapy</b> (الأساس للـ Desensitization، يليه Whirlpool؛ وممنوع Paraffin). اختلاف الإحساس لأن Temperature & Fine Touch في Spinal tracts مختلفة.</p></div></div><div class=\"o-block steps-block\"><div class=\"o-block-title\">🛠️ النقاط الحاسمة في التطبيق</div><div class=\"o-block-body\"><ol><li><b>Patient Prep:</b> اشرحلها <b>قبل البدء</b> إن الـ Particles هتوجعها في الأول لحدوث Sensory habituation/re-education (عكس المريض العادي)، وغطي أي Open wound بـ Cover.</li><li><b>Modality Prep:</b> ابدأ بـ <b>Least Temp & Least Agitation</b> (وليس إجابة General!) ثم زد بالتدريج.</li><li><b>Application & Care:</b> اقفل Strap، اعمل Exercises (<span dir=\"ltr\">15–25 min</span>)، ثم <b>Turn OFF أولاً ← Open strap</b> ← لا نحتاج كوباية ماء!</li></ol></div></div>",
+              "isHot": true,
+              "badges": ["🔥 حالة الميد", "🛠️ عملي"]
+            },
+            {
+              "id": "aq-o2",
+              "num": "S4-Q2",
+              "question": "State the Weight-Bearing percentages at C7, Xiphoid, and ASIS, and explain Wolff's Law in Aquatic Rehabilitation.",
+              "answerHtml": "<div class=\"o-block ans-block\"><div class=\"o-block-title\">🎙️ الإجابة النموذجية</div><div class=\"o-block-body\"><ul><li><b>النسب:</b> على الأرض (Knee) حتى <b><span dir=\"ltr\">10× BW</span></b> | <b>C7: <span dir=\"ltr\">10% BW</span></b> | <b>Xiphoid: <span dir=\"ltr\">33% BW</span></b> | <b>ASIS: <span dir=\"ltr\">50% BW</span></b>.</li><li><b>Wolff's Law:</b> العظام والغضاريف والعضلات تحتاج Mechanical stress / Weight-bearing للـ Remodeling. لذلك الماء مرحلة <b>Conditioning</b> مؤقتة ويجب أن يتدرج المريض للخروج والتمرين <b>On Land</b>.</li></ul></div></div>",
+              "isHot": true,
+              "badges": ["🔥 أساسي", "🎙️ شفوي"]
+            },
+            {
+              "id": "aq-o3",
+              "num": "S4-Q3",
+              "question": "Explain ALL Mechanical Properties of water and how each is used to progress (make easier/harder) an aquatic exercise.",
+              "answerHtml": "<div class=\"o-block ans-block\"><div class=\"o-block-title\">🎙️ الإجابة النموذجية</div><div class=\"o-block-body\"><ul><li><b>Hydrostatic Pressure:</b> يزيد بالعمق ويعصر السوائل ← يقلل Edema ويحذر في أمراض التنفس (<b>Depth paradox:</b> عمق ↑ = وزن أقل لكن ضغط ومقاومة أعلى).</li><li><b>Buoyancy:</b> C7 → Xiphoid → ASIS؛ و With Buoyancy أسهل من Against.</li><li><b>Cohesion & Agitation:</b> <b>Agitation ON</b> يبعد الجزيئات ← يقلل Cohesion ← <b>يسهّل</b>؛ <b>OFF</b> يصعّب.</li><li><b>Viscosity & Temp:</b> <b>Warmer</b> (لزوجة أقل/أسهل) → <b>Cooler</b> (أصعب).</li><li><b>Speed & Surface Area:</b> Slow / Small area (Joint-by-joint) → Fast / Whole limb.</li><li><b>Turbulence:</b> أمواج حول المريض تصعّب التوازن (عكس الـ Agitation).</li></ul></div></div>",
+              "isHot": true,
+              "badges": ["🔥 متكرر", "🎙️ شفوي"]
+            },
+            {
+              "id": "aq-o4",
+              "num": "S4-Q4",
+              "question": "Differentiate between Types of Aquatic Exercise (Settings) and Forms of Aquatic Exercise (with Safety gear).",
+              "answerHtml": "<div class=\"o-block ans-block\"><div class=\"o-block-title\">🎙️ الإجابة النموذجية</div><div class=\"o-block-body\"><p><b>Types (Settings):</b> (1) <b>Deep water</b> (Feet off floor + Flotation + <b>Neck float</b> لخوف الغرق)، (2) <b>Shallow water</b> (Feet on floor + <b>Aquatic mat</b> ضد التزحلق)، (3) <b>Water calisthenics</b> (Body weight عند Parallel bars/wall)، (4) <b>Underwater treadmill</b>.</p><p><b>Forms:</b> (1) <b>Resistive</b> (Strength & Endurance/Fitness)، (2) <b>Assistive</b> (مع Buoyancy)، (3) <b>Balance</b>، (4) <b>Stretching</b>.</p></div></div>",
+              "isHot": false,
+              "badges": ["🎙️ شفوي"]
+            },
+            {
+              "id": "aq-o5",
+              "num": "S4-Q5",
+              "question": "Explain Aquatic Stretching for Quadriceps vs Hip Flexors, and Balance progression parameters.",
+              "answerHtml": "<div class=\"o-block ans-block\"><div class=\"o-block-title\">🎙️ الإجابة النموذجية</div><div class=\"o-block-body\"><ul><li><b>Stretching (Ankle Float):</b> يسيب ركبته تتني = <b>Quadriceps stretch</b>؛ تقوله <b>\"Don't flex your knee\"</b> فتطلع مفرودة للخلف (Hip extension) = <b>Hip flexors stretch</b>!</li><li><b>Balance Progression:</b> Shallow water (Xiphoid أسهل من ASIS) ← Wide BOS → Narrow → Tandem → Single-leg ← Static → Dynamic (Side/Backward) ← ترك Bars ← Turbulence ← Perturbations (Step vs Sway) ← Task complexity (كورة/كورتين) ← <b>Eyes closed في الآخر</b>.</li></ul></div></div>",
+              "isHot": false,
+              "badges": ["🛠️ عملي"]
+            }
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "aq-f1",
+          "category": "Immersion Weight",
+          "front": "نسب الوزن على المفاصل عند C7 و Xiphoid و ASIS وعلى الأرض؟",
+          "backHtml": "على الأرض (Knee): حتى <b><span dir=\"ltr\">10× BW</span></b>.<br/>C7: <b><span dir=\"ltr\">10%</span></b> · Xiphoid: <b><span dir=\"ltr\">33%</span></b> · ASIS: <b><span dir=\"ltr\">50%</span></b>."
+        },
+        {
+          "id": "aq-f2",
+          "category": "Progression Trap",
+          "front": "ما الفرق بين Agitation ON وبين Turbulence في صعوبة التمرين؟",
+          "backHtml": "<b>Agitation ON:</b> يبعد الجزيئات ويقلل Cohesion ← <b>يسهّل</b> التمرين.<br/><b>Turbulence:</b> أمواج حول المريض تقلل التوازن ← <b>يصعّب</b> التمرين."
+        },
+        {
+          "id": "aq-f3",
+          "category": "Types Safety",
+          "front": "أداة الأمان في Deep Water (لخوف الغرق) vs Shallow Water (لخوف التزحلق)؟",
+          "backHtml": "Deep Water: <b>Neck Flotation Device</b>.<br/>Shallow Water: <b>Aquatic Mat</b> (High friction)."
+        },
+        {
+          "id": "aq-f4",
+          "category": "Resistive Tools",
+          "front": "الفرق بين Aquatic Dumbbells و Pool Noodles / Floats؟",
+          "backHtml": "<b>Dumbbells:</b> SG &lt; 1 (تطفو) لكن تقاوم بالوزن في <b>أي اتجاه</b>.<br/><b>Noodles/Floats:</b> تقاوم فقط <b>Against Buoyancy</b>."
+        },
+        {
+          "id": "aq-f5",
+          "category": "Stretching",
+          "front": "إزاي تفرّق بين Quadriceps stretch و Hip flexors stretch بـ Ankle float؟",
+          "backHtml": "ترك الركبة تتني = <b>Quadriceps</b>.<br/>أمر <b>\"Don't flex your knee\"</b> (Hip extension) = <b>Hip Flexors</b>."
+        },
+        {
+          "id": "aq-f6",
+          "category": "Endurance Scope",
+          "front": "هل Endurance تحت الماية = Low weight + High reps فقط؟",
+          "backHtml": "<b>لأ!</b> يشمل أي <b>Cardiorespiratory / Fitness exercise</b> مثل Underwater treadmill, Swimming, Walking, Running, Jogging, Jumping."
+        }
+      ],
+      "simulatorEnabled": true
+    },
+    {
+      "id": "halliwick",
+      "label": "سكشن 5: Halliwick Technique (10 Steps)",
+      "shortLabel": "Halliwick",
+      "icon": "🌀",
+      "source": "تفريغ سكشن Sec Hydro Dr Norhan.mp3 (Halliwick Technique — 10-Step Program)",
+      "summaryCards": [
+        {
+          "id": "hl-c1",
+          "title": "1️⃣ القواعد الحديدية لـ Halliwick والمقارنة مع Watsu & Bad Ragaz",
+          "badge": "NO Flotation Devices!",
+          "tone": "hot",
+          "nodes": [
+            {
+              "kind": "html",
+              "html": "<ul><li><b>الجهة والهدف (Aim):</b> برنامج ثابت من <b><span dir=\"ltr\">10</span> خطوات</b> لـ <b>International Halliwick Organization</b> — يأخذ شخصاً <b>Dependent</b> لا يجيد السباحة ليصبح <b><span dir=\"ltr\">100% Independent Swimmer</span></b> (لا نغيّر في تدرج البرنامج).</li><li><b>الفئة المستهدفة:</b> يصلح للجميع لكن يركز أساساً على <b>Elderly (Physical disability)</b> و<b>Children with Learning disabilities</b>.</li><li><b>المسمى المعتمد:</b> يُسمى <b>Swimmer</b> وليس Patient.</li><li><b>نوع الجلسات:</b> يبدأ <b>1-on-1 Session</b> لتعلّم الـ Task ← ثم ينتقل لـ <b>Group Session</b> للتشجيع والمشاركة.</li><li><b>الأسلوب (Water Happiness / Having Fun):</b> نطبّق الخطوة ثم نحوّلها لـ <b>Game / Functional task</b> + <b>Singing</b> (أغاني تصف الخطوات) لمنع الملل!</li></ul>"
+            },
+            {
+              "kind": "compare",
+              "title": "سؤال امتحان أكيد: Halliwick vs. Watsu & Bad Ragaz",
+              "headers": [
+                "وجه المقارنة",
+                "Halliwick Technique",
+                "Watsu & Bad Ragaz Ring Method"
+              ],
+              "rows": [
+                [
+                  "<b>استخدام Flotation Devices</b>",
+                  "❌ <b>ممنوع تماماً</b> من البداية للنهاية (لتحقيق <span dir=\"ltr\">100%</span> استقلالية)",
+                  "✅ <b>تُستخدم</b> (Flotation collars / rings / aids)"
+                ],
+                [
+                  "<b>الهدف والبرنامج</b>",
+                  "<b><span dir=\"ltr\">10-Step Program</span></b> للسباحة المستقلة والتحكم بالدوران والاتزان",
+                  "<b>Watsu:</b> استرخاء وحركة سلبية + Stretch · <b>Bad Ragaz:</b> مقاومة PNF بـ Mass patterns"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hl-c2",
+          "title": "2️⃣ برنامج الـ 10 خطوات بالترتيب (2 Ongoing + 3 Axes + Combined + 3 Float/Glide + Swimming)",
+          "badge": "10-Step Program",
+          "tone": "green",
+          "nodes": [
+            {
+              "kind": "compare",
+              "title": "",
+              "headers": [
+                "#",
+                "اسم الخطوة",
+                "النوع / المحور (Axis وليس Plane!)",
+                "التطبيق والألعاب (1-on-1 / Group)"
+              ],
+              "rows": [
+                [
+                  "<b>1</b>",
+                  "<b>Mental Adjustment</b>",
+                  "🔄 <b>Ongoing Process</b><br/>(تهيئة نفسية + <b>Breath Control</b>)",
+                  "إمتى يمسك نفسه ويتنفس وينفخ. 1-on-1: ينزل لحد بؤه ومناخيره عند السطح ويعمل <b>Blow bubbles</b>. Group: دايرة ('فتّحي يا وردة') + Bubbles."
+                ],
+                [
+                  "<b>2</b>",
+                  "<b>Disengagement</b>",
+                  "🔄 <b>Ongoing Process</b><br/>(تقليل Support المعالج/الجروب تدريجياً)",
+                  "يلف حول المعالج (كتف ← ضهر ← كتف ← قدام) ثم بدون لمس! في الجروب يسيبوا إيد بعض على خطوة 6–8."
+                ],
+                [
+                  "<b>3</b>",
+                  "<b>Transversal Rotation Control</b>",
+                  "<b>Mediolateral Axis</b><br/>(Sagittal Plane: Flexion / Extension)",
+                  "من الوقوف (Erect) ← ينزل على وشه (Bubbles) ← Erect ← على ضهره (Supine) ← Erect. لعبة: يجيب كورة ورا ضهره ويحطها قدامه."
+                ],
+                [
+                  "<b>4</b>",
+                  "<b>Anteroposterior Rotation Control</b>",
+                  "<b>AP Axis</b><br/>(Frontal Plane: Trunk Lateral Flexion)",
+                  "<b>Side swimming</b> من طرف البول للتاني. لعبة Group: يمشي يغمس ودنه اليمين ثم ودنه الشمال في الماء."
+                ],
+                [
+                  "<b>5</b>",
+                  "<b>Longitudinal Rotation Control</b>",
+                  "<b>Longitudinal Axis</b><br/>(Vertical & Horizontal Rotation)",
+                  "واقف يلف حوالين نفسه (Vertical)، أو نايم يتقلب <b>Supine ↔ Prone</b> (Horizontal) لتغيير الاتجاه أو الـ Stroke. لعبة: اتنين واحد ثابت والتاني يلف حواليه."
+                ],
+                [
+                  "<b>6</b>",
+                  "<b>Combined Rotation Control</b>",
+                  "دمج الـ 3 محاور معاً",
+                  "Prone ← يتقلب Supine (Longitudinal) ← يقف Erect ويعوم للأمام (Transversal) ← يقلب على جنبه (AP)."
+                ],
+                [
+                  "<b>7</b>",
+                  "<b>Upthrust</b>",
+                  "الوثوق في قوة الطفو (<b>Buoyancy</b>) بدون عوامات",
+                  "3 أشكال: Vertical Float · Horizontal Float · <b>Mushroom Float</b> (يحضن خلف الركبتين: رجليه=Stem، ضهره=Cap). لعبة: يجيب Rings من القاع ويطفو."
+                ],
+                [
+                  "<b>8</b>",
+                  "<b>Balance in Stillness & Turbulence</b>",
+                  "ثبات ومقاومة الدوران (<b>No explosive movements</b>)",
+                  "Stillness: طفو Supine في ماية ساكنة. Turbulence: اتنين في النص والدايرة حواليهم بتعمل أمواج تحاول تقلبهم وهم يقاوموا ويثبتوا."
+                ],
+                [
+                  "<b>9</b>",
+                  "<b>Glide in Turbulence</b>",
+                  "عكس 8: <b>Zero muscular effort</b> والاستسلام للموجة",
+                  "المعالج ورا العيان <b>بدون لمس</b> ويعمل أمواج ← السباح يرخي جسمه تماماً وينساب مع الموجة."
+                ],
+                [
+                  "<b>10</b>",
+                  "<b>Simple Progression & Basic Swimming</b>",
+                  "إضافة حركات الذراعين والرجلين",
+                  "اليدين: <b>Clapping / Sculling</b> أو Strokes. الرجلين: <b>Flapping</b> أو شوط كورة ← سباح مستقل <span dir=\"ltr\">100%</span>!"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "mcqGroups": [
+        {
+          "title": "أسئلة تطبيقية وامتحانية على Halliwick Technique",
+          "questions": [
+            {
+              "id": "hl-q1",
+              "num": 1,
+              "text": "What is the key difference between Halliwick Technique and Watsu / Bad Ragaz Ring Method?",
+              "options": [
+                "Halliwick strictly forbids any flotation devices, whereas Watsu and Bad Ragaz use them",
+                "Halliwick is only for supine relaxation with neck collars",
+                "Watsu uses a 10-step swimming program",
+                "Bad Ragaz avoids mass movement patterns"
+              ],
+              "correctIndex": 0,
+              "badge": "dr",
+              "badgeLabel": "★ سؤال د. نورهان",
+              "explanation": "الهالويك ممنوع فيه أي Flotation Devices عشان يطلع مستقل 100%، عكس Watsu و Bad Ragaz."
+            },
+            {
+              "id": "hl-q2",
+              "num": 2,
+              "text": "How is the participant referred to in Halliwick, and how do session formats progress?",
+              "options": [
+                "Patient; Group first then 1-on-1",
+                "Swimmer; starts 1-on-1 to learn the task then progresses to Group sessions",
+                "Client; 1-on-1 only throughout all 10 steps",
+                "Trainee; dry land only"
+              ],
+              "correctIndex": 1,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "explanation": "يتسمى Swimmer (مش Patient)، وتبدأ الجلسة 1-on-1 لتعليم المهارة ثم تنتقل لـ Group session للمرح والتشجيع."
+            },
+            {
+              "id": "hl-q3",
+              "num": 3,
+              "text": "Which two steps in the Halliwick 10-Step Program are 'Ongoing Processes' throughout the entire program?",
+              "options": [
+                "Step 1 (Mental Adjustment) and Step 2 (Disengagement)",
+                "Step 3 (Transversal Rotation) and Step 7 (Upthrust)",
+                "Step 8 (Balance) and Step 9 (Glide)",
+                "Step 6 (Combined Rotation) and Step 10 (Simple Progression)"
+              ],
+              "correctIndex": 0,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "explanation": "الخطوة 1 (Mental Adjustment + Breath control) و2 (Disengagement) مستمرتان طول البرنامج من 1 لـ 10."
+            },
+            {
+              "id": "hl-q4",
+              "num": 4,
+              "text": "What is the central practical component trained in Step 1 (Mental Adjustment)?",
+              "options": [
+                "Leg flapping",
+                "Breath control (when to hold breath, breathe, and blow bubbles)",
+                "Side swimming",
+                "Mushroom float"
+              ],
+              "correctIndex": 1,
+              "explanation": "العنصر الأساسي في Mental Adjustment هو الـ Breath control (Blow bubbles) تمهيداً للغمر والدوران."
+            },
+            {
+              "id": "hl-q5",
+              "num": 5,
+              "text": "In Halliwick Step 3 (Transversal Rotation Control), around which AXIS does rotation occur?",
+              "options": [
+                "Anteroposterior axis",
+                "Mediolateral (side-to-side) axis",
+                "Longitudinal axis",
+                "Vertical-diagonal axis"
+              ],
+              "correctIndex": 1,
+              "badge": "dr",
+              "badgeLabel": "★ فخ Axis vs Plane",
+              "explanation": "د. نورهان نبهت: بنسأل عن الـ Axis مش الـ Plane! الـ Transversal rotation بيحصل حول Mediolateral axis (في الـ Sagittal plane)."
+            },
+            {
+              "id": "hl-q6",
+              "num": 6,
+              "text": "Which Halliwick step involves Trunk Lateral Flexion and Side Swimming around the Anteroposterior (AP) axis?",
+              "options": [
+                "Step 3: Transversal Rotation Control",
+                "Step 4: Anteroposterior Rotation Control",
+                "Step 5: Longitudinal Rotation Control",
+                "Step 9: Glide in Turbulence"
+              ],
+              "correctIndex": 1,
+              "explanation": "Step 4 (AP Rotation Control) حول الـ AP axis (لعبة: غمس الأذن اليمين ثم الشمال / Side swimming)."
+            },
+            {
+              "id": "hl-q7",
+              "num": 7,
+              "text": "Rolling from Supine to Prone in water (Horizontal rotation) to change stroke or direction represents:",
+              "options": [
+                "Transversal Rotation Control",
+                "Anteroposterior Rotation Control",
+                "Longitudinal Rotation Control (Step 5)",
+                "Upthrust (Step 7)"
+              ],
+              "correctIndex": 2,
+              "explanation": "الـ Longitudinal Rotation (Step 5) له شكلين: Vertical (يلف واقف) و Horizontal (يتقلب Supine ↔ Prone)."
+            },
+            {
+              "id": "hl-q8",
+              "num": 8,
+              "text": "In which Halliwick step is the 'Mushroom Float' performed (hugging behind the knees so legs form the stem and curved back forms the cap)?",
+              "options": [
+                "Step 2: Disengagement",
+                "Step 6: Combined Rotation",
+                "Step 7: Upthrust",
+                "Step 10: Simple Progression"
+              ],
+              "correctIndex": 2,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "explanation": "Step 7 (Upthrust) تضم Vertical float و Horizontal float و Mushroom float (أو النزول لإحضار Rings من القاع)."
+            },
+            {
+              "id": "hl-q9",
+              "num": 9,
+              "text": "What is the key difference between Step 8 (Balance in Turbulence) and Step 9 (Glide in Turbulence)?",
+              "options": [
+                "Step 8 resists waves to maintain balance; Step 9 relaxes completely with zero muscular effort to glide with the waves",
+                "Step 8 uses flotation rings; Step 9 uses dumbbells",
+                "Step 9 resists explosive movements while standing",
+                "There is no difference between them"
+              ],
+              "correctIndex": 0,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "explanation": "في Step 8 السباح بيقاوم الأمواج ليثبت متزناً، أما في Step 9 يرخي عضلاته تماماً (Zero effort) وينساب مع الموجة اللي المعالج بيعملها بدون لمس."
+            },
+            {
+              "id": "hl-q10",
+              "num": 10,
+              "text": "Clapping / Sculling with hands while supine and kicking (flapping) with legs belong to which Halliwick step?",
+              "options": [
+                "Step 1: Mental Adjustment",
+                "Step 5: Longitudinal Rotation",
+                "Step 8: Balance in Stillness",
+                "Step 10: Simple Progression & Basic Swimming"
+              ],
+              "correctIndex": 3,
+              "explanation": "الخطوة العاشرة والأخيرة تضيف حركات اليدين (Clapping/Sculling/Strokes) والرجلين (Flapping) ليصبح سباحاً مستقلاً 100%."
+            },
+            {
+              "id": "hl-q11",
+              "num": 11,
+              "text": "Which groups does the Halliwick Technique focus mainly on (though applicable to anyone)?",
+              "options": [
+                "Competitive Olympic athletes only",
+                "Elderly with physical disabilities and children with learning disabilities",
+                "Acute post-op ICU patients only",
+                "Patients with open septic wounds"
+              ],
+              "correctIndex": 1,
+              "explanation": "ينفع لأي شخص لكن يركز أساساً على كبار السن (Physical disability) والأطفال ذوي صعوبات التعلم (Learning disabilities)."
+            },
+            {
+              "id": "hl-q12",
+              "num": 12,
+              "text": "Why do Halliwick instructors turn steps into games, functional tasks (e.g., combing hair for shoulder flexion), and singing?",
+              "options": [
+                "To make sessions enjoyable ('Water Happiness / Having Fun') rather than boring repetitive drills",
+                "To increase water viscosity",
+                "To replace breath control",
+                "To avoid using group sessions"
+              ],
+              "correctIndex": 0,
+              "explanation": "مفهوم Water Happiness / Having Fun يحول الخطوات للعب ومهام وظيفية وأغاني تشجع السباح على التعلم."
+            }
+          ]
+        }
+      ],
+      "writtenQuestions": [],
+      "oralGroups": [
+        {
+          "title": "أسئلة الشفوي والعملي — سكشن 5 (Halliwick Technique)",
+          "questions": [
+            {
+              "id": "hl-o1",
+              "num": "S5-Q1",
+              "question": "Define Halliwick Technique (Aim, Target Group, Rules) and compare it to Watsu & Bad Ragaz.",
+              "answerHtml": "<div class=\"o-block ans-block\"><div class=\"o-block-title\">🎙️ الإجابة النموذجية</div><div class=\"o-block-body\"><ul><li><b>Aim:</b> برنامج من <b><span dir=\"ltr\">10</span> خطوات</b> (International Halliwick Org) يأخذ شخصاً <b>Dependent</b> ليصبح <b><span dir=\"ltr\">100% Independent Swimmer</span></b>.</li><li><b>Target:</b> الجميع، وخاصة <b>Elderly (Physical disability)</b> و<b>Children with learning disabilities</b>.</li><li><b>Rules:</b> يسمى <b>Swimmer</b> · يبدأ <b>1-on-1 → Group</b> · <b>Water Happiness</b> (Games/Tasks/Songs) · <b>ممنوع أي Flotation Devices!</b></li><li><b>المقارنة:</b> Halliwick بدون Flotation devices نهائياً؛ أما Watsu (استرخاء) و Bad Ragaz (مقاومة PNF) فيستخدمان Flotation aids.</li></ul></div></div>",
+              "isHot": true,
+              "badges": ["🔥 سؤال امتحان أكيد", "🎙️ شفوي"]
+            },
+            {
+              "id": "hl-o2",
+              "num": "S5-Q2",
+              "question": "List the 10 Steps of Halliwick in exact order and explain the 2 Ongoing steps.",
+              "answerHtml": "<div class=\"o-block steps-block\"><div class=\"o-block-title\">🪜 الـ 10 خطوات بالترتيب</div><div class=\"o-block-body\"><ol><li><b>Mental Adjustment (Ongoing):</b> تعود نفسي + <b>Breath Control</b> (Blow bubbles).</li><li><b>Disengagement (Ongoing):</b> تقليل Support المعالج (يلف حوله تدريجياً ثم بدون لمس) والجروب تدريجياً.</li><li><b>Transversal Rotation Control</b> (Mediolateral axis).</li><li><b>Anteroposterior Rotation Control</b> (AP axis).</li><li><b>Longitudinal Rotation Control</b> (Longitudinal axis).</li><li><b>Combined Rotation Control.</b></li><li><b>Upthrust</b> (Vertical, Horizontal, Mushroom float).</li><li><b>Balance in Stillness & Turbulence</b> (مقاومة الأمواج).</li><li><b>Glide in Turbulence</b> (Zero effort انسياب مع الموجة).</li><li><b>Simple Progression & Basic Swimming</b> (Sculling / Flapping).</li></ol></div></div>",
+              "isHot": true,
+              "badges": ["🔥 أساسي", "🎙️ شفوي"]
+            },
+            {
+              "id": "hl-o3",
+              "num": "S5-Q3",
+              "question": "Specify the exact Axis and practical game/movement for Steps 3, 4, 5, and 6.",
+              "answerHtml": "<div class=\"o-block ans-block\"><div class=\"o-block-title\">🎙️ الإجابة النموذجية (Axis وليس Plane!)</div><div class=\"o-block-body\"><ul><li><b>Step 3 (Transversal):</b> حول <b>Mediolateral Axis</b> (Erect ↔ Prone/Supine — لعبة الكورة قدامه ووراه).</li><li><b>Step 4 (AP):</b> حول <b>AP Axis</b> (Trunk Lateral Flexion / Side swimming — لعبة غمس الأذن اليمين ثم الشمال).</li><li><b>Step 5 (Longitudinal):</b> حول <b>Longitudinal Axis</b> (Vertical واقف يلف، أو Horizontal يتقلب Supine ↔ Prone).</li><li><b>Step 6 (Combined):</b> دمج التلاتة في حركة متصلة (Prone → Supine → Erect → Side).</li></ul></div></div>",
+              "isHot": true,
+              "badges": ["🔥 متكرر", "🎙️ شفوي"]
+            },
+            {
+              "id": "hl-o4",
+              "num": "S5-Q4",
+              "question": "What is the Mushroom Float (Step 7) and how does Balance in Turbulence (Step 8) differ from Glide in Turbulence (Step 9)?",
+              "answerHtml": "<div class=\"o-block ans-block\"><div class=\"o-block-title\">🎙️ الإجابة النموذجية</div><div class=\"o-block-body\"><ul><li><b>Mushroom Float (Step 7 Upthrust):</b> يحضن خلف الركبتين ويطفو بدون عوامات فتشكّل قدماه الساق (Stem) وظهره المقوس القبة (Cap).</li><li><b>Step 8 vs Step 9:</b> في <b>Balance in Turbulence</b> السباح <b>يقاوم</b> الأمواج ليثبت متزناً؛ في <b>Glide in Turbulence</b> يرخي عضلاته تماماً (<b>Zero muscular effort</b>) وينساب مع الموجة التي يصنعها المعالج من خلفه دون لمس.</li></ul></div></div>",
+              "isHot": false,
+              "badges": ["🎙️ شفوي"]
+            }
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "hl-f1",
+          "category": "Core Rule",
+          "front": "أهم فرق امتحاني بين Halliwick و Watsu / Bad Ragaz؟",
+          "backHtml": "<b>Halliwick:</b> ممنوع أي <b>Flotation Devices</b> نهائياً (استقلال <span dir=\"ltr\">100%</span>).<br/><b>Watsu / Bad Ragaz:</b> بتستخدم Flotation devices."
+        },
+        {
+          "id": "hl-f2",
+          "category": "Ongoing Steps",
+          "front": "ما هما الخطوتان الـ Ongoing في Halliwick؟",
+          "backHtml": "<b>1) Mental Adjustment</b> (Breath control / Blow bubbles).<br/><b>2) Disengagement</b> (تقليل الدعم تدريجياً)."
+        },
+        {
+          "id": "hl-f3",
+          "category": "Rotation Axes",
+          "front": "محور (Axis) كل من Steps 3, 4, 5 في Halliwick؟",
+          "backHtml": "3) Transversal: <b>Mediolateral Axis</b>.<br/>4) AP: <b>AP Axis</b> (Side swimming).<br/>5) Longitudinal: <b>Longitudinal Axis</b> (Vertical & Horizontal)."
+        },
+        {
+          "id": "hl-f4",
+          "category": "Step 7",
+          "front": "ما هو الـ Mushroom Float وفي أي خطوة؟",
+          "backHtml": "في خطوة <b>7) Upthrust</b>: يحضن خلف ركبتيه فيطفو (الأرجل = Stem، الظهر = Cap) بدون عوامات."
+        },
+        {
+          "id": "hl-f5",
+          "category": "Steps 8 vs 9",
+          "front": "الفرق بين Balance in Turbulence (#8) و Glide in Turbulence (#9)؟",
+          "backHtml": "<b>#8 Balance:</b> يقاوم الأمواج ليثبت.<br/><b>#9 Glide:</b> يسترخي تماماً (Zero effort) وينساب مع الموجة بدون لمس."
+        },
+        {
+          "id": "hl-f6",
+          "category": "Step 10",
+          "front": "ما المقصود بـ Clapping/Sculling و Flapping في Step 10؟",
+          "backHtml": "<b>Sculling/Clapping:</b> حركات اليدين وهو مستلقٍ.<br/><b>Flapping:</b> حركات الرجلين لتكوين سباح مستقل تماماً."
+        }
+      ],
+      "simulatorEnabled": true
+    },
+    {
+      "id": "disorders",
+      "label": "سكشن 6: Aquatic in Specific Disorders",
+      "shortLabel": "Disorders",
+      "icon": "🩺",
+      "source": "تفريغ سكشن Last section Hydro, Dr. Nourhan.mp3 (Specific Disorders + Claudication vs Spasm vs Spasticity)",
+      "summaryCards": [
+        {
+          "id": "ds-c1",
+          "title": "1️⃣ جدول الحالات المرضية الخاصة وبروتوكول الماية لكل حالة",
+          "badge": "Clinical Management",
+          "tone": "hot",
+          "nodes": [
+            {
+              "kind": "compare",
+              "title": "",
+              "headers": [
+                "الحالة (Disorder)",
+                "الباثوفسيولوجي والمشكلة",
+                "دور الهيدرو والبروتوكول",
+                "القاعدة الذهبية / الاحتياط"
+              ],
+              "rows": [
+                [
+                  "<b>MSK: Intermittent Claudication (PAD)</b>",
+                  "نقص دم للـ <b>Calf</b>: راحة = Aerobic (بلا ألم)؛ مشي = Anaerobic + <b>Lactic acid</b> (No washout) = ألم يروح بالراحة.",
+                  "غمر للرقبة (<b>Hydrostatic pressure</b> يحسن Venous return) + <b>Underwater Treadmill</b> (<b>Buoyancy</b> تقلل الـ Demand).",
+                  "الـ <b>PAD مش Contraindicated</b> في الماية زي أمراض القلب/الرئة الـ Uncontrolled!"
+                ],
+                [
+                  "<b>MSK: Joint Effusion</b>",
+                  "تورم وارتشاح وألم بالمفصل.",
+                  "<b>Buoyancy</b> تخفف الضغط + <b>Hydrostatic pressure</b> يصرف الإيديما + حركات خفيفة لتشغيل <b>Muscular pump</b>.",
+                  "تجنب التحميل العالي في البداية."
+                ],
+                [
+                  "<b>MSK: Post-Fracture</b>",
+                  "بعد الجبس وتكون Hard callus (<b>Wolff's Law</b>: العضم يحتاج Stress ليقوى).",
+                  "تدرج العمق (<b>Partial weight-bearing</b>) + تفضيل <b>CKC (Squat عند ASIS)</b> عن OKC.",
+                  "<b>الماية ما تحسنش الـ BMD قد الأرض!</b> الماية مجرد <b>Bridge</b> للعودة لـ Land."
+                ],
+                [
+                  "<b>Geriatrics (<span dir=\"ltr\">&gt;60</span>) & Osteoporosis</b>",
+                  "خوف <b>Falling → Fracture</b> + قوام <b>Flexion/Kyphotic</b> ينقل <b>LOG</b> لحافة الـ <b>BOS</b> + هشاشة في Postmenopausal females.",
+                  "<b>Balance training</b> في <b>Shallow water (Waist)</b> مع <b>Aquatic mat + Parallel bars</b> + Watsu/Stretch/Strength.",
+                  "لا تبالغ بتعقيد الاتزان (بلاش Eyes closed) + لازم <b>Land Weight-Bearing</b> للـ BMD!"
+                ],
+                [
+                  "<b>Pregnancy (الحمل)</b>",
+                  "1) <b>LBP</b> (COG للأمام → Anterior pelvic tilt). 2) <b>LL Edema</b> (ضغط على Inguinal veins). 3) ضعف وتنفس.",
+                  "<b>C7</b> = Lumbar decompression + Watsu/Stretch + Buoyancy ترفع الرحم + Hydrostatic للإيديما + Breathing exercises.",
+                  "<b>Safe in ALL 3 Trimesters (9 شهور)!</b> الشرط الوحيد: الحرارة <b><span dir=\"ltr\">≤ 38°C</span></b> (Warm مش Hot!)."
+                ],
+                [
+                  "<b>Obesity (السمنة)</b>",
+                  "وزن زائد يضغط على المفاصل ويعيق التمرين الأرضي.",
+                  "الطفو يحمل الوزن ليتحرك ويتمرن في أمان ثم ينتقل للأرض.",
+                  "<b>الماية نفسها مش بتخسس؛ التمرين تحت الماية هو اللي بيخسس!</b>"
+                ],
+                [
+                  "<b>Neurological: Spasticity (Hemiplegia)</b>",
+                  "إصابة <b>UMNL (Pyramidal)</b> ← فقدان Inhibition ← Reflexes متضخمة و<b>Velocity-dependent</b>.",
+                  "<b>Warm water</b> + <b>Watsu</b> (Stretch هادي) + <b>Bad Ragaz (PNF)</b> للـ Mass patterns + <b>Gait training</b>.",
+                  "<b>لو الـ Spasticity بتعمل Function (زي Extensors للمشي) ما تفكهاش!</b> وركّب <b>AFO</b> للقدم."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ds-c2",
+          "title": "2️⃣ المقارنة الفسيولوجية الذهبية: Claudication vs. Muscle Spasm vs. Spasticity",
+          "badge": "High-Yield Exam Diff",
+          "tone": "green",
+          "nodes": [
+            {
+              "kind": "compare",
+              "title": "",
+              "headers": [
+                "وجه المقارنة",
+                "Intermittent Claudication",
+                "Muscle Spasm",
+                "Spasticity"
+              ],
+              "rows": [
+                [
+                  "<b>المستوى والسبب</b>",
+                  "نقص دم للعضلة (<b>PAD</b>) ← Anaerobic + Lactic acid أثناء المشي",
+                  "<b>LMNL</b> أو مستوى العضلة/العصب (نقص أملاح/إجهاد)",
+                  "<b>UMNL (Pyramidal Tract)</b> ← قطع الـ Higher Inhibition عن Stretch Reflex"
+                ],
+                [
+                  "<b>الشكل والـ Reflexes</b>",
+                  "ألم يظهر بالمشي ويختفي بالراحة (Calf)",
+                  "انقباض مستمر ± ارتعاشات واضحة · Reflexes: <b>Absent / Diminished</b>",
+                  "تصلب <b>Velocity-dependent</b> + Spastic posture · Reflexes: <b>Exaggerated</b>"
+                ]
+              ]
+            },
+            {
+              "kind": "callout",
+              "label": "قاعدة الجلطة (Hemiplegia Functional Spasticity)",
+              "html": "في مريض الجلطة، الطرف السفلي غالباً في <b>Extensor spasticity</b> (يمشي بـ <b>Circumduction gait</b>)، والطرف العلوي في <b>Flexion</b> (أحياناً يمسك بها). <b>لو فكّيت Extensor spasticity في الرجل المريض هيقع ومش هيمشي تاني!</b> نحافظ على الـ Functional spasticity ونلبّسه <b>AFO</b> (Neutral/Slight Dorsiflexion) لمنع جرح القدم."
+            }
+          ]
+        }
+      ],
+      "mcqGroups": [
+        {
+          "title": "أسئلة تطبيقية وامتحانية على السكشن السادس (Specific Disorders)",
+          "questions": [
+            {
+              "id": "ds-q1",
+              "num": 1,
+              "text": "Why does pain in Intermittent Claudication (PAD) occur during walking and disappear at rest?",
+              "options": [
+                "At rest muscle is aerobic (supply = demand); during walking demand exceeds supply → anaerobic metabolism + lactic acid accumulation with no washout",
+                "Upper motor neuron lesion exaggerates calf stretch reflex",
+                "Calcium deficiency causes continuous muscle spasm",
+                "Hydrostatic pressure compresses the calf arteries"
+              ],
+              "correctIndex": 0,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "explanation": "وقت الراحة الدم كافي (Aerobic)، وقت المشي الطلب بيزيد فجأة فتدخل Anaerobic ويتراكم Lactic acid ومفيش دم يغسله ← ألم؛ وبالراحة يختفي."
+            },
+            {
+              "id": "ds-q2",
+              "num": 2,
+              "text": "How does Underwater Treadmill help a patient with Intermittent Claudication (and is PAD contraindicated in water)?",
+              "options": [
+                "PAD is strictly contraindicated; water cannot be used",
+                "PAD is NOT contraindicated — buoyancy lowers calf demand and neck immersion hydrostatic pressure improves venous return, allowing pain-free walking",
+                "Cold water freezes the calf muscle",
+                "It increases anaerobic lactic acid production"
+              ],
+              "correctIndex": 1,
+              "badge": "dr",
+              "badgeLabel": "★ فخ امتحان",
+              "explanation": "الـ PAD مش Contraindicated؛ الطفو بيشيل الوزن فيقلل مجهود السمانة والضغط الهيدروستاتيكي يحسّن الـ Circulation."
+            },
+            {
+              "id": "ds-q3",
+              "num": 3,
+              "text": "In Post-Fracture aquatic rehabilitation, which exercise type provides better axial bone stress (Wolff's Law), and how does Water compare to Land for BMD?",
+              "options": [
+                "Closed Kinematic Chain (e.g., Squat at ASIS); Land >> Water for improving BMD",
+                "Open Kinematic Chain sitting; Water >> Land for improving BMD",
+                "Deep-water floating only; Water equals Land for BMD",
+                "Passive Watsu only"
+              ],
+              "correctIndex": 0,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "explanation": "جوه الماية نفضل CKC (زي Squat عند ASIS) عشان يدي ضغط محوري على العضم، ولكن تحسين الـ BMD الفعلي يحتاج Land exercise."
+            },
+            {
+              "id": "ds-q4",
+              "num": 4,
+              "text": "Why are elderly (>60) patients at high risk of falling due to posture changes?",
+              "options": [
+                "Hyperextension shifts LOG behind the heels",
+                "Flexion/Kyphotic posture shifts the Line of Gravity (LOG) toward the edges of the Base of Support (BOS)",
+                "They have excessive bone mineral density",
+                "Increased muscle spindle inhibition"
+              ],
+              "correctIndex": 1,
+              "explanation": "انحناء القوام للأمام (Flexion/Kyphotic posture) بيحرّك خط الجاذبية (LOG) لأطراف الـ BOS فأي اختلال بسيط يوقّعهم."
+            },
+            {
+              "id": "ds-q5",
+              "num": 5,
+              "text": "Which safety protocol applies to Balance Training in Geriatrics (>60) & Osteoporosis inside the pool?",
+              "options": [
+                "Deep water with eyes closed and turbulent waves",
+                "Shallow water (waist) with aquatic mat and parallel bars/pool wall, avoiding over-complex tasks like eyes closed; transition to land for BMD",
+                "High-velocity deep water jumping",
+                "Complete bed rest without weight bearing"
+              ],
+              "correctIndex": 1,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "explanation": "Shallow water (حوالي الوسط) + Aquatic mat + Bars، بدون مبالغة (بلاش Eyes closed) وفي النهاية نطلع للأرض لتحسين الـ BMD."
+            },
+            {
+              "id": "ds-q6",
+              "num": 6,
+              "text": "During which trimesters of Pregnancy is aquatic exercise safe, and what is the ONE strict precaution?",
+              "options": [
+                "Second trimester only; depth ≤ ASIS",
+                "Safe in ALL 3 trimesters (all 9 months); water temperature must NOT exceed 38°C (warm, not hot)",
+                "Contraindicated in 1st and 3rd trimesters",
+                "Safe only if water is 45°C"
+              ],
+              "correctIndex": 1,
+              "badge": "dr",
+              "badgeLabel": "★ مهم جداً",
+              "explanation": "آمنة في الـ 3 Trimesters كلها (9 شهور)، والاحتياط الوحيد حرارة الماء ما تزيدش عن 38°C عشان ما يحصلش Overheating للأم والجنين."
+            },
+            {
+              "id": "ds-q7",
+              "num": 7,
+              "text": "How does pool immersion at C7 relieve Pregnancy-related Low Back Pain and Lower Limb Edema?",
+              "options": [
+                "Buoyancy causes lumbar decompression and lifts the uterus off inguinal veins while hydrostatic pressure boosts venous return",
+                "It induces extensor spasticity",
+                "It increases anterior pelvic tilt",
+                "It evaporates uterine fluid"
+              ],
+              "correctIndex": 0,
+              "explanation": "عند C7 الطفو بيفك الضغط عن الفقرات (Lumbar decompression) ويرفع الرحم عن أوردة الـ Inguinal area مع ضغط هيدروستاتيكي يصرف الإيديما."
+            },
+            {
+              "id": "ds-q8",
+              "num": 8,
+              "text": "What common misconception about Hydrotherapy in Obesity did Dr. Norhan correct?",
+              "options": [
+                "Water itself causes weight loss — actually the EXERCISE performed under water burns calories, while buoyancy protects joints",
+                "Obese patients must never transition to land",
+                "Hydrocollator packs melt adipose tissue directly",
+                "Buoyancy increases joint impact by 10x"
+              ],
+              "correctIndex": 0,
+              "explanation": "الماية نفسها مش هي اللي بتخسس؛ التمرين والمجهود جوه الماية هو اللي بيخسس!"
+            },
+            {
+              "id": "ds-q9",
+              "num": 9,
+              "text": "Which statement correctly distinguishes Spasticity from Muscle Spasm?",
+              "options": [
+                "Spasticity is UMNL with exaggerated reflexes & velocity-dependent stiffness; Muscle spasm is LMNL/peripheral with absent/diminished reflexes",
+                "Muscle spasm has exaggerated reflexes and pyramidal tract damage",
+                "Spasticity shows absent reflexes and electrolyte imbalance",
+                "Both are purely caused by arterial occlusion"
+              ],
+              "correctIndex": 0,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "explanation": "الـ Spasticity إصابة UMNL (فقدان Inhibition ← Exaggerated reflexes و Velocity-dependent)؛ أما الـ Muscle spasm فـ LMNL أو نقص أملاح (Reflexes Absent/Diminished)."
+            },
+            {
+              "id": "ds-q10",
+              "num": 10,
+              "text": "Why is the Bad Ragaz Ring Method (PNF) especially suitable for neurological patients with Spasticity?",
+              "options": [
+                "Because spastic patients cannot isolate single joints and move in mass patterns, which Bad Ragaz trains together",
+                "Because Bad Ragaz forbids all flotation rings",
+                "Because it uses cold water at 5°C",
+                "Because it only treats intermittent claudication"
+              ],
+              "correctIndex": 0,
+              "badge": "dr",
+              "badgeLabel": "★ فكرة مهمة",
+              "explanation": "مريض الـ Spasticity مش بيعرف يعزل مفصل واحد (No joint isolation) وبيحرك الطرف كله في Mass pattern — و Bad Ragaz شغال على الـ Mass patterns دي."
+            },
+            {
+              "id": "ds-q11",
+              "num": 11,
+              "text": "A Hemiplegia patient walks with a Circumduction Gait supported by Lower Limb Extensor Spasticity. Should you break/eliminate this extensor spasticity?",
+              "options": [
+                "Yes — eliminate all spasticity immediately",
+                "NO — if spasticity/deformity provides FUNCTION (standing/walking), preserve it and fit an AFO to protect the foot",
+                "Yes — perform aggressive deep friction massage",
+                "Switch to ice pack on the calf for 45 minutes"
+              ],
+              "correctIndex": 1,
+              "badge": "dr",
+              "badgeLabel": "★ قاعدة ذهبية",
+              "explanation": "قاعدة د. نورهان الذهبية: لو الـ Spasticity بتعمل Function (زي Extensor tone في الرجل للمشي أو Flexion في اليد للـ Grasp) ما تفكهاش! وركّب AFO يحمي القدم."
+            },
+            {
+              "id": "ds-q12",
+              "num": 12,
+              "text": "In a Hemiplegia patient with functional extensor spasticity, what is the purpose of prescribing an Ankle Foot Orthosis (AFO)?",
+              "options": [
+                "To keep the ankle in neutral/slight dorsiflexion and prevent foot injury while dragging during circumduction gait",
+                "To increase plantarflexion spasticity",
+                "To replace all aquatic exercises",
+                "To induce peripheral vasoconstriction"
+              ],
+              "correctIndex": 0,
+              "explanation": "الـ AFO يثبت الكاحل في وضع Neutral / Slight Dorsiflexion عشان وش رجله ما يتجرحش وهو بيسحبها في الـ Circumduction gait."
+            }
+          ]
+        }
+      ],
+      "writtenQuestions": [],
+      "oralGroups": [
+        {
+          "title": "أسئلة الشفوي والعملي — سكشن 6 (Specific Disorders)",
+          "questions": [
+            {
+              "id": "ds-o1",
+              "num": "S6-Q1",
+              "question": "Compare Intermittent Claudication vs Muscle Spasm vs Spasticity (Cause, Mechanism, Reflexes).",
+              "answerHtml": "<div class=\"o-block ans-block\"><div class=\"o-block-title\">🎙️ الإجابة النموذجية</div><div class=\"o-block-body\"><ul><li><b>Intermittent Claudication:</b> نقص دم في السمانة (<b>PAD</b>) ← وقت المشي Anaerobic + تراكم Lactic acid (No washout) ← ألم يروح بالراحة. (<b>مش Contraindicated</b> في الماية: نعالج بـ Neck immersion + Underwater treadmill).</li><li><b>Muscle Spasm:</b> <b>LMNL</b> أو مشكلة بالعضلة/أملاح ← انقباض مستمر ± ارتعاشات · Reflexes <b>Absent/Diminished</b>.</li><li><b>Spasticity:</b> <b>UMNL (Pyramidal)</b> ← قطع الـ Higher Inhibition عن Stretch reflex ← Reflexes <b>Exaggerated</b> و <b>Velocity-dependent</b>.</li></ul></div></div>",
+              "isHot": true,
+              "badges": ["🔥 سؤال مقارنة", "🎙️ شفوي"]
+            },
+            {
+              "id": "ds-o2",
+              "num": "S6-Q2",
+              "question": "Post-Fracture & Osteoporosis: Explain the best aquatic exercise (CKC vs OKC) and the BMD limitation.",
+              "answerHtml": "<div class=\"o-block ans-block\"><div class=\"o-block-title\">🎙️ الإجابة النموذجية</div><div class=\"o-block-body\"><ul><li>بعد الجبس والـ Hard callus نطبق <b>Wolff's Law</b> بالـ Partial weight-bearing المتدرج (C7 → Xiphoid → ASIS).</li><li>نفضّل <b>Closed Kinematic Chain (Squat عند ASIS)</b> عن OKC لأنها تدي Axial stress على العضم.</li><li><b>المحدودية:</b> الماء لا يحسّن الـ <b>BMD</b> قد الأرض (<b>Land &gt;&gt; Water</b>)، فالمسبح مجرد <b>Bridge</b> للانتقال لـ Land Weight-Bearing!</li></ul></div></div>",
+              "isHot": true,
+              "badges": ["🔥 متكرر", "🎙️ شفوي"]
+            },
+            {
+              "id": "ds-o3",
+              "num": "S6-Q3",
+              "question": "How does Hydrotherapy help in Pregnancy (all 3 problems), when is it safe, and what is the ONLY temperature rule?",
+              "answerHtml": "<div class=\"o-block ans-block\"><div class=\"o-block-title\">🎙️ الإجابة النموذجية</div><div class=\"o-block-body\"><p><b>آمنة في الـ 3 Trimesters كلها (9 شهور)</b>. تحل:</p><ol><li><b>Low Back Pain:</b> عند C7 تعمل <b>Lumbar decompression</b> + Watsu/Stretch للـ Anterior pelvic tilt.</li><li><b>Lower Limb Edema:</b> الطفو يرفع الرحم عن أوردة الـ Inguinal area + Hydrostatic pressure يصرف السوائل.</li><li><b>التنفس والعضلات:</b> مقاومة الماء للصدر تقوي عضلات التنفس + تقوية آمنة.</li></ol></div></div><div class=\"o-block trap-block\"><div class=\"o-block-title\">⚠️ الاحتياط الوحيد الحرج</div><div class=\"o-block-body\">حرارة الماء لا تزيد عن <b><span dir=\"ltr\">38°C</span></b> (Warm مش Hot) لمنع Overheating للأم والجنين!</div></div>",
+              "isHot": true,
+              "badges": ["🔥 أساسي", "🎙️ شفوي"]
+            },
+            {
+              "id": "ds-o4",
+              "num": "S6-Q4",
+              "question": "Geriatrics (>60) & Obesity: Why do elderly fall, how do you train their balance safely, and what is the Obesity misconception?",
+              "answerHtml": "<div class=\"o-block ans-block\"><div class=\"o-block-title\">🎙️ الإجابة النموذجية</div><div class=\"o-block-body\"><ul><li><b>Geriatrics:</b> الخوف من السقوط والكسور + تآكل الأقراص يعمل <b>Flexion/Kyphotic posture</b> ينقل الـ <b>LOG</b> لأطراف الـ <b>BOS</b>. ندرب Balance في <b>Shallow water (Waist)</b> على <b>Aquatic mat</b> مع Parallel bars، بدون تعقيد مبالغ (بلاش Eyes closed)، ثم ننتقل لـ Land لتحسين BMD.</li><li><b>Obesity:</b> الماية نفسها لا تخسس؛ <b>التمرين</b> جوه الماية هو اللي بيخسس بينما الطفو يحمي المفاصل.</li></ul></div></div>",
+              "isHot": false,
+              "badges": ["🎙️ شفوي"]
+            },
+            {
+              "id": "ds-o5",
+              "num": "S6-Q5",
+              "question": "Design the Hydrotherapy program for a Hemiplegia patient with Spasticity, and state the Golden Rule on Functional Spasticity.",
+              "answerHtml": "<div class=\"o-block ans-block\"><div class=\"o-block-title\">🎙️ الإجابة النموذجية</div><div class=\"o-block-body\"><ul><li><b>البرنامج:</b> <b>Warm water</b> لتهدئة التون + <b>Watsu</b> (Stretch لطيف) + <b>Bad Ragaz Ring Method (PNF)</b> لأن مريض الـ Spasticity بيتحرك في <b>Mass patterns</b> وليس عزل مفصل + <b>Underwater Gait Training</b>.</li><li><b>القاعدة الذهبية:</b> لو الـ Spasticity أو الـ Deformity عاملة <b>Function</b> (زي Extensor spasticity للمشي بـ Circumduction أو Flexion باليد للـ Grasp) <b>ما تفكهاش!</b> وركّب <b>AFO</b> يثبت الكاحل Neutral ويمنع جرح القدم.</li></ul></div></div>",
+              "isHot": true,
+              "badges": ["🔥 كلينيكال", "🩺 Hemiplegia"]
+            }
+          ]
+        }
+      ],
+      "flashcards": [
+        {
+          "id": "ds-f1",
+          "category": "PAD / Claudication",
+          "front": "هل PAD (Intermittent Claudication) ممنوع من الماية؟ وإزاي نعالجه؟",
+          "backHtml": "<b>لأ، مش ممنوع!</b> غمر للرقبة (Hydrostatic ↑ Venous return) + <b>Underwater Treadmill</b> (Buoyancy تقلل طلب العضلة)."
+        },
+        {
+          "id": "ds-f2",
+          "category": "Fracture & BMD",
+          "front": "أفضل تمرين للكسور جوه الماية vs تحسين الـ BMD؟",
+          "backHtml": "جوه الماية: <b>CKC (Squat عند ASIS)</b>.<br/>للـ BMD الفعلي: <b>Land &gt;&gt; Water</b> (الماية مجرد Bridge)."
+        },
+        {
+          "id": "ds-f3",
+          "category": "Pregnancy",
+          "front": "متى الهيدرو آمن للحامل، وما الشرط الوحيد؟",
+          "backHtml": "آمن في <b>الـ 3 Trimesters كلها (9 شهور)</b>.<br/>الشرط الوحيد: الحرارة <b><span dir=\"ltr\">≤ 38°C</span></b> (Warm مش Hot)."
+        },
+        {
+          "id": "ds-f4",
+          "category": "Diff Diagnosis",
+          "front": "الفرق في الـ Reflexes والسبب بين Muscle Spasm و Spasticity؟",
+          "backHtml": "<b>Spasm:</b> LMNL / أملاح ← Reflexes <b>Absent/Diminished</b>.<br/><b>Spasticity:</b> UMNL (Pyramidal) ← Reflexes <b>Exaggerated</b> و Velocity-dependent."
+        },
+        {
+          "id": "ds-f5",
+          "category": "Neuro Rehab",
+          "front": "ليه Bad Ragaz (PNF) ممتاز لمريض الـ Spasticity؟",
+          "backHtml": "لأن المريض لا يستطيع عزل مفصل واحد (No joint isolation) وبيتحرك في <b>Mass patterns</b> اللي بيشتغل عليها Bad Ragaz."
+        },
+        {
+          "id": "ds-f6",
+          "category": "Hemiplegia Rule",
+          "front": "عيان جلطة بيمشي بـ Extensor Spasticity (Circumduction) — نفكها ولا لأ؟",
+          "backHtml": "<b>ما تفكهاش!</b> طالما عاملة <b>Function</b> حافظ عليها وركّب <b>AFO</b> لحماية القدم."
+        }
+      ],
+      "simulatorEnabled": true
+    }
+  ]
+}

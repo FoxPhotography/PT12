@@ -73,6 +73,14 @@ export const COURSE_CATALOG: CourseCatalogItem[] = [
     shortTag: 'هيدرو',
     exams: [
       {
+        route: '/year-2/hydrotherapy/sections',
+        dataId: 'year-2__hydrotherapy__sections',
+        type: 'oral',
+        label: 'سكاشن د. نورهان (6 سكاشن)',
+        note: 'ملخص شامل للـ 6 سكاشن + جداول المقارنة + 78 MCQ + 30 شفوي + كروت مراجعة',
+        legacyHtmlPath: 'year-2/hydrotherapy/sections.html',
+      },
+      {
         route: '/year-2/hydrotherapy/midterm',
         dataId: 'year-2__hydrotherapy__midterm',
         type: 'mid',
