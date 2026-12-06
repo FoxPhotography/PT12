@@ -1,22 +1,27 @@
-import { useMemo, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Search, ArrowLeft, BookOpen, CheckCircle2, Flame } from 'lucide-react';
+import { Search, ArrowLeft, BookOpen, CheckCircle2, Flame, Layers, ArrowDown } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import BlurText from '../components/rb/BlurText';
+import AnimatedContent from '../components/rb/AnimatedContent';
+import RotatingText from '../components/rb/RotatingText';
+import ScrollVelocity from '../components/rb/ScrollVelocity';
+import ShinyText from '../components/rb/ShinyText';
+import GlareHover from '../components/rb/GlareHover';
+import Magnet from '../components/rb/Magnet';
 import CountUp from '../components/rb/CountUp';
 import SpotlightCard from '../components/rb/SpotlightCard';
 import BorderGlow from '../components/rb/BorderGlow';
-import AnimatedList, { type AnimatedListEntry } from '../components/rb/AnimatedList';
-import { TabPillBar } from '../components/db/MotionPrimitives';
+import { PivotWordmark } from '../components/pt/PivotBrand';
+import { SegmentedControl, TabPillBar } from '../components/db/MotionPrimitives';
 import { COURSE_CATALOG, CURRENT_YEAR, YEARS_META, findExamByRoute } from '../data/catalog';
 import { readProgressStore } from '../utils/storage';
 import type { ExamType } from '../types/course';
 
 const TYPE_FILTERS = [
   { id: 'all', label: 'الكل' },
+  { id: 'oral', label: 'عملي وشفوي' },
   { id: 'mid', label: 'ميدتيرم' },
   { id: 'fin', label: 'فاينال' },
-  { id: 'oral', label: 'عملي وشفوي' },
   { id: 'rev', label: 'مراجعة' },
 ];
 
@@ -27,19 +32,32 @@ const EXAM_BADGE_MAP: Record<ExamType, { text: string; cls: string }> = {
   rev: { text: 'مراجعة', cls: 'pill-muted' },
 };
 
-export default function HomePage({ onOpenSearch }: { onOpenSearch: () => void }) {
+export default function HomePage({
+  onOpenSearch,
+  onOpenMenu,
+}: {
+  onOpenSearch: () => void;
+  onOpenMenu: () => void;
+}) {
   const [searchParams, setSearchParams] = useSearchParams();
-  const initialYear = Number(searchParams.get('y')) || CURRENT_YEAR;
+  const qpYear = Number(searchParams.get('y'));
   const [year, setYear] = useState<1 | 2 | 3 | 4 | 5>(
-    initialYear >= 1 && initialYear <= 5 ? (initialYear as 1 | 2 | 3 | 4 | 5) : CURRENT_YEAR
+    qpYear >= 1 && qpYear <= 5 ? (qpYear as 1 | 2 | 3 | 4 | 5) : CURRENT_YEAR
   );
+  const [termFilter, setTermFilter] = useState<'all' | '1' | '2'>('all');
   const [typeFilter, setTypeFilter] = useState<string>('all');
   const [hideEmpty, setHideEmpty] = useState<boolean>(true);
   const [localQuery, setLocalQuery] = useState<string>('');
 
+  useEffect(() => {
+    if (qpYear >= 1 && qpYear <= 5 && qpYear !== year) {
+      setYear(qpYear as 1 | 2 | 3 | 4 | 5);
+      setTermFilter('all');
+    }
+  }, [qpYear, year]);
+
   const store = useMemo(() => readProgressStore(), []);
   const lastVisited = store.lastRoute ? findExamByRoute(store.lastRoute) : null;
-
   const yearMeta = YEARS_META.find(y => y.n === year) || YEARS_META[2];
 
   const stats = useMemo(() => {
@@ -54,15 +72,24 @@ export default function HomePage({ onOpenSearch }: { onOpenSearch: () => void })
 
   const yearCourses = useMemo(() => COURSE_CATALOG.filter(c => c.year === year), [year]);
 
+  const termCounts = useMemo(
+    () => ({
+      t1: yearCourses.filter(c => c.term === 1 && (!hideEmpty || c.exams.length > 0)).length,
+      t2: yearCourses.filter(c => c.term === 2 && (!hideEmpty || c.exams.length > 0)).length,
+    }),
+    [yearCourses, hideEmpty]
+  );
+
   const filteredByTerm = useMemo(() => {
     const q = localQuery.trim().toLowerCase();
-    return ([1, 2] as const).map(term => {
+    const terms: readonly (1 | 2)[] = termFilter === '1' ? [1] : termFilter === '2' ? [2] : [1, 2];
+    return terms.map(term => {
       const list = yearCourses
         .filter(c => c.term === term)
-        .map(course => {
-          const filteredExams = course.exams.filter(ex => typeFilter === 'all' || ex.type === typeFilter);
-          return { ...course, exams: filteredExams };
-        })
+        .map(course => ({
+          ...course,
+          exams: course.exams.filter(ex => typeFilter === 'all' || ex.type === typeFilter),
+        }))
         .filter(c => {
           if (hideEmpty && c.exams.length === 0) return false;
           if (!q) return true;
@@ -71,266 +98,490 @@ export default function HomePage({ onOpenSearch }: { onOpenSearch: () => void })
         });
       return { term, courses: list };
     });
-  }, [yearCourses, typeFilter, hideEmpty, localQuery]);
-
-  const levelListItems: AnimatedListEntry[] = useMemo(
-    () =>
-      YEARS_META.map(ym => {
-        const pageCount = COURSE_CATALOG.filter(c => c.year === ym.n).reduce((s, c) => s + c.exams.length, 0);
-        return {
-          id: ym.n,
-          title: ym.name,
-          description: ym.n === CURRENT_YEAR ? 'المستوى الحالي (الدفعة)' : ym.ghostWord,
-          meta: pageCount ? `${pageCount} صفحة` : 'قريباً',
-        };
-      }),
-    []
-  );
+  }, [yearCourses, termFilter, typeFilter, hideEmpty, localQuery]);
 
   const handleSelectYear = (y: 1 | 2 | 3 | 4 | 5) => {
     setYear(y);
+    setTermFilter('all');
     setSearchParams({ y: String(y) });
   };
 
+  const scrollToExplorer = () => {
+    const el = document.getElementById('courses-explorer');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  let cardSeq = 0;
+
   return (
-    <div>
-      {/* BENTO HERO (Responsive 2-Col on Desktop, 1-Col on Mobile) */}
-      <div className="home-hero-bento">
-        <SpotlightCard className="study-card" spotlightColor="rgba(232,210,181,0.22)" intensity={0.14}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
-            <div className="hero-badge">
-              <span className="hero-badge-dot" aria-hidden="true" />
-              <span>PT HUB · كلية العلاج الطبيعي كفر الشيخ</span>
-            </div>
-            <button type="button" className="chip-btn" onClick={onOpenSearch}>
-              <Search size={14} /> بحث سريع ⌘K
-            </button>
+    <div className="pivot-home-page">
+      {/* 1. ARCHITECTURAL EDITORIAL HERO STAGE */}
+      <section className="pivot-hero" aria-label="واجهة المنصة">
+        {/* Subtle Goniometer Arc Watermark matching brand poster/OG motifs */}
+        <svg
+          className="pivot-hero-gonio"
+          viewBox="0 0 360 360"
+          fill="none"
+          aria-hidden="true"
+        >
+          <circle cx="180" cy="180" r="168" stroke="rgba(251,230,206,0.09)" strokeWidth="1" strokeDasharray="3 7" />
+          <circle cx="180" cy="180" r="134" stroke="rgba(251,230,206,0.07)" strokeWidth="1" />
+          <circle cx="180" cy="180" r="88" stroke="rgba(181,195,147,0.09)" strokeWidth="1" />
+          <path d="M180 12V50M180 310V348M12 180H50M310 180H348" stroke="rgba(251,230,206,0.11)" strokeWidth="1.2" />
+        </svg>
+
+        <div className="pivot-hero-grid">
+          {/* RTL Lead Column (Right): Standalone Prominent Wordmark + Kinetic Headline + Actions */}
+          <div className="pivot-hero-lead">
+            <AnimatedContent
+              trigger="mount"
+              direction="vertical"
+              reverse={true}
+              distance={26}
+              blur={6}
+              duration={0.65}
+              ease="power3.out"
+            >
+              <div className="pivot-eyebrow-pill">
+                <ShinyText
+                  text="كلية العلاج الطبيعي · جامعة كفر الشيخ · PT12"
+                  color="#b6b1a3"
+                  shineColor="#fbe6ce"
+                  speed={3.5}
+                />
+              </div>
+
+              <div className="pivot-hero-brand" dir="ltr">
+                <PivotWordmark className="pivot-hero-wordmark" />
+              </div>
+            </AnimatedContent>
+
+            <AnimatedContent
+              trigger="mount"
+              direction="vertical"
+              reverse={true}
+              distance={32}
+              blur={6}
+              delay={0.08}
+              duration={0.7}
+              ease="power3.out"
+            >
+              <h1 className="pivot-hero-headline">
+                <span>لمّ المنهج في </span>
+                <RotatingText
+                  texts={['العملي والشفوي', 'الميدتيرم', 'الفاينال', 'ليلة الامتحان']}
+                  splitBy="words"
+                  direction="down"
+                  rotationInterval={2600}
+                  staggerDuration={0.04}
+                  mainClassName="pivot-rotating-pill"
+                />
+              </h1>
+
+              <p className="pivot-hero-sub">
+                ملخصات سكاشن، لجان الشفوي بالترتيب، وبنوك MCQ بالشرح — مفتوحة مباشرة من غير تسجيل.
+              </p>
+            </AnimatedContent>
+
+            <AnimatedContent
+              trigger="mount"
+              direction="vertical"
+              reverse={true}
+              distance={26}
+              delay={0.16}
+              duration={0.65}
+              ease="power3.out"
+            >
+              <div className="pivot-hero-actions">
+                <Magnet padding={34} magnetStrength={4}>
+                  <button
+                    type="button"
+                    className="pivot-cta-primary"
+                    onClick={scrollToExplorer}
+                  >
+                    <span>ابدأ المذاكرة دلوقتي</span>
+                    <ArrowDown size={16} />
+                  </button>
+                </Magnet>
+
+                <button
+                  type="button"
+                  className="pivot-cta-secondary"
+                  onClick={onOpenMenu}
+                >
+                  <Layers size={15} />
+                  <span>فهرس المواد</span>
+                </button>
+
+                <button
+                  type="button"
+                  className="pivot-cta-ghost"
+                  onClick={onOpenSearch}
+                >
+                  <Search size={15} />
+                  <span>بحث شامل</span>
+                </button>
+              </div>
+            </AnimatedContent>
           </div>
 
-          <BlurText
-            text="لم المنهج ف السريع"
-            animateBy="words"
-            trigger="load"
-            direction="top"
-            delay={55}
-            stepDuration={0.3}
-            className="hero-title-rb"
-          />
-
-          <p className="hero-sub">
-            ملخصات منظمة، بنوك MCQ و Enumerate بالشرح، محاكي لجان الشفوي، وكروت مراجعة سريعة — اختار المستوى والمادة وابدأ فوراً.
-          </p>
-
-          <div className="stat-row" style={{ marginTop: 18 }}>
-            <div className="db-stat-tile">
-              <div className="db-stat-num">
-                <CountUp to={stats.totalExams} duration={1} />
-              </div>
-              <div className="db-stat-label">صفحة امتحان</div>
-            </div>
-            <div className="db-stat-tile">
-              <div className="db-stat-num">
-                <CountUp to={stats.activeCourses} duration={0.9} />
-              </div>
-              <div className="db-stat-label">مادة مفعّلة</div>
-            </div>
-            <div className="db-stat-tile">
-              <div className="db-stat-num is-green">
-                <CountUp to={stats.totalTrackedItems} duration={0.9} />
-              </div>
-              <div className="db-stat-label">سؤال أنجزته</div>
-            </div>
-          </div>
-
-          {/* Resume Last Studied Banner OR Tomorrow's Highlight */}
-          <div style={{ marginTop: 14 }}>
+          {/* RTL Spotlight Column (Left): GlareHover Featured Pass + CountUp Metrics */}
+          <AnimatedContent
+            trigger="mount"
+            direction="vertical"
+            reverse={true}
+            distance={36}
+            blur={6}
+            delay={0.12}
+            duration={0.75}
+            ease="power3.out"
+            className="pivot-hero-stage-col"
+          >
             <BorderGlow
               glowColor="34 45 81"
-              backgroundColor="#33342d"
-              borderRadius={16}
-              colors={['#8a2a1f', '#e8d2b5', '#c2d09f']}
-              fillOpacity={0.18}
+              backgroundColor="#2c2d27"
+              borderRadius={20}
+              colors={['#8a2a1f', '#fbe6ce', '#b5c393']}
+              fillOpacity={0.16}
             >
-              <Link
-                to={lastVisited ? lastVisited.exam.route : '/year-3/pathology/quiz-ch3-4'}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: 10,
-                  padding: '13px 16px',
-                  textDecoration: 'none',
-                  color: 'var(--text)',
-                }}
+              <GlareHover
+                glareColor="#fbe6ce"
+                glareOpacity={0.18}
+                glareAngle={-30}
+                width="100%"
+                height="auto"
+                background="transparent"
+                borderColor="transparent"
+                borderRadius="20px"
+                style={{ display: 'block', width: '100%' }}
               >
-                <div style={{ minWidth: 0 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--green-text)', fontWeight: 800 }}>
-                    <Flame size={13} />
-                    <span>{lastVisited ? 'كمّل من آخر مكان وقفت فيه' : 'أحدث مراجعة مضافة (المستوى التالت)'}</span>
+                <Link
+                  to={lastVisited ? lastVisited.exam.route : '/year-3/therapeutic-exercise/oral'}
+                  className="pivot-featured-pass"
+                >
+                  <div className="pivot-featured-top">
+                    <span className="pivot-featured-kicker">
+                      <Flame size={13} />
+                      <span>
+                        {lastVisited ? 'كمّل من آخر مكان وقفت فيه' : 'الأكثر طلباً الآن · المستوى التالت'}
+                      </span>
+                    </span>
+                    <ArrowLeft size={17} className="pivot-featured-arrow" />
                   </div>
-                  <div style={{ fontSize: 14.5, fontWeight: 800, marginTop: 2, color: 'var(--beige)' }}>
+
+                  <div className="pivot-featured-title">
                     {lastVisited
                       ? `${lastVisited.course.name} — ${lastVisited.exam.label}`
-                      : 'Pathology II — مراجعة كويز Ch 3 & 4 (49 سؤال Enumerate)'}
+                      : 'Therapeutic Exercises II — عملي وشفوي شامل'}
                   </div>
-                </div>
-                <ArrowLeft size={18} style={{ color: 'var(--beige)', flexShrink: 0 }} />
-              </Link>
+
+                  <div className="pivot-featured-meta">
+                    {lastVisited ? (
+                      <>
+                        <span className="pill pill-muted">{lastVisited.course.shortTag || `المستوى ${lastVisited.course.year}`}</span>
+                        <span className="pill pill-green">اضغط للمتابعة فوراً</span>
+                      </>
+                    ) : (
+                      <>
+                        <span className="pill pill-green">43 كارت شفوي</span>
+                        <span className="pill pill-amber">45 MCQ</span>
+                        <span className="pill pill-muted">11 سكشن (PT9–11)</span>
+                      </>
+                    )}
+                  </div>
+                </Link>
+              </GlareHover>
             </BorderGlow>
-          </div>
-        </SpotlightCard>
 
-        {/* Right/Secondary Bento Card: Level Switcher using React-Bits AnimatedList */}
-        <SpotlightCard className="study-card" spotlightColor="rgba(194,208,159,0.18)" intensity={0.12}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-            <span style={{ fontSize: 15, fontWeight: 800, color: 'var(--beige)' }}>اختار المستوى الدراسي</span>
-            <span className="pill pill-hot">{yearMeta.name}</span>
-          </div>
+            <div className="pivot-hero-metrics">
+              <div className="pivot-metric-cell">
+                <strong className="pivot-metric-val">
+                  <CountUp to={stats.totalExams} duration={0.85} />
+                </strong>
+                <span className="pivot-metric-lbl">صفحة متاحة</span>
+              </div>
+              <div className="pivot-metric-cell">
+                <strong className="pivot-metric-val is-sage">
+                  <CountUp to={stats.activeCourses} duration={0.85} />
+                </strong>
+                <span className="pivot-metric-lbl">مادة مفعّلة</span>
+              </div>
+              <div className="pivot-metric-cell">
+                <strong className="pivot-metric-val is-accent">
+                  <CountUp to={stats.totalTrackedItems} duration={0.85} />
+                </strong>
+                <span className="pivot-metric-lbl">سؤال أنجزته</span>
+              </div>
+            </div>
+          </AnimatedContent>
+        </div>
+      </section>
 
-          <div className="pt-rb-list-wrap">
-            <AnimatedList
-              items={levelListItems}
-              initialSelectedIndex={year - 1}
-              onItemSelect={(_, idx) => handleSelectYear((idx + 1) as 1 | 2 | 3 | 4 | 5)}
-              frame={false}
-              showGradients={false}
-              animation="fade"
-              enableArrowNavigation
-              style={
-                {
-                  '--al-frame': 'transparent',
-                  '--al-tile': 'var(--surface)',
-                  '--al-tile-edge': 'rgba(232,210,181,0.12)',
-                  '--al-tile-highlight': 'rgba(232,210,181,0.08)',
-                  '--al-ink': 'var(--text)',
-                  '--al-muted': 'var(--muted)',
-                  '--al-ring': 'rgba(232,210,181,0.5)',
-                  '--al-ring-fill': 'rgba(138,42,31,0.22)',
-                  '--al-well': 'rgba(232,210,181,0.12)',
-                } as CSSProperties
-              }
-            />
-          </div>
-        </SpotlightCard>
+      {/* 2. SCROLL-REACTIVE VELOCITY RIBBON */}
+      <div className="pivot-velocity-band" dir="ltr" aria-hidden="true">
+        <ScrollVelocity
+          texts={[
+            'PIVOT · PT12 · KAFRELSHEIKH PHYSICAL THERAPY',
+            'THEREX II · CARDIOPULMONARY · PATHOLOGY · RADIOLOGY · IMMUNOLOGY',
+          ]}
+          velocity={28}
+          numCopies={4}
+          separator="—"
+          gap={26}
+          fadeEdges
+          pauseOnHover
+          outlineAlternate
+          skewWithVelocity={1.4}
+          fontSize="clamp(0.95rem, 1.9vw, 1.4rem)"
+          fontWeight={800}
+          color="rgba(251, 230, 206, 0.24)"
+        />
       </div>
 
-      {/* FILTER & SEARCH BAR FOR COURSES */}
-      <div className="cards-stack" style={{ marginBottom: 16 }}>
-        <div className="bento-2">
-          <TabPillBar
-            items={TYPE_FILTERS}
-            value={typeFilter}
-            onChange={setTypeFilter}
-            layoutId="homeTypePill"
-          />
+      {/* 3. ACADEMIC LEVEL RAIL + FILTER DOCK + SLIDE-DOWN COURSE DIRECTORY */}
+      <section id="courses-explorer" className="pivot-explorer-section">
+        <AnimatedContent
+          trigger="mount"
+          direction="vertical"
+          reverse={true}
+          distance={26}
+          blur={4}
+          delay={0.2}
+          duration={0.6}
+          ease="power3.out"
+        >
+          <div className="pivot-explorer-head">
+            <div>
+              <div className="pivot-section-kicker">اختار دفعتك والمستوى الدراسي</div>
+              <h2 className="pivot-explorer-title">
+                مواد {yearMeta.name}
+                <span className="pivot-explorer-sub"> · {yearCourses.filter(c => c.exams.length > 0).length} مادة مفعّلة</span>
+              </h2>
+            </div>
 
-          <div className="search-bar">
-            <Search size={17} style={{ color: 'var(--muted)', flexShrink: 0 }} />
-            <input
-              type="search"
-              value={localQuery}
-              onChange={e => setLocalQuery(e.target.value)}
-              placeholder={`ابحث في مواد ${yearMeta.name}...`}
-              aria-label="فلترة المواد"
-            />
             <button
               type="button"
-              className={`chip-btn${!hideEmpty ? ' is-active' : ''}`}
-              style={{ padding: '5px 10px', fontSize: 11.5 }}
-              onClick={() => setHideEmpty(v => !v)}
+              className="chip-btn"
+              style={{ fontSize: 12 }}
+              onClick={onOpenMenu}
             >
-              {hideEmpty ? 'عرض كل المواد' : 'المواد المفعلة فقط'}
+              <Layers size={14} />
+              <span>القائمة الكاملة من اليمين</span>
             </button>
           </div>
-        </div>
-      </div>
-      {/* COURSE GRID BY TERM */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={`${year}-${typeFilter}`}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -6 }}
-          transition={{ duration: 0.2 }}
-        >
-          {filteredByTerm.every(t => t.courses.length === 0) ? (
-            <SpotlightCard className="study-card" style={{ textAlign: 'center', padding: 36 }}>
-              <div style={{ fontSize: 16, fontWeight: 800, color: 'var(--beige)' }}>
-                لسه مفيش امتحانات مرفوعة للمستوى ده أو الفلتر ده
-              </div>
-              <p className="ex-subtitle" style={{ marginTop: 6 }}>
-                تقدر تقلّب المستوى أو تدوس على «عرض كل المواد» عشان تشوف خريطة اللايحة.
-              </p>
-            </SpotlightCard>
-          ) : (
-            filteredByTerm.map(
-              ({ term, courses }) =>
-                courses.length > 0 && (
-                  <div key={term} style={{ marginBottom: 24 }}>
-                    <div className="sec-heading">
-                      <span>
-                        <BookOpen size={16} style={{ verticalAlign: 'middle', marginLeft: 6 }} />
-                        {term === 1 ? 'الترم الأول' : 'الترم التاني'}
+
+          {/* 5-Tile Academic Level Rail */}
+          <div className="pivot-year-rail" role="tablist" aria-label="اختيار المستوى الدراسي">
+            {YEARS_META.map(ym => {
+              const active = ym.n === year;
+              const pageCnt = COURSE_CATALOG.filter(c => c.year === ym.n).reduce((s, c) => s + c.exams.length, 0);
+              return (
+                <button
+                  key={ym.n}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  className={`pivot-year-tile${active ? ' is-active' : ''}`}
+                  onClick={() => handleSelectYear(ym.n)}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="pivotYearActiveBg"
+                      className="pivot-year-active-bg"
+                      transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                    />
+                  )}
+                  <span className="pivot-year-tile-inner">
+                    <span className="pivot-year-top">
+                      <span className="pivot-year-num">0{ym.n}</span>
+                      <span className="pivot-year-badge">
+                        {ym.n === CURRENT_YEAR && <span className="pivot-live-dot" aria-hidden="true" />}
+                        <span>{pageCnt ? `${pageCnt} صفحة` : 'قريباً'}</span>
                       </span>
-                      <span className="sec-sub">{courses.length} مادة</span>
-                    </div>
+                    </span>
+                    <span className="pivot-year-label">{ym.name}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
 
-                    <div className="course-grid">
-                      {courses.map(course => {
-                        const hasProgress = course.exams.some(ex => {
-                          const rec = store.exams[ex.route];
-                          return rec && (Object.keys(rec.doneIds).length > 0 || Object.keys(rec.mcqAnswers).length > 0);
-                        });
-                        return (
-                          <SpotlightCard
-                            key={course.id}
-                            className={`study-card${course.exams.length > 0 ? '' : ''}`}
-                            spotlightColor={hasProgress ? 'rgba(194,208,159,0.22)' : 'rgba(232,210,181,0.2)'}
-                            intensity={0.13}
-                          >
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8, marginBottom: 10 }}>
-                              <div style={{ direction: 'ltr', textAlign: 'left', fontWeight: 800, fontSize: 15.5, color: 'var(--text)' }}>
-                                {course.name}
-                              </div>
-                              <div style={{ display: 'flex', gap: 4, alignItems: 'center', flexShrink: 0 }}>
-                                {course.shortTag && <span className="pill pill-muted">{course.shortTag}</span>}
-                                {hasProgress && <CheckCircle2 size={15} style={{ color: 'var(--green-text)' }} />}
-                              </div>
-                            </div>
+          {/* Streamlined Filter Dock */}
+          <div className="pivot-filter-dock">
+            <div className="pivot-filter-row-main">
+              <SegmentedControl<'all' | '1' | '2'>
+                layoutId="homeTermSeg"
+                value={termFilter}
+                onChange={setTermFilter}
+                options={[
+                  { id: 'all', label: `الكل (${termCounts.t1 + termCounts.t2})` },
+                  { id: '1', label: `الترم الأول (${termCounts.t1})` },
+                  { id: '2', label: `الترم التاني (${termCounts.t2})` },
+                ]}
+              />
 
-                            {course.exams.length === 0 ? (
-                              <div className="pill pill-muted">لسه مفيش امتحانات مرفوعة</div>
-                            ) : (
-                              <div className="cards-stack" style={{ gap: 7 }}>
-                                {course.exams.map(ex => {
-                                  const badge = EXAM_BADGE_MAP[ex.type];
-                                  return (
-                                    <Link key={ex.route} to={ex.route} className="exam-link-row">
-                                      <div style={{ minWidth: 0 }}>
-                                        <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                                          <span className={`pill ${badge.cls}`}>{badge.text}</span>
-                                          <span style={{ fontWeight: 800, fontSize: 13.5, color: 'var(--beige)' }}>{ex.label}</span>
-                                        </div>
-                                        <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 3, lineHeight: 1.5 }}>
-                                          {ex.note}
-                                        </div>
-                                      </div>
-                                      <ArrowLeft size={15} style={{ color: 'var(--muted)', flexShrink: 0 }} />
-                                    </Link>
-                                  );
-                                })}
-                              </div>
-                            )}
-                          </SpotlightCard>
-                        );
-                      })}
-                    </div>
+              <div className="search-bar">
+                <Search size={16} style={{ color: 'var(--muted)', flexShrink: 0 }} />
+                <input
+                  type="search"
+                  value={localQuery}
+                  onChange={e => setLocalQuery(e.target.value)}
+                  placeholder={`فلتر سريع في مواد ${yearMeta.name}...`}
+                  aria-label="فلترة المواد"
+                />
+              </div>
+            </div>
+
+            <div className="pivot-filter-row-sub">
+              <TabPillBar
+                items={TYPE_FILTERS}
+                value={typeFilter}
+                onChange={setTypeFilter}
+                layoutId="homeTypePill"
+              />
+              <button
+                type="button"
+                className={`chip-btn${!hideEmpty ? ' is-active' : ''}`}
+                style={{ padding: '6px 12px', fontSize: 11.5, whiteSpace: 'nowrap' }}
+                onClick={() => setHideEmpty(v => !v)}
+              >
+                {hideEmpty ? 'عرض كل اللايحة' : 'المواد المفعلة فقط'}
+              </button>
+            </div>
+          </div>
+        </AnimatedContent>
+
+        {/* Framer Motion Slide-Down Staggered Course Bento Grid */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={`${year}-${termFilter}-${typeFilter}-${hideEmpty}-${localQuery}`}
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 8 }}
+            transition={{ duration: 0.2 }}
+          >
+            {filteredByTerm.every(t => t.courses.length === 0) ? (
+              <SpotlightCard className="study-card" style={{ textAlign: 'center', padding: 38 }}>
+                <div style={{ fontSize: 16, fontWeight: 800, color: 'var(--beige)' }}>
+                  مفيش مواد مفعلة في الاختيار ده حالياً
+                </div>
+                <p className="ex-subtitle" style={{ marginTop: 6 }}>
+                  جرّب اختيار مستوى تاني من الشريط أو اضغط «عرض كل اللايحة» لاستعراض كل مواد الترم.
+                </p>
+                {hideEmpty && (
+                  <div style={{ marginTop: 14 }}>
+                    <button type="button" className="chip-btn is-active" onClick={() => setHideEmpty(false)}>
+                      عرض كل مواد اللايحة
+                    </button>
                   </div>
-                )
-            )
-          )}
-        </motion.div>
-      </AnimatePresence>
+                )}
+              </SpotlightCard>
+            ) : (
+              filteredByTerm.map(
+                ({ term, courses }) =>
+                  courses.length > 0 && (
+                    <div key={term} className="pivot-term-block">
+                      <div className="sec-heading">
+                        <span>
+                          <BookOpen size={15} style={{ verticalAlign: 'middle', marginLeft: 6 }} />
+                          {yearMeta.name} — {term === 1 ? 'الترم الأول' : 'الترم التاني'}
+                        </span>
+                        <span className="sec-sub">{courses.length} مادة</span>
+                      </div>
+
+                      <div className="pivot-course-grid">
+                        {courses.map(course => {
+                          cardSeq += 1;
+                          const idxNum = String(cardSeq).padStart(2, '0');
+                          const staggerDelay = Math.min((cardSeq - 1) * 0.045, 0.32);
+
+                          const trackedTotal = course.exams.reduce((sum, ex) => {
+                            const rec = store.exams[ex.route];
+                            return rec
+                              ? sum + Object.keys(rec.doneIds).length + Object.keys(rec.mcqAnswers).length
+                              : sum;
+                          }, 0);
+                          const hasProgress = trackedTotal > 0;
+
+                          return (
+                            <motion.div
+                              key={course.id}
+                              initial={{ opacity: 0, y: -22, filter: 'blur(4px)' }}
+                              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                              transition={{
+                                duration: 0.34,
+                                delay: staggerDelay,
+                                ease: [0.22, 1, 0.36, 1],
+                              }}
+                            >
+                              <SpotlightCard
+                                className="study-card pivot-course-card"
+                                spotlightColor={hasProgress ? 'rgba(181,195,147,0.2)' : 'rgba(251,230,206,0.16)'}
+                                intensity={0.12}
+                              >
+                                <div id={`course-${course.id}`} className="pivot-course-head">
+                                  <div className="pivot-course-meta">
+                                    <span className="pivot-course-idx">{idxNum}</span>
+                                    {course.shortTag && <span className="pill pill-muted">{course.shortTag}</span>}
+                                  </div>
+                                  {hasProgress && (
+                                    <span className="pivot-done-badge">
+                                      <CheckCircle2 size={13} />
+                                      <span>{trackedTotal} منجز</span>
+                                    </span>
+                                  )}
+                                </div>
+
+                                <div className="pivot-course-title">{course.name}</div>
+
+                                {course.exams.length === 0 ? (
+                                  <div className="pill pill-muted" style={{ marginTop: 10 }}>
+                                    قريباً — لم تُرفع امتحانات بعد
+                                  </div>
+                                ) : (
+                                  <div className="cards-stack" style={{ gap: 7, marginTop: 12 }}>
+                                    {course.exams.map(ex => {
+                                      const badge = EXAM_BADGE_MAP[ex.type];
+                                      return (
+                                        <Link key={ex.route} to={ex.route} className="exam-link-row pivot-exam-row">
+                                          <div style={{ minWidth: 0, flex: 1 }}>
+                                            <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                                              <span className={`pill ${badge.cls}`}>{badge.text}</span>
+                                              <span style={{ fontWeight: 800, fontSize: 13.5, color: 'var(--beige)' }}>
+                                                {ex.label}
+                                              </span>
+                                            </div>
+                                            <div className="exam-link-note">{ex.note}</div>
+                                          </div>
+                                          <ArrowLeft size={15} className="pivot-row-arrow" />
+                                        </Link>
+                                      );
+                                    })}
+                                  </div>
+                                )}
+                              </SpotlightCard>
+                            </motion.div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )
+              )
+            )}
+          </motion.div>
+        </AnimatePresence>
+      </section>
+
+      {/* 4. CLEAN STANDALONE WORDMARK FOOTER */}
+      <footer className="pivot-home-footer">
+        <div className="pivot-footer-brand" dir="ltr">
+          <PivotWordmark height={32} />
+        </div>
+        <p className="pivot-footer-copy">كلية العلاج الطبيعي · جامعة كفر الشيخ · دفعة PT12</p>
+        <button type="button" className="chip-btn" onClick={onOpenMenu}>
+          فتح قائمة المواد
+        </button>
+      </footer>
     </div>
   );
 }

@@ -1,11 +1,13 @@
-import { useEffect, useState } from 'react';
-import { Route, Routes, useLocation, useNavigate, Navigate } from 'react-router-dom';
-import { Home, Search, BookOpen, FileText, Layers } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { Route, Routes, useLocation, useNavigate, useSearchParams, Navigate, Link } from 'react-router-dom';
+import { Home, Search, BookOpen, FileText, Layers, Plus } from 'lucide-react';
 import HomePage from './pages/HomePage';
 import ExamPage from './pages/ExamPage';
+import PivotBrand from './components/pt/PivotBrand';
+import StaggeredMenu from './components/rb/StaggeredMenu';
 import { BottomBar, type BottomBarItem } from './components/db/MotionPrimitives';
 import { CommandSearchModal } from './components/pt/CommandSearchModal';
-import { findExamByRoute } from './data/catalog';
+import { CURRENT_YEAR, findExamByRoute } from './data/catalog';
 
 function HtmlStripRedirect() {
   const { pathname, search } = useLocation();
@@ -15,11 +17,34 @@ function HtmlStripRedirect() {
 
 export default function App() {
   const { pathname } = useLocation();
+  const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
   const [cmdOpen, setCmdOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [examMode, setExamMode] = useState<'summary' | 'practice' | 'cards'>('practice');
+  const [examModesAvail, setExamModesAvail] = useState<{ summary: boolean; practice: boolean; cards: boolean }>({
+    summary: true,
+    practice: true,
+    cards: true,
+  });
 
-  const isExamRoute = !!findExamByRoute(pathname);
+  const examMatch = useMemo(() => findExamByRoute(pathname), [pathname]);
+  const isExamRoute = !!examMatch;
+
+  const activeYear: 1 | 2 | 3 | 4 | 5 = useMemo(() => {
+    if (examMatch) return examMatch.course.year;
+    const qp = Number(searchParams.get('y'));
+    if (qp >= 1 && qp <= 5) return qp as 1 | 2 | 3 | 4 | 5;
+    return CURRENT_YEAR;
+  }, [examMatch, searchParams]);
+
+  const handleSelectYear = (y: 1 | 2 | 3 | 4 | 5) => {
+    if (pathname === '/' || pathname === '/index.html') {
+      setSearchParams({ y: String(y) });
+    } else {
+      navigate(`/?y=${y}`);
+    }
+  };
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -34,23 +59,74 @@ export default function App() {
 
   const dockItems: BottomBarItem[] = isExamRoute
     ? [
-        { id: 'home', label: 'الرئيسية', Icon: Home, onClick: () => navigate('/') },
+        { id: 'menu', label: 'المواد', Icon: Home, onClick: () => setMenuOpen(true) },
+        ...(examModesAvail.summary
+          ? [{ id: 'summary', label: 'الملخص', Icon: BookOpen, onClick: () => setExamMode('summary') }]
+          : []),
+        ...(examModesAvail.practice
+          ? [{ id: 'practice', label: 'الأسئلة', Icon: FileText, onClick: () => setExamMode('practice') }]
+          : []),
+        ...(examModesAvail.cards
+          ? [{ id: 'cards', label: 'كروت', Icon: Layers, onClick: () => setExamMode('cards') }]
+          : []),
         { id: 'search', label: 'بحث', Icon: Search, onClick: () => setCmdOpen(true) },
-        { id: 'summary', label: 'الملخص', Icon: BookOpen, onClick: () => setExamMode('summary') },
-        { id: 'practice', label: 'الأسئلة', Icon: FileText, onClick: () => setExamMode('practice') },
-        { id: 'cards', label: 'كروت', Icon: Layers, onClick: () => setExamMode('cards') },
       ]
     : [
-        { id: 'home', label: 'PT Hub', Icon: Home, onClick: () => navigate('/') },
-        { id: 'search', label: 'بحث ⌘K', Icon: Search, onClick: () => setCmdOpen(true) },
+        { id: 'home', label: 'الرئيسية', Icon: Home, onClick: () => navigate('/') },
+        { id: 'menu', label: 'فهرس المواد', Icon: Layers, onClick: () => setMenuOpen(true) },
+        { id: 'search', label: 'بحث', Icon: Search, onClick: () => setCmdOpen(true) },
       ];
 
   return (
     <>
       <div className="pt-aura" aria-hidden="true" />
+
+      {/* Unified Sticky Brand Topbar (Menu RIGHT + Wordmark LEFT in RTL) */}
+      <header className="pivot-topbar">
+        <div className="pivot-topbar-inner">
+          <div className="pivot-topbar-actions">
+            <button
+              type="button"
+              className={`sm-toggle-btn${menuOpen ? ' is-open' : ''}`}
+              onClick={() => setMenuOpen(o => !o)}
+              aria-expanded={menuOpen}
+              aria-label="قائمة المواد والمستويات"
+            >
+              <span>المواد</span>
+              <span className="sm-toggle-plus" aria-hidden="true">
+                <Plus size={15} />
+              </span>
+            </button>
+
+            <button
+              type="button"
+              className="chip-btn pivot-search-btn"
+              onClick={() => setCmdOpen(true)}
+              aria-label="بحث سريع"
+            >
+              <Search size={14} />
+              <span className="pivot-hide-xs">بحث</span>
+              <kbd className="pivot-kbd">⌘K</kbd>
+            </button>
+          </div>
+
+          <Link to="/" className="pivot-topbar-brand" aria-label="pivot الرئيسية">
+            <PivotBrand size="md" showTag />
+          </Link>
+        </div>
+      </header>
+
       <div className="pt-shell">
         <Routes>
-          <Route path="/" element={<HomePage onOpenSearch={() => setCmdOpen(true)} />} />
+          <Route
+            path="/"
+            element={
+              <HomePage
+                onOpenSearch={() => setCmdOpen(true)}
+                onOpenMenu={() => setMenuOpen(true)}
+              />
+            }
+          />
           <Route path="/index.html" element={<Navigate to="/" replace />} />
           <Route
             path="*"
@@ -62,6 +138,7 @@ export default function App() {
                   onOpenSearch={() => setCmdOpen(true)}
                   externalMode={examMode}
                   onSyncBottomMode={setExamMode}
+                  onReportModes={setExamModesAvail}
                 />
               )
             }
@@ -69,12 +146,21 @@ export default function App() {
         </Routes>
       </div>
 
+      {/* Mobile-only Bottom Dock (Hidden >= 1024px via CSS) */}
       <BottomBar
         items={dockItems}
-        activeId={isExamRoute ? examMode : 'home'}
+        activeId={isExamRoute ? examMode : menuOpen ? 'menu' : 'home'}
         onSelect={id => {
           if (id === 'home') navigate('/');
         }}
+      />
+
+      <StaggeredMenu
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        activeYear={activeYear}
+        onSelectYear={handleSelectYear}
+        currentRoute={pathname}
       />
 
       <CommandSearchModal open={cmdOpen} onClose={() => setCmdOpen(false)} />

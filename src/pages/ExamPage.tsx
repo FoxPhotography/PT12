@@ -1,31 +1,55 @@
-import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowRight, Search, Eye, EyeOff, RotateCcw, ArrowLeft, Check } from 'lucide-react';
+import {
+  ArrowRight,
+  Search,
+  Eye,
+  EyeOff,
+  RotateCcw,
+  ArrowLeft,
+  Check,
+  ListFilter,
+  X,
+  ChevronRight,
+  ChevronLeft,
+} from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import BlurText from '../components/rb/BlurText';
-import CountUp from '../components/rb/CountUp';
 import SpotlightCard from '../components/rb/SpotlightCard';
 import Stack from '../components/rb/Stack';
-import AnimatedList, { type AnimatedListEntry } from '../components/rb/AnimatedList';
-import { SegmentedControl, TabPillBar } from '../components/db/MotionPrimitives';
+import { SegmentedControl } from '../components/db/MotionPrimitives';
 import SummaryRenderer from '../components/pt/SummaryRenderer';
 import McqCard from '../components/pt/McqCard';
 import WrittenCard from '../components/pt/WrittenCard';
 import OralSectionView from '../components/pt/OralSectionView';
 import { findExamByRoute } from '../data/catalog';
 import { getExamProgress, saveExamProgress, touchLastVisited, type ExamProgressRecord } from '../utils/storage';
-import type { ExamPagePayload, FlashcardItem } from '../types/course';
+import type { ExamPagePayload, ExamTopicSection, FlashcardItem } from '../types/course';
 
 type ViewMode = 'summary' | 'practice' | 'cards';
+
+function sectionCounts(sec: ExamTopicSection) {
+  const mcqCnt = sec.mcqGroups.reduce((a, g) => a + g.questions.length, 0);
+  const wCnt = sec.writtenQuestions.length;
+  const oCnt = sec.oralGroups.reduce((a, g) => a + g.questions.length, 0);
+  const qCnt = mcqCnt + wCnt + oCnt;
+  return {
+    qCnt,
+    sumCnt: sec.summaryCards.length,
+    hasPractice: qCnt > 0,
+    hasSummary: sec.summaryCards.length > 0,
+  };
+}
 
 export default function ExamPage({
   onOpenSearch,
   externalMode,
   onSyncBottomMode,
+  onReportModes,
 }: {
   onOpenSearch: () => void;
   externalMode?: ViewMode;
   onSyncBottomMode?: (m: ViewMode) => void;
+  onReportModes?: (avail: { summary: boolean; practice: boolean; cards: boolean }) => void;
 }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -41,6 +65,8 @@ export default function ExamPage({
   const [query, setQuery] = useState<string>('');
   const [badgeFilter, setBadgeFilter] = useState<'all' | 'dr' | 'imp'>('all');
   const [showAllAnswers, setShowAllAnswers] = useState<boolean>(false);
+  const [confirmReset, setConfirmReset] = useState<boolean>(false);
+  const [secSheetOpen, setSecSheetOpen] = useState<boolean>(false);
   const [openWritten, setOpenWritten] = useState<Record<string, boolean>>({});
   const [progress, setProgress] = useState<ExamProgressRecord>({ doneIds: {}, mcqAnswers: {}, lastVisitedAt: 0 });
 
@@ -49,12 +75,12 @@ export default function ExamPage({
   const [deckIdx, setDeckIdx] = useState<number>(0);
   const [deckNonce, setDeckNonce] = useState<number>(0);
 
-  // Sync mode when controlled from BottomBar
+  // Safe two-tap reset auto-timeout
   useEffect(() => {
-    if (externalMode && externalMode !== mode) {
-      handleModeSwitch(externalMode);
-    }
-  }, [externalMode]);
+    if (!confirmReset) return;
+    const t = setTimeout(() => setConfirmReset(false), 3000);
+    return () => clearTimeout(t);
+  }, [confirmReset]);
 
   useEffect(() => {
     if (!match) {
@@ -67,7 +93,9 @@ export default function ExamPage({
     setErrorMsg('');
     setQuery('');
     setShowAllAnswers(false);
+    setConfirmReset(false);
     setBadgeFilter('all');
+    setSecSheetOpen(false);
     setProgress(getExamProgress(match.exam.route));
     touchLastVisited(match.exam.route);
 
@@ -80,7 +108,6 @@ export default function ExamPage({
         if (!alive) return;
         setPayload(data);
 
-        // Determine smart default mode (summary-first if exam has rich summary/blueprint and few/no questions or query asks)
         const secParam = searchParams.get('sec');
         let idx = 0;
         if (secParam) {
@@ -90,11 +117,10 @@ export default function ExamPage({
         setActiveSecIdx(idx);
 
         const sec = data.sections[idx];
-        const hasPractice =
-          data.sections.some(s => s.mcqGroups.length > 0 || s.writtenQuestions.length > 0 || s.oralGroups.length > 0);
+        const hasPractice = data.sections.some(s => sectionCounts(s).hasPractice);
         const hasSummary = data.sections.some(s => s.summaryCards.length > 0) || (data.clinicalTables?.length ?? 0) > 0;
         const startMode: ViewMode =
-          sec && sec.summaryCards.length > 0 && sec.mcqGroups.length === 0 && sec.writtenQuestions.length === 0 && sec.oralGroups.length === 0
+          sec && sec.summaryCards.length > 0 && !sectionCounts(sec).hasPractice
             ? 'summary'
             : hasPractice
               ? 'practice'
@@ -116,42 +142,6 @@ export default function ExamPage({
     };
   }, [match?.exam.route]);
 
-  const updateProgress = (updater: (prev: ExamProgressRecord) => ExamProgressRecord) => {
-    if (!match) return;
-    setProgress(prev => {
-      const next = updater(prev);
-      next.lastVisitedAt = Date.now();
-      saveExamProgress(match.exam.route, next);
-      return next;
-    });
-  };
-
-  const totals = useMemo(() => {
-    if (!payload) return { mcqTotal: 0, mcqAnswered: 0, mcqCorrect: 0, writtenTotal: 0, oralTotal: 0, doneCount: 0 };
-    let mcqTotal = 0;
-    let mcqCorrect = 0;
-    let writtenTotal = 0;
-    let oralTotal = 0;
-    for (const s of payload.sections) {
-      for (const g of s.mcqGroups) {
-        for (const q of g.questions) {
-          mcqTotal++;
-          if (progress.mcqAnswers[q.id] === q.correctIndex) mcqCorrect++;
-        }
-      }
-      writtenTotal += s.writtenQuestions.length;
-      for (const og of s.oralGroups) oralTotal += og.questions.length;
-    }
-    return {
-      mcqTotal,
-      mcqAnswered: Object.keys(progress.mcqAnswers).length,
-      mcqCorrect,
-      writtenTotal,
-      oralTotal,
-      doneCount: Object.keys(progress.doneIds).length,
-    };
-  }, [payload, progress]);
-
   const allFlashcards: FlashcardItem[] = useMemo(() => {
     if (!payload) return [];
     const list: FlashcardItem[] = [];
@@ -165,7 +155,7 @@ export default function ExamPage({
           front: w.question,
           backHtml:
             `<div class="enum-steps">${w.points.map(p => `<div class="enum-step">${p}</div>`).join('')}</div>` +
-            (w.hook ? `<div class="hook-box"><b>💡 بصمجة:</b> ${w.hook}</div>` : ''),
+            (w.hook ? `<div class="hook-box"><b>💡 ملاحظة:</b> ${w.hook}</div>` : ''),
         });
       }
       for (const g of sec.mcqGroups) {
@@ -185,6 +175,18 @@ export default function ExamPage({
     return list;
   }, [payload]);
 
+  const avail = useMemo(() => {
+    if (!payload) return { summary: false, practice: false, cards: false };
+    const summary = payload.sections.some(s => s.summaryCards.length > 0) || (payload.clinicalTables?.length ?? 0) > 0;
+    const practice = payload.sections.some(s => sectionCounts(s).hasPractice);
+    const cards = allFlashcards.length > 0;
+    return { summary, practice, cards };
+  }, [payload, allFlashcards.length]);
+
+  useEffect(() => {
+    if (payload) onReportModes?.(avail);
+  }, [payload, avail, onReportModes]);
+
   const currentSection = payload?.sections[activeSecIdx] ?? payload?.sections[0];
 
   const handleModeSwitch = (m: ViewMode) => {
@@ -192,12 +194,10 @@ export default function ExamPage({
     onSyncBottomMode?.(m);
     if (payload) {
       const curr = payload.sections[activeSecIdx];
-      if (m === 'practice' && curr && curr.mcqGroups.length === 0 && curr.writtenQuestions.length === 0 && curr.oralGroups.length === 0) {
-        const firstPracticeIdx = payload.sections.findIndex(
-          s => s.mcqGroups.length > 0 || s.writtenQuestions.length > 0 || s.oralGroups.length > 0
-        );
+      if (m === 'practice' && curr && !sectionCounts(curr).hasPractice) {
+        const firstPracticeIdx = payload.sections.findIndex(s => sectionCounts(s).hasPractice);
         if (firstPracticeIdx >= 0) setActiveSecIdx(firstPracticeIdx);
-      } else if (m === 'summary' && curr && curr.summaryCards.length === 0) {
+      } else if (m === 'summary' && curr && curr.summaryCards.length === 0 && !(payload.clinicalTables?.length)) {
         const firstSummaryIdx = payload.sections.findIndex(s => s.summaryCards.length > 0);
         if (firstSummaryIdx >= 0) setActiveSecIdx(firstSummaryIdx);
       }
@@ -205,12 +205,97 @@ export default function ExamPage({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  // Sync mode when controlled from BottomBar
+  useEffect(() => {
+    if (externalMode && externalMode !== mode) {
+      handleModeSwitch(externalMode);
+    }
+  }, [externalMode]);
+
+  const selectSection = (idx: number) => {
+    if (!payload || idx < 0 || idx >= payload.sections.length) return;
+    setActiveSecIdx(idx);
+    setBadgeFilter('all');
+    setQuery('');
+    const sec = payload.sections[idx];
+    const sc = sectionCounts(sec);
+    if (mode === 'summary' && !sc.hasSummary && !(payload.clinicalTables?.length) && sc.hasPractice) {
+      setMode('practice');
+      onSyncBottomMode?.('practice');
+    } else if (mode === 'practice' && !sc.hasPractice && sc.hasSummary) {
+      setMode('summary');
+      onSyncBottomMode?.('summary');
+    } else if (mode === 'cards') {
+      const targetMode: ViewMode = sc.hasPractice ? 'practice' : sc.hasSummary ? 'summary' : 'cards';
+      setMode(targetMode);
+      onSyncBottomMode?.(targetMode);
+    }
+    setSecSheetOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const updateProgress = (updater: (prev: ExamProgressRecord) => ExamProgressRecord) => {
+    if (!match) return;
+    setProgress(prev => {
+      const next = updater(prev);
+      next.lastVisitedAt = Date.now();
+      saveExamProgress(match.exam.route, next);
+      return next;
+    });
+  };
+
+  const totals = useMemo(() => {
+    if (!payload) return { mcqTotal: 0, mcqAnswered: 0, mcqCorrect: 0, writtenTotal: 0, oralTotal: 0, doneCount: 0, totalItems: 0, doneItems: 0, pct: 0 };
+    let mcqTotal = 0;
+    let mcqCorrect = 0;
+    let writtenTotal = 0;
+    let oralTotal = 0;
+    for (const s of payload.sections) {
+      for (const g of s.mcqGroups) {
+        for (const q of g.questions) {
+          mcqTotal++;
+          if (progress.mcqAnswers[q.id] === q.correctIndex) mcqCorrect++;
+        }
+      }
+      writtenTotal += s.writtenQuestions.length;
+      for (const og of s.oralGroups) oralTotal += og.questions.length;
+    }
+    const mcqAnswered = Object.keys(progress.mcqAnswers).length;
+    const doneCount = Object.keys(progress.doneIds).length;
+    const totalItems = mcqTotal + writtenTotal + oralTotal;
+    const doneItems = Math.min(totalItems, mcqAnswered + doneCount);
+    const pct = totalItems > 0 ? Math.round((doneItems / totalItems) * 100) : 0;
+    return { mcqTotal, mcqAnswered, mcqCorrect, writtenTotal, oralTotal, doneCount, totalItems, doneItems, pct };
+  }, [payload, progress]);
+
+  // Check which badge filters actually exist in currentSection (avoid empty dead filter buttons!)
+  const badgeAvail = useMemo(() => {
+    if (!currentSection) return { hasDr: false, hasImp: false };
+    let hasDr = false;
+    let hasImp = false;
+    for (const g of currentSection.mcqGroups) {
+      for (const q of g.questions) {
+        if (q.badge === 'dr') hasDr = true;
+        if (q.badge === 'imp') hasImp = true;
+      }
+    }
+    for (const w of currentSection.writtenQuestions) {
+      if (w.isHot) hasDr = true;
+    }
+    for (const og of currentSection.oralGroups) {
+      for (const oq of og.questions) {
+        if (oq.isHot) hasDr = true;
+      }
+    }
+    return { hasDr, hasImp };
+  }, [currentSection]);
+
   if (loading) {
     return (
       <div className="cards-stack" style={{ padding: '40px 0', alignItems: 'center' }}>
         <SpotlightCard className="study-card" style={{ width: 'min(480px, 100%)', textAlign: 'center' }}>
-          <div className="ex-title-rtl">بنحضّرلك الامتحان والملخصات...</div>
-          <p className="ex-subtitle">لحظة واحدة وهتفتح الأسئلة كاملة</p>
+          <div className="ex-title-rtl">جاري تحميل الصفحة والملخصات...</div>
+          <p className="ex-subtitle">ثوانٍ وتفتح كل الأقسام والأسئلة</p>
         </SpotlightCard>
       </div>
     );
@@ -222,29 +307,15 @@ export default function ExamPage({
         <div className="ex-title-rtl">{errorMsg || 'الصفحة غير متاحة'}</div>
         <div style={{ marginTop: 14 }}>
           <Link to="/" className="chip-btn is-active">
-            <ArrowRight size={15} /> ارجع للصفحة الرئيسية
+            <ArrowRight size={15} /> العودة للرئيسية
           </Link>
         </div>
       </SpotlightCard>
     );
   }
 
-  const sidebarItems: AnimatedListEntry[] = payload.sections.map(sec => {
-    const qCnt =
-      sec.mcqGroups.reduce((a, g) => a + g.questions.length, 0) +
-      sec.writtenQuestions.length +
-      sec.oralGroups.reduce((a, g) => a + g.questions.length, 0);
-    return {
-      id: sec.id,
-      icon: <span>{sec.icon || '📄'}</span>,
-      title: sec.shortLabel || sec.label,
-      meta: qCnt > 0 ? `${qCnt}` : sec.summaryCards.length > 0 ? `${sec.summaryCards.length} ملخص` : '',
-    };
-  });
-
   const qSearch = query.trim().toLowerCase();
 
-  // Filtered Practice questions for active section
   const filteredMcqGroups = (currentSection?.mcqGroups || [])
     .map(g => ({
       title: g.title,
@@ -277,29 +348,33 @@ export default function ExamPage({
     filteredMcqGroups.length > 0 || filteredWritten.length > 0 || filteredOralGroups.length > 0;
   const hasSummaryInSection = (currentSection?.summaryCards.length || 0) > 0 || (payload.clinicalTables?.length || 0) > 0;
 
+  const modeOptions: Array<{ id: ViewMode; label: string; icon: string }> = [
+    ...(avail.summary ? [{ id: 'summary' as const, label: 'الملخص', icon: '📖' }] : []),
+    ...(avail.practice ? [{ id: 'practice' as const, label: 'الأسئلة', icon: '✍️' }] : []),
+    ...(avail.cards ? [{ id: 'cards' as const, label: `كروت (${allFlashcards.length})`, icon: '⚡' }] : []),
+  ];
+
+  const prevSec = activeSecIdx > 0 ? payload.sections[activeSecIdx - 1] : null;
+  const nextSec = activeSecIdx < payload.sections.length - 1 ? payload.sections[activeSecIdx + 1] : null;
+
   return (
     <div className="exam-workspace">
-      {/* DESKTOP SIDE RAIL (Sticky 300px Productivity Panel) */}
+      {/* DESKTOP STICKY SIDE RAIL (Clean Sections + Sibling Pages) */}
       <aside className="exam-sidebar-desktop">
-        <SpotlightCard className="study-card" spotlightColor="rgba(232,210,181,0.2)">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-            <Link to={`/?y=${match.course.year}`} className="chip-btn" style={{ padding: '5px 10px' }}>
-              <ArrowRight size={14} /> PT Hub
-            </Link>
-            <span className="pill pill-muted">المستوى {match.course.year}</span>
-          </div>
-          <div style={{ direction: 'ltr', textAlign: 'left', fontWeight: 800, fontSize: 16, color: 'var(--beige)' }}>
+        <SpotlightCard className="study-card" spotlightColor="rgba(232,210,181,0.18)" intensity={0.12}>
+          <Link to={`/?y=${match.course.year}`} className="chip-btn" style={{ padding: '5px 10px', marginBottom: 10 }}>
+            <ArrowRight size={14} /> كل مواد المستوى {match.course.year}
+          </Link>
+
+          <div style={{ direction: 'ltr', textAlign: 'left', fontWeight: 800, fontSize: 15.5, color: 'var(--beige)' }}>
             {match.course.name}
           </div>
-          <p className="ex-subtitle" style={{ marginTop: 3 }}>{match.exam.label}</p>
+          <p className="ex-subtitle" style={{ marginTop: 2 }}>{match.exam.label}</p>
 
-          {/* Smart Sibling Exam Switcher */}
           {match.course.exams.length > 1 && (
-            <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid var(--line)' }}>
-              <div style={{ fontSize: 11.5, color: 'var(--muted)', fontWeight: 700, marginBottom: 6 }}>
-                امتحانات تانية لنفس المادة:
-              </div>
-              <div className="cards-stack" style={{ gap: 6 }}>
+            <div style={{ marginTop: 12, paddingTop: 10, borderTop: '1px solid var(--line)' }}>
+              <div className="sidebar-kicker">صفحات تانية للمادة</div>
+              <div className="cards-stack" style={{ gap: 5 }}>
                 {match.course.exams.map(sib => {
                   const isCurr = sib.route === match.exam.route;
                   return (
@@ -310,8 +385,8 @@ export default function ExamPage({
                       style={{ justifyContent: 'space-between', width: '100%' }}
                       onClick={() => navigate(sib.route)}
                     >
-                      <span>{sib.label}</span>
-                      <ArrowLeft size={13} />
+                      <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{sib.label}</span>
+                      <ArrowLeft size={13} style={{ flexShrink: 0 }} />
                     </button>
                   );
                 })}
@@ -321,120 +396,87 @@ export default function ExamPage({
         </SpotlightCard>
 
         {payload.sections.length > 1 && (
-          <SpotlightCard className="study-card" spotlightColor="rgba(232,210,181,0.18)">
-            <div style={{ fontSize: 13.5, fontWeight: 800, color: 'var(--beige)', marginBottom: 8 }}>
-              أقسام المادة ({payload.sections.length})
-            </div>
-            <div className="pt-rb-list-wrap">
-              <AnimatedList
-                items={sidebarItems}
-                initialSelectedIndex={activeSecIdx}
-                onItemSelect={(_, idx) => {
-                  setActiveSecIdx(idx);
-                  const sec = payload.sections[idx];
-                  if (mode === 'summary' && sec.summaryCards.length === 0) handleModeSwitch('practice');
-                  if (mode === 'practice' && sec.mcqGroups.length === 0 && sec.writtenQuestions.length === 0 && sec.oralGroups.length === 0 && sec.summaryCards.length > 0) {
-                    handleModeSwitch('summary');
-                  }
-                }}
-                frame={false}
-                showGradients={false}
-                maxHeight={420}
-                enableArrowNavigation
-                style={
-                  {
-                    '--al-frame': 'transparent',
-                    '--al-tile': 'var(--surface)',
-                    '--al-ink': 'var(--text)',
-                    '--al-muted': 'var(--muted)',
-                    '--al-ring': 'rgba(232,210,181,0.45)',
-                    '--al-ring-fill': 'rgba(138,42,31,0.25)',
-                    '--al-well': 'rgba(232,210,181,0.1)',
-                  } as CSSProperties
-                }
-              />
+          <SpotlightCard className="study-card" spotlightColor="rgba(232,210,181,0.16)" intensity={0.12}>
+            <div className="sidebar-kicker">أقسام الصفحة ({payload.sections.length})</div>
+            <div className="exam-sec-rail">
+              {payload.sections.map((sec, idx) => {
+                const active = idx === activeSecIdx;
+                const sc = sectionCounts(sec);
+                const badgeText = sc.qCnt > 0 ? `${sc.qCnt} س` : sc.sumCnt > 0 ? `${sc.sumCnt} م` : '';
+                return (
+                  <button
+                    key={sec.id}
+                    type="button"
+                    className={`exam-sec-btn${active ? ' is-active' : ''}`}
+                    onClick={() => selectSection(idx)}
+                  >
+                    <span className="exam-sec-ico">{sec.icon || '📄'}</span>
+                    <span className="exam-sec-lbl">{sec.shortLabel || sec.label}</span>
+                    {badgeText && <span className="exam-sec-cnt">{badgeText}</span>}
+                  </button>
+                );
+              })}
             </div>
           </SpotlightCard>
         )}
       </aside>
 
-      {/* MAIN STAGE (Adaptive Full Width) */}
+      {/* MAIN STUDY STAGE */}
       <div className="exam-main-col" style={{ minWidth: 0, maxWidth: '100%' }}>
-        {/* Course Hero Card */}
-        <SpotlightCard className="study-card" spotlightColor="rgba(232,210,181,0.22)" style={{ marginBottom: 14 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 10 }}>
+        {/* Compact, Clear Header Card */}
+        <SpotlightCard className="study-card exam-hero-compact" spotlightColor="rgba(232,210,181,0.2)" intensity={0.12}>
+          <div className="exam-breadcrumb-row">
+            <Link to={`/?y=${match.course.year}`} className="chip-btn mobile-only-nav" style={{ padding: '5px 10px' }}>
+              <ArrowRight size={13} /> المواد
+            </Link>
             <div className="hero-badge">
               <span className="hero-badge-dot" aria-hidden="true" />
               <span>{payload.badge}</span>
             </div>
-            <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-              <button type="button" className="chip-btn" onClick={onOpenSearch} style={{ padding: '5px 10px' }}>
-                <Search size={13} /> بحث ⌘K
-              </button>
-              <Link to={`/?y=${match.course.year}`} className="chip-btn mobile-only-nav" style={{ padding: '5px 10px' }}>
-                <ArrowRight size={13} /> الرئيسية
-              </Link>
-            </div>
+            <button type="button" className="chip-btn" onClick={onOpenSearch} style={{ padding: '5px 10px' }}>
+              <Search size={13} /> بحث في المادة
+            </button>
           </div>
 
-          <BlurText
-            text={payload.h1}
-            animateBy="words"
-            trigger="load"
-            direction="top"
-            delay={50}
-            stepDuration={0.3}
-            className="hero-title-rb"
-          />
+          <h1 className="exam-h1">{payload.h1}</h1>
+          {payload.subtitle && <p className="exam-sub">{payload.subtitle}</p>}
 
-          {payload.subtitle && <p className="hero-sub">{payload.subtitle}</p>}
-
-          <div className="stat-row" style={{ marginTop: 14 }}>
-            <div className="db-stat-tile">
-              <div className="db-stat-num">
-                <CountUp to={payload.sections.length} duration={0.7} />
-              </div>
-              <div className="db-stat-label">أقسام</div>
-            </div>
-            <div className="db-stat-tile">
-              <div className="db-stat-num">
-                <CountUp to={totals.mcqTotal + totals.writtenTotal + totals.oralTotal} duration={1} />
-              </div>
-              <div className="db-stat-label">سؤال</div>
-            </div>
-            <div className="db-stat-tile">
-              <div className="db-stat-num is-green">
+          {/* Clean Single-Row Progress Bar */}
+          {totals.totalItems > 0 && (
+            <div className="exam-progress-wrap">
+              <div className="exam-progress-meta">
                 <span>
-                  {totals.mcqTotal > 0
-                    ? `${totals.mcqCorrect}/${totals.mcqTotal}`
-                    : `${totals.doneCount}/${Math.max(1, totals.writtenTotal + totals.oralTotal)}`}
+                  التقدم: <strong style={{ color: 'var(--green-text)' }}>{totals.doneItems}</strong> من{' '}
+                  <strong>{totals.totalItems}</strong>
+                  {totals.mcqTotal > 0 && ` · صح: ${totals.mcqCorrect}/${totals.mcqTotal}`}
                 </span>
+                <span className="pill pill-green" style={{ fontSize: 11 }}>{totals.pct}%</span>
               </div>
-              <div className="db-stat-label">إنجازك</div>
+              <div className="exam-progress-track" aria-hidden="true">
+                <div className="exam-progress-fill" style={{ width: `${totals.pct}%` }} />
+              </div>
             </div>
-          </div>
+          )}
 
           {/* Mobile Sibling Switcher */}
           {match.course.exams.length > 1 && (
-            <div className="mobile-only-nav" style={{ marginTop: 12, paddingTop: 10, borderTop: '1px solid var(--line)' }}>
-              <div className="toolbar-chips">
-                {match.course.exams.map(sib => (
-                  <button
-                    key={sib.route}
-                    type="button"
-                    className={`chip-btn${sib.route === match.exam.route ? ' is-active' : ''}`}
-                    style={{ fontSize: 11.5, padding: '5px 10px' }}
-                    onClick={() => navigate(sib.route)}
-                  >
-                    {sib.label}
-                  </button>
-                ))}
-              </div>
+            <div className="mobile-only-nav exam-siblings-mobile">
+              {match.course.exams.map(sib => (
+                <button
+                  key={sib.route}
+                  type="button"
+                  className={`chip-btn${sib.route === match.exam.route ? ' is-active' : ''}`}
+                  style={{ fontSize: 11.5, padding: '5px 10px', flexShrink: 0 }}
+                  onClick={() => navigate(sib.route)}
+                >
+                  {sib.label}
+                </button>
+              ))}
             </div>
           )}
         </SpotlightCard>
 
-        {/* CHOOSER HUB (for Electrotherapy Exams chooser page) */}
+        {/* CHOOSER HUB (if applicable) */}
         {payload.chooserLinks && payload.chooserLinks.length > 0 && (
           <div className="cards-stack" style={{ marginBottom: 16 }}>
             <div className="sec-heading"><span>اختار الامتحان</span></div>
@@ -454,31 +496,49 @@ export default function ExamPage({
           </div>
         )}
 
-        {/* STICKY TOOLBAR: MODE SWITCH + SECTION TABS (Mobile/Tablet) */}
+        {/* UNIFIED NAVIGATION STRIP: MODE SWITCH + MOBILE 1-ROW SECTIONS */}
         {payload.sections.length > 0 && (
-          <div style={{ marginBottom: 14, display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <SegmentedControl<ViewMode>
-              layoutId="examModeSeg"
-              value={mode}
-              onChange={handleModeSwitch}
-              options={[
-                { id: 'summary', label: 'الملخصات', icon: '📖' },
-                { id: 'practice', label: 'بنك الأسئلة', icon: '✍️' },
-                { id: 'cards', label: `كروت (${allFlashcards.length})`, icon: '⚡' },
-              ]}
-            />
+          <div className="exam-nav-sticky">
+            {modeOptions.length > 1 && (
+              <SegmentedControl<ViewMode>
+                layoutId="examModeSeg"
+                value={mode}
+                onChange={handleModeSwitch}
+                options={modeOptions}
+              />
+            )}
 
             {payload.sections.length > 1 && mode !== 'cards' && (
               <div className="mobile-only-nav">
-                <TabPillBar
-                  layoutId="mobSecPills"
-                  value={currentSection?.id || ''}
-                  onChange={sid => {
-                    const i = payload.sections.findIndex(s => s.id === sid);
-                    if (i >= 0) setActiveSecIdx(i);
-                  }}
-                  items={payload.sections.map(s => ({ id: s.id, label: s.shortLabel || s.label, icon: s.icon }))}
-                />
+                <div className="mobile-sec-bar">
+                  <button
+                    type="button"
+                    className="chip-btn is-active"
+                    style={{ flexShrink: 0, padding: '6px 11px' }}
+                    onClick={() => setSecSheetOpen(true)}
+                  >
+                    <ListFilter size={14} /> الأقسام ({payload.sections.length})
+                  </button>
+
+                  <div className="mobile-sec-strip" role="tablist" aria-label="أقسام الصفحة">
+                    {payload.sections.map((s, idx) => {
+                      const active = idx === activeSecIdx;
+                      return (
+                        <button
+                          key={s.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={active}
+                          className={`mobile-sec-pill${active ? ' is-active' : ''}`}
+                          onClick={() => selectSection(idx)}
+                        >
+                          <span>{s.icon}</span>
+                          <span>{s.shortLabel || s.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
               </div>
             )}
           </div>
@@ -497,8 +557,8 @@ export default function ExamPage({
             >
               {!hasSummaryInSection ? (
                 <SpotlightCard className="study-card" style={{ textAlign: 'center', padding: 28 }}>
-                  <div className="ex-title-rtl">القسم ده عبارة عن أسئلة مباشرة</div>
-                  <p className="ex-subtitle" style={{ margin: '6px 0 12px' }}>انتقل لتبويب «بنك الأسئلة» أو «كروت سريعة» للحل والمراجعة.</p>
+                  <div className="ex-title-rtl">القسم ده عبارة عن أسئلة تطبيقية</div>
+                  <p className="ex-subtitle" style={{ margin: '6px 0 12px' }}>انتقل لتبويب «الأسئلة» لعرضها وحلها.</p>
                   <button type="button" className="chip-btn is-active" onClick={() => handleModeSwitch('practice')}>
                     افتح الأسئلة الآن
                   </button>
@@ -540,47 +600,96 @@ export default function ExamPage({
               transition={{ duration: 0.18 }}
               className="cards-stack"
             >
-              {/* Practice Filter & Search Toolbar */}
-              <div className="search-bar">
-                <Search size={16} style={{ color: 'var(--muted)', flexShrink: 0 }} />
-                <input
-                  type="search"
-                  value={query}
-                  onChange={e => setQuery(e.target.value)}
-                  placeholder={`ابحث في أسئلة ${currentSection?.shortLabel || match.course.name}...`}
-                />
-              </div>
+              {/* Streamlined Practice Action Bar */}
+              <div className="practice-toolbar-card">
+                <div className="search-bar" style={{ background: 'var(--surface)' }}>
+                  <Search size={16} style={{ color: 'var(--muted)', flexShrink: 0 }} />
+                  <input
+                    type="search"
+                    value={query}
+                    onChange={e => setQuery(e.target.value)}
+                    placeholder={`ابحث في أسئلة ${currentSection?.shortLabel || match.course.name}...`}
+                  />
+                  {query && (
+                    <button
+                      type="button"
+                      onClick={() => setQuery('')}
+                      aria-label="مسح البحث"
+                      style={{ border: 0, background: 'none', color: 'var(--muted)', cursor: 'pointer', display: 'grid', placeItems: 'center' }}
+                    >
+                      <X size={15} />
+                    </button>
+                  )}
+                </div>
 
-              <div className="toolbar-chips">
-                <button type="button" className={`chip-btn${badgeFilter === 'all' ? ' is-active' : ''}`} onClick={() => setBadgeFilter('all')}>
-                  الكل
-                </button>
-                <button type="button" className={`chip-btn${badgeFilter === 'dr' ? ' is-active' : ''}`} onClick={() => setBadgeFilter('dr')}>
-                  ★ أسئلة الدفعة / متوقع
-                </button>
-                <button type="button" className={`chip-btn${badgeFilter === 'imp' ? ' is-active' : ''}`} onClick={() => setBadgeFilter('imp')}>
-                  مهم
-                </button>
-                <button type="button" className={`chip-btn${showAllAnswers ? ' is-active' : ''}`} onClick={() => setShowAllAnswers(v => !v)}>
-                  {showAllAnswers ? <EyeOff size={14} /> : <Eye size={14} />}
-                  <span>{showAllAnswers ? 'إخفاء الحل' : 'إظهار الإجابات'}</span>
-                </button>
-                <button
-                  type="button"
-                  className="chip-btn"
-                  onClick={() => {
-                    setShowAllAnswers(false);
-                    updateProgress(() => ({ doneIds: {}, mcqAnswers: {}, lastVisitedAt: Date.now() }));
-                  }}
-                >
-                  <RotateCcw size={13} /> تصفير
-                </button>
+                <div className="practice-actions-row">
+                  <div className="toolbar-chips">
+                    <button
+                      type="button"
+                      className={`chip-btn${showAllAnswers ? ' is-active' : ''}`}
+                      onClick={() => setShowAllAnswers(v => !v)}
+                    >
+                      {showAllAnswers ? <EyeOff size={14} /> : <Eye size={14} />}
+                      <span>{showAllAnswers ? 'إخفاء الإجابات' : 'إظهار الإجابات'}</span>
+                    </button>
+
+                    {(badgeAvail.hasDr || badgeAvail.hasImp) && (
+                      <>
+                        <button
+                          type="button"
+                          className={`chip-btn${badgeFilter === 'all' ? ' is-active' : ''}`}
+                          onClick={() => setBadgeFilter('all')}
+                        >
+                          الكل
+                        </button>
+                        {badgeAvail.hasDr && (
+                          <button
+                            type="button"
+                            className={`chip-btn${badgeFilter === 'dr' ? ' is-active' : ''}`}
+                            onClick={() => setBadgeFilter('dr')}
+                          >
+                            ★ الأهم / متكرر
+                          </button>
+                        )}
+                        {badgeAvail.hasImp && (
+                          <button
+                            type="button"
+                            className={`chip-btn${badgeFilter === 'imp' ? ' is-active' : ''}`}
+                            onClick={() => setBadgeFilter('imp')}
+                          >
+                            مهم
+                          </button>
+                        )}
+                      </>
+                    )}
+                  </div>
+
+                  <button
+                    type="button"
+                    className={`chip-btn${confirmReset ? ' is-active' : ''}`}
+                    style={confirmReset ? { background: 'var(--maroon-bright)', color: 'var(--text)' } : undefined}
+                    onClick={() => {
+                      if (!confirmReset) {
+                        setConfirmReset(true);
+                        return;
+                      }
+                      setShowAllAnswers(false);
+                      setConfirmReset(false);
+                      updateProgress(() => ({ doneIds: {}, mcqAnswers: {}, lastVisitedAt: Date.now() }));
+                    }}
+                  >
+                    <RotateCcw size={13} />
+                    <span>{confirmReset ? 'تأكيد التصفير؟' : 'تصفير'}</span>
+                  </button>
+                </div>
               </div>
 
               {!hasPracticeInSection ? (
                 <SpotlightCard className="study-card" style={{ textAlign: 'center', padding: 28 }}>
-                  <div className="ex-title-rtl">مفيش أسئلة مطابقة هنا</div>
-                  <p className="ex-subtitle">جرّب تمسح البحث أو تروح لتبويب «الملخصات».</p>
+                  <div className="ex-title-rtl">مفيش أسئلة مطابقة للبحث ده</div>
+                  <p className="ex-subtitle" style={{ marginTop: 4 }}>
+                    {query || badgeFilter !== 'all' ? 'امسح الفلتر أو البحث لعرض كل أسئلة القسم.' : 'القسم ده مخصص للملخصات.'}
+                  </p>
                 </SpotlightCard>
               ) : (
                 <>
@@ -666,7 +775,7 @@ export default function ExamPage({
             >
               {allFlashcards.length === 0 ? (
                 <SpotlightCard className="study-card" style={{ textAlign: 'center', padding: 28 }}>
-                  <div className="ex-title-rtl">مفيش كروت متاحة للقسم ده</div>
+                  <div className="ex-title-rtl">مفيش كروت مراجعة متاحة للصفحة دي</div>
                 </SpotlightCard>
               ) : (
                 <div className="deck-stage">
@@ -750,7 +859,96 @@ export default function ExamPage({
             </motion.div>
           )}
         </AnimatePresence>
+
+        {/* Next / Previous Section Pager Footer (Summary & Practice) */}
+        {payload.sections.length > 1 && mode !== 'cards' && (prevSec || nextSec) && (
+          <div className="sec-pager">
+            {prevSec ? (
+              <button
+                type="button"
+                className="sec-pager-btn"
+                onClick={() => selectSection(activeSecIdx - 1)}
+              >
+                <ChevronRight size={16} />
+                <div>
+                  <div className="sec-pager-kicker">القسم السابق</div>
+                  <div className="sec-pager-title">{prevSec.icon} {prevSec.shortLabel || prevSec.label}</div>
+                </div>
+              </button>
+            ) : <div />}
+
+            {nextSec && (
+              <button
+                type="button"
+                className="sec-pager-btn sec-pager-btn--next"
+                onClick={() => selectSection(activeSecIdx + 1)}
+              >
+                <div style={{ textAlign: 'left' }}>
+                  <div className="sec-pager-kicker">القسم التالي</div>
+                  <div className="sec-pager-title">{nextSec.icon} {nextSec.shortLabel || nextSec.label}</div>
+                </div>
+                <ChevronLeft size={16} />
+              </button>
+            )}
+          </div>
+        )}
       </div>
+
+      {/* MOBILE SECTION PICKER SHEET */}
+      <AnimatePresence>
+        {secSheetOpen && (
+          <div className="sec-sheet-portal" role="dialog" aria-modal="true" aria-label="اختيار القسم">
+            <motion.div
+              className="sm-scrim"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setSecSheetOpen(false)}
+            />
+            <motion.div
+              className="sec-sheet-panel"
+              initial={{ y: '100%' }}
+              animate={{ y: 0 }}
+              exit={{ y: '100%' }}
+              transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+            >
+              <div className="sec-sheet-head">
+                <span style={{ fontWeight: 800, fontSize: 15, color: 'var(--beige)' }}>
+                  أقسام الصفحة ({payload.sections.length})
+                </span>
+                <button
+                  type="button"
+                  className="sm-close-btn"
+                  onClick={() => setSecSheetOpen(false)}
+                  aria-label="إغلاق"
+                >
+                  <X size={16} />
+                </button>
+              </div>
+
+              <div className="sec-sheet-list">
+                {payload.sections.map((sec, idx) => {
+                  const active = idx === activeSecIdx;
+                  const sc = sectionCounts(sec);
+                  const badgeText = sc.qCnt > 0 ? `${sc.qCnt} سؤال` : sc.sumCnt > 0 ? `${sc.sumCnt} ملخص` : '';
+                  return (
+                    <button
+                      key={sec.id}
+                      type="button"
+                      className={`exam-sec-btn${active ? ' is-active' : ''}`}
+                      onClick={() => selectSection(idx)}
+                    >
+                      <span className="exam-sec-ico">{sec.icon || '📄'}</span>
+                      <span className="exam-sec-lbl">{sec.label}</span>
+                      {badgeText && <span className="exam-sec-cnt">{badgeText}</span>}
+                    </button>
+                  );
+                })}
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
