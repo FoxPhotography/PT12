@@ -461,6 +461,14 @@ export const COURSE_CATALOG: CourseCatalogItem[] = [
     shortTag: 'ثيرا',
     exams: [
       {
+        route: '/year-3/therapeutic-exercise/oral',
+        dataId: 'year-3__therapeutic-exercise__oral',
+        type: 'oral',
+        label: 'عملي وشفوي شامل (PT9–11 + 11 سكشن)',
+        note: 'خطة ليلتين (11 سكشن) + 43 سؤال مصفى من 475 لجنة بالأكثر تكراراً + الكاردات الثابتة + محاكي اللجنة',
+        legacyHtmlPath: 'year-3/therapeutic-exercise/oral.html',
+      },
+      {
         route: '/year-3/therapeutic-exercise/midterm',
         dataId: 'year-3__therapeutic-exercise__midterm',
         type: 'mid',
