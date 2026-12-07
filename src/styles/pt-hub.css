@@ -216,7 +216,7 @@ body {
 
 @media (min-width: 1024px) {
   .exam-workspace {
-    grid-template-columns: 300px minmax(0, 1fr);
+    grid-template-columns: 292px minmax(0, 1fr);
     gap: 22px;
   }
 }
@@ -229,9 +229,34 @@ body {
   .exam-sidebar-desktop {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
     position: sticky;
-    top: 18px;
+    top: 66px;
+    max-height: calc(100vh - 80px);
+    max-height: calc(100dvh - 80px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-inline-end: 4px;
+    padding-bottom: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(232, 210, 181, 0.28) transparent;
+  }
+
+  .exam-sidebar-desktop > * {
+    flex-shrink: 0;
+  }
+
+  .exam-sidebar-desktop::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  .exam-sidebar-desktop::-webkit-scrollbar-thumb {
+    background: rgba(232, 210, 181, 0.24);
+    border-radius: 999px;
+  }
+
+  .exam-sidebar-desktop .study-card.spotlight-card {
+    padding: 13px 14px;
   }
 }
 
@@ -1778,12 +1803,6 @@ body {
 }
 
 /* ---------- SIMPLIFIED EXAM PAGE & ORAL BLOCKS ---------- */
-@media (min-width: 1024px) {
-  .exam-sidebar-desktop {
-    top: 66px;
-  }
-}
-
 .exam-hero-compact {
   margin-bottom: 12px;
 }
@@ -1861,8 +1880,6 @@ body {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  max-height: 430px;
-  overflow-y: auto;
 }
 
 .exam-sec-btn {
@@ -1871,7 +1888,7 @@ body {
   background: var(--surface);
   color: var(--text-2);
   font-family: inherit;
-  padding: 8px 10px;
+  padding: 7px 10px;
   border-radius: 11px;
   display: flex;
   align-items: center;
