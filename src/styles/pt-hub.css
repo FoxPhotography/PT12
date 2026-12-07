@@ -2158,3 +2158,54 @@ body {
   color: var(--beige);
   font-weight: 800;
 }
+
+.study-fig-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 10px;
+}
+
+@media (min-width: 720px) {
+  .study-fig-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.study-fig {
+  margin: 10px 0 4px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(232, 210, 181, 0.22);
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  display: flex;
+  flex-direction: column;
+}
+
+.study-fig-grid .study-fig {
+  margin: 0;
+  height: 100%;
+}
+
+.study-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.study-figcap {
+  background: #23241e;
+  color: var(--beige);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  padding: 8px 12px;
+  border-top: 1px solid rgba(232, 210, 181, 0.16);
+  text-align: center;
+  direction: rtl;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

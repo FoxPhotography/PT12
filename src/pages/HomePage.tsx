@@ -284,8 +284,8 @@ export default function HomePage({
                     ) : (
                       <>
                         <span className="pill pill-green">43 كارت شفوي</span>
-                        <span className="pill pill-amber">45 MCQ</span>
-                        <span className="pill pill-muted">11 سكشن (PT9–11)</span>
+                        <span className="pill pill-amber">50 MCQ</span>
+                        <span className="pill pill-muted">11 سكشن + 6 لوحات</span>
                       </>
                     )}
                   </div>
