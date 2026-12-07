@@ -21,6 +21,7 @@ import SummaryRenderer from '../components/pt/SummaryRenderer';
 import McqCard from '../components/pt/McqCard';
 import WrittenCard from '../components/pt/WrittenCard';
 import OralSectionView from '../components/pt/OralSectionView';
+import { ImageLightboxModal, type LightboxImage } from '../components/pt/ImageLightboxModal';
 import { findExamByRoute } from '../data/catalog';
 import { getExamProgress, saveExamProgress, touchLastVisited, type ExamProgressRecord } from '../utils/storage';
 import type { ExamPagePayload, ExamTopicSection, FlashcardItem } from '../types/course';
@@ -67,6 +68,7 @@ export default function ExamPage({
   const [showAllAnswers, setShowAllAnswers] = useState<boolean>(false);
   const [confirmReset, setConfirmReset] = useState<boolean>(false);
   const [secSheetOpen, setSecSheetOpen] = useState<boolean>(false);
+  const [lightboxImg, setLightboxImg] = useState<LightboxImage | null>(null);
   const [openWritten, setOpenWritten] = useState<Record<string, boolean>>({});
   const [progress, setProgress] = useState<ExamProgressRecord>({ doneIds: {}, mcqAnswers: {}, lastVisitedAt: 0 });
 
@@ -357,8 +359,22 @@ export default function ExamPage({
   const prevSec = activeSecIdx > 0 ? payload.sections[activeSecIdx - 1] : null;
   const nextSec = activeSecIdx < payload.sections.length - 1 ? payload.sections[activeSecIdx + 1] : null;
 
+  const handleWorkspaceClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLElement | null;
+    if (!target) return;
+    const img = target.closest('.study-fig img, .rich-html img') as HTMLImageElement | null;
+    if (!img) return;
+    const fig = img.closest('.study-fig');
+    const caption = fig?.querySelector('.study-figcap')?.textContent?.trim() || undefined;
+    setLightboxImg({
+      src: img.currentSrc || img.src,
+      alt: img.alt || caption || 'لوحة تشريحية',
+      caption,
+    });
+  };
+
   return (
-    <div className="exam-workspace">
+    <div className="exam-workspace" onClick={handleWorkspaceClick}>
       {/* DESKTOP STICKY SIDE RAIL (Clean Sections + Sibling Pages) */}
       <aside className="exam-sidebar-desktop">
         <SpotlightCard className="study-card" spotlightColor="rgba(232,210,181,0.18)" intensity={0.12}>
@@ -949,6 +965,9 @@ export default function ExamPage({
           </div>
         )}
       </AnimatePresence>
+
+      {/* INTERACTIVE DIAGRAM LIGHTBOX & ZOOM VIEWER */}
+      <ImageLightboxModal image={lightboxImg} onClose={() => setLightboxImg(null)} />
     </div>
   );
 }
