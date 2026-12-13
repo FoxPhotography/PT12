@@ -337,6 +337,14 @@ export const COURSE_CATALOG: CourseCatalogItem[] = [
     shortTag: 'CVP — باطنة',
     exams: [
       {
+        route: '/year-3/cvp/oral',
+        dataId: 'year-3__cvp__oral',
+        type: 'oral',
+        label: 'عملي وشفوي شامل (PT9–11 + د. دعاء ولبيب)',
+        note: 'أرقام ذهبية + ملخص ليلتين + 48 محطة وسؤالاً مرتبة بالتكرار + محاكي اللجنة + 60 MCQ',
+        legacyHtmlPath: 'year-3/cvp/oral.html',
+      },
+      {
         route: '/year-3/cvp/midterm',
         dataId: 'year-3__cvp__midterm',
         type: 'mid',
