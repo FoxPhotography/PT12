@@ -125,7 +125,35 @@
       "permanent": true
     }
   ],
+  "headers": [
+    {
+      "source": "/p/fox-cvp-9k4m2x(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/assets/p/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    }
+  ],
   "rewrites": [
+    {
+      "source": "/p/fox-cvp-9k4m2x",
+      "destination": "/p/fox-cvp-9k4m2x.html"
+    },
+    {
+      "source": "/p/fox-cvp-9k4m2x/",
+      "destination": "/p/fox-cvp-9k4m2x.html"
+    },
     {
       "source": "/(.*)",
       "destination": "/index.html"
