@@ -29,153 +29,7 @@
             {
               "kind": "html",
               "html": "<p>هذا الجزء يجمع موضوعات التغذية والعظام التي ظهرت في الأسئلة وملاحظات الاسترجاع. هو مراجعة لما ورد في ملف الفاينال، وليس بديلًا عن شرح المنهج.</p><ul><li><b>Vitamin K:</b> انسداد القنوات الصفراوية في obstructive jaundice يقلل وصول/إفراز الصفراء اللازمة لامتصاصه؛ وتربط الملاحظات نقصه بزيادة النزف وانخفاض prothrombin.</li><li><b>Rickets:</b> يذكر الملف trefoil pelvis بوصفه تشوهًا خطيرًا للإناث، وpot-belly وoverweight ضمن المظاهر خارج العظمية. العبارة التي تصف الكساح بأنه excessive mineralization موسومة كخاطئة في المراجعة.</li><li><b>Osteomalacia:</b> lumbar lordosis من التشوهات المذكورة. لا تخلطها مع trefoil pelvis التي وردت ضمن أسئلة rickets.</li><li><b>Osteoporosis:</b> الأسئلة تذكر pathological fracture ضمن المضاعفات، وتورد increased physical activity في سؤال الاستثناء من الأسباب.</li><li><b>Osteodystrophies:</b> يرد تعريفها بوصفها اضطرابات في نمو العظم وتركيبه، كما تظهر fibrous dysplasia وosteoporosis وPaget's disease وrickets في أسئلة التصنيف.</li><li><b>تنبيه الإجابات:</b> بعض صفحات الملف أسئلة استرجاع فقط ولا تعرض إجابة تفسيرية؛ المراجعة لا تضيف إجابات غير موجودة في المصدر.</li></ul>"
-            },
-            {
-              "id": "source-papers",
-              "label": "أسئلة الأوراق الأصلية",
-              "shortLabel": "الأوراق الأصلية",
-              "icon": "📝",
-              "source": "Patho prev finals.pdf — نصوص الامتحانات",
-              "summaryCards": [
-                {
-                  "id": "source-paper-note",
-                  "title": "طريقة استخدام الأسئلة",
-                  "nodes": [
-                    {
-                      "kind": "callout",
-                      "label": "مطابقة المصدر",
-                      "html": "الأسئلة أدناه منقولة من ورقة 2022، مع الاحتفاظ بخياراتها. عناصر المطابقة تحولت إلى بطاقات سؤال-اختيار لتسهيل الحل، لكن نص العنصر والاختيارات من الجدول الأصلي. عند غياب مفتاح واضح في الملف، لا تُحسب الإجابة صح أو خطأ."
-                    }
-                  ]
-                }
-              ],
-              "mcqGroups": [
-                {
-                  "title": "2022 - Choose the correct answer",
-                  "questions": [
-                    {"id":"p22-mcq-01","num":1,"text":"Which of the following osteodystrophies occurs due to prolonged hyperparathyroidism?","options":["Fibrous dysplasia","Osteoporosis","Osteitis fibrosa cystica","Paget's disease"],"correctIndex":2,"sourceLabel":"2022"},
-                    {"id":"p22-mcq-02","num":2,"text":"Which of the following granulomatous diseases is characterized by caseation necrosis?","options":["Leprosy","Schistosomiasis","Syphilis","Tuberculosis"],"correctIndex":3,"sourceLabel":"2022"},
-                    {"id":"p22-mcq-03","num":3,"text":"Which of the following types of candidiasis can be introduced to the patient by iatrogenic means?","options":["Candidal vaginitis","Cutaneous candidiasis","Oral thrush","Systemic candidiasis"],"correctIndex":3,"sourceLabel":"2022"},
-                    {"id":"p22-mcq-04","num":4,"text":"Which of the following lesions occur only in lepromatous leprosy?","options":["Neural lesions","Skin lesions","Trophic lesions","Visceral lesion"],"correctIndex":3,"sourceLabel":"2022"},
-                    {"id":"p22-mcq-05","num":5,"text":"Which of the following is NOT a component of the primary complex in tuberculosis?","options":["Tuberculous arteritis","Tuberculous lesion at portal of entry","Tuberculous lymphadenitis","Tuberculous lymphangitis"],"correctIndex":0,"sourceLabel":"2022"},
-                    {"id":"p22-mcq-06","num":6,"text":"Which of the following stages of Schistosoma causes the characteristic granulomatous reaction in tuberculosis?","options":["Dead ova","Dead worms","Living worms","Living ova"],"correctIndex":3,"sourceLabel":"2022"},
-                    {"id":"p22-mcq-07","num":7,"text":"Which of the following lesions are more common in urinary bladder than in intestinal bilharziasis?","options":["Fibrosis","Polyps","Sandy patches","Ulcers"],"correctIndex":2,"sourceLabel":"2022"},
-                    {"id":"p22-mcq-08","num":8,"text":"Which of the following is NOT a common site of metastases in malignant tumours?","options":["Bone","Brain","Large intestine","Lung"],"correctIndex":2,"sourceLabel":"2022"},
-                    {"id":"p22-mcq-09","num":9,"text":"Which of the following chromosomal aberrations affects ONLY the chromosomal number, NOT structure?","options":["Insertion","Deletion","Non-dysjunction","Translocation"],"correctIndex":2,"sourceLabel":"2022"},
-                    {"id":"p22-mcq-10","num":10,"text":"Which of the following is a late manifestation of congenital syphilis?","options":["Mucous patches","Pneumonia alba","Sabre tibia","Syphilitic rhagades"],"correctIndex":2,"sourceLabel":"2022"},
-                    {"id":"p22-mcq-11","num":11,"text":"What is the mode of infection by hepatitis B virus?","options":["Bite of vector","Ingestion","Inhalation","Injection"],"correctIndex":3,"sourceLabel":"2022"},
-                    {"id":"p22-mcq-12","num":12,"text":"Which of the following organs is the main site to which bilharziasis of the urinary bladder spreads?","options":["Bone","Brain","Lung","Liver"],"correctIndex":2,"sourceLabel":"2022"},
-                    {"id":"p22-mcq-13","num":13,"text":"What is the name of the parasitic disease that can be transmitted to humans by a bite of a vector?","options":["Amoebiasis","Bilharziasis","Malaria","Toxoplasmosis"],"correctIndex":2,"sourceLabel":"2022"},
-                    {"id":"p22-mcq-14","num":14,"text":"What is Pott's disease?","options":["Tuberculosis of long bones","Tuberculosis of short bones","Tuberculosis of ribs","Tuberculosis of vertebrae"],"correctIndex":3,"sourceLabel":"2022"},
-                    {"id":"p22-mcq-15","num":15,"text":"Which of the following tumour grades has the best prognosis?","options":["Grade 1","Grade 2","Grade 3","Grade 4"],"correctIndex":0,"sourceLabel":"2022"},
-                    {"id":"p22-mcq-16","num":16,"text":"Chancre is present in which of the following diseases?","options":["Leprosy","Schistosomiasis","Syphilis","Tuberculosis"],"correctIndex":2,"sourceLabel":"2022"},
-                    {"id":"p22-mcq-17","num":17,"text":"Which of the following tumours causes osteosclerotic bone metastases?","options":["Colorectal carcinoma","Prostatic carcinoma","Renal cell carcinoma","Thyroid carcinoma"],"correctIndex":1,"sourceLabel":"2022"},
-                    {"id":"p22-mcq-18","num":18,"text":"Which of the following is NOT a manifestation of secondary acquired syphilis?","options":["Alopecia","Condyloma lata","Mucous patches","Syphilitic rhagades"],"correctIndex":3,"sourceLabel":"2022"},
-                    {"id":"p22-mcq-19","num":19,"text":"Which of the following benign bone tumours occurs commonly around the knee joint?","options":["Chondroma","Compact osteoma","Osteochondroma","Osteoid osteoma"],"correctIndex":2,"sourceLabel":"2022"},
-                    {"id":"p22-mcq-20","num":20,"text":"Which of the following types of tuberculous peritonitis has the best prognosis?","options":["Caseous","Dry","Encysted","Wet"],"correctIndex":1,"sourceLabel":"2022"}
-                  ]
-                },
-                {
-                  "title": "2022 - Matching",
-                  "questions": [
-                    {"id":"p22-match-21","num":21,"text":"Sexual transmission","options":["Rabies virus","Human immunodeficiency virus (HIV)","Varicella zoster virus","Hepatitis A virus"],"correctIndex":1,"sourceLabel":"2022 matching"},
-                    {"id":"p22-match-22","num":22,"text":"Ingestion","options":["Rabies virus","Human immunodeficiency virus (HIV)","Varicella zoster virus","Hepatitis A virus"],"correctIndex":3,"sourceLabel":"2022 matching"},
-                    {"id":"p22-match-23","num":23,"text":"Inoculation","options":["Rabies virus","Human immunodeficiency virus (HIV)","Varicella zoster virus","Hepatitis A virus"],"correctIndex":2,"sourceLabel":"2022 matching"},
-                    {"id":"p22-match-24","num":24,"text":"Bites of vectors","options":["Rabies virus","Human immunodeficiency virus (HIV)","Varicella zoster virus","Hepatitis A virus"],"correctIndex":0,"sourceLabel":"2022 matching"},
-                    {"id":"p22-match-25","num":25,"text":"Alopecia","options":["Tertiary acquired syphilis","Early congenital syphilis","Late congenital syphilis","Secondary acquired syphilis"],"correctIndex":3,"sourceLabel":"2022 matching"},
-                    {"id":"p22-match-26","num":26,"text":"Diffuse syphilitic reaction","options":["Tertiary acquired syphilis","Early congenital syphilis","Late congenital syphilis","Secondary acquired syphilis"],"correctIndex":3,"sourceLabel":"2022 matching"},
-                    {"id":"p22-match-27","num":27,"text":"Syphilitic epiphysitis","options":["Tertiary acquired syphilis","Early congenital syphilis","Late congenital syphilis","Secondary acquired syphilis"],"correctIndex":1,"sourceLabel":"2022 matching"},
-                    {"id":"p22-match-28","num":28,"text":"Deafness","options":["Tertiary acquired syphilis","Early congenital syphilis","Late congenital syphilis","Secondary acquired syphilis"],"correctIndex":2,"sourceLabel":"2022 matching"},
-                    {"id":"p22-match-29","num":29,"text":"HIV","options":["Liver abscess","Kaposi's sarcoma","Hydrophobia","Paronychia"],"correctIndex":1,"sourceLabel":"2022 matching"},
-                    {"id":"p22-match-30","num":30,"text":"Moniliasis","options":["Liver abscess","Kaposi's sarcoma","Hydrophobia","Paronychia"],"correctIndex":3,"sourceLabel":"2022 matching"},
-                    {"id":"p22-match-31","num":31,"text":"Amoebiasis","options":["Liver abscess","Kaposi's sarcoma","Hydrophobia","Paronychia"],"correctIndex":0,"sourceLabel":"2022 matching"},
-                    {"id":"p22-match-32","num":32,"text":"Rabies","options":["Liver abscess","Kaposi's sarcoma","Hydrophobia","Paronychia"],"correctIndex":2,"sourceLabel":"2022 matching"},
-                    {"id":"p22-match-33","num":33,"text":"Tuberculosis","options":["Caput medusa","Langhan's giant cells","Neural lesions","Gumma"],"correctIndex":1,"sourceLabel":"2022 matching"},
-                    {"id":"p22-match-34","num":34,"text":"Leprosy","options":["Caput medusa","Langhan's giant cells","Neural lesions","Gumma"],"correctIndex":2,"sourceLabel":"2022 matching"},
-                    {"id":"p22-match-35","num":35,"text":"Syphilis","options":["Caput medusa","Langhan's giant cells","Neural lesions","Gumma"],"correctIndex":3,"sourceLabel":"2022 matching"},
-                    {"id":"p22-match-36","num":36,"text":"Schistosomiasis","options":["Caput medusa","Langhan's giant cells","Neural lesions","Gumma"],"correctIndex":0,"sourceLabel":"2022 matching"},
-                    {"id":"p22-match-37","num":37,"text":"Osteoid osteoma","options":["Codman's triangle","Mushroom-shaped","Nocturnal pain","Giant cells"],"correctIndex":2,"sourceLabel":"2022 matching"},
-                    {"id":"p22-match-38","num":38,"text":"Osteoclastoma","options":["Codman's triangle","Mushroom-shaped","Nocturnal pain","Giant cells"],"correctIndex":3,"sourceLabel":"2022 matching"},
-                    {"id":"p22-match-39","num":39,"text":"Osteochondroma","options":["Codman's triangle","Mushroom-shaped","Nocturnal pain","Giant cells"],"correctIndex":1,"sourceLabel":"2022 matching"},
-                    {"id":"p22-match-40","num":40,"text":"Osteosarcoma","options":["Codman's triangle","Mushroom-shaped","Nocturnal pain","Giant cells"],"correctIndex":0,"sourceLabel":"2022 matching"}
-                  ]
-                },
-                {
-                  "title": "2022 - True or False",
-                  "questions": [
-                    {"id":"p22-tf-01","num":1,"text":"HIV is a DNA virus.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
-                    {"id":"p22-tf-02","num":2,"text":"Pigeon chest is one of the deformities occurring in osteomalacia.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
-                    {"id":"p22-tf-03","num":3,"text":"Swan-neck deformity occurs in the wrist joint in rheumatoid arthritis.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
-                    {"id":"p22-tf-04","num":4,"text":"In bilharziasis, living worms cause severe inflammatory reaction characterized by necrosis.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
-                    {"id":"p22-tf-05","num":5,"text":"In Down syndrome, the hand shows 2 palmar creases.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
-                    {"id":"p22-tf-06","num":6,"text":"In tuberculosis, the bacteria die within the healed lesions.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
-                    {"id":"p22-tf-07","num":7,"text":"Lymphoid hyperplasia is one of the extraskeletal lesions in rickets.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2022"},
-                    {"id":"p22-tf-08","num":8,"text":"Nondysjunction causes abnormalities in the chromosomal structure.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
-                    {"id":"p22-tf-09","num":9,"text":"Hutchinson's triad consists of Hutchinson's teeth, nerve deafness, and interstitial keratitis.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2022"},
-                    {"id":"p22-tf-10","num":10,"text":"Osteoarthritis affects mainly the small peripheral joints.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
-                    {"id":"p22-tf-11","num":11,"text":"Secondary tuberculosis always occurs due to new infection by mycobacterium tuberculosis.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
-                    {"id":"p22-tf-12","num":12,"text":"Portal hypertension is one of the complications of urinary bilharziasis.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
-                    {"id":"p22-tf-13","num":13,"text":"Paget's disease of bone may transform into malignant tumour.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2022"},
-                    {"id":"p22-tf-14","num":14,"text":"The predominant cells in granulomas are modified lymphocytes called epithelioid cells.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
-                    {"id":"p22-tf-15","num":15,"text":"Clutton's joint is a manifestation of secondary acquired syphilis.","options":["True","False"],"sourceLabel":"2022"},
-                    {"id":"p22-tf-16","num":16,"text":"The most common site of osteosarcoma origin is the bones around the hip joint.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2022"},
-                    {"id":"p22-tf-17","num":17,"text":"Malignant tumours of epithelial origin are called carcinomas.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2022"},
-                    {"id":"p22-tf-18","num":18,"text":"Human papilloma virus is an RNA oncogenic virus.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
-                    {"id":"p22-tf-19","num":19,"text":"The lower the tumour grade and stage, the better its prognosis.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2022"},
-                    {"id":"p22-tf-20","num":20,"text":"The severest form of leprosy is lepromatous leprosy.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2022"},
-                    {"id":"p22-tf-21","num":21,"text":"Translocation is loss of the whole or part of the chromosome during meiosis.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
-                    {"id":"p22-tf-22","num":22,"text":"Miliary tuberculosis occurs when a small number of virulent organisms invade the circulation in a patient with high resistance.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
-                    {"id":"p22-tf-23","num":23,"text":"Kyphosis is one of the complications of Pott's disease.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2022"},
-                    {"id":"p22-tf-24","num":24,"text":"Sandy patches are the commonest bilharzial lesions in the colon.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
-                    {"id":"p22-tf-25","num":25,"text":"The normal human karyotype is 23 pairs of autosomes and two sex chromosomes.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2022"},
-                    {"id":"p22-tf-26","num":26,"text":"Fungi are the smallest microorganisms.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
-                    {"id":"p22-tf-27","num":27,"text":"Swimmer's itch is a lesion caused by dead bilharzia ova.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
-                    {"id":"p22-tf-28","num":28,"text":"Chronic renal failure may occur as a complication of urinary bilharziasis.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2022"},
-                    {"id":"p22-tf-29","num":29,"text":"In Pott's disease, the intervertebral disc is affected.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2022"},
-                    {"id":"p22-tf-30","num":30,"text":"The first step in carcinogenesis is called initiation.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2022"},
-                    {"id":"p22-tf-31","num":31,"text":"Osteosarcoma is the most common malignant bone tumour.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
-                    {"id":"p22-tf-32","num":32,"text":"The commonest site of affection in intestinal bilharziasis is the ascending colon.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
-                    {"id":"p22-tf-33","num":33,"text":"Duchenne muscular dystrophy is an autoimmune disease.","options":["True","False"],"sourceLabel":"2022"},
-                    {"id":"p22-tf-34","num":34,"text":"Hypoxia during pregnancy can cause chromosomal aberrations.","options":["True","False"],"sourceLabel":"2022"},
-                    {"id":"p22-tf-35","num":35,"text":"Piles are one of the effects of portal hypertension.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2022"},
-                    {"id":"p22-tf-36","num":36,"text":"The most common site for Pott's disease is the lower lumbar and upper sacral vertebrae.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
-                    {"id":"p22-tf-37","num":37,"text":"Vitamin C deficiency may cause bone fractures and affect bone healing.","options":["True","False"],"sourceLabel":"2022"},
-                    {"id":"p22-tf-38","num":38,"text":"Dark races are more susceptible to skin cancer than white races.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
-                    {"id":"p22-tf-39","num":39,"text":"Viruses can cause cell death.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2022"},
-                    {"id":"p22-tf-40","num":40,"text":"Septic peritonitis is one of the complications of secondary intestinal tuberculosis.","options":["True","False"],"sourceLabel":"2022"}
-                  ]
-                }
-              ],
-              "writtenQuestions": [
-                {"id":"source-w-2019-01","num":1,"question":"Sites and components of primary complex.","sourceLabel":"2019 enumeration","points":[],"hook":"يرد السؤال في المصدر دون إجابة نموذجية كاملة."},
-                {"id":"source-w-2019-02","num":2,"question":"Morphologic features of candidiasis (moniliasis).","sourceLabel":"2019 enumeration","points":[],"hook":"يرد السؤال في المصدر دون إجابة نموذجية كاملة."},
-                {"id":"source-w-2019-03","num":3,"question":"Types of chromosomal aberrations (abnormalities).","sourceLabel":"2019 enumeration","points":[],"hook":"راجع تعريفات chromosomal aberrations في ملخص الصفحة؛ الملف لا يورد إجابة تعداد كاملة."},
-                {"id":"source-w-2019-04","num":4,"question":"Mode of infection by viral diseases (with examples).","sourceLabel":"2019 enumeration","points":[],"hook":"يرد السؤال في المصدر دون إجابة تعداد كاملة."},
-                {"id":"source-w-2019-05","num":5,"question":"Types of tuberculous peritonitis.","sourceLabel":"2019 enumeration","points":[],"hook":"الأنواع المذكورة في أسئلة الاختيار: caseous, dry, encysted, wet."},
-                {"id":"source-w-2019-06","num":6,"question":"Complications of amoebic colitis.","sourceLabel":"2019 enumeration","points":[],"hook":"يرد السؤال في المصدر دون إجابة نموذجية كاملة."},
-                {"id":"source-w-2019-07","num":7,"question":"Methods of spread of malignant tumours.","sourceLabel":"2019 enumeration","points":["Direct spread","Lymphatic spread","Blood/portal circulation","Direct implantation"],"hook":"هذه الطرق وردت ضمن أسئلة وملاحظات الملف."},
-                {"id":"source-w-2019-08","num":8,"question":"Manifestations of secondary syphilis.","sourceLabel":"2019 enumeration","points":["Alopecia","Condyloma lata","Diffuse syphilitic reaction"],"hook":"النقاط المذكورة في أسئلة وملاحظات الملف فقط."},
-                {"id":"source-w-2019-09","num":9,"question":"Pathological features of AIDS.","sourceLabel":"2019 enumeration","points":[],"hook":"يرد السؤال في المصدر دون إجابة نموذجية كاملة."},
-                {"id":"source-w-2019-10","num":10,"question":"Effects and complications of portal hypertension.","sourceLabel":"2019 enumeration","points":[],"hook":"يرد السؤال في المصدر دون إجابة نموذجية كاملة."},
-                {"id":"source-w-2019-11","num":11,"question":"Cellular criteria of malignant tumours.","sourceLabel":"2019 enumeration","points":[],"hook":"يرد السؤال في المصدر دون إجابة نموذجية كاملة."},
-                {"id":"source-w-2019-12","num":12,"question":"Complications of osteomyelitis.","sourceLabel":"2019 enumeration","points":[],"hook":"يرد السؤال في المصدر دون إجابة نموذجية كاملة."},
-                {"id":"source-w-2018-01","num":1,"question":"Types of pathologic atrophy (with example for each).","sourceLabel":"2018 enumeration","points":[],"hook":"يرد السؤال في المصدر دون إجابة نموذجية كاملة."},
-                {"id":"source-w-2018-02","num":2,"question":"Aetiological factors involved in the development of cancer (carcinogenesis).","sourceLabel":"2018 enumeration","points":[],"hook":"راجع النقاط التي يذكرها الملف فقط: UV rays، hormonal factors، hereditary predisposition."},
-                {"id":"source-w-2018-03","num":3,"question":"Causes of chromosomal aberrations (abnormalities).","sourceLabel":"2018 enumeration","points":[],"hook":"يرد السؤال في المصدر دون إجابة تعداد كاملة."},
-                {"id":"source-w-2018-04","num":4,"question":"Types of actinomycosis.","sourceLabel":"2018 enumeration","points":[],"hook":"يرد السؤال في المصدر دون إجابة نموذجية كاملة."},
-                {"id":"source-w-2018-05","num":5,"question":"Early manifestations of congenital syphilis.","sourceLabel":"2018 enumeration","points":[],"hook":"يرد السؤال في المصدر دون إجابة نموذجية كاملة."},
-                {"id":"source-w-2018-06","num":6,"question":"Effects and complications of portal hypertension.","sourceLabel":"2018 enumeration","points":[],"hook":"يرد السؤال في المصدر دون إجابة نموذجية كاملة."},
-                {"id":"source-w-2018-07","num":7,"question":"Pathological features of bilharzial intestinal lesions.","sourceLabel":"2018 enumeration","points":[],"hook":"يرد السؤال في المصدر دون إجابة نموذجية كاملة."},
-                {"id":"source-w-2018-08","num":8,"question":"Complications of tuberculosis of the vertebrae (Pott's disease).","sourceLabel":"2018 enumeration","points":["Kyphosis","Paraplegia","Cold abscess"],"hook":"هذه المضاعفات مذكورة في أسئلة وملاحظات الملف."},
-                {"id":"source-w-2018-09","num":9,"question":"Methods of spread of malignant tumours.","sourceLabel":"2018 enumeration","points":["Direct spread","Lymphatic spread","Blood/portal circulation","Direct implantation"],"hook":"هذه الطرق وردت ضمن أسئلة وملاحظات الملف."},
-                {"id":"source-w-2018-10","num":10,"question":"Pathological features of AIDS.","sourceLabel":"2018 enumeration","points":[],"hook":"يرد السؤال في المصدر دون إجابة نموذجية كاملة."},
-                {"id":"source-w-2018-11","num":11,"question":"Describe the gross picture of primary pulmonary tuberculosis (primary pulmonary complex).","sourceLabel":"2018 gross description","points":[],"hook":"يرد السؤال في المصدر دون إجابة وصفية كاملة."},
-                {"id":"source-w-2018-12","num":12,"question":"Describe the gross picture of rhinoscleroma.","sourceLabel":"2018 gross description","points":[],"hook":"يرد السؤال في المصدر دون إجابة وصفية كاملة."}
-              ],
-              "oralGroups": [],
-              "flashcards": []
-            }
-          ]
+            }]
         }
       ],
       "mcqGroups": [
@@ -264,20 +118,17 @@
             {"id": "i-q20", "num": 20, "text": "Leprosy does not affect the nervous system", "options": ["True", "False"], "correctIndex": 1, "badge": "tf"},
             {"id": "i-q21", "num": 21, "text": "In leprosy, the most common sites are lower thoracic and upper lumbar", "options": ["True", "False"], "correctIndex": 1, "badge": "tf"},
             {"id": "i-q22", "num": 22, "text": "Site of lesion of bilharzial cystitis: mainly lamina propria", "options": ["True", "False"], "correctIndex": 0, "badge": "tf"},
-            {"id": "i-q23", "num": 23, "text": "Sandy patches are yellowish granules caused by deposition of calcified ova surrounded by fibrosis", "options": ["True", "False"], "correctIndex": 0, "badge": "tf"},
-            {"id": "i-q24", "num": 24, "text": "Swimmer's itch is a lesion caused by dead bilharzia ova", "options": ["True", "False"], "correctIndex": 1, "badge": "tf"},
-            {"id": "i-q25", "num": 25, "text": "Portal hypertension is a complication of bilharzial hepatic fibrosis", "options": ["True", "False"], "correctIndex": 0, "badge": "tf"}
+            {"id": "i-q23", "num": 23, "text": "Sandy patches are yellowish granules caused by deposition of calcified ova surrounded by fibrosis", "options": ["True", "False"], "correctIndex": 0, "badge": "tf"}
           ]
         },
         {
-          "title": "Syphilis ? source statements (T/F)",
+          "title": "Syphilis - source statements (T/F)",
           "questions": [
             {"id": "i-q26", "num": 26, "text": "Primary syphilis: chancre", "options": ["True", "False"], "correctIndex": 0, "badge": "tf"},
             {"id": "i-q27", "num": 27, "text": "The chancre heals without scarring even in the absence of treatment", "options": ["True", "False"], "correctIndex": 0, "badge": "tf"},
             {"id": "i-q28", "num": 28, "text": "Secondary syphilis is the highly infective stage", "options": ["True", "False"], "correctIndex": 0, "badge": "tf"},
             {"id": "i-q29", "num": 29, "text": "Syphilitic gumma occurs in tertiary syphilis", "options": ["True", "False"], "correctIndex": 0, "badge": "tf"},
-            {"id": "i-q30", "num": 30, "text": "Late manifestation of congenital syphilis affects the nose", "options": ["True", "False"], "correctIndex": 0, "badge": "tf"},
-            {"id": "i-q31", "num": 31, "text": "Hutchinson's triad consists of Hutchinson's teeth, nerve deafness and interstitial keratitis", "options": ["True", "False"], "correctIndex": 0, "badge": "tf"}
+            {"id": "i-q30", "num": 30, "text": "Late manifestation of congenital syphilis affects the nose", "options": ["True", "False"], "correctIndex": 0, "badge": "tf"}
           ]
         }
       ],
@@ -312,14 +163,12 @@
             {"id": "t-q3", "num": 3, "text": "Grading is the degree of differentiation of the tumour (degree of similarity of the tumour cells to normal cells)", "options": ["True", "False"], "correctIndex": 0, "badge": "tf"},
             {"id": "t-q4", "num": 4, "text": "The lower the tumour grade, the better its prognosis", "options": ["True", "False"], "correctIndex": 0, "badge": "tf"},
             {"id": "t-q5", "num": 5, "text": "Staging is the extent of spread of the tumour", "options": ["True", "False"], "correctIndex": 0, "badge": "tf"},
-            {"id": "t-q6", "num": 6, "text": "The lower the tumour grade and stage the better its prognosis", "options": ["True", "False"], "correctIndex": 0, "badge": "tf"},
             {"id": "t-q7", "num": 7, "text": "Initiation involves irreversible changes in the genome (mutation)", "options": ["True", "False"], "correctIndex": 0, "badge": "tf"},
             {"id": "t-q8", "num": 8, "text": "Physical carcinogens: UV rays", "options": ["True", "False"], "correctIndex": 0, "badge": "tf"},
             {"id": "t-q9", "num": 9, "text": "Carcinomas spread early by lymphatics to lymph nodes", "options": ["True", "False"], "correctIndex": 0, "badge": "tf"},
             {"id": "t-q10", "num": 10, "text": "Metastases drained by the portal circulation are formed mainly in the liver", "options": ["True", "False"], "correctIndex": 0, "badge": "tf"},
             {"id": "t-q11", "num": 11, "text": "Transfer of cancer from upper to lower lip: direct implantation", "options": ["True", "False"], "correctIndex": 0, "badge": "tf"},
-            {"id": "t-q12", "num": 12, "text": "Colorectal carcinoma has hereditary predisposition", "options": ["True", "False"], "correctIndex": 0, "badge": "tf"},
-            {"id": "t-q13", "num": 13, "text": "Fibrous dysplasia may undergo malignant transformation (osteosarcoma)", "options": ["True", "False"], "correctIndex": 0, "badge": "tf"}
+            {"id": "t-q12", "num": 12, "text": "Colorectal carcinoma has hereditary predisposition", "options": ["True", "False"], "correctIndex": 0, "badge": "tf"}
           ]
         }
       ],
@@ -352,7 +201,6 @@
             {"id": "b-q1", "num": 1, "text": "Osteoid osteoma: painful tumour", "options": ["True", "False"], "correctIndex": 0, "badge": "tf"},
             {"id": "b-q2", "num": 2, "text": "Osteoclastoma: egg shell like", "options": ["True", "False"], "correctIndex": 0, "badge": "tf"},
             {"id": "b-q3", "num": 3, "text": "Rheumatoid arthritis: peripheral joints", "options": ["True", "False"], "correctIndex": 0, "badge": "tf"},
-            {"id": "b-q4", "num": 4, "text": "Osteoarthritis: weight-bearing joints", "options": ["True", "False"], "correctIndex": 0, "badge": "tf"},
             {"id": "b-q6", "num": 6, "text": "Muscle weakness and skin rash: dermatomyositis", "options": ["True", "False"], "correctIndex": 0, "badge": "tf"},
             {"id": "b-q7", "num": 7, "text": "Autoantibodies against the postsynaptic acetylcholine receptors: myasthenia gravis", "options": ["True", "False"], "correctIndex": 0, "badge": "tf"},
             {"id": "b-q8", "num": 8, "text": "Becker muscular dystrophy: mutated dystrophin", "options": ["True", "False"], "correctIndex": 0, "badge": "tf"},
@@ -388,7 +236,6 @@
           "title": "Chromosomes - source statements (T/F)",
           "questions": [
             {"id": "g-q1", "num": 1, "text": "Mutation: a permanent alteration in the DNA sequence", "options": ["True", "False"], "correctIndex": 0, "badge": "tf"},
-            {"id": "g-q2", "num": 2, "text": "Nondysjunction causes abnormalities in the chromosomal structure", "options": ["True", "False"], "correctIndex": 1, "badge": "tf"},
             {"id": "g-q3", "num": 3, "text": "Down syndrome: trisomy of chromosome 21", "options": ["True", "False"], "correctIndex": 0, "badge": "tf"},
             {"id": "g-q4", "num": 4, "text": "Deletion: loss of genetic material", "options": ["True", "False"], "correctIndex": 0, "badge": "tf"},
             {"id": "g-q5", "num": 5, "text": "Deletion is fatal due to loss of genetic materials", "options": ["True", "False"], "correctIndex": 0, "badge": "tf"},
@@ -399,6 +246,298 @@
       "writtenQuestions": [],
       "oralGroups": [],
       "flashcards": []
-    }
+    },
+    {
+          "id": "source-papers",
+          "label": "أسئلة الأوراق الأصلية",
+          "shortLabel": "الأوراق الأصلية",
+          "icon": "📝",
+          "source": "Patho prev finals.pdf — نصوص الامتحانات",
+          "summaryCards": [
+            {
+              "id": "source-paper-note",
+              "title": "طريقة استخدام الأسئلة",
+              "nodes": [
+                {
+                  "kind": "callout",
+                  "label": "مطابقة المصدر",
+                  "html": "الأسئلة أدناه منقولة من ورقة 2022، مع الاحتفاظ بخياراتها. عناصر المطابقة تحولت إلى بطاقات سؤال-اختيار لتسهيل الحل، لكن نص العنصر والاختيارات من الجدول الأصلي. عند غياب مفتاح واضح في الملف، لا تُحسب الإجابة صح أو خطأ."
+                }
+              ]
+            }
+          ],
+          "mcqGroups": [
+            {
+              "title": "2022 - Choose the correct answer",
+              "questions": [
+                {"id":"p22-mcq-01","num":1,"text":"Which of the following osteodystrophies occurs due to prolonged hyperparathyroidism?","options":["Fibrous dysplasia","Osteoporosis","Osteitis fibrosa cystica","Paget's disease"],"correctIndex":2,"sourceLabel":"2022"},
+                {"id":"p22-mcq-02","num":2,"text":"Which of the following granulomatous diseases is characterized by caseation necrosis?","options":["Leprosy","Schistosomiasis","Syphilis","Tuberculosis"],"correctIndex":3,"sourceLabel":"2020 & 2022"},
+                {"id":"p22-mcq-03","num":3,"text":"Which of the following types of candidiasis can be introduced to the patient by iatrogenic means?","options":["Candidal vaginitis","Cutaneous candidiasis","Oral thrush","Systemic candidiasis"],"correctIndex":3,"sourceLabel":"2022"},
+                {"id":"p22-mcq-04","num":4,"text":"Which of the following lesions occur only in lepromatous leprosy?","options":["Neural lesions","Skin lesions","Trophic lesions","Visceral lesion"],"correctIndex":3,"sourceLabel":"2021 & 2022"},
+                {"id":"p22-mcq-05","num":5,"text":"Which of the following is NOT a component of the primary complex in tuberculosis?","options":["Tuberculous arteritis","Tuberculous lesion at portal of entry","Tuberculous lymphadenitis","Tuberculous lymphangitis"],"correctIndex":0,"sourceLabel":"2022"},
+                {"id":"p22-mcq-06","num":6,"text":"Which of the following stages of Schistosoma causes the characteristic granulomatous reaction in tuberculosis?","options":["Dead ova","Dead worms","Living worms","Living ova"],"correctIndex":3,"sourceLabel":"2022"},
+                {"id":"p22-mcq-07","num":7,"text":"Which of the following lesions are more common in urinary bladder than in intestinal bilharziasis?","options":["Fibrosis","Polyps","Sandy patches","Ulcers"],"correctIndex":2,"sourceLabel":"2022"},
+                {"id":"p22-mcq-08","num":8,"text":"Which of the following is NOT a common site of metastases in malignant tumours?","options":["Bone","Brain","Large intestine","Lung"],"correctIndex":2,"sourceLabel":"2022"},
+                {"id":"p22-mcq-09","num":9,"text":"Which of the following chromosomal aberrations affects ONLY the chromosomal number, NOT structure?","options":["Insertion","Deletion","Non-dysjunction","Translocation"],"correctIndex":2,"sourceLabel":"2022"},
+                {"id":"p22-mcq-10","num":10,"text":"Which of the following is a late manifestation of congenital syphilis?","options":["Mucous patches","Pneumonia alba","Sabre tibia","Syphilitic rhagades"],"correctIndex":2,"sourceLabel":"2020, 2021 & 2022"},
+                {"id":"p22-mcq-11","num":11,"text":"What is the mode of infection by hepatitis B virus?","options":["Bite of vector","Ingestion","Inhalation","Injection"],"correctIndex":3,"sourceLabel":"2021 & 2022"},
+                {"id":"p22-mcq-12","num":12,"text":"Which of the following organs is the main site to which bilharziasis of the urinary bladder spreads?","options":["Bone","Brain","Lung","Liver"],"correctIndex":2,"sourceLabel":"2020 & 2022"},
+                {"id":"p22-mcq-13","num":13,"text":"What is the name of the parasitic disease that can be transmitted to humans by a bite of a vector?","options":["Amoebiasis","Bilharziasis","Malaria","Toxoplasmosis"],"correctIndex":2,"sourceLabel":"2022"},
+                {"id":"p22-mcq-14","num":14,"text":"What is Pott's disease?","options":["Tuberculosis of long bones","Tuberculosis of short bones","Tuberculosis of ribs","Tuberculosis of vertebrae"],"correctIndex":3,"sourceLabel":"2020, 2021 & 2022"},
+                {"id":"p22-mcq-15","num":15,"text":"Which of the following tumour grades has the best prognosis?","options":["Grade 1","Grade 2","Grade 3","Grade 4"],"correctIndex":0,"sourceLabel":"2020 & 2022"},
+                {"id":"p22-mcq-16","num":16,"text":"Chancre is present in which of the following diseases?","options":["Leprosy","Schistosomiasis","Syphilis","Tuberculosis"],"correctIndex":2,"sourceLabel":"2022"},
+                {"id":"p22-mcq-17","num":17,"text":"Which of the following tumours causes osteosclerotic bone metastases?","options":["Colorectal carcinoma","Prostatic carcinoma","Renal cell carcinoma","Thyroid carcinoma"],"correctIndex":1,"sourceLabel":"2020, 2021 & 2022"},
+                {"id":"p22-mcq-18","num":18,"text":"Which of the following is NOT a manifestation of secondary acquired syphilis?","options":["Alopecia","Condyloma lata","Mucous patches","Syphilitic rhagades"],"correctIndex":3,"sourceLabel":"2020, 2021 & 2022"},
+                {"id":"p22-mcq-19","num":19,"text":"Which of the following benign bone tumours occurs commonly around the knee joint?","options":["Chondroma","Compact osteoma","Osteochondroma","Osteoid osteoma"],"correctIndex":2,"sourceLabel":"2022"},
+                {"id":"p22-mcq-20","num":20,"text":"Which of the following types of tuberculous peritonitis has the best prognosis?","options":["Caseous","Dry","Encysted","Wet"],"correctIndex":1,"sourceLabel":"2020 & 2022"}
+          ]
+        },
+        {
+          "title": "2021 - Additional multiple choice",
+          "questions": [
+                {"id":"p21-mcq-02","num":2,"text":"Which of the following granulomatous diseases is characterized by a long incubation period?","options":["Leprosy","Schistosomiasis","Syphilis","Tuberculosis"],"correctIndex":0,"sourceLabel":"2021"},
+                {"id":"p21-mcq-04","num":4,"text":"Which of the following stages of Schistosoma causes \"Swimmer's itch\"?","options":["Cercaria","Dead ova","Dead worms","Living worms"],"correctIndex":0,"sourceLabel":"2021"},
+                {"id":"p21-mcq-05","num":5,"text":"Which of the following lesions are the most common in intestinal bilharziasis?","options":["Fibrosis","Polyps","Sandy patches","Ulcers"],"correctIndex":1,"sourceLabel":"2021"},
+                {"id":"p21-mcq-06","num":6,"text":"Which of the following chromosomal aberrations occurs in Down syndrome?","options":["Insertion","Deletion","Non-dysjunction","Translocation"],"correctIndex":2,"sourceLabel":"2021"},
+                {"id":"p21-mcq-07","num":7,"text":"Which of the following is NOT related to osteodystrophies?","options":["Fibrous dysplasia","Osteoporosis","Paget's disease","Rickets"],"correctIndex":3,"sourceLabel":"2021"},
+                {"id":"p21-mcq-08","num":8,"text":"Which of the following is a late manifestation of congenital syphilis?","options":["Clutton's joints","Mucous patches","Pneumonia alba","Syphilitic rhagades"],"correctIndex":0,"sourceLabel":"2021"},
+                {"id":"p21-mcq-10","num":10,"text":"Which of the following organs is the main site to which bilharziasis of the intestine spreads?","options":["Bone","Brain","Lung","Liver"],"correctIndex":3,"sourceLabel":"2021"},
+                {"id":"p21-mcq-11","num":11,"text":"Which of the following types of candidiasis occur in patients with impaired immune system?","options":["Candidal vaginitis","Cutaneous candidiasis","Oral thrush","Systemic candidiasis"],"correctIndex":3,"sourceLabel":"2021"},
+                {"id":"p21-mcq-12","num":12,"text":"What is the name of the parasitic disease that can be transmitted to humans from infected cats?","options":["Amoebiasis","Bilharziasis","Malaria","Toxoplasmosis"],"correctIndex":3,"sourceLabel":"2021"},
+                {"id":"p21-mcq-13","num":13,"text":"Which of the following tumour grades has the worst prognosis?","options":["Grade 1","Grade 2","Grade 3","Grade 4"],"correctIndex":3,"sourceLabel":"2021"},
+                {"id":"p21-mcq-14","num":14,"text":"Which of the following is NOT a site of primary complex in tuberculosis?","options":["Intestine","Kidney","Lung","Tonsil"],"correctIndex":1,"sourceLabel":"2021"},
+                {"id":"p21-mcq-15","num":15,"text":"Which of the following is a common site of metastases in malignant tumours?","options":["Brain","Heart","Spleen","Pancreas"],"correctIndex":0,"sourceLabel":"2021"},
+                {"id":"p21-mcq-17","num":17,"text":"Which of the following types of tuberculous peritonitis has the worst prognosis?","options":["Caseous","Dry","Encysted","Wet"],"correctIndex":3,"sourceLabel":"2021"},
+                {"id":"p21-mcq-18","num":18,"text":"Cold abscess is present in which of the following diseases?","options":["Leprosy","Schistosomiasis","Syphilis","Tuberculosis"],"correctIndex":3,"sourceLabel":"2021"},
+                {"id":"p21-mcq-20","num":20,"text":"Which of the following is a locally malignant tumour of bone?","options":["Osteochondroma","Osteoclastoma","Osteoma","Osteosarcoma"],"correctIndex":1,"sourceLabel":"2021"}
+          ]
+        },
+        {
+          "title": "2020 - Additional multiple choice",
+          "questions": [
+                {"id":"p20-mcq-02","num":2,"text":"Which of the following lesions does not occur in tuberculoid leprosy?","options":["Neural lesions","Skin lesions","Trophic lesions","Visceral lesion"],"correctIndex":3,"sourceLabel":"2020"},
+                {"id":"p20-mcq-03","num":3,"text":"Which of the following lesions is responsible for the development of \"closed intestinal bilharziasis\"?","options":["Fibrosis","Polyps","Sandy patches","Ulcers"],"correctIndex":0,"sourceLabel":"2020"},
+                {"id":"p20-mcq-05","num":5,"text":"Which of the following adaptations occur in Barrett's oesophagus?","options":["Atrophy","Hyperplasia","Hypertrophy","Metaplasia"],"correctIndex":3,"sourceLabel":"2020"},
+                {"id":"p20-mcq-06","num":6,"text":"What is the mode of infection in malaria?","options":["Bite of vector","Ingestion","Inhalation","Injection"],"correctIndex":0,"sourceLabel":"2020"},
+                {"id":"p20-mcq-09","num":9,"text":"Which of the following types of atrophy occurs in the brain due to cerebral atherosclerosis?","options":["Endocrine","Ischaemic","Neuropathic","Pressure"],"correctIndex":1,"sourceLabel":"2020"},
+                {"id":"p20-mcq-10","num":10,"text":"Which of the following is a common site for cutaneous candidiasis?","options":["Abdomen","Axilla","Chest","Face"],"correctIndex":1,"sourceLabel":"2020"},
+                {"id":"p20-mcq-11","num":11,"text":"What is the name of the parasitic disease that causes an abscess in the liver containing chocolate-coloured material?","options":["Amoebiasis","Bilharziasis","Malaria","Toxoplasmosis"],"correctIndex":0,"sourceLabel":"2020"},
+                {"id":"p20-mcq-13","num":13,"text":"Ghon's focus is a component of which of the following primary complexes?","options":["Intestinal","Pulmonary","Skin","Tonsillar"],"correctIndex":1,"sourceLabel":"2020"},
+                {"id":"p20-mcq-14","num":14,"text":"Which of the following is a common site of metastases in malignant tumours?","options":["Brain","Bronchus","Heart","Large intestine"],"correctIndex":0,"sourceLabel":"2020"},
+                {"id":"p20-mcq-18","num":18,"text":"Which of the following stages of Schistosoma causes \"verminous pneumonia\"?","options":["Cercaria","Dead ova","Dead worms","Living worms"],"correctIndex":3,"sourceLabel":"2020"},
+                {"id":"p20-mcq-19","num":19,"text":"What is the content of a cold abscess?","options":["Blood","Caseous material","Cholesterol crystals","Pus"],"correctIndex":1,"sourceLabel":"2020"}
+          ]
+        },
+        {
+          "title": "2020 - Additional matching",
+          "questions": [
+                {"id":"p20-match-29","num":29,"text":"Papilloma","options":["Malignant tumour of surface epithelium","Malignant tumour of connective tissue","Benign tumour of glandular origin","Benign tumour of surface epithelium"],"correctIndex":3,"sourceLabel":"2020 matching"},
+                {"id":"p20-match-30","num":30,"text":"Carcinoma","options":["Malignant tumour of surface epithelium","Malignant tumour of connective tissue","Benign tumour of glandular origin","Benign tumour of surface epithelium"],"correctIndex":0,"sourceLabel":"2020 matching"},
+                {"id":"p20-match-31","num":31,"text":"Sarcoma","options":["Malignant tumour of surface epithelium","Malignant tumour of connective tissue","Benign tumour of glandular origin","Benign tumour of surface epithelium"],"correctIndex":1,"sourceLabel":"2020 matching"},
+                {"id":"p20-match-32","num":32,"text":"Adenoma","options":["Malignant tumour of surface epithelium","Malignant tumour of connective tissue","Benign tumour of glandular origin","Benign tumour of surface epithelium"],"correctIndex":2,"sourceLabel":"2020 matching"},
+                {"id":"p20-match-33","num":33,"text":"Barrett's oesophagus","options":["Disuse atrophy","Squamous metaplasia","Neuropathic atrophy","Columnar metaplasia"],"correctIndex":3,"sourceLabel":"2020 matching"},
+                {"id":"p20-match-34","num":34,"text":"Poliomyelitis","options":["Disuse atrophy","Squamous metaplasia","Neuropathic atrophy","Columnar metaplasia"],"correctIndex":2,"sourceLabel":"2020 matching"},
+                {"id":"p20-match-35","num":35,"text":"Pancreatic duct","options":["Disuse atrophy","Squamous metaplasia","Neuropathic atrophy","Columnar metaplasia"],"sourceLabel":"2020 matching"},
+                {"id":"p20-match-36","num":36,"text":"Urinary bladder bilharziasis","options":["Disuse atrophy","Squamous metaplasia","Neuropathic atrophy","Columnar metaplasia"],"sourceLabel":"2020 matching"}
+          ]
+        },
+        {
+          "title": "2020 - True or False (non-duplicate statements)",
+          "questions": [
+                {"id":"p20-tf-02","num":2,"text":"Malignant cells usually have small nuclei.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2020"},
+                {"id":"p20-tf-03","num":3,"text":"In chronic smokers, the bronchial epithelium shows columnar metaplasia.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2020"},
+                {"id":"p20-tf-04","num":4,"text":"Endometrial hyperplasia is caused by estrogenic excess.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2020"},
+                {"id":"p20-tf-05","num":5,"text":"The most common site for osteosarcoma is the bones around the ankle joint.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2020"},
+                {"id":"p20-tf-06","num":6,"text":"Adaptive hypertrophy occurs in one kidney after removal of the other one.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2020"},
+                {"id":"p20-tf-07","num":7,"text":"Translocation causes abnormalities in the chromosomal structure.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2020"},
+                {"id":"p20-tf-08","num":8,"text":"Hutchinson's triad consists of Hutchinson's teeth, interstitial keratitis, and sabre tibia.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2020"},
+                {"id":"p20-tf-09","num":9,"text":"Syphilitic epiphysitis is an early manifestation of congenital syphilis.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2020"},
+                {"id":"p20-tf-11","num":11,"text":"Schistosoma haematobium causes urinary bilharziasis.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2020"},
+                {"id":"p20-tf-12","num":12,"text":"In dysplasia, the cells show decreased mitotic activity.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2020"},
+                {"id":"p20-tf-13","num":13,"text":"Intestinal bilharziasis may cause dysentery.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2020"},
+                {"id":"p20-tf-14","num":14,"text":"Portal vein thrombosis is one of the complications of bilharzial hepatic fibrosis.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2020"},
+                {"id":"p20-tf-15","num":15,"text":"Hyperplasia is an increase in the size of a tissue or organ resulting from an increase in the number of its constituent cells.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2020"},
+                {"id":"p20-tf-17","num":17,"text":"Condyloma lata is a manifestation of tertiary syphilis.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2020"},
+                {"id":"p20-tf-18","num":18,"text":"Miliary tuberculosis occurs when a large number of virulent organisms invade the circulation in a patient with low resistance.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2020"},
+                {"id":"p20-tf-19","num":19,"text":"Paraplegia is one of the complications of Pott's disease.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2020"},
+                {"id":"p20-tf-20","num":20,"text":"Bilharzial polyps are more common in the urinary bladder than in the colon.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2020"},
+                {"id":"p20-tf-21","num":21,"text":"Atrophy of the thymus after puberty is an example of physiologic atrophy.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2020"},
+                {"id":"p20-tf-22","num":22,"text":"The normal human karyotype is 22 pairs of autosomes and one sex chromosome.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2020"},
+                {"id":"p20-tf-23","num":23,"text":"Swimmer's itch is a lesion caused by living bilharzia ova.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2020"},
+                {"id":"p20-tf-24","num":24,"text":"There is no relation between intestinal bilharziasis and carcinoma of the colon.","options":["True","False"],"sourceLabel":"2020"},
+                {"id":"p20-tf-25","num":25,"text":"AIDS can be transmitted from the mother to the baby through breast milk.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2020"},
+                {"id":"p20-tf-27","num":27,"text":"The chromosomal number in Down syndrome is 48.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2020"},
+                {"id":"p20-tf-29","num":29,"text":"Leprosy is a chronic granulomatous disease characterized by short incubation period.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2020"},
+                {"id":"p20-tf-31","num":31,"text":"In amoebic liver abscess, the abscess cavity contains pus.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2020"},
+                {"id":"p20-tf-32","num":32,"text":"Increased maternal age may be a cause of chromosomal aberrations.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2020"},
+                {"id":"p20-tf-33","num":33,"text":"Encysted type of tuberculous peritonitis occurs when the resistance of the patient is high.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2020"},
+                {"id":"p20-tf-34","num":34,"text":"Poliomyelitis is one of the causes of neuropathic atrophy.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2020"},
+                {"id":"p20-tf-36","num":36,"text":"Osteomyelitis may be complicated by pathological fracture.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2020"},
+                {"id":"p20-tf-37","num":37,"text":"Squamous metaplasia means change of stratified squamous epithelium to another type of epithelium.","options":["True","False"],"sourceLabel":"2020"},
+                {"id":"p20-tf-39","num":39,"text":"Viruses can cause cell proliferation.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2020"},
+                {"id":"p20-tf-40","num":40,"text":"The second step in carcinogenesis is called promotion.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2020"}
+              ]
+            },
+            {
+              "title": "2022 - Matching",
+              "questions": [
+                {"id":"p22-match-21","num":21,"text":"Sexual transmission","options":["Rabies virus","Human immunodeficiency virus (HIV)","Varicella zoster virus","Hepatitis A virus"],"correctIndex":1,"sourceLabel":"2022 matching"},
+                {"id":"p22-match-22","num":22,"text":"Ingestion","options":["Rabies virus","Human immunodeficiency virus (HIV)","Varicella zoster virus","Hepatitis A virus"],"correctIndex":3,"sourceLabel":"2022 matching"},
+                {"id":"p22-match-23","num":23,"text":"Inoculation","options":["Rabies virus","Human immunodeficiency virus (HIV)","Varicella zoster virus","Hepatitis A virus"],"correctIndex":2,"sourceLabel":"2022 matching"},
+                {"id":"p22-match-24","num":24,"text":"Bites of vectors","options":["Rabies virus","Human immunodeficiency virus (HIV)","Varicella zoster virus","Hepatitis A virus"],"correctIndex":0,"sourceLabel":"2022 matching"},
+                {"id":"p22-match-25","num":25,"text":"Alopecia","options":["Tertiary acquired syphilis","Early congenital syphilis","Late congenital syphilis","Secondary acquired syphilis"],"correctIndex":3,"sourceLabel":"2022 matching"},
+                {"id":"p22-match-26","num":26,"text":"Diffuse syphilitic reaction","options":["Tertiary acquired syphilis","Early congenital syphilis","Late congenital syphilis","Secondary acquired syphilis"],"correctIndex":3,"sourceLabel":"2022 matching"},
+                {"id":"p22-match-27","num":27,"text":"Syphilitic epiphysitis","options":["Tertiary acquired syphilis","Early congenital syphilis","Late congenital syphilis","Secondary acquired syphilis"],"correctIndex":1,"sourceLabel":"2022 matching"},
+                {"id":"p22-match-28","num":28,"text":"Deafness","options":["Tertiary acquired syphilis","Early congenital syphilis","Late congenital syphilis","Secondary acquired syphilis"],"correctIndex":2,"sourceLabel":"2022 matching"},
+                {"id":"p22-match-29","num":29,"text":"HIV","options":["Liver abscess","Kaposi's sarcoma","Hydrophobia","Paronychia"],"correctIndex":1,"sourceLabel":"2022 matching"},
+                {"id":"p22-match-30","num":30,"text":"Moniliasis","options":["Liver abscess","Kaposi's sarcoma","Hydrophobia","Paronychia"],"correctIndex":3,"sourceLabel":"2022 matching"},
+                {"id":"p22-match-31","num":31,"text":"Amoebiasis","options":["Liver abscess","Kaposi's sarcoma","Hydrophobia","Paronychia"],"correctIndex":0,"sourceLabel":"2022 matching"},
+                {"id":"p22-match-32","num":32,"text":"Rabies","options":["Liver abscess","Kaposi's sarcoma","Hydrophobia","Paronychia"],"correctIndex":2,"sourceLabel":"2022 matching"},
+                {"id":"p22-match-33","num":33,"text":"Tuberculosis","options":["Caput medusa","Langhan's giant cells","Neural lesions","Gumma"],"correctIndex":1,"sourceLabel":"2022 matching"},
+                {"id":"p22-match-34","num":34,"text":"Leprosy","options":["Caput medusa","Langhan's giant cells","Neural lesions","Gumma"],"correctIndex":2,"sourceLabel":"2022 matching"},
+                {"id":"p22-match-35","num":35,"text":"Syphilis","options":["Caput medusa","Langhan's giant cells","Neural lesions","Gumma"],"correctIndex":3,"sourceLabel":"2022 matching"},
+                {"id":"p22-match-36","num":36,"text":"Schistosomiasis","options":["Caput medusa","Langhan's giant cells","Neural lesions","Gumma"],"correctIndex":0,"sourceLabel":"2022 matching"},
+                {"id":"p22-match-37","num":37,"text":"Osteoid osteoma","options":["Codman's triangle","Mushroom-shaped","Nocturnal pain","Giant cells"],"correctIndex":2,"sourceLabel":"2022 matching"},
+                {"id":"p22-match-38","num":38,"text":"Osteoclastoma","options":["Codman's triangle","Mushroom-shaped","Nocturnal pain","Giant cells"],"correctIndex":3,"sourceLabel":"2022 matching"},
+                {"id":"p22-match-39","num":39,"text":"Osteochondroma","options":["Codman's triangle","Mushroom-shaped","Nocturnal pain","Giant cells"],"correctIndex":1,"sourceLabel":"2022 matching"},
+                {"id":"p22-match-40","num":40,"text":"Osteosarcoma","options":["Codman's triangle","Mushroom-shaped","Nocturnal pain","Giant cells"],"correctIndex":0,"sourceLabel":"2022 matching"}
+              ]
+            },
+            {
+              "title": "2021 - Matching",
+              "questions": [
+                {"id":"p21-match-21","num":21,"text":"Inhalation","options":["Rabies virus","Influenza virus","Varicella zoster virus","Hepatitis virus"],"correctIndex":1,"sourceLabel":"2021 matching"},
+                {"id":"p21-match-22","num":22,"text":"Ingestion","options":["Rabies virus","Influenza virus","Varicella zoster virus","Hepatitis virus"],"correctIndex":3,"sourceLabel":"2021 matching"},
+                {"id":"p21-match-23","num":23,"text":"Inoculation","options":["Rabies virus","Influenza virus","Varicella zoster virus","Hepatitis virus"],"correctIndex":2,"sourceLabel":"2021 matching"},
+                {"id":"p21-match-24","num":24,"text":"Bites of vectors","options":["Rabies virus","Influenza virus","Varicella zoster virus","Hepatitis virus"],"correctIndex":0,"sourceLabel":"2021 matching"},
+                {"id":"p21-match-25","num":25,"text":"Alopecia","options":["Primary acquired syphilis","Early congenital syphilis","Late congenital syphilis","Secondary acquired syphilis"],"correctIndex":3,"sourceLabel":"2021 matching"},
+                {"id":"p21-match-26","num":26,"text":"Chancre","options":["Primary acquired syphilis","Early congenital syphilis","Late congenital syphilis","Secondary acquired syphilis"],"correctIndex":0,"sourceLabel":"2021 matching"},
+                {"id":"p21-match-27","num":27,"text":"Pneumonia alba","options":["Primary acquired syphilis","Early congenital syphilis","Late congenital syphilis","Secondary acquired syphilis"],"correctIndex":1,"sourceLabel":"2021 matching"},
+                {"id":"p21-match-28","num":28,"text":"Saddle-shaped nose deformity","options":["Primary acquired syphilis","Early congenital syphilis","Late congenital syphilis","Secondary acquired syphilis"],"correctIndex":2,"sourceLabel":"2021 matching"},
+                {"id":"p21-match-29","num":29,"text":"HIV","options":["Anchovy sauce","CD4+ T cells","Hydrophobia","Oral thrush"],"correctIndex":1,"sourceLabel":"2021 matching"},
+                {"id":"p21-match-30","num":30,"text":"Moniliasis","options":["Anchovy sauce","CD4+ T cells","Hydrophobia","Oral thrush"],"correctIndex":3,"sourceLabel":"2021 matching"},
+                {"id":"p21-match-31","num":31,"text":"Amoebiasis","options":["Anchovy sauce","CD4+ T cells","Hydrophobia","Oral thrush"],"correctIndex":0,"sourceLabel":"2021 matching"},
+                {"id":"p21-match-32","num":32,"text":"Rabies","options":["Anchovy sauce","CD4+ T cells","Hydrophobia","Oral thrush"],"correctIndex":2,"sourceLabel":"2021 matching"},
+                {"id":"p21-match-33","num":33,"text":"Tuberculosis","options":["Sandy patches","Gumma","Caseation necrosis","Trophic lesions"],"correctIndex":2,"sourceLabel":"2021 matching"},
+                {"id":"p21-match-34","num":34,"text":"Leprosy","options":["Sandy patches","Gumma","Caseation necrosis","Trophic lesions"],"correctIndex":3,"sourceLabel":"2021 matching"},
+                {"id":"p21-match-35","num":35,"text":"Syphilis","options":["Sandy patches","Gumma","Caseation necrosis","Trophic lesions"],"correctIndex":1,"sourceLabel":"2021 matching"},
+                {"id":"p21-match-36","num":36,"text":"Schistosomiasis","options":["Sandy patches","Gumma","Caseation necrosis","Trophic lesions"],"correctIndex":0,"sourceLabel":"2021 matching"},
+                {"id":"p21-match-37","num":37,"text":"Papilloma","options":["Malignant tumour of surface epithelium","Benign tumour of connective tissue","Benign tumour of glandular origin","Benign tumour of surface epithelium"],"correctIndex":3,"sourceLabel":"2021 matching"},
+                {"id":"p21-match-38","num":38,"text":"Carcinoma","options":["Malignant tumour of surface epithelium","Benign tumour of connective tissue","Benign tumour of glandular origin","Benign tumour of surface epithelium"],"correctIndex":0,"sourceLabel":"2021 matching"},
+                {"id":"p21-match-39","num":39,"text":"-oma","options":["Malignant tumour of surface epithelium","Benign tumour of connective tissue","Benign tumour of glandular origin","Benign tumour of surface epithelium"],"correctIndex":1,"sourceLabel":"2021 matching"},
+                {"id":"p21-match-40","num":40,"text":"Adenoma","options":["Malignant tumour of surface epithelium","Benign tumour of connective tissue","Benign tumour of glandular origin","Benign tumour of surface epithelium"],"correctIndex":2,"sourceLabel":"2021 matching"}
+              ]
+            },
+            {
+              "title": "2022 - True or False",
+              "questions": [
+                {"id":"p22-tf-01","num":1,"text":"HIV is a DNA virus.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
+                {"id":"p22-tf-02","num":2,"text":"Pigeon chest is one of the deformities occurring in osteomalacia.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
+                {"id":"p22-tf-03","num":3,"text":"Swan-neck deformity occurs in the wrist joint in rheumatoid arthritis.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
+                {"id":"p22-tf-04","num":4,"text":"In bilharziasis, living worms cause severe inflammatory reaction characterized by necrosis.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
+                {"id":"p22-tf-05","num":5,"text":"In Down syndrome, the hand shows 2 palmar creases.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
+                {"id":"p22-tf-06","num":6,"text":"In tuberculosis, the bacteria die within the healed lesions.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
+                {"id":"p22-tf-07","num":7,"text":"Lymphoid hyperplasia is one of the extraskeletal lesions in rickets.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2022"},
+                {"id":"p22-tf-08","num":8,"text":"Nondysjunction causes abnormalities in the chromosomal structure.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
+                {"id":"p22-tf-09","num":9,"text":"Hutchinson's triad consists of Hutchinson's teeth, nerve deafness, and interstitial keratitis.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2022"},
+                {"id":"p22-tf-10","num":10,"text":"Osteoarthritis affects mainly the small peripheral joints.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
+                {"id":"p22-tf-11","num":11,"text":"Secondary tuberculosis always occurs due to new infection by mycobacterium tuberculosis.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
+                {"id":"p22-tf-12","num":12,"text":"Portal hypertension is one of the complications of urinary bilharziasis.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
+                {"id":"p22-tf-13","num":13,"text":"Paget's disease of bone may transform into malignant tumour.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2022"},
+                {"id":"p22-tf-14","num":14,"text":"The predominant cells in granulomas are modified lymphocytes called epithelioid cells.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
+                {"id":"p22-tf-15","num":15,"text":"Clutton's joint is a manifestation of secondary acquired syphilis.","options":["True","False"],"sourceLabel":"2022"},
+                {"id":"p22-tf-16","num":16,"text":"The most common site of osteosarcoma origin is the bones around the hip joint.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2022"},
+                {"id":"p22-tf-17","num":17,"text":"Malignant tumours of epithelial origin are called carcinomas.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2022"},
+                {"id":"p22-tf-18","num":18,"text":"Human papilloma virus is an RNA oncogenic virus.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
+                {"id":"p22-tf-19","num":19,"text":"The lower the tumour grade and stage, the better its prognosis.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2022"},
+                {"id":"p22-tf-20","num":20,"text":"The severest form of leprosy is lepromatous leprosy.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2022"},
+                {"id":"p22-tf-21","num":21,"text":"Translocation is loss of the whole or part of the chromosome during meiosis.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
+                {"id":"p22-tf-22","num":22,"text":"Miliary tuberculosis occurs when a small number of virulent organisms invade the circulation in a patient with high resistance.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
+                {"id":"p22-tf-23","num":23,"text":"Kyphosis is one of the complications of Pott's disease.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2022"},
+                {"id":"p22-tf-24","num":24,"text":"Sandy patches are the commonest bilharzial lesions in the colon.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
+                {"id":"p22-tf-25","num":25,"text":"The normal human karyotype is 23 pairs of autosomes and two sex chromosomes.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2022"},
+                {"id":"p22-tf-26","num":26,"text":"Fungi are the smallest microorganisms.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
+                {"id":"p22-tf-27","num":27,"text":"Swimmer's itch is a lesion caused by dead bilharzia ova.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
+                {"id":"p22-tf-28","num":28,"text":"Chronic renal failure may occur as a complication of urinary bilharziasis.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2022"},
+                {"id":"p22-tf-29","num":29,"text":"In Pott's disease, the intervertebral disc is affected.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2022"},
+                {"id":"p22-tf-30","num":30,"text":"The first step in carcinogenesis is called initiation.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2022"},
+                {"id":"p22-tf-31","num":31,"text":"Osteosarcoma is the most common malignant bone tumour.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
+                {"id":"p22-tf-32","num":32,"text":"The commonest site of affection in intestinal bilharziasis is the ascending colon.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
+                {"id":"p22-tf-33","num":33,"text":"Duchenne muscular dystrophy is an autoimmune disease.","options":["True","False"],"sourceLabel":"2022"},
+                {"id":"p22-tf-34","num":34,"text":"Hypoxia during pregnancy can cause chromosomal aberrations.","options":["True","False"],"sourceLabel":"2022"},
+                {"id":"p22-tf-35","num":35,"text":"Piles are one of the effects of portal hypertension.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2022"},
+                {"id":"p22-tf-36","num":36,"text":"The most common site for Pott's disease is the lower lumbar and upper sacral vertebrae.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
+                {"id":"p22-tf-37","num":37,"text":"Vitamin C deficiency may cause bone fractures and affect bone healing.","options":["True","False"],"sourceLabel":"2022"},
+                {"id":"p22-tf-38","num":38,"text":"Dark races are more susceptible to skin cancer than white races.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2022"},
+                {"id":"p22-tf-39","num":39,"text":"Viruses can cause cell death.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2022"},
+                {"id":"p22-tf-40","num":40,"text":"Septic peritonitis is one of the complications of secondary intestinal tuberculosis.","options":["True","False"],"sourceLabel":"2022"}
+              ]
+            },
+            {
+              "title": "2021 - True or False (non-duplicate statements)",
+              "questions": [
+                {"id":"p21-tf-01","num":1,"text":"The main target for HIV is CD8+ cells.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2021"},
+                {"id":"p21-tf-02","num":2,"text":"Gumma is a diffuse lesion occurring in tertiary acquired syphilis.","options":["True","False"],"sourceLabel":"2021"},
+                {"id":"p21-tf-03","num":3,"text":"Harrison's sulcus is one of the skull deformities in rickets.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2021"},
+                {"id":"p21-tf-04","num":4,"text":"Rheumatoid arthritis is characterized by morning stiffness of small joints.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2021"},
+                {"id":"p21-tf-05","num":5,"text":"The most common site for osteochondroma is the bones around the hip joint.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2021"},
+                {"id":"p21-tf-06","num":6,"text":"The higher the tumour grade and stage, the better its prognosis.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2021"},
+                {"id":"p21-tf-07","num":7,"text":"Intestinal bilharziasis may cause carcinoma of the colon.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2021"},
+                {"id":"p21-tf-08","num":8,"text":"Aflatoxins are examples of physical carcinogens.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2021"},
+                {"id":"p21-tf-10","num":10,"text":"Hutchinson's triad consists of Hutchinson's teeth, nerve deafness, and saddle-shaped nose.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2021"},
+                {"id":"p21-tf-11","num":11,"text":"Syphilitic rhagades is an early manifestation of congenital syphilis.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2021"},
+                {"id":"p21-tf-12","num":12,"text":"Generalized painful lymphadenopathy occurs in secondary acquired syphilis.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2021"},
+                {"id":"p21-tf-13","num":13,"text":"Osteoarthritis affects mainly weight-bearing joints.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2021"},
+                {"id":"p21-tf-14","num":14,"text":"Schistosoma mansoni causes urinary bilharziasis.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2021"},
+                {"id":"p21-tf-15","num":15,"text":"Portal hypertension is one of the complications of bilharzial hepatic fibrosis.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2021"},
+                {"id":"p21-tf-16","num":16,"text":"Fibrous dysplasia of bone may transform into a malignant tumour.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2021"},
+                {"id":"p21-tf-17","num":17,"text":"Condyloma lata is a manifestation of secondary syphilis.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2021"},
+                {"id":"p21-tf-18","num":18,"text":"In Down syndrome, the hand shows 3 palmar creases.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2021"},
+                {"id":"p21-tf-19","num":19,"text":"Isolated organ tuberculosis occurs when a large number of virulent organisms invade the circulation in a patient with low resistance.","options":["True","False"],"sourceLabel":"2021"},
+                {"id":"p21-tf-20","num":20,"text":"Cold abscess is one of the complications of Pott's disease.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2021"},
+                {"id":"p21-tf-21","num":21,"text":"Sandy patches are more common in the urinary bladder than in the colon.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2021"},
+                {"id":"p21-tf-22","num":22,"text":"The normal human karyotype is 24 pairs of autosomes and two sex chromosomes.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2021"},
+                {"id":"p21-tf-23","num":23,"text":"Verminous pneumonia is a lesion caused by living bilharzia ova.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2021"},
+                {"id":"p21-tf-25","num":25,"text":"The chromosomal number in Down syndrome is 47.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2021"},
+                {"id":"p21-tf-26","num":26,"text":"Intestinal schistosomiasis can always be diagnosed by stool analysis.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2021"},
+                {"id":"p21-tf-27","num":27,"text":"The first step in carcinogenesis is called promotion.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2021"},
+                {"id":"p21-tf-29","num":29,"text":"Nutritional disturbances during pregnancy can cause chromosomal aberrations.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2021"},
+                {"id":"p21-tf-30","num":30,"text":"Caput medusa is one of the effects of portal hypertension.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2021"},
+                {"id":"p21-tf-31","num":31,"text":"The most common site for Pott's disease is the lower thoracic and upper lumbar vertebrae.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2021"},
+                {"id":"p21-tf-34","num":34,"text":"Osteoporosis may be complicated by pathological fracture.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2021"},
+                {"id":"p21-tf-35","num":35,"text":"Bacteria are the smallest microorganisms.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2021"},
+                {"id":"p21-tf-36","num":36,"text":"Males are generally more susceptible to cancer than females.","options":["True","False"],"sourceLabel":"2021"},
+                {"id":"p21-tf-38","num":38,"text":"The mildest form of leprosy is lepromatous leprosy.","options":["True","False"],"correctIndex":1,"badge":"tf","sourceLabel":"2021"},
+                {"id":"p21-tf-39","num":39,"text":"Translocation is transfer of a broken segment of one chromosome to another chromosome.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2021"},
+                {"id":"p21-tf-40","num":40,"text":"The predominant cells in granulomas are modified macrophages called epithelioid cells.","options":["True","False"],"correctIndex":0,"badge":"tf","sourceLabel":"2021"}
+              ]
+            }
+          ],
+          "writtenQuestions": [
+            {"id":"source-w-2019-01","num":1,"question":"Sites and components of primary complex.","sourceLabel":"2019 enumeration","points":[],"hook":"يرد السؤال في المصدر دون إجابة نموذجية كاملة."},
+            {"id":"source-w-2019-02","num":2,"question":"Morphologic features of candidiasis (moniliasis).","sourceLabel":"2019 enumeration","points":[],"hook":"يرد السؤال في المصدر دون إجابة نموذجية كاملة."},
+            {"id":"source-w-2019-03","num":3,"question":"Types of chromosomal aberrations (abnormalities).","sourceLabel":"2019 enumeration","points":[],"hook":"راجع تعريفات chromosomal aberrations في ملخص الصفحة؛ الملف لا يورد إجابة تعداد كاملة."},
+            {"id":"source-w-2019-04","num":4,"question":"Mode of infection by viral diseases (with examples).","sourceLabel":"2019 enumeration","points":[],"hook":"يرد السؤال في المصدر دون إجابة تعداد كاملة."},
+            {"id":"source-w-2019-05","num":5,"question":"Types of tuberculous peritonitis.","sourceLabel":"2019 enumeration","points":[],"hook":"الأنواع المذكورة في أسئلة الاختيار: caseous, dry, encysted, wet."},
+            {"id":"source-w-2019-06","num":6,"question":"Complications of amoebic colitis.","sourceLabel":"2019 enumeration","points":[],"hook":"يرد السؤال في المصدر دون إجابة نموذجية كاملة."},
+            {"id":"source-w-2019-07","num":7,"question":"Methods of spread of malignant tumours.","sourceLabel":"2018 & 2019 enumeration","points":["Direct spread","Lymphatic spread","Blood/portal circulation","Direct implantation"],"hook":"هذه الطرق وردت ضمن أسئلة وملاحظات الملف."},
+            {"id":"source-w-2019-08","num":8,"question":"Manifestations of secondary syphilis.","sourceLabel":"2019 enumeration","points":["Alopecia","Condyloma lata","Diffuse syphilitic reaction"],"hook":"النقاط المذكورة في أسئلة وملاحظات الملف فقط."},
+            {"id":"source-w-2019-09","num":9,"question":"Pathological features of AIDS.","sourceLabel":"2018 & 2019 enumeration","points":[],"hook":"يرد السؤال في المصدر دون إجابة نموذجية كاملة."},
+            {"id":"source-w-2019-10","num":10,"question":"Effects and complications of portal hypertension.","sourceLabel":"2018 & 2019 enumeration","points":[],"hook":"يرد السؤال في المصدر دون إجابة نموذجية كاملة."},
+            {"id":"source-w-2019-11","num":11,"question":"Cellular criteria of malignant tumours.","sourceLabel":"2019 enumeration","points":[],"hook":"يرد السؤال في المصدر دون إجابة نموذجية كاملة."},
+            {"id":"source-w-2019-12","num":12,"question":"Complications of osteomyelitis.","sourceLabel":"2019 enumeration","points":[],"hook":"يرد السؤال في المصدر دون إجابة نموذجية كاملة."},
+            {"id":"source-w-2018-01","num":1,"question":"Types of pathologic atrophy (with example for each).","sourceLabel":"2018 enumeration","points":[],"hook":"يرد السؤال في المصدر دون إجابة نموذجية كاملة."},
+            {"id":"source-w-2018-02","num":2,"question":"Aetiological factors involved in the development of cancer (carcinogenesis).","sourceLabel":"2018 enumeration","points":[],"hook":"راجع النقاط التي يذكرها الملف فقط: UV rays، hormonal factors، hereditary predisposition."},
+            {"id":"source-w-2018-03","num":3,"question":"Causes of chromosomal aberrations (abnormalities).","sourceLabel":"2018 enumeration","points":[],"hook":"يرد السؤال في المصدر دون إجابة تعداد كاملة."},
+            {"id":"source-w-2018-04","num":4,"question":"Types of actinomycosis.","sourceLabel":"2018 enumeration","points":[],"hook":"يرد السؤال في المصدر دون إجابة نموذجية كاملة."},
+            {"id":"source-w-2018-05","num":5,"question":"Early manifestations of congenital syphilis.","sourceLabel":"2018 enumeration","points":[],"hook":"يرد السؤال في المصدر دون إجابة نموذجية كاملة."},
+            {"id":"source-w-2018-07","num":7,"question":"Pathological features of bilharzial intestinal lesions.","sourceLabel":"2018 enumeration","points":[],"hook":"يرد السؤال في المصدر دون إجابة نموذجية كاملة."},
+            {"id":"source-w-2018-08","num":8,"question":"Complications of tuberculosis of the vertebrae (Pott's disease).","sourceLabel":"2018 enumeration","points":["Kyphosis","Paraplegia","Cold abscess"],"hook":"هذه المضاعفات مذكورة في أسئلة وملاحظات الملف."},
+            {"id":"source-w-2018-11","num":11,"question":"Describe the gross picture of primary pulmonary tuberculosis (primary pulmonary complex).","sourceLabel":"2018 gross description","points":[],"hook":"يرد السؤال في المصدر دون إجابة وصفية كاملة."},
+            {"id":"source-w-2018-12","num":12,"question":"Describe the gross picture of rhinoscleroma.","sourceLabel":"2018 gross description","points":[],"hook":"يرد السؤال في المصدر دون إجابة وصفية كاملة."}
+          ],
+          "oralGroups": [],
+          "flashcards": []
+        }
   ]
 }
