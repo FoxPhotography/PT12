@@ -12,6 +12,7 @@ import {
   X,
   ChevronRight,
   ChevronLeft,
+  FileText,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import SpotlightCard from '../components/rb/SpotlightCard';
@@ -452,6 +453,17 @@ export default function ExamPage({
             <button type="button" className="chip-btn" onClick={onOpenSearch} style={{ padding: '5px 10px' }}>
               <Search size={13} /> بحث في المادة
             </button>
+            {payload.sourcePdf && (
+              <a
+                className="chip-btn"
+                href={payload.sourcePdf.href}
+                target="_blank"
+                rel="noreferrer"
+                style={{ padding: '5px 10px' }}
+              >
+                <FileText size={13} /> {payload.sourcePdf.label}
+              </a>
+            )}
           </div>
 
           <h1 className="exam-h1">{payload.h1}</h1>

@@ -9,7 +9,11 @@
   "title": "Pathology II — Previous Finals",
   "badge": "فاينال سابق · من الملف فقط",
   "h1": "Pathology II — فاينال سابق",
-  "subtitle": "أسئلة تدريبية معاد صياغتها من النقاط الواضحة في ملف Patho prev finals.pdf فقط",
+  "subtitle": "مراجعة موسّعة للنقاط الواردة في الملف فقط. افتح نسخة PDF الأصلية من زر «ملف الأسئلة الأصلي» للاطلاع على نصوص الامتحانات كما وردت.",
+  "sourcePdf": {
+    "href": "/data/sources/patho-prev-finals.pdf",
+    "label": "ملف الأسئلة الأصلي"
+  },
   "sections": [
     {
       "id": "nutrition",
@@ -24,7 +28,7 @@
           "nodes": [
             {
               "kind": "html",
-              "html": "<ul><li><b>Vitamin K:</b> نقصه يرتبط بضعف امتصاصه مع obstructive jaundice وبـ hemorrhagic tendency / نقص prothrombin.</li><li><b>Rickets:</b> من النقاط المذكورة trefoil pelvis كتشوه مهم للإناث، وpot-belly وoverweight ضمن المظاهر خارج العظمية.</li><li><b>Osteomalacia:</b> lumbar lordosis من التشوهات التي يذكرها الملف.</li></ul>"
+              "html": "<p>هذا الجزء يجمع موضوعات التغذية والعظام التي ظهرت في الأسئلة وملاحظات الاسترجاع. هو مراجعة لما ورد في ملف الفاينال، وليس بديلًا عن شرح المنهج.</p><ul><li><b>Vitamin K:</b> انسداد القنوات الصفراوية في obstructive jaundice يقلل وصول/إفراز الصفراء اللازمة لامتصاصه؛ وتربط الملاحظات نقصه بزيادة النزف وانخفاض prothrombin.</li><li><b>Rickets:</b> يذكر الملف trefoil pelvis بوصفه تشوهًا خطيرًا للإناث، وpot-belly وoverweight ضمن المظاهر خارج العظمية. العبارة التي تصف الكساح بأنه excessive mineralization موسومة كخاطئة في المراجعة.</li><li><b>Osteomalacia:</b> lumbar lordosis من التشوهات المذكورة. لا تخلطها مع trefoil pelvis التي وردت ضمن أسئلة rickets.</li><li><b>Osteoporosis:</b> الأسئلة تذكر pathological fracture ضمن المضاعفات، وتورد increased physical activity في سؤال الاستثناء من الأسباب.</li><li><b>Osteodystrophies:</b> يرد تعريفها بوصفها اضطرابات في نمو العظم وتركيبه، كما تظهر fibrous dysplasia وosteoporosis وPaget's disease وrickets في أسئلة التصنيف.</li><li><b>تنبيه الإجابات:</b> بعض صفحات الملف أسئلة استرجاع فقط ولا تعرض إجابة تفسيرية؛ المراجعة لا تضيف إجابات غير موجودة في المصدر.</li></ul>"
             }
           ]
         }
@@ -59,7 +63,7 @@
           "nodes": [
             {
               "kind": "html",
-              "html": "<ul><li>تكاثر الفيروسات داخل الخلايا؛ papilloma virus مرتبط بزيادة cell proliferation.</li><li><b>Rabies:</b> hydrophobia. <b>Herpes zoster:</b> painful vesicles على مسار الأعصاب.</li><li><b>Oral thrush:</b> creamy white pseudomembrane مع ulceration. <b>HIV:</b> يذكر الملف CD4 T cells وارتباط Kaposi's sarcoma.</li></ul>"
+              "html": "<ul><li><b>العدوى الفيروسية:</b> يذكر الملف أن تكاثر الفيروس يحدث داخل الخلايا، وأن papilloma virus يرتبط بـ cell proliferation. كما يربط hydrophobia بـ rabies، وpainful vesicles على مسار الأعصاب بـ herpes zoster.</li><li><b>Candidiasis:</b> oral thrush يوصف بوجود creamy white pseudomembrane وقد يرافقه ulceration. ويعرض الملف systemic candidiasis ضمن الأنواع التي قد تظهر مع ضعف المناعة. وردت ملاحظات متضاربة عن candidal vaginitis؛ لذلك لا أعتمد عبارة نادرة/شائعة كحقيقة محسومة.</li><li><b>HIV/AIDS:</b> الخلايا المستهدفة المذكورة هي CD4 T cells، وليس monocytes/macrophages، ويرتبط Kaposi's sarcoma بـ HIV. من أسئلة الملف أيضًا pathological features of AIDS، دون إجابة تفصيلية موحدة في جميع النسخ.</li><li><b>Typhoid:</b> تظهر العبارة «chronic bacterial infection» في أسئلة true/false وموسومة كخاطئة في ملاحظات الاسترجاع؛ لا تحفظها كصفة صحيحة.</li></ul>"
             }
           ]
         },
@@ -69,7 +73,7 @@
           "nodes": [
             {
               "kind": "html",
-              "html": "<ul><li><b>TB:</b> Langhans giant cells؛ ويذكر الملف primary intestinal TB مع تناول لبن ملوث، وsecondary pulmonary TB مع apical site/cavity. إصابة العظم شائعة في نهايات العظام الطويلة والفقرات.</li><li><b>Leprosy:</b> tuberculoid هو الأقل شدة؛ وlepromatous يتميز بكثرة macrophages ذات pale foamy cytoplasm.</li><li><b>Malaria:</b> bite of vector، مع تراكم pigment وتضخم الكبد والطحال. <b>Toxoplasmosis:</b> ingestion، وقد ترد معها lymph-node enlargement وhepatosplenomegaly وmicrogranulomata.</li><li><b>Urinary bilharziasis:</b> lamina propria؛ sandy patches من calcified ova؛ swimmer's itch من cercaria.</li></ul>"
+              "html": "<ul><li><b>Tuberculosis:</b> Langhans giant cells هي الخلايا المميزة المذكورة. primary intestinal TB يرتبط بتناول raw contaminated milk. secondary pulmonary TB يُذكر في adulthood، وغالبًا في apex، وقد يصاحبه cavity formation. الإصابة العظمية تكثر في نهايات العظام الطويلة والفقرات، وPott's disease يصيب الفقرات والـ intervertebral disc؛ ومن المضاعفات المذكورة kyphosis وparaplegia وcold abscess. dry tuberculous peritonitis يرتبط بمقاومة مريض مرتفعة. يذكر الملف أيضًا أن primary complex لا يوجد في liver وbrain وkidneys وspleen في إحدى الملاحظات، بينما تظهر صياغات أخرى عن مواضع الإصابة؛ راجع نص السؤال الأصلي عند اختلاف الصياغة.</li><li><b>Leprosy:</b> tuberculoid هو الأقل شدة، وlepromatous هو الأشد ويتميز بكثرة macrophages ذات pale foamy cytoplasm (Lepra cells). leprosy قد يصيب الأعصاب؛ والعبارة التي تنفي إصابتها موسومة كخاطئة. كما أن lower thoracic/upper lumbar ليست المواضع الشائعة للمرض كما ورد في إحدى العبارات الخاطئة.</li><li><b>Malaria:</b> تنتقل بbite of vector، ويذكر الملف تراكم الملاريا pigment في reticuloendothelial system مع hepatosplenomegaly.</li><li><b>Toxoplasmosis:</b> تنتقل acquired toxoplasmosis بالingestion، وترد معها lymph-node enlargement وhepatosplenomegaly وmicrogranulomata، كما تذكر الملاحظات انتقالها من القطط.</li><li><b>Amoebiasis:</b> anchovy/chocolate-coloured material في amoebic liver abscess. ويورد الملف amoeboma/amoebic colitis ضمن الأسئلة، لكنه لا يقدم شرحًا كاملًا لكل مضاعفاتها.</li><li><b>Schistosomiasis/bilharziasis:</b> urinary bladder lesion في lamina propria؛ sandy patches عبارة عن yellowish granules مرتبطة بـ calcified ova مع fibrosis؛ terminal hematuria، swimmer's itch بسبب cercaria، وportal hypertension كمضاعفة للـ bilharzial hepatic fibrosis. يميّز الملف بين intestinal وurinary disease ويورد carcinoma of colon ضمن أسئلة العلاقة/الاستثناء.</li></ul>"
             }
           ]
         },
@@ -79,7 +83,7 @@
           "nodes": [
             {
               "kind": "html",
-              "html": "<ul><li>Primary syphilis: chancre، وتذكر الملاحظات أنه يلتئم دون scar.</li><li>Secondary syphilis: المرحلة الأعلى في العدوى بحسب الملف.</li><li>Tertiary syphilis: gumma. Late congenital syphilis: قد يصيب الأنف؛ وHutchinson's triad تجمع الأسنان المميزة وinterstitial keratitis والصمم.</li></ul>"
+              "html": "<p><b>Primary acquired syphilis:</b> chancre، ويذكر الملف أنه قد يلتئم دون scar حتى دون علاج. <b>Secondary acquired syphilis:</b> المرحلة الأعلى في العدوى/الأكثر infective بحسب الملاحظات، وتظهر معها alopecia وcondyloma lata وdiffuse syphilitic reaction وgeneralized painful lymphadenopathy في أسئلة الملف. <b>Tertiary syphilis:</b> gumma.</p><p><b>Congenital syphilis:</b> early manifestations لا يلزم أن تظهر عند الولادة؛ تذكر الملاحظات أنها قد تظهر خلال أول سنتين. late manifestations قد تصيب الأنف، ومن أمثلتها saddle-shaped nose. Hutchinson's teeth: small, notched, widely spaced؛ والثالوث يضمها مع interstitial keratitis وdeafness/nerve deafness. أسئلة الملف تذكر أيضًا syphilitic epiphysitis وClutton's joints وrhagades، وقد تختلف إجابة المرحلة باختلاف السؤال.</p>"
             }
           ]
         }
@@ -149,7 +153,7 @@
           "nodes": [
             {
               "kind": "html",
-              "html": "<ul><li><b>Grade:</b> درجة تمايز الخلايا ومدى شبهها بالخلايا الطبيعية؛ انخفاض grade يرتبط بإنذار أفضل في ملاحظات الملف.</li><li><b>Stage:</b> مدى انتشار الورم؛ انخفاض stage يرتبط بإنذار أفضل.</li><li><b>Initiation:</b> تغيرات جينية غير عكوسة. UV rays مذكورة كـ physical carcinogen.</li><li>Carcinoma ينتشر مبكرًا عبر lymphatics؛ والانتشار عبر portal circulation يصل غالبًا للكبد. Sarcoma هو الورم الخبيث من connective tissue.</li></ul>"
+              "html": "<ul><li><b>Naming:</b> cancer هو المصطلح الشائع للأورام الخبيثة. carcinoma ورم خبيث من epithelial origin، وsarcoma ورم خبيث من connective tissue. وجود اللاحقة «-oma» وحده لا يعني أن الورم خبيث؛ وردت أمثلة benign مثل adenoma وlipoma وosteochondroma.</li><li><b>Grade وstage:</b> grading هو درجة تمايز الورم/مدى شبه خلاياه بالخلايا الطبيعية؛ كلما انخفض grade كان الإنذار أفضل في ملاحظات الملف. staging هو مدى انتشار الورم داخل المريض؛ انخفاض stage يرتبط بإنذار أفضل. لا تخلط بين التعريفين.</li><li><b>Carcinogenesis:</b> initiation تتضمن irreversible changes في genome/mutation. promotion هي المرحلة التالية في أسئلة الملف، وتليها progression. الأشعة فوق البنفسجية UV rays مثال مذكور على physical carcinogens؛ كما ترد عوامل هرمونية ووراثية في أسئلة الاسترجاع. colorectal carcinoma له hereditary predisposition، والملف يذكر قابلية أعلى لسرطان الجلد لدى white races.</li><li><b>Spread:</b> الطرق المذكورة: direct spread، lymphatic spread، blood/portal circulation، وdirect implantation. carcinomas قد تنتشر مبكرًا عبر lymphatics؛ portal circulation يحمل metastases غالبًا إلى liver. direct implantation ذُكر بمثال الانتقال بين الشفتين. metastasis تعني انتقال الورم إلى موضع آخر، وتظهر في الأسئلة بصياغات استرجاعية متفاوتة.</li><li><b>أمثلة مهمة:</b> Kaposi's sarcoma مرتبط بـ HIV. Fibrous dysplasia قد تتحول إلى osteosarcoma بحسب الملف. Osteoclastoma يوصف locally malignant ويُذكر معه egg-shell-like appearance؛ prostate carcinoma يسبب osteosclerotic bone metastases في سؤال الاختيار.</li><li><b>ملاحظة على النقص:</b> أسئلة enumerate عن aetiological factors وcellular criteria للأورام موجودة، لكن الملف لا يقدم في كل موضع إجابة تفسيرية كاملة؛ لا أضيف قائمة من مصدر خارجي.</li></ul>"
             }
           ]
         }
@@ -191,7 +195,7 @@
           "nodes": [
             {
               "kind": "html",
-              "html": "<ul><li><b>Osteoid osteoma:</b> painful. <b>Osteoclastoma:</b> egg-shell-like appearance مذكورة في الملف.</li><li><b>Osteoarthritis:</b> weight-bearing joints. <b>Rheumatoid arthritis:</b> peripheral joints.</li><li><b>Myasthenia gravis:</b> autoantibodies ضد postsynaptic acetylcholine receptors. <b>Dermatomyositis:</b> muscle weakness مع skin rash.</li><li><b>Becker muscular dystrophy:</b> mutation في dystrophin. Osteodystrophies تتعلق باضطراب نمو/تركيب العظم.</li></ul>"
+              "html": "<ul><li><b>Osteoid osteoma:</b> painful tumour بحسب الملاحظات، وقد يخف الألم بالaspirin؛ والعبارة التي تصفه بأنه painless موسومة كخاطئة. <b>Osteoclastoma:</b> locally malignant bone tumour، ويظهر معه egg-shell-like appearance في أسئلة الملف. <b>Osteochondroma:</b> benign tumour، وترد حول knee joint في سؤال من الأسئلة.</li><li><b>Osteoarthritis (OA):</b> يصيب weight-bearing joints، وقد تتحسن joint stiffness مع النشاط في إحدى الملاحظات. <b>Rheumatoid arthritis (RA):</b> يصيب peripheral joints؛ والعبارة التي تضعه أساسًا في axial skeleton موسومة كخاطئة. morning stiffness وswan-neck deformity يظهران في أسئلة الملف.</li><li><b>Osteoporosis:</b> من مضاعفاته pathological fracture؛ وتذكر الملاحظات increased physical activity ضمن الاستثناءات من الأسباب. <b>Osteodystrophies:</b> اضطرابات نمو وتركيب العظم.</li><li><b>Fibrous dysplasia:</b> يذكر الملف احتمال malignant transformation إلى osteosarcoma. <b>Osteomalacia:</b> lumbar lordosis. <b>Rickets:</b> trefoil pelvis، pot-belly، وoverweight ضمن النقاط المتكررة.</li><li><b>Neuromuscular:</b> Myasthenia gravis ترتبط بـ autoantibodies ضد postsynaptic acetylcholine receptors. Dermatomyositis ترتبط بضعف العضلات وطفح جلدي. Becker muscular dystrophy يرتبط بـ mutated dystrophin؛ وعبارة غياب الجين موسومة كخاطئة.</li><li>توجد أسئلة enumerate عن أنواع atrophy وcomplications of osteomyelitis، لكن ملف الاسترجاع لا يورد إجابات كاملة لهما؛ تُراجع صيغتها في ملف الامتحانات.</li></ul>"
             }
           ]
         }
@@ -230,7 +234,7 @@
           "nodes": [
             {
               "kind": "html",
-              "html": "<ul><li><b>Mutation:</b> تغير دائم في تسلسل DNA.</li><li><b>Nondisjunction:</b> فشل انفصال زوج كروموسومات أثناء الانقسام.</li><li><b>Trisomy 21:</b> مرتبطة بمتلازمة Down.</li><li><b>Deletion:</b> فقد مادة جينية؛ وتذكر الملاحظات أن فقد المادة قد يكون fatal.</li></ul>"
+              "html": "<ul><li><b>Mutation:</b> permanent alteration in the DNA sequence. ترد أيضًا بصياغة irreversible alteration في بعض الملاحظات.</li><li><b>Nondisjunction:</b> failure of a chromosome pair to separate. لا تخلطها مع translocation، وهي transfer of a broken segment of one chromosome to another chromosome، أو deletion التي تعني loss of genetic material.</li><li><b>Down syndrome:</b> يربطه الملف بـ trisomy of chromosome 21؛ بعض أوراق الأسئلة تطرح عدد الكروموسومات أو عدد palmar creases بصيغ true/false، فانتبه للصياغة.</li><li><b>Chromosomal aberrations:</b> تظهر deletion، translocation، insertion، nondisjunction، وtrisomy في الأسئلة. deletion قد تكون fatal بسبب loss of genetic material. تذكر الملاحظات increased maternal age، وبعض العوامل البيئية/العدوى أثناء الحمل ضمن أسباب chromosomal aberrations.</li><li><b>مراجعة مصطلحات عامة في الملف:</b> hyperplasia هي زيادة عدد الخلايا؛ hypertrophy زيادة حجم الخلايا/النسيج؛ metaplasia تبدل نوع الخلايا/النسيج؛ dysplasia تغيرات غير طبيعية في نمو وترتيب الخلايا. الأسئلة تميز هذه التعريفات عن atrophy، وقد تتضمن صياغات صحيحة وأخرى خاطئة.</li><li><b>نطاق المراجعة:</b> هذه النقاط تغطي ما أمكن استخلاصه من أسئلة وملاحظات الملف فقط؛ بعض أسئلة التعريفات والتعداد لا يصحبها نموذج إجابة كامل في المصدر، لذلك لا أدّعي أن هذا شرح الكتاب كاملًا.</li></ul>"
             }
           ]
         }

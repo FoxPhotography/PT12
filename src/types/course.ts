@@ -122,6 +122,10 @@ export interface ExamPagePayload {
   badge: string;
   h1: string;
   subtitle: string;
+  sourcePdf?: {
+    href: string;
+    label: string;
+  };
   legacyStorageKeys?: string[];
   sections: ExamTopicSection[];
   /** Custom chooser links (e.g. electrotherapy/exams hub) */
