@@ -1,6 +1,8 @@
 export interface ExamProgressRecord {
   doneIds: Record<string, boolean>;
   mcqAnswers: Record<string, number>;
+  matchingAnswers?: Record<string, Record<string, number>>;
+  matchingChecked?: Record<string, boolean>;
   lastVisitedAt: number;
 }
 
@@ -53,7 +55,7 @@ export function writeProgressStore(store: GlobalProgressStore): void {
 
 export function getExamProgress(route: string): ExamProgressRecord {
   const store = readProgressStore();
-  return store.exams[route] || { doneIds: {}, mcqAnswers: {}, lastVisitedAt: 0 };
+  return store.exams[route] || { doneIds: {}, mcqAnswers: {}, matchingAnswers: {}, matchingChecked: {}, lastVisitedAt: 0 };
 }
 
 export function saveExamProgress(route: string, rec: ExamProgressRecord, updateLastRoute = true): void {

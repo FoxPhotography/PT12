@@ -35,8 +35,10 @@ export default function McqCard({ q, selectedOption, showAllMode, onSelect }: Mc
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
           <span className="pill pill-muted">Q{q.num}</span>
           {q.badge === 'dr' && <span className="pill pill-hot">{q.badgeLabel || '★ أسئلة الدفعة'}</span>}
+          {q.badge === 'high-yield' && <span className="pill pill-hot">{q.badgeLabel || '★ الأعلى تكراراً'}</span>}
           {q.badge === 'imp' && <span className="pill pill-amber">{q.badgeLabel || 'مهم'}</span>}
           {q.badge === 'tf' && <span className="pill pill-muted">T / F</span>}
+          {q.freq && <span className="pill pill-hot">{q.freq}</span>}
           {q.sourceLabel && <span className="pill pill-muted">{q.sourceLabel}</span>}
         </div>
         {answered && (

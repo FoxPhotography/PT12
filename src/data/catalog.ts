@@ -444,11 +444,18 @@ export const COURSE_CATALOG: CourseCatalogItem[] = [
     shortTag: 'باثولوجي',
     exams: [
       {
+        route: '/year-3/pathology/expected',
+        dataId: 'year-3__pathology__expected',
+        type: 'fin',
+        label: 'التوقعات والأكثر تكراراً (150 س)',
+        note: 'مرتبة من الأكثر تكراراً بالامتحانات + Matching حقيقي + كبسولة الفخاخ',
+      },
+      {
         route: '/year-3/pathology/final',
         dataId: 'year-3__pathology__final',
         type: 'fin',
-        label: 'فاينال سابق',
-        note: 'مراجعة وبنك أسئلة مُعاد صياغته من ملف الفاينالات فقط',
+        label: 'الشرح الكامل وبنك الفاينال (300 س)',
+        note: 'تلخيص المنهج كامل (6 أبواب) + 300 سؤال محلول + Matching تفاعلي + مقالي',
       },
       {
         route: '/year-3/pathology/quiz-ch3-4',

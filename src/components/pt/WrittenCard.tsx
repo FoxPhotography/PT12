@@ -26,8 +26,9 @@ export default function WrittenCard({ q, isOpen, isDone, onToggleOpen, onToggleD
         <>
           <div className="ex-title-ltr" dangerouslySetInnerHTML={{ __html: q.question }} />
           <div className="ex-meta">
-            <span className="pill pill-muted">W{q.num}</span>
+            <span className="pill pill-muted">Q{q.num}</span>
             {q.badge && <span className={`pill ${q.isHot ? 'pill-hot' : 'pill-muted'}`}>{q.badge}</span>}
+            {q.freq && <span className="pill pill-hot">{q.freq}</span>}
             {q.sourceLabel && <span className="pill pill-muted">{q.sourceLabel}</span>}
             <CheckboxDoneChip checked={isDone} onToggle={onToggleDone} />
           </div>

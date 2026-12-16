@@ -20,6 +20,7 @@ import Stack from '../components/rb/Stack';
 import { SegmentedControl } from '../components/db/MotionPrimitives';
 import SummaryRenderer from '../components/pt/SummaryRenderer';
 import McqCard from '../components/pt/McqCard';
+import MatchingCard from '../components/pt/MatchingCard';
 import WrittenCard from '../components/pt/WrittenCard';
 import OralSectionView from '../components/pt/OralSectionView';
 import { ImageLightboxModal, type LightboxImage } from '../components/pt/ImageLightboxModal';
@@ -31,9 +32,10 @@ type ViewMode = 'summary' | 'practice' | 'cards';
 
 function sectionCounts(sec: ExamTopicSection) {
   const mcqCnt = sec.mcqGroups.reduce((a, g) => a + g.questions.length, 0);
+  const matchCnt = (sec.matchingBlocks || []).reduce((a, b) => a + b.pairs.length, 0);
   const wCnt = sec.writtenQuestions.length;
   const oCnt = sec.oralGroups.reduce((a, g) => a + g.questions.length, 0);
-  const qCnt = mcqCnt + wCnt + oCnt;
+  const qCnt = mcqCnt + matchCnt + wCnt + oCnt;
   return {
     qCnt,
     sumCnt: sec.summaryCards.length,
@@ -166,7 +168,7 @@ export default function ExamPage({
           list.push({
             id: q.id,
             category: sec.shortLabel,
-            badge: q.badge === 'dr' ? '★ أسئلة الدفعة' : q.badge === 'imp' ? 'مهم' : undefined,
+            badge: q.badge === 'dr' ? '★ أسئلة الدفعة' : q.badge === 'high-yield' ? '★ الأعلى تكراراً' : q.badge === 'imp' ? 'مهم' : undefined,
             front: q.text,
             backHtml:
               (q.correctIndex !== undefined
@@ -175,6 +177,17 @@ export default function ExamPage({
               (q.explanation ? `<div class="hook-box"><b>💡 التوضيح:</b> ${q.explanation}</div>` : ''),
           });
         }
+      }
+      for (const mb of sec.matchingBlocks || []) {
+        list.push({
+          id: mb.id,
+          category: sec.shortLabel,
+          badge: mb.badge === 'dr' || mb.badge === 'high-yield' ? 'توصيل متكرر' : 'توصيل',
+          front: mb.title || `Matching (Q${mb.startNum}–Q${mb.endNum})`,
+          backHtml: `<div class="enum-steps">${mb.pairs
+            .map(p => `<div class="enum-step"><b>${p.prompt}</b> → <span style="color:var(--green-text)">${mb.options[p.correctOptionIndex] || ''}</span></div>`)
+            .join('')}</div>`,
+        });
       }
     }
     return list;
@@ -254,6 +267,8 @@ export default function ExamPage({
     let mcqTotal = 0;
     let mcqScoredTotal = 0;
     let mcqCorrect = 0;
+    let matchTotal = 0;
+    let matchCheckedPairs = 0;
     let writtenTotal = 0;
     let oralTotal = 0;
     for (const s of payload.sections) {
@@ -266,13 +281,25 @@ export default function ExamPage({
           }
         }
       }
+      for (const mb of s.matchingBlocks || []) {
+        const blockAnswers = progress.matchingAnswers?.[mb.id] || {};
+        const checked = !!progress.matchingChecked?.[mb.id];
+        for (const p of mb.pairs) {
+          matchTotal++;
+          mcqScoredTotal++;
+          if (checked) {
+            matchCheckedPairs++;
+            if (blockAnswers[p.id] === p.correctOptionIndex) mcqCorrect++;
+          }
+        }
+      }
       writtenTotal += s.writtenQuestions.length;
       for (const og of s.oralGroups) oralTotal += og.questions.length;
     }
     const mcqAnswered = Object.keys(progress.mcqAnswers).length;
     const doneCount = Object.keys(progress.doneIds).length;
-    const totalItems = mcqTotal + writtenTotal + oralTotal;
-    const doneItems = Math.min(totalItems, mcqAnswered + doneCount);
+    const totalItems = mcqTotal + matchTotal + writtenTotal + oralTotal;
+    const doneItems = Math.min(totalItems, mcqAnswered + matchCheckedPairs + doneCount);
     const pct = totalItems > 0 ? Math.round((doneItems / totalItems) * 100) : 0;
     return { mcqTotal, mcqScoredTotal, mcqAnswered, mcqCorrect, writtenTotal, oralTotal, doneCount, totalItems, doneItems, pct };
   }, [payload, progress]);
@@ -284,9 +311,13 @@ export default function ExamPage({
     let hasImp = false;
     for (const g of currentSection.mcqGroups) {
       for (const q of g.questions) {
-        if (q.badge === 'dr') hasDr = true;
+        if (q.badge === 'dr' || q.badge === 'high-yield') hasDr = true;
         if (q.badge === 'imp') hasImp = true;
       }
+    }
+    for (const mb of currentSection.matchingBlocks || []) {
+      if (mb.badge === 'dr' || mb.badge === 'high-yield') hasDr = true;
+      if (mb.badge === 'imp') hasImp = true;
     }
     for (const w of currentSection.writtenQuestions) {
       if (w.isHot) hasDr = true;
@@ -329,12 +360,22 @@ export default function ExamPage({
     .map(g => ({
       title: g.title,
       questions: g.questions.filter(q => {
-        if (badgeFilter !== 'all' && q.badge !== badgeFilter) return false;
+        if (badgeFilter === 'dr' && q.badge !== 'dr' && q.badge !== 'high-yield') return false;
+        if (badgeFilter === 'imp' && q.badge !== 'imp') return false;
         if (!qSearch) return true;
         return `${q.text} ${q.options.join(' ')} ${q.explanation || ''}`.toLowerCase().includes(qSearch);
       }),
     }))
     .filter(g => g.questions.length > 0);
+
+  const filteredMatchingBlocks = (currentSection?.matchingBlocks || []).filter(mb => {
+    if (badgeFilter === 'dr' && mb.badge !== 'dr' && mb.badge !== 'high-yield') return false;
+    if (badgeFilter === 'imp' && mb.badge !== 'imp') return false;
+    if (!qSearch) return true;
+    return `${mb.title || ''} ${mb.options.join(' ')} ${mb.pairs.map(p => `${p.prompt} ${p.explanation || ''}`).join(' ')}`
+      .toLowerCase()
+      .includes(qSearch);
+  });
 
   const filteredWritten = (currentSection?.writtenQuestions || []).filter(w => {
     if (badgeFilter === 'dr' && !w.isHot) return false;
@@ -354,7 +395,7 @@ export default function ExamPage({
     .filter(og => og.questions.length > 0);
 
   const hasPracticeInSection =
-    filteredMcqGroups.length > 0 || filteredWritten.length > 0 || filteredOralGroups.length > 0;
+    filteredMcqGroups.length > 0 || filteredMatchingBlocks.length > 0 || filteredWritten.length > 0 || filteredOralGroups.length > 0;
   const hasSummaryInSection = (currentSection?.summaryCards.length || 0) > 0 || (payload.clinicalTables?.length || 0) > 0;
 
   const modeOptions: Array<{ id: ViewMode; label: string; icon: string }> = [
@@ -709,7 +750,7 @@ export default function ExamPage({
                       }
                       setShowAllAnswers(false);
                       setConfirmReset(false);
-                      updateProgress(() => ({ doneIds: {}, mcqAnswers: {}, lastVisitedAt: Date.now() }));
+                      updateProgress(() => ({ doneIds: {}, mcqAnswers: {}, matchingAnswers: {}, matchingChecked: {}, lastVisitedAt: Date.now() }));
                     }}
                   >
                     <RotateCcw size={13} />
@@ -751,6 +792,51 @@ export default function ExamPage({
                       ))}
                     </div>
                   ))}
+
+                  {filteredMatchingBlocks.length > 0 && (
+                    <div className="cards-stack">
+                      <div className="sec-heading">
+                        <span>🔗 أسئلة التوصيل التفاعلية (Matching)</span>
+                        <span className="sec-sub">{filteredMatchingBlocks.reduce((a, b) => a + b.pairs.length, 0)} فقرة</span>
+                      </div>
+                      {filteredMatchingBlocks.map(mb => (
+                        <MatchingCard
+                          key={mb.id}
+                          block={mb}
+                          selections={progress.matchingAnswers?.[mb.id] || {}}
+                          isChecked={!!progress.matchingChecked?.[mb.id]}
+                          showAllMode={showAllAnswers}
+                          onPick={(pairId, optIdx) =>
+                            updateProgress(prev => {
+                              const prevBlock = prev.matchingAnswers?.[mb.id] || {};
+                              const nextBlock = { ...prevBlock, [pairId]: optIdx };
+                              const allFilled = mb.pairs.every(p => nextBlock[p.id] !== undefined);
+                              return {
+                                ...prev,
+                                matchingAnswers: { ...(prev.matchingAnswers || {}), [mb.id]: nextBlock },
+                                matchingChecked: { ...(prev.matchingChecked || {}), [mb.id]: allFilled },
+                              };
+                            })
+                          }
+                          onCheck={() =>
+                            updateProgress(prev => ({
+                              ...prev,
+                              matchingChecked: { ...(prev.matchingChecked || {}), [mb.id]: true },
+                            }))
+                          }
+                          onResetBlock={() =>
+                            updateProgress(prev => {
+                              const nextAns = { ...(prev.matchingAnswers || {}) };
+                              delete nextAns[mb.id];
+                              const nextChk = { ...(prev.matchingChecked || {}) };
+                              delete nextChk[mb.id];
+                              return { ...prev, matchingAnswers: nextAns, matchingChecked: nextChk };
+                            })
+                          }
+                        />
+                      ))}
+                    </div>
+                  )}
 
                   {filteredWritten.length > 0 && (
                     <div className="cards-stack">

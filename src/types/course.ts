@@ -56,6 +56,7 @@ export interface McqQuestionData {
   badge?: 'dr' | 'imp' | 'tf' | 'high-yield';
   badgeLabel?: string;
   sourceLabel?: string;
+  freq?: string;
   explanation?: string;
 }
 
@@ -64,12 +65,34 @@ export interface McqGroupData {
   questions: McqQuestionData[];
 }
 
+export interface MatchingPairItem {
+  id: string;
+  num: number;
+  prompt: string;
+  correctOptionIndex: number;
+  explanation?: string;
+}
+
+export interface MatchingBlockData {
+  id: string;
+  title?: string;
+  startNum: number;
+  endNum: number;
+  badge?: 'dr' | 'imp' | 'high-yield';
+  badgeLabel?: string;
+  sourceLabel?: string;
+  freq?: string;
+  options: string[];
+  pairs: MatchingPairItem[];
+}
+
 export interface WrittenQuestionData {
   id: string;
   num: number;
   question: string;
   badge?: string;
   sourceLabel?: string;
+  freq?: string;
   isHot?: boolean;
   points: string[];
   hook?: string;
@@ -106,6 +129,7 @@ export interface ExamTopicSection {
   source?: string;
   summaryCards: SummaryCardData[];
   mcqGroups: McqGroupData[];
+  matchingBlocks?: MatchingBlockData[];
   writtenQuestions: WrittenQuestionData[];
   oralGroups: OralTopicGroup[];
   flashcards: FlashcardItem[];
@@ -154,7 +178,7 @@ export interface SearchIndexItem {
   year: number;
   sectionId?: string;
   sectionLabel?: string;
-  kind: 'exam' | 'question' | 'written' | 'oral' | 'summary';
+  kind: 'exam' | 'question' | 'matching' | 'written' | 'oral' | 'summary';
   title: string;
   snippet: string;
 }

@@ -1114,7 +1114,7 @@ def main():
     for meta in entries:
         rel = meta['legacyHtmlPath']
         out_file = os.path.join(OUT_DIR, f"{meta['dataId']}.json")
-        if rel:
+        if rel and ('--from-html' in sys.argv or not os.path.isfile(out_file)):
             full_path = os.path.join(ROOT, rel)
             raw = open(full_path, encoding='utf-8', errors='ignore').read()
             soup = BeautifulSoup(raw, 'html.parser')
@@ -1155,6 +1155,7 @@ def main():
                 for section in payload['sections']
                 for group in section['mcqGroups']
             ) + sum(
+                sum(len(mb.get('pairs', [])) for mb in section.get('matchingBlocks', [])) +
                 len(section['writtenQuestions']) +
                 sum(len(group['questions']) for group in section['oralGroups'])
                 for section in payload['sections']
@@ -1189,8 +1190,8 @@ def main():
                 for q in g['questions']:
                     qplain = clean_ws(BeautifulSoup(q['text'], 'html.parser').get_text())
                     opts_list = q.get('options') or []
-                    cidx = q.get('correctIndex', 0)
-                    ans_txt = opts_list[cidx] if 0 <= cidx < len(opts_list) else ''
+                    cidx = q.get('correctIndex')
+                    ans_txt = opts_list[cidx] if isinstance(cidx, int) and 0 <= cidx < len(opts_list) else ''
                     search_index.append({
                         'id': f"{meta['route']}#{q['id']}",
                         'route': meta['route'],
@@ -1203,6 +1204,25 @@ def main():
                         'title': qplain[:140],
                         'snippet': clean_ws(BeautifulSoup(ans_txt, 'html.parser').get_text())[:80],
                     })
+            for mb in sec.get('matchingBlocks', []):
+                mb_title = mb.get('title') or f"Matching Q{mb.get('startNum')}-{mb.get('endNum')}"
+                pairs_txt = ' | '.join(
+                    f"{p['prompt']} → {mb['options'][p['correctOptionIndex']]}"
+                    for p in mb.get('pairs', [])
+                    if 0 <= p.get('correctOptionIndex', -1) < len(mb.get('options', []))
+                )
+                search_index.append({
+                    'id': f"{meta['route']}#{mb['id']}",
+                    'route': meta['route'],
+                    'courseName': meta['courseName'],
+                    'examLabel': meta['examLabel'],
+                    'year': meta['year'],
+                    'sectionId': sec['id'],
+                    'sectionLabel': sec['shortLabel'],
+                    'kind': 'matching',
+                    'title': mb_title[:140],
+                    'snippet': clean_ws(BeautifulSoup(pairs_txt, 'html.parser').get_text())[:140],
+                })
             for w in sec['writtenQuestions']:
                 search_index.append({
                     'id': f"{meta['route']}#{w['id']}",
