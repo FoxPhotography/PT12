@@ -10,7 +10,7 @@ export interface ExamLinkMeta {
   type: ExamType;
   label: string;
   note: string;
-  legacyHtmlPath: string;
+  legacyHtmlPath?: string;
 }
 
 export interface CourseCatalogItem {

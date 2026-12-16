@@ -7,6 +7,25 @@ import type { SearchIndexItem } from '../../types/course';
 
 let cachedIndex: SearchIndexItem[] | null = null;
 
+function getCatalogExamItems(): SearchIndexItem[] {
+  const items: SearchIndexItem[] = [];
+  for (const c of COURSE_CATALOG) {
+    for (const ex of c.exams) {
+      items.push({
+        id: ex.route,
+        route: ex.route,
+        courseName: c.name,
+        examLabel: ex.label,
+        year: c.year,
+        kind: 'exam',
+        title: `${c.name} — ${ex.label}`,
+        snippet: ex.note,
+      });
+    }
+  }
+  return items;
+}
+
 export function CommandSearchModal({
   open,
   onClose,
@@ -18,25 +37,7 @@ export function CommandSearchModal({
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState('');
   const [selectedIdx, setSelectedIdx] = useState(0);
-  const [indexItems, setIndexItems] = useState<SearchIndexItem[]>(() => {
-    if (cachedIndex) return cachedIndex;
-    const base: SearchIndexItem[] = [];
-    for (const c of COURSE_CATALOG) {
-      for (const ex of c.exams) {
-        base.push({
-          id: ex.route,
-          route: ex.route,
-          courseName: c.name,
-          examLabel: ex.label,
-          year: c.year,
-          kind: 'exam',
-          title: `${c.name} — ${ex.label}`,
-          snippet: ex.note,
-        });
-      }
-    }
-    return base;
-  });
+  const [indexItems, setIndexItems] = useState<SearchIndexItem[]>(() => cachedIndex || getCatalogExamItems());
 
   useEffect(() => {
     if (!open) {
@@ -50,8 +51,10 @@ export function CommandSearchModal({
         .then(r => (r.ok ? r.json() : null))
         .then((data: SearchIndexItem[] | null) => {
           if (Array.isArray(data) && data.length > 0) {
-            cachedIndex = data;
-            setIndexItems(data);
+            const indexedRoutes = new Set(data.filter(item => item.kind === 'exam').map(item => item.route));
+            const missingCatalogItems = getCatalogExamItems().filter(item => !indexedRoutes.has(item.route));
+            cachedIndex = [...missingCatalogItems, ...data];
+            setIndexItems(cachedIndex);
           }
         })
         .catch(() => {

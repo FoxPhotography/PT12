@@ -1099,7 +1099,7 @@ def load_catalog_entries():
                 'type': ex['type'],
                 'examLabel': ex['label'],
                 'note': ex['note'],
-                'legacyHtmlPath': ex['legacyHtmlPath'],
+                'legacyHtmlPath': ex.get('legacyHtmlPath'),
             })
     return entries
 
@@ -1113,37 +1113,52 @@ def main():
 
     for meta in entries:
         rel = meta['legacyHtmlPath']
-        full_path = os.path.join(ROOT, rel)
-        raw = open(full_path, encoding='utf-8', errors='ignore').read()
-        soup = BeautifulSoup(raw, 'html.parser')
-
-        if rel == 'year-3/pathology/quiz-ch3-4.html':
-            payload, count = build_pathology_quiz_from_canonical(meta)
-        elif rel == 'year-2/electrotherapy/exams.html':
-            payload, count = parse_electro_exams_hub(meta)
-        elif rel == 'year-2/muscle-test/dashboard.html':
-            payload, count = parse_muscle_test_dashboard(raw, meta)
-        elif rel == 'year-2/exercise-physiology/revision.html':
-            payload, count = parse_exphys_revision(raw, soup, meta)
-        elif rel in ('year-1/anatomy/lower-limb.html', 'year-2/anatomy/revision.html'):
-            payload, count = parse_anatomy_page(raw, soup, meta)
-        elif soup.select_one('.xq'):
-            payload, count = parse_xq_bank_page(soup, meta)
-        elif soup.select_one('.question') and not soup.select_one('.q-card'):
-            payload, count = parse_oral_qa_page(soup, meta)
-        else:
-            payload, count = parse_standard_qcard_page(soup, meta)
-
-        # Verify source HTML counts weren't accidentally dropped on standard MCQ/Oral pages
-        src_q_count = len(soup.select('.q-card')) + len(soup.select('.w-card')) + len(soup.select('.xq')) + len(soup.select('.essay-card'))
-        if soup.select('.question') and not soup.select('.q-card'):
-            src_q_count = len(soup.select('.question'))
-        if src_q_count > 0 and count < src_q_count:
-            print(f'WARN: {rel} extracted {count} vs HTML tags {src_q_count}')
-
         out_file = os.path.join(OUT_DIR, f"{meta['dataId']}.json")
-        with open(out_file, 'w', encoding='utf-8') as f:
-            json.dump(payload, f, ensure_ascii=False)
+        if rel:
+            full_path = os.path.join(ROOT, rel)
+            raw = open(full_path, encoding='utf-8', errors='ignore').read()
+            soup = BeautifulSoup(raw, 'html.parser')
+
+            if rel == 'year-3/pathology/quiz-ch3-4.html':
+                payload, count = build_pathology_quiz_from_canonical(meta)
+            elif rel == 'year-2/electrotherapy/exams.html':
+                payload, count = parse_electro_exams_hub(meta)
+            elif rel == 'year-2/muscle-test/dashboard.html':
+                payload, count = parse_muscle_test_dashboard(raw, meta)
+            elif rel == 'year-2/exercise-physiology/revision.html':
+                payload, count = parse_exphys_revision(raw, soup, meta)
+            elif rel in ('year-1/anatomy/lower-limb.html', 'year-2/anatomy/revision.html'):
+                payload, count = parse_anatomy_page(raw, soup, meta)
+            elif soup.select_one('.xq'):
+                payload, count = parse_xq_bank_page(soup, meta)
+            elif soup.select_one('.question') and not soup.select_one('.q-card'):
+                payload, count = parse_oral_qa_page(soup, meta)
+            else:
+                payload, count = parse_standard_qcard_page(soup, meta)
+
+            # Verify source HTML counts weren't accidentally dropped on standard MCQ/Oral pages
+            src_q_count = len(soup.select('.q-card')) + len(soup.select('.w-card')) + len(soup.select('.xq')) + len(soup.select('.essay-card'))
+            if soup.select('.question') and not soup.select('.q-card'):
+                src_q_count = len(soup.select('.question'))
+            if src_q_count > 0 and count < src_q_count:
+                print(f'WARN: {rel} extracted {count} vs HTML tags {src_q_count}')
+
+            with open(out_file, 'w', encoding='utf-8') as f:
+                json.dump(payload, f, ensure_ascii=False)
+        else:
+            if not os.path.isfile(out_file):
+                raise FileNotFoundError(f'No legacy HTML or existing exam JSON for {meta["dataId"]}')
+            with open(out_file, encoding='utf-8') as f:
+                payload = json.load(f)
+            count = sum(
+                len(group['questions'])
+                for section in payload['sections']
+                for group in section['mcqGroups']
+            ) + sum(
+                len(section['writtenQuestions']) +
+                sum(len(group['questions']) for group in section['oralGroups'])
+                for section in payload['sections']
+            )
 
         # Build Search Index entries (exam + top questions + summaries)
         search_index.append({
@@ -1216,7 +1231,7 @@ def main():
                         'snippet': sec['shortLabel'],
                     })
 
-        report.append((rel, len(payload['sections']), count, os.path.getsize(out_file) // 1024))
+        report.append((rel or out_file, len(payload['sections']), count, os.path.getsize(out_file) // 1024))
 
     with open(INDEX_PATH, 'w', encoding='utf-8') as f:
         json.dump(search_index, f, ensure_ascii=False)

@@ -1,0 +1,256 @@
+{
+  "route": "/year-3/pathology/final",
+  "dataId": "year-3__pathology__final",
+  "courseId": "y3-patho2",
+  "courseName": "Pathology II",
+  "year": 3,
+  "term": 1,
+  "type": "fin",
+  "title": "Pathology II — Previous Finals",
+  "badge": "فاينال سابق · من الملف فقط",
+  "h1": "Pathology II — فاينال سابق",
+  "subtitle": "أسئلة تدريبية معاد صياغتها من النقاط الواضحة في ملف Patho prev finals.pdf فقط",
+  "sections": [
+    {
+      "id": "nutrition",
+      "label": "التغذية والعظام",
+      "shortLabel": "التغذية والعظام",
+      "icon": "🦴",
+      "source": "Patho prev finals.pdf — أسئلة وملاحظات الفاينال",
+      "summaryCards": [
+        {
+          "id": "nutrition-review",
+          "title": "نقاط تكررت في الملف",
+          "nodes": [
+            {
+              "kind": "html",
+              "html": "<ul><li><b>Vitamin K:</b> نقصه يرتبط بضعف امتصاصه مع obstructive jaundice وبـ hemorrhagic tendency / نقص prothrombin.</li><li><b>Rickets:</b> من النقاط المذكورة trefoil pelvis كتشوه مهم للإناث، وpot-belly وoverweight ضمن المظاهر خارج العظمية.</li><li><b>Osteomalacia:</b> lumbar lordosis من التشوهات التي يذكرها الملف.</li></ul>"
+            }
+          ]
+        }
+      ],
+      "mcqGroups": [
+        {
+          "title": "Nutrition & bone questions",
+          "questions": [
+            { "id": "n-q1", "num": 1, "text": "In obstructive jaundice, why can vitamin K absorption fall?", "options": ["Reduced bile availability", "Increased prothrombin production", "Excess intestinal bacteria", "Increased bone mineralization"], "correctIndex": 0, "explanation": "الملف يربط انسداد القنوات الصفراوية بتأثر امتصاص Vitamin K." },
+            { "id": "n-q2", "num": 2, "text": "Which bleeding-related finding is linked in the notes to vitamin K deficiency?", "options": ["Hemorrhagic tendency", "Night blindness", "Hepatosplenomegaly", "Loss of polarity"], "correctIndex": 0 },
+            { "id": "n-q3", "num": 3, "text": "Which pelvic deformity is highlighted as especially serious in females with rickets?", "options": ["Trefoil pelvis", "Flat facial profile", "Sandy patches", "Egg-shell appearance"], "correctIndex": 0 },
+            { "id": "n-q4", "num": 4, "text": "Which finding is listed among the extra-skeletal features of rickets?", "options": ["Overweight", "Lamina propria lesion", "Langhans giant cells", "Hutchinson's teeth"], "correctIndex": 0 },
+            { "id": "n-q5", "num": 5, "text": "Which deformity is associated with osteomalacia in the source notes?", "options": ["Lumbar lordosis", "Harrison's sulcus", "Craniotabes", "Scoliosis"], "correctIndex": 0 },
+            { "id": "n-q6", "num": 6, "text": "The notes reject which description of rickets?", "options": ["Excessive mineralization", "Trefoil pelvis", "Extra-skeletal overweight", "A female pelvic complication"], "correctIndex": 0 }
+          ]
+        }
+      ],
+      "writtenQuestions": [],
+      "oralGroups": [],
+      "flashcards": []
+    },
+    {
+      "id": "infections",
+      "label": "العدوى والطفيليات",
+      "shortLabel": "العدوى",
+      "icon": "🦠",
+      "source": "Patho prev finals.pdf — نقاط الفاينال الواضحة؛ استُبعدت العبارات المتعارضة أو غير المقروءة",
+      "summaryCards": [
+        {
+          "id": "infection-review-1",
+          "title": "فيروسات ونقاط متكررة",
+          "nodes": [
+            {
+              "kind": "html",
+              "html": "<ul><li>تكاثر الفيروسات داخل الخلايا؛ papilloma virus مرتبط بزيادة cell proliferation.</li><li><b>Rabies:</b> hydrophobia. <b>Herpes zoster:</b> painful vesicles على مسار الأعصاب.</li><li><b>Oral thrush:</b> creamy white pseudomembrane مع ulceration. <b>HIV:</b> يذكر الملف CD4 T cells وارتباط Kaposi's sarcoma.</li></ul>"
+            }
+          ]
+        },
+        {
+          "id": "infection-review-2",
+          "title": "TB، leprosy، والطفيليات",
+          "nodes": [
+            {
+              "kind": "html",
+              "html": "<ul><li><b>TB:</b> Langhans giant cells؛ ويذكر الملف primary intestinal TB مع تناول لبن ملوث، وsecondary pulmonary TB مع apical site/cavity. إصابة العظم شائعة في نهايات العظام الطويلة والفقرات.</li><li><b>Leprosy:</b> tuberculoid هو الأقل شدة؛ وlepromatous يتميز بكثرة macrophages ذات pale foamy cytoplasm.</li><li><b>Malaria:</b> bite of vector، مع تراكم pigment وتضخم الكبد والطحال. <b>Toxoplasmosis:</b> ingestion، وقد ترد معها lymph-node enlargement وhepatosplenomegaly وmicrogranulomata.</li><li><b>Urinary bilharziasis:</b> lamina propria؛ sandy patches من calcified ova؛ swimmer's itch من cercaria.</li></ul>"
+            }
+          ]
+        },
+        {
+          "id": "infection-review-3",
+          "title": "Syphilis",
+          "nodes": [
+            {
+              "kind": "html",
+              "html": "<ul><li>Primary syphilis: chancre، وتذكر الملاحظات أنه يلتئم دون scar.</li><li>Secondary syphilis: المرحلة الأعلى في العدوى بحسب الملف.</li><li>Tertiary syphilis: gumma. Late congenital syphilis: قد يصيب الأنف؛ وHutchinson's triad تجمع الأسنان المميزة وinterstitial keratitis والصمم.</li></ul>"
+            }
+          ]
+        }
+      ],
+      "mcqGroups": [
+        {
+          "title": "Viruses, malaria & toxoplasmosis",
+          "questions": [
+            { "id": "i-q1", "num": 1, "text": "According to the source notes, where does viral replication occur?", "options": ["Inside cells", "Only in bone tissue", "In the urinary bladder lamina propria", "Only in the liver"], "correctIndex": 0 },
+            { "id": "i-q2", "num": 2, "text": "Papilloma virus is associated in the notes with:", "options": ["Cell proliferation", "Loss of genetic material", "Portal hypertension", "Trefoil pelvis"], "correctIndex": 0 },
+            { "id": "i-q3", "num": 3, "text": "Hydrophobia is associated with:", "options": ["Rabies", "Herpes zoster", "Toxoplasmosis", "Malaria"], "correctIndex": 0 },
+            { "id": "i-q4", "num": 4, "text": "Painful vesicles distributed along nerves point to:", "options": ["Herpes zoster", "Oral thrush", "Syphilitic gumma", "Bilharziasis"], "correctIndex": 0 },
+            { "id": "i-q5", "num": 5, "text": "Which description matches oral thrush in the source?", "options": ["Creamy white pseudomembrane with ulceration", "Sandy patches in the bladder", "Foamy macrophages", "A chancre without a scar"], "correctIndex": 0 },
+            { "id": "i-q6", "num": 6, "text": "Which cell type is identified in the notes as HIV's main target?", "options": ["CD4 T cells", "Neutrophils", "Langhans giant cells", "Lepra cells"], "correctIndex": 0 },
+            { "id": "i-q7", "num": 7, "text": "Kaposi's sarcoma is linked in the notes with:", "options": ["HIV", "Malaria", "Rickets", "Toxoplasmosis"], "correctIndex": 0 },
+            { "id": "i-q8", "num": 8, "text": "The listed mode of malaria infection is:", "options": ["Bite of a vector", "Ingestion of raw milk", "Cercarial skin contact", "Direct implantation"], "correctIndex": 0 },
+            { "id": "i-q9", "num": 9, "text": "Malarial pigment is associated in the source with enlargement of the:", "options": ["Liver and spleen", "Thyroid and pancreas", "Kidneys only", "Lungs and heart"], "correctIndex": 0 },
+            { "id": "i-q10", "num": 10, "text": "Acquired toxoplasmosis is linked to which route in the notes?", "options": ["Ingestion", "Vector bite", "Direct implantation", "Inhalation only"], "correctIndex": 0 },
+            { "id": "i-q11", "num": 11, "text": "Which cluster is associated with toxoplasmosis in the source notes?", "options": ["Lymph-node enlargement, hepatosplenomegaly, microgranulomata", "Trefoil pelvis, lordosis, pot-belly", "Chancre, gumma, Hutchinson's teeth", "Sandy patches, portal hypertension, cercaria"], "correctIndex": 0 }
+          ]
+        },
+        {
+          "title": "Tuberculosis, leprosy & bilharziasis",
+          "questions": [
+            { "id": "i-q12", "num": 12, "text": "Which cell is listed as characteristic of tuberculosis?", "options": ["Langhans giant cell", "CD4 T cell", "Lepra cell", "Neutrophil"], "correctIndex": 0 },
+            { "id": "i-q13", "num": 13, "text": "The notes associate primary intestinal tuberculosis with ingestion of:", "options": ["Contaminated raw milk", "A vector bite", "Cercaria", "A chancre"], "correctIndex": 0, "explanation": "وردت هذه النقطة بوضوح في أكثر من موضع بالملف؛ تُركت الخيارات المختلف عليها خارج البنك." },
+            { "id": "i-q14", "num": 14, "text": "Secondary pulmonary tuberculosis is associated in the notes with which age context?", "options": ["Adulthood", "Only infancy", "Only the neonatal period", "Only old age"], "correctIndex": 0 },
+            { "id": "i-q15", "num": 15, "text": "Which lung region is noted as a common site in secondary pulmonary TB?", "options": ["Apex", "Pleural lamina propria", "Lower lumbar vertebrae", "Liver portal tract"], "correctIndex": 0 },
+            { "id": "i-q16", "num": 16, "text": "Cavity formation is associated in the source with:", "options": ["Secondary pulmonary TB", "Primary intestinal TB", "Tuberculoid leprosy", "Urinary bilharziasis"], "correctIndex": 0 },
+            { "id": "i-q17", "num": 17, "text": "The listed common bone TB sites are:", "options": ["Ends of long bones and vertebrae", "Skull and sternum only", "Hands and feet only", "Pelvis and ribs only"], "correctIndex": 0 },
+            { "id": "i-q18", "num": 18, "text": "The notes associate the dry type of TB peritonitis with:", "options": ["High patient resistance", "Low vitamin K absorption", "Vector transmission", "Cercarial infection"], "correctIndex": 0 },
+            { "id": "i-q19", "num": 19, "text": "Which leprosy type is described as the least severe?", "options": ["Tuberculoid", "Lepromatous", "Secondary", "Congenital"], "correctIndex": 0 },
+            { "id": "i-q20", "num": 20, "text": "Numerous macrophages with pale, foamy cytoplasm are associated with:", "options": ["Lepromatous leprosy", "Tuberculoid leprosy", "Malaria", "Toxoplasmosis"], "correctIndex": 0 },
+            { "id": "i-q21", "num": 21, "text": "The claim that leprosy does not affect nerves is marked in the source as:", "options": ["False", "True", "The definition of tuberculoid leprosy", "The definition of bilharziasis"], "correctIndex": 0 },
+            { "id": "i-q22", "num": 22, "text": "The urinary bilharziasis lesion is placed mainly in the:", "options": ["Lamina propria", "Bone marrow", "Pleural cavity", "Portal vein"], "correctIndex": 0 },
+            { "id": "i-q23", "num": 23, "text": "Sandy patches are described as yellowish deposits associated with:", "options": ["Calcified ova", "Langhans giant cells", "Malarial pigment", "Prothrombin"], "correctIndex": 0 },
+            { "id": "i-q24", "num": 24, "text": "Swimmer's itch is associated in the notes with:", "options": ["Cercaria", "Lepra cells", "Langhans cells", "A vector bite"], "correctIndex": 0 },
+            { "id": "i-q25", "num": 25, "text": "Portal hypertension is listed as a complication of:", "options": ["Hepatic bilharzial fibrosis", "Osteomalacia", "Tuberculoid leprosy", "Oral thrush"], "correctIndex": 0 }
+          ]
+        },
+        {
+          "title": "Syphilis",
+          "questions": [
+            { "id": "i-q26", "num": 26, "text": "The lesion named for primary syphilis is:", "options": ["Chancre", "Gumma", "Sandy patch", "Trefoil pelvis"], "correctIndex": 0 },
+            { "id": "i-q27", "num": 27, "text": "What healing feature is attributed to the primary syphilitic chancre in the notes?", "options": ["It may heal without scarring", "It always leaves an egg-shell outline", "It causes lumbar lordosis", "It forms sandy patches"], "correctIndex": 0 },
+            { "id": "i-q28", "num": 28, "text": "Which syphilis stage is described as highly infective?", "options": ["Secondary", "Primary intestinal", "Tertiary", "Late congenital"], "correctIndex": 0 },
+            { "id": "i-q29", "num": 29, "text": "Syphilitic gumma is associated with:", "options": ["Tertiary syphilis", "Primary syphilis", "Secondary pulmonary TB", "Urinary bilharziasis"], "correctIndex": 0 },
+            { "id": "i-q30", "num": 30, "text": "Which site is noted among late congenital syphilis manifestations?", "options": ["Nose", "Lamina propria of the bladder", "Long-bone ends", "Liver only"], "correctIndex": 0 },
+            { "id": "i-q31", "num": 31, "text": "Hutchinson's triad combines characteristic teeth with:", "options": ["Interstitial keratitis and deafness", "Hepatosplenomegaly and microgranulomata", "Cavities and apical lung lesions", "Lordosis and trefoil pelvis"], "correctIndex": 0 }
+          ]
+        }
+      ],
+      "writtenQuestions": [],
+      "oralGroups": [],
+      "flashcards": []
+    },
+    {
+      "id": "neoplasia",
+      "label": "الأورام والانتشار",
+      "shortLabel": "الأورام",
+      "icon": "🔬",
+      "source": "Patho prev finals.pdf — الأسئلة والمراجعات المجمعة",
+      "summaryCards": [
+        {
+          "id": "neoplasia-review",
+          "title": "Tumour essentials",
+          "nodes": [
+            {
+              "kind": "html",
+              "html": "<ul><li><b>Grade:</b> درجة تمايز الخلايا ومدى شبهها بالخلايا الطبيعية؛ انخفاض grade يرتبط بإنذار أفضل في ملاحظات الملف.</li><li><b>Stage:</b> مدى انتشار الورم؛ انخفاض stage يرتبط بإنذار أفضل.</li><li><b>Initiation:</b> تغيرات جينية غير عكوسة. UV rays مذكورة كـ physical carcinogen.</li><li>Carcinoma ينتشر مبكرًا عبر lymphatics؛ والانتشار عبر portal circulation يصل غالبًا للكبد. Sarcoma هو الورم الخبيث من connective tissue.</li></ul>"
+            }
+          ]
+        }
+      ],
+      "mcqGroups": [
+        {
+          "title": "Neoplasia & metastasis",
+          "questions": [
+            { "id": "t-q1", "num": 1, "text": "The common term used in the notes for malignant tumours is:", "options": ["Cancer", "Sarcoma", "Papilloma", "Osteodystrophy"], "correctIndex": 0 },
+            { "id": "t-q2", "num": 2, "text": "A malignant tumour arising from connective tissue is called:", "options": ["Sarcoma", "Carcinoma", "Chancre", "Gumma"], "correctIndex": 0 },
+            { "id": "t-q3", "num": 3, "text": "Tumour grading describes the degree of:", "options": ["Differentiation compared with normal cells", "Spread to distant organs", "Bile absorption", "Bone mineralization"], "correctIndex": 0 },
+            { "id": "t-q4", "num": 4, "text": "Which grade–prognosis relation is stated in the notes?", "options": ["Lower grade, better prognosis", "Lower grade, worse prognosis", "Grade has no relation to prognosis", "Higher grade always means benign"], "correctIndex": 0 },
+            { "id": "t-q5", "num": 5, "text": "Tumour staging refers to the:", "options": ["Extent of tumour spread", "Similarity of tumour cells to normal cells", "Presence of a chancre", "Number of Langhans cells"], "correctIndex": 0 },
+            { "id": "t-q6", "num": 6, "text": "Which stage–prognosis relation is given in the file?", "options": ["Lower stage, better prognosis", "Lower stage, worse prognosis", "Stage measures differentiation only", "Stage is unrelated to spread"], "correctIndex": 0 },
+            { "id": "t-q7", "num": 7, "text": "Carcinogenesis initiation is described as involving:", "options": ["Irreversible genomic changes", "Reversible bile obstruction", "Cercarial deposition", "Bone thickening"], "correctIndex": 0 },
+            { "id": "t-q8", "num": 8, "text": "Which physical carcinogen is specifically named in the notes?", "options": ["Ultraviolet rays", "Raw milk", "Cercaria", "Malarial pigment"], "correctIndex": 0 },
+            { "id": "t-q9", "num": 9, "text": "Carcinomas are noted to spread early through:", "options": ["Lymphatics to lymph nodes", "Bile ducts", "Bone marrow only", "Direct ingestion"], "correctIndex": 0 },
+            { "id": "t-q10", "num": 10, "text": "Metastases carried through portal circulation are said to form mainly in the:", "options": ["Liver", "Skin", "Lamina propria", "Long-bone ends"], "correctIndex": 0 },
+            { "id": "t-q11", "num": 11, "text": "Which example of direct implantation is recorded in the source?", "options": ["Upper lip to lower lip", "Liver to bladder", "Apex to vertebra", "Bone to lymph node"], "correctIndex": 0 },
+            { "id": "t-q12", "num": 12, "text": "Which carcinoma is noted as having a hereditary predisposition?", "options": ["Colorectal carcinoma", "Osteoid osteoma", "Kaposi's sarcoma", "Papilloma"], "correctIndex": 0 },
+            { "id": "t-q13", "num": 13, "text": "Fibrous dysplasia is noted as having a possible malignant transformation to:", "options": ["Osteosarcoma", "Osteoid osteoma", "Papilloma", "Kaposi's sarcoma"], "correctIndex": 0 }
+          ]
+        }
+      ],
+      "writtenQuestions": [],
+      "oralGroups": [],
+      "flashcards": []
+    },
+    {
+      "id": "bone-muscle",
+      "label": "العظام والعضلات والمفاصل",
+      "shortLabel": "العظام والعضلات",
+      "icon": "💪",
+      "source": "Patho prev finals.pdf — أسئلة الفاينال المتكررة",
+      "summaryCards": [
+        {
+          "id": "bone-muscle-review",
+          "title": "Fast recall",
+          "nodes": [
+            {
+              "kind": "html",
+              "html": "<ul><li><b>Osteoid osteoma:</b> painful. <b>Osteoclastoma:</b> egg-shell-like appearance مذكورة في الملف.</li><li><b>Osteoarthritis:</b> weight-bearing joints. <b>Rheumatoid arthritis:</b> peripheral joints.</li><li><b>Myasthenia gravis:</b> autoantibodies ضد postsynaptic acetylcholine receptors. <b>Dermatomyositis:</b> muscle weakness مع skin rash.</li><li><b>Becker muscular dystrophy:</b> mutation في dystrophin. Osteodystrophies تتعلق باضطراب نمو/تركيب العظم.</li></ul>"
+            }
+          ]
+        }
+      ],
+      "mcqGroups": [
+        {
+          "title": "Bone, joint & muscle conditions",
+          "questions": [
+            { "id": "b-q1", "num": 1, "text": "Which bone tumour is described in the notes as painful?", "options": ["Osteoid osteoma", "Osteoclastoma", "Osteoporosis", "Fibrous dysplasia"], "correctIndex": 0 },
+            { "id": "b-q2", "num": 2, "text": "An egg-shell-like appearance is associated in the notes with:", "options": ["Osteoclastoma", "Osteoid osteoma", "Osteoporosis", "Osteomalacia"], "correctIndex": 0 },
+            { "id": "b-q3", "num": 3, "text": "Rheumatoid arthritis is associated in the file with which joint distribution?", "options": ["Peripheral joints", "Weight-bearing joints only", "Lamina propria", "Portal circulation"], "correctIndex": 0 },
+            { "id": "b-q4", "num": 4, "text": "Osteoarthritis is associated in the notes mainly with:", "options": ["Weight-bearing joints", "Peripheral joints only", "The urinary bladder", "The apex of the lung"], "correctIndex": 0 },
+            { "id": "b-q5", "num": 5, "text": "Which item is identified as the exception among listed osteoporosis causes?", "options": ["Increased physical activity", "A bone tumour", "Portal hypertension", "A vector bite"], "correctIndex": 0 },
+            { "id": "b-q6", "num": 6, "text": "Dermatomyositis is associated with:", "options": ["Muscle weakness and skin rash", "Hydrophobia and vesicles", "Trefoil pelvis and lordosis", "Sandy patches and hematuria"], "correctIndex": 0 },
+            { "id": "b-q7", "num": 7, "text": "Myasthenia gravis is linked to autoantibodies against:", "options": ["Postsynaptic acetylcholine receptors", "Dystrophin", "Langhans giant cells", "Vitamin K"], "correctIndex": 0 },
+            { "id": "b-q8", "num": 8, "text": "Becker muscular dystrophy is linked in the source notes with mutation of:", "options": ["Dystrophin", "Prothrombin", "A bile duct", "A portal vein"], "correctIndex": 0 },
+            { "id": "b-q9", "num": 9, "text": "Osteodystrophies are described as abnormalities of:", "options": ["Bone growth and structure", "Viral replication", "Bile absorption", "Lymphatic spread"], "correctIndex": 0 },
+            { "id": "b-q10", "num": 10, "text": "The claim that an osteolytic lesion thickens bone is marked in the source as:", "options": ["False", "True", "The definition of grading", "The definition of initiation"], "correctIndex": 0 }
+          ]
+        }
+      ],
+      "writtenQuestions": [],
+      "oralGroups": [],
+      "flashcards": []
+    },
+    {
+      "id": "genetics",
+      "label": "الوراثة والكروموسومات",
+      "shortLabel": "الوراثة",
+      "icon": "🧬",
+      "source": "Patho prev finals.pdf — التعريفات وأسئلة الكروموسومات",
+      "summaryCards": [
+        {
+          "id": "genetics-review",
+          "title": "Definitions to memorize",
+          "nodes": [
+            {
+              "kind": "html",
+              "html": "<ul><li><b>Mutation:</b> تغير دائم في تسلسل DNA.</li><li><b>Nondisjunction:</b> فشل انفصال زوج كروموسومات أثناء الانقسام.</li><li><b>Trisomy 21:</b> مرتبطة بمتلازمة Down.</li><li><b>Deletion:</b> فقد مادة جينية؛ وتذكر الملاحظات أن فقد المادة قد يكون fatal.</li></ul>"
+            }
+          ]
+        }
+      ],
+      "mcqGroups": [
+        {
+          "title": "Chromosomal definitions",
+          "questions": [
+            { "id": "g-q1", "num": 1, "text": "Which definition of mutation is given in the notes?", "options": ["A permanent alteration in the DNA sequence", "Failure of bile absorption", "Spread through lymphatics", "A bone-growth abnormality"], "correctIndex": 0 },
+            { "id": "g-q2", "num": 2, "text": "Nondisjunction refers to:", "options": ["Failure of a chromosome pair to separate", "Gain of a new tissue type", "Viral replication inside cells", "Spread of a tumour through portal blood"], "correctIndex": 0 },
+            { "id": "g-q3", "num": 3, "text": "Down syndrome is linked in the file to:", "options": ["Trisomy 21", "Deletion of all genetic material", "Nondisjunction of no chromosome", "A mutation in dystrophin"], "correctIndex": 0 },
+            { "id": "g-q4", "num": 4, "text": "A deletion involves:", "options": ["Loss of genetic material", "Gain of one whole chromosome", "Cell proliferation", "Lymphatic spread"], "correctIndex": 0 },
+            { "id": "g-q5", "num": 5, "text": "The notes describe deletion as potentially fatal because of:", "options": ["Loss of genetic material", "Excessive bone mineralization", "Increased physical activity", "Bile obstruction"], "correctIndex": 0 },
+            { "id": "g-q6", "num": 6, "text": "A gain of one chromosome is called:", "options": ["Trisomy", "Deletion", "Nondisjunction", "Direct implantation"], "correctIndex": 0 }
+          ]
+        }
+      ],
+      "writtenQuestions": [],
+      "oralGroups": [],
+      "flashcards": []
+    }
+  ]
+}

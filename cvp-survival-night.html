@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>خطة إنقاذ ليلة الامتحان — باطنة عملي وشفوي (40 درجة)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --stage: #52544a;
+    --stage-grad: linear-gradient(160deg, #62645a 0%, #52544a 48%, #3f4139 100%);
+    --card: #2b2c26;
+    --surface: #33342d;
+    --surface-2: #3d3e36;
+    --line: rgba(232, 210, 181, 0.14);
+    --text: #f4e7d4;
+    --text-2: #dfd3bf;
+    --muted: #b6b1a3;
+    --beige: #e8d2b5;
+    --maroon: #590907;
+    --maroon-mid: #7c150f;
+    --maroon-bright: #8a2a1f;
+    --maroon-deep: #3a0504;
+    --green: #c2d09f;
+    --green-soft: rgba(194, 208, 159, 0.14);
+    --red: #f0937f;
+    --red-soft: rgba(240, 147, 127, 0.13);
+    --inverse: #e8d2b5;
+    --on-inverse: #3a0504;
+    --shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    --radius: 20px;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html {
+    background: var(--stage);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--stage-grad) fixed;
+    color: var(--text);
+    font-family: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+    min-height: 100vh;
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+  .pt-aura {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 520px;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    background:
+      radial-gradient(70% 70% at 50% -10%, rgba(124, 21, 15, 0.56), transparent 72%),
+      radial-gradient(45% 55% at 85% 5%, rgba(232, 210, 181, 0.09), transparent 70%);
+  }
+  .pt-aura::before {
+    content: '';
+    position: absolute;
+    top: -12%;
+    bottom: -10%;
+    left: 60%;
+    width: min(26vw, 340px);
+    background: linear-gradient(180deg, rgba(110, 16, 11, 0.52) 0%, rgba(89, 9, 7, 0.30) 50%, transparent 100%);
+    transform: skewX(-20deg);
+  }
+  .pivot-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 80;
+    background: rgba(38, 39, 32, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(232, 210, 181, 0.12);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  }
+  .pivot-topbar-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  @media (min-width: 1024px) {
+    .pivot-topbar-inner { padding: 10px 28px; }
+  }
+  .pivot-topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+  .pivot-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    direction: ltr;
+  }
+  .pivot-brand-wordmark {
+    height: 20px;
+    width: auto;
+    display: block;
+  }
+  @media (min-width: 640px) {
+    .pivot-brand-wordmark { height: 23px; }
+  }
+  .pt12-chip {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(232, 210, 181, 0.12);
+    border: 1px solid rgba(232, 210, 181, 0.22);
+    color: var(--beige);
+    letter-spacing: 0.4px;
+  }
+  .top-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(232, 210, 181, 0.18);
+    background: var(--surface);
+    color: var(--beige);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .top-btn:hover { background: var(--surface-2); border-color: rgba(232, 210, 181, 0.36); }
+  .hide-xs { display: none; }
+  @media (min-width: 480px) { .hide-xs { display: inline; } }
+
+  .pt-shell {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 14px 12px 92px;
+  }
+  @media (min-width: 640px) { .pt-shell { padding: 20px 20px 96px; } }
+  @media (min-width: 1024px) { .pt-shell { padding: 24px 28px 44px; } }
+
+  .exam-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+  }
+  @media (min-width: 1024px) {
+    .exam-workspace {
+      grid-template-columns: 276px minmax(0, 1fr);
+      gap: 22px;
+    }
+  }
+  .exam-workspace > * { min-width: 0; max-width: 100%; }
+
+  .exam-sidebar-desktop { display: none; }
+  @media (min-width: 1024px) {
+    .exam-sidebar-desktop {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: sticky;
+      top: 66px;
+      max-height: calc(100dvh - 80px);
+      overflow-y: auto;
+      padding-bottom: 6px;
+    }
+  }
+  .side-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 13px 14px;
+    box-shadow: var(--shadow);
+  }
+  .side-heading {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .exam-sec-list { display: flex; flex-direction: column; gap: 6px; }
+  .exam-sec-btn {
+    width: 100%;
+    border: 1px solid rgba(232, 210, 181, 0.10);
+    background: var(--surface);
+    color: var(--text-2);
+    font-family: inherit;
+    padding: 8px 10px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    text-align: right;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .exam-sec-btn:hover { background: var(--surface-2); color: var(--text); }
+  .exam-sec-btn.is-active {
+    background: linear-gradient(135deg, var(--maroon-bright), var(--maroon));
+    border-color: rgba(232, 210, 181, 0.30);
+    color: var(--text);
+  }
+  .exam-sec-ico { font-size: 14px; flex-shrink: 0; }
+  .exam-sec-lbl {
+    flex: 1; min-width: 0; font-size: 12.5px; font-weight: 700;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .exam-sec-cnt {
+    font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+    background: rgba(232, 210, 181, 0.12); color: var(--beige); flex-shrink: 0;
+  }
+
+  .hero-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 15px 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .hero-top {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 4px 11px; border-radius: 999px;
+    background: linear-gradient(135deg, rgba(138, 42, 31, 0.55), rgba(89, 9, 7, 0.72));
+    border: 1px solid rgba(232, 210, 181, 0.24);
+    color: var(--beige); font-size: 11.5px; font-weight: 700;
+  }
+  .hero-badge-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--green); box-shadow: 0 0 8px rgba(194, 208, 159, 0.85);
+  }
+  .hero-card h1 {
+    margin: 4px 0 2px;
+    font-size: clamp(1.15rem, 3.4vw, 1.55rem);
+    font-weight: 800;
+    color: var(--beige);
+    line-height: 1.35;
+  }
+  .hero-sub { margin: 0 0 10px; font-size: 0.86rem; color: var(--text-2); }
+  .prog-row { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+  .prog-track { height: 7px; border-radius: 999px; background: rgba(232, 210, 181, 0.10); overflow: hidden; margin-bottom: 10px; }
+  .prog-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--green), #9fb870); transition: width 0.25s ease; }
+
+  .search-wrap { position: relative; }
+  .search-input {
+    width: 100%;
+    padding: 9px 13px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.88rem;
+    outline: none;
+  }
+  .search-input::placeholder { color: var(--muted); }
+  .search-input:focus {
+    border-color: var(--beige);
+    background: var(--surface-2);
+  }
+
+  /* Mobile Floating Bottom Dock (Matches PT12 .db-bottom-bar) */
+  .db-bottom-bar-wrap {
+    position: fixed;
+    bottom: 10px;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    display: flex;
+    justify-content: center;
+    padding: 0 8px;
+    pointer-events: none;
+  }
+  @media (min-width: 1024px) {
+    .db-bottom-bar-wrap { display: none; }
+  }
+  .db-bottom-bar {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2px;
+    padding: 4px;
+    width: calc(100vw - 16px);
+    max-width: 440px;
+    border-radius: 28px;
+    background: rgba(43, 44, 38, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(232, 210, 181, 0.22);
+    box-shadow: 0 18px 36px -10px rgba(0, 0, 0, 0.72);
+  }
+  .db-bar-item {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-width: 0;
+    gap: 1px;
+    height: 44px;
+    padding: 3px 2px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+  .db-bar-item.is-active {
+    color: #f4e7d4;
+    background: linear-gradient(135deg, var(--maroon-bright), var(--maroon));
+    border-color: rgba(232, 210, 181, 0.25);
+  }
+  .memo-flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    padding: 9px 12px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font-size: 0.8rem;
+  }
+  .stage-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(138, 42, 31, 0.34);
+    border: 1px solid rgba(232, 210, 181, 0.22);
+    color: var(--text);
+    font-weight: 800;
+    font-size: 0.77rem;
+  }
+  .box-tip {
+    background: rgba(138, 42, 31, 0.16);
+    border: 1px solid rgba(232, 210, 181, 0.20);
+    border-right: 4px solid var(--maroon-bright);
+  }
+  .box-tip .box-lbl { color: var(--beige); }
+  .memo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .fig-grid-1 {
+    display: grid;
+    grid-template-columns: minmax(0, 420px);
+    gap: 10px;
+  }
+  .basic-check-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--beige);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .basic-check-pill input {
+    accent-color: var(--green);
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+  }
+  .basic-step-card.done {
+    border-color: rgba(194, 208, 159, 0.35);
+    background: rgba(43, 44, 38, 0.82);
+  }
+  .basic-ans { cursor: pointer; position: relative; transition: border-color 0.15s ease; }
+  .recall-hidden .basic-ans:not(.revealed) .ans-body {
+    filter: blur(6px);
+    user-select: none;
+    opacity: 0.45;
+  }
+  .recall-hidden .basic-ans:not(.revealed)::after {
+    content: "اضغط هنا لإظهار الإجابة ومقارنة حفظك";
+    display: inline-block;
+    margin-top: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(138, 42, 31, 0.42);
+    border: 1px solid rgba(240, 147, 127, 0.35);
+    color: var(--text);
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--beige);
+    padding: 7px 12px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.15s ease;
+  }
+  .btn-outline:hover {
+    border-color: rgba(232, 210, 181, 0.35);
+    color: var(--text);
+    background: var(--surface-2);
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .pill-maroon {
+    background: linear-gradient(135deg, rgba(138, 42, 31, 0.72), rgba(89, 9, 7, 0.85));
+    color: #f4e7d4;
+    border: 1px solid rgba(232, 210, 181, 0.22);
+  }
+  .pill-green {
+    background: var(--green-soft);
+    color: var(--green);
+    border: 1px solid rgba(194, 208, 159, 0.32);
+  }
+  .pill-red {
+    background: var(--red-soft);
+    color: var(--red);
+    border: 1px solid rgba(240, 147, 127, 0.32);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(232, 210, 181, 0.10);
+  }
+  .card-head h2, .card-head h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--beige);
+  }
+  .station-title-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .cb-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--surface);
+    color: var(--text-2);
+    border: 1px solid var(--line);
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .cb-pill input { accent-color: var(--green); width: 15px; height: 15px; cursor: pointer; }
+  .task-list { display: flex; flex-direction: column; gap: 10px; }
+  .task-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 13px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    cursor: pointer;
+  }
+  .task-row input { margin-top: 5px; width: 18px; height: 18px; accent-color: var(--green); flex-shrink: 0; }
+  .task-title { font-weight: 800; font-size: 0.96rem; color: var(--beige); }
+  .task-desc { font-size: 0.88rem; color: var(--muted); margin-top: 2px; }
+  .task-row.done { background: var(--green-soft); border-color: rgba(194, 208, 159, 0.42); }
+  .num-list { margin: 0; padding-right: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 0.93rem; color: var(--text-2); }
+  .num-list b { color: var(--text); }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+  .killer-card {
+    background: rgba(240, 147, 127, 0.10);
+    border: 1px solid rgba(240, 147, 127, 0.26);
+    border-right: 4px solid var(--red);
+    border-radius: 14px;
+    padding: 11px 13px;
+  }
+  .killer-title { font-weight: 800; color: var(--red); margin-bottom: 4px; font-size: 0.95rem; }
+  .killer-card p { margin: 0; font-size: 0.88rem; color: var(--text-2); }
+  .killer-card b { color: var(--text); }
+  .tbl-wrap { overflow-x: auto; }
+  .data-tbl { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  .data-tbl th {
+    background: linear-gradient(135deg, rgba(138, 42, 31, 0.72), rgba(89, 9, 7, 0.85));
+    color: var(--beige);
+    text-align: right;
+    padding: 9px 10px;
+    font-weight: 700;
+  }
+  .data-tbl td {
+    border-bottom: 1px solid var(--line);
+    padding: 8px 10px;
+    vertical-align: top;
+    color: var(--text-2);
+  }
+  .data-tbl td:first-child b { color: var(--beige); }
+  .data-tbl tr:nth-child(even) td { background: rgba(232, 210, 181, 0.04); }
+  .box {
+    border-radius: 14px;
+    padding: 11px 14px;
+    margin-bottom: 10px;
+    font-size: 0.92rem;
+    color: var(--text-2);
+  }
+  .box b { color: var(--text); }
+  .box p { margin: 4px 0 0; }
+  .box ol, .box ul { margin: 6px 0 0; padding-right: 20px; }
+  .box-lbl { font-weight: 800; margin-bottom: 4px; font-size: 0.92rem; }
+  .box-steps { background: rgba(194, 208, 159, 0.10); border: 1px solid rgba(194, 208, 159, 0.24); border-right: 4px solid var(--green); }
+  .box-steps .box-lbl { color: var(--green); }
+  .box-oral { background: rgba(232, 210, 181, 0.07); border: 1px solid rgba(232, 210, 181, 0.18); border-right: 4px solid var(--beige); }
+  .box-oral .box-lbl { color: var(--beige); }
+  .box-trap { background: rgba(240, 147, 127, 0.10); border: 1px solid rgba(240, 147, 127, 0.26); border-right: 4px solid var(--red); }
+  .box-trap .box-lbl { color: var(--red); }
+  .yt-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .yt-card {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 8px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .yt-card:hover { border-color: rgba(232, 210, 181, 0.35); background: var(--surface-2); }
+  .yt-thumb {
+    width: 96px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 9px;
+    flex-shrink: 0;
+    background: #1f201b;
+  }
+  .yt-meta { min-width: 0; flex: 1; }
+  .yt-title { font-weight: 700; font-size: 0.83rem; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .yt-channel { font-size: 0.76rem; color: var(--muted); margin: 2px 0 4px; }
+  .yt-cta { font-size: 0.78rem; font-weight: 800; color: var(--green); }
+  .fig-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .fig-card {
+    margin: 0;
+    border: 1px solid rgba(232, 210, 181, 0.18);
+    border-radius: 14px;
+    overflow: hidden;
+    background: #262720;
+    cursor: zoom-in;
+    transition: border-color 0.15s;
+  }
+  .fig-card:hover { border-color: var(--beige); }
+  .fig-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #FFFFFF;
+  }
+  .fig-card figcaption {
+    padding: 8px 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--beige);
+    background: #262720;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .zoom-tag {
+    font-size: 0.74rem;
+    color: var(--text);
+    background: rgba(138, 42, 31, 0.65);
+    border: 1px solid rgba(232, 210, 181, 0.25);
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .qa-item {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    margin-bottom: 8px;
+    background: var(--surface);
+    overflow: hidden;
+  }
+  .qa-item summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 11px 14px;
+    font-weight: 800;
+    font-size: 0.94rem;
+    color: var(--text);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+  }
+  .qa-item[open] summary {
+    background: rgba(138, 42, 31, 0.35);
+    color: var(--beige);
+    border-bottom: 1px solid rgba(232, 210, 181, 0.18);
+  }
+  .qa-a { padding: 12px 14px; font-size: 0.92rem; line-height: 1.7; color: var(--text-2); }
+  .qa-a b { color: var(--text); }
+  .local-vids { display: flex; flex-direction: column; gap: 8px; }
+  .local-vid-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    font-size: 0.88rem;
+    color: var(--text);
+  }
+  .local-path { font-size: 0.76rem; color: var(--muted); word-break: break-all; }
+  .score-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+  .score-actions { display: flex; align-items: center; gap: 8px; }
+  .mcq-stem { font-size: 0.96rem; margin-bottom: 10px; color: var(--text); }
+  .mcq-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; }
+  .mcq-opt {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-align: right;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text-2);
+    padding: 9px 11px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.87rem;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .mcq-opt:hover { border-color: rgba(232, 210, 181, 0.35); background: var(--surface-2); }
+  .mcq-opt.correct { background: var(--green-soft); border-color: rgba(194, 208, 159, 0.55); color: var(--green); font-weight: 700; }
+  .mcq-opt.wrong { background: var(--red-soft); border-color: rgba(240, 147, 127, 0.55); color: var(--red); }
+  .opt-ltr {
+    width: 24px; height: 24px; border-radius: 50%; background: var(--card); border: 1px solid var(--line);
+    color: var(--beige); display: inline-grid; place-items: center; font-weight: 800; font-size: 0.78rem; flex-shrink: 0;
+  }
+  .mcq-exp {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: rgba(138, 42, 31, 0.25);
+    border-right: 4px solid var(--beige);
+    font-size: 0.87rem;
+    color: var(--text);
+  }
+  #search-banner {
+    display: none;
+    background: rgba(138, 42, 31, 0.38);
+    border: 1px solid rgba(232, 210, 181, 0.24);
+    color: var(--beige);
+    padding: 9px 14px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  .lb-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(20, 21, 18, 0.86);
+    backdrop-filter: blur(6px);
+    padding: 20px;
+    align-items: center;
+    justify-content: center;
+  }
+  .lb-backdrop.open { display: flex; }
+  .lb-box {
+    max-width: 96vw;
+    max-height: 92vh;
+    background: var(--card);
+    border: 1px solid rgba(232, 210, 181, 0.22);
+    border-radius: 18px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  }
+  .lb-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-weight: 800; font-size: 0.92rem; color: var(--beige); }
+  .lb-box img {
+    max-width: 90vw;
+    max-height: 78vh;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    background: #FFFFFF;
+    border-radius: 10px;
+  }
+  @media print {
+    .pt-aura, .pivot-topbar, .exam-sidebar-desktop, .db-bottom-bar-wrap, .search-wrap, .yt-grid, .lb-backdrop, #search-banner { display: none !important; }
+    .exam-workspace { display: block !important; }
+    .tab-panel { display: block !important; }
+    html, body { background: #FFFFFF !important; color: #111111 !important; }
+    .card, .hero-card, .qa-item, .task-row, .box, .killer-card {
+      background: #FFFFFF !important;
+      color: #111111 !important;
+      border-color: #CBD5E1 !important;
+      box-shadow: none !important;
+      break-inside: avoid;
+    }
+    .card-head h2, .card-head h3, .hero-card h1, .box-lbl, .task-title, .killer-title { color: #111111 !important; }
+  }
+  @media (max-width: 640px) {
+    .card { padding: 14px; border-radius: 18px; }
+    .box { padding: 10px 12px; }
+    .grid-2, .fig-grid-2, .fig-grid-1, .memo-grid, .yt-grid, .mcq-opts { grid-template-columns: 1fr; }
+    .yt-thumb { width: 78px; height: 52px; }
+  }
+</style>
+</head>
+<body>
+  <div class="pt-aura" aria-hidden="true"></div>
+
+  <header class="pivot-topbar">
+    <div class="pivot-topbar-inner">
+      <div class="pivot-topbar-actions">
+        <button type="button" class="top-btn" onclick="focusSearch()" aria-label="بحث">
+          <span>🔍</span><span class="hide-xs">بحث</span>
+        </button>
+        <span class="pill pill-maroon" id="progress-pill">0 / 17</span>
+        <button type="button" class="top-btn" onclick="window.print()">
+          <span>PDF</span><span class="hide-xs">طباعة</span>
+        </button>
+      </div>
+      <div class="pivot-brand" aria-label="pivot PT12">
+        <img src="./public/assets/pivot-wordmark.svg" alt="pivot" class="pivot-brand-wordmark" />
+        <span class="pt12-chip">PT12</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="pt-shell">
+    <div class="exam-workspace">
+      <aside class="exam-sidebar-desktop" aria-label="التنقل بين أقسام الدليل">
+        <div class="side-card">
+          <div style="font-weight:800;font-size:13.5px;color:var(--beige)">باطنة عملي وشفوي · 40 درجة</div>
+          <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px">ملف مذاكرة شخصي — غير منشور</div>
+          <div class="prog-row"><span id="side-prog-txt">0 / 17 مهمة</span><span id="side-prog-pct">0%</span></div>
+          <div class="prog-track" style="margin-bottom:0"><div class="prog-fill" id="side-prog-bar"></div></div>
+        </div>
+        <div class="side-card">
+          <div class="side-heading">أقسام الدليل (6)</div>
+          <div class="exam-sec-list">
+            <button type="button" class="exam-sec-btn is-active" data-target="tab1" onclick="switchTab('tab1')">
+              <span class="exam-sec-ico">🧭</span><span class="exam-sec-lbl">خطة الليلة والقاتلات</span><span class="exam-sec-cnt">5 مهام</span>
+            </button>
+            <button type="button" class="exam-sec-btn" data-target="tab_basic" onclick="switchTab('tab_basic')">
+              <span class="exam-sec-ico">🩺</span><span class="exam-sec-lbl">أساسي خطوة بخطوة</span><span class="exam-sec-cnt">18 خطوة</span>
+            </button>
+            <button type="button" class="exam-sec-btn" data-target="tab2" onclick="switchTab('tab2')">
+              <span class="exam-sec-ico">🛠️</span><span class="exam-sec-lbl">حركات العملي + فيديوهات</span><span class="exam-sec-cnt">12 محطة</span>
+            </button>
+            <button type="button" class="exam-sec-btn" data-target="tab3" onclick="switchTab('tab3')">
+              <span class="exam-sec-ico">🎙️</span><span class="exam-sec-lbl">وش الطبق — الشفوي</span><span class="exam-sec-cnt">25 سؤال</span>
+            </button>
+            <button type="button" class="exam-sec-btn" data-target="tab4" onclick="switchTab('tab4')">
+              <span class="exam-sec-ico">🖼️</span><span class="exam-sec-lbl">الأطلس والفيديوهات</span><span class="exam-sec-cnt">8 لوحات</span>
+            </button>
+            <button type="button" class="exam-sec-btn" data-target="tab5" onclick="switchTab('tab5')">
+              <span class="exam-sec-ico">✅</span><span class="exam-sec-lbl">اختبار 20 فخ سريع</span><span class="exam-sec-cnt">20 سؤال</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="exam-main">
+        <section class="hero-card">
+          <div class="hero-top">
+            <span class="hero-badge"><span class="hero-badge-dot"></span> ملف شخصي — ليلة الامتحان 40 درجة</span>
+          </div>
+          <h1>خطة إنقاذ الباطنة — عملي وشفوي</h1>
+          <p class="hero-sub">وش الطبق · 12 محطة عملي بالفيديوهات · 25 سؤال شفوي مضمون · 20 فخ قاتل</p>
+          <div class="prog-row"><span id="hero-prog-txt">التقدم: 0 من 17 مهمة</span><span id="hero-prog-pct">0%</span></div>
+          <div class="prog-track"><div class="prog-fill" id="hero-prog-bar"></div></div>
+          <div class="search-wrap">
+            <input id="global-search" class="search-input" type="search" placeholder="ابحث فوراً عن أي سؤال أو فخ (مثال: Xiphoid, HTN, ABI, Trepopnea, 3rd Block)..." oninput="runSearch(this.value)" />
+          </div>
+        </section>
+
+        <div id="search-banner"></div>
+        
+    <section id="tab1" class="tab-panel active">
+      <div class="card">
+        <div class="card-head">
+          <h2>خطة إنقاذ الـ 40 درجة في ليلة واحدة (علّم كل بلوك تخلصه)</h2>
+          <span class="pill pill-maroon">5 بلوكات مضغوطة</span>
+        </div>
+        <div class="task-list"><label class="task-row search-item" data-tab="tab1"><input type="checkbox" class="prog-cb" data-id="b1" /><div><div class="task-title">البلوك 1 (90 دقيقة) — التوب 5 عملي بيجيبوا نص الدرجات</div><div class="task-desc">Edema 5 درجات (Pitting + RICE) + JVP & Hepatojugular Reflux + Apex Beat & S1/S2 + Diaphragmatic & Segmental Breathing + ACBT & Pursed-Lip. شغل فيديوهاتهم 1.5x وطبق بإيدك على جسمك.</div></div></label><label class="task-row search-item" data-tab="tab1"><input type="checkbox" class="prog-cb" data-id="b2" /><div><div class="task-title">البلوك 2 (90 دقيقة) — فحص الصدر العملي كامل</div><div class="task-desc">Chest Inspection (AP:T 1:2, Crico-Sternal) + Trachea 3-Finger + Chest Expansion (4 مستويات) + TVF (Ulnar + 3 Cs) + Percussion (Wrist فقط + Traube) + Diaphragmatic Excursion (5–7 / 3–5) + Auscultation.</div></div></label><label class="task-row search-item" data-tab="tab1"><input type="checkbox" class="prog-cb" data-id="b3" /><div><div class="task-title">البلوك 3 (90 دقيقة) — PD + الكحة + الشرايين عملي</div><div class="task-desc">Postural Drainage (12 Segment + فخاخ Rt vs Lt Upper Post و Medial Basal يمين بس) + موانع HTN/Head-down + Percussion vs Vibration vs Shaking + Huff vs Quad Cough (Avoid Xiphoid) + Buerger/ABI.</div></div></label><label class="task-row search-item" data-tab="tab1"><input type="checkbox" class="prog-cb" data-id="b4" /><div><div class="task-title">البلوك 4 (90 دقيقة) — شفوي د. لبيب ود. دعاء المضمون</div><div class="task-desc">Asthma vs Cardiac Asthma + Cardiac Edema + Open-Heart 5 Complications + ECG (0.04/0.20, 3rd Block CI, MI Leads) + Arterial Q1–15 + PFTs/ABG + 5 Valvular Cases + DVT صـ 14.</div></div></label><label class="task-row search-item" data-tab="tab1"><input type="checkbox" class="prog-cb" data-id="b5" /><div><div class="task-title">البلوك 5 (30 دقيقة الصبح قبل اللجنة) — تثبيت الأرقام والفخاخ</div><div class="task-desc">راجع الجدول الذهبي للأرقام + اقرا الـ 10 قاتلات مرة أخيرة + حل اختبار الـ 20 فخ سريع قبل ما تدخل الباب.</div></div></label></div>
+      </div>
+
+      <div class="card search-item" data-tab="tab1">
+        <div class="card-head">
+          <h2>7 قواعد تمثيل احترافي قدام الدكاترة (عشان تبان حاضر السكاشن)</h2>
+          <span class="pill pill-green">انطباع الدكاترة</span>
+        </div>
+        <ol class="num-list"><li><b>استأذن المريض الأول واكشف المنطقة باحترام:</b> «بعد إذنك هفحص صدرك/قلبك» — واقف دايماً على <b>يمين المريض</b> في الكارديو والبطن.</li><li><b>عُد الضلوع قدام المعيدة بصوت مسموع:</b> حط صباعك ع <b>Angle of Louis (الضلع التاني)</b> وانزل <span dir="ltr">2 → 3 → 4 → 5th ICS</span> في الـ Apex والـ Expansion عشان تبان متأسس.</li><li><b>في الـ Percussion حركة الرسغ بس (<span dir="ltr">Wrist Flick</span>):</b> ثبت الوسطى جوه الـ ICS وارفع باقي صوابعك واضرب عمودياً برشاقة — إوعى تحرك كوعك أو تطرق فوق العظم!</li><li><b>عُد التنفس سراً:</b> خلّص عد النبض في 30 ثانية وبعدين سيب إيدك ع المعصم 30 ثانية كمان عينك فيها ع البطن/الصدر بدون ما تقول للمريض «هعدلك نفسك»!</li><li><b>قاعدة الـ Normal Heart Sounds:</b> أول ما يتسأل عن الأصوات الطبيعية قول <b><span dir="ltr">S1</span> و <span dir="ltr">S2</span> بس!</b> متذكرش <span dir="ltr">S3/S4</span> غير لو سأل عن الـ Abnormal.</li><li><b>ارمي الـ 4 Precautions في أي تمرين تنفس:</b> قول قبل ما تلمس المريض «أقصانا 2–4 مرات ثم راحة، بدون زفير عنيف أو مطول، ومن غير Accessory muscles».</li><li><b>ارمي المانع الطبي (CI) الأول:</b> لو سحبلك Edema / PD / DVT / 3rd Block ابدأ بـ «الأول أستبعد Cardiac Edema / HTN / DVT / Complete Block...» — الدكتور هيحترمك فوراً ويسهّل اللجنة!</li></ol>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>الـ 10 قاتلات — أخطاء بتطير الدرجة فوراً لو وقعت فيها</h2>
+          <span class="pill pill-red">إياك تغلط هنا</span>
+        </div>
+        <div class="grid-2"><div class="killer-card search-item" data-tab="tab1"><div class="killer-title">1. فخ الـ Edema (5 درجات عملي!)</div><p>اضغط &ge;2 ثانية. الثلج في RICE مدته <b>5–10 دقايق بس</b> (15د يعمل Rebound VD!). <b>Cardiac Edema ممنوع تماماً PT/Massage/Elevation</b> وإلا يدخل في Pulmonary Edema!</p></div><div class="killer-card search-item" data-tab="tab1"><div class="killer-title">2. فخ أصوات القلب (S1/S2)</div><p>لو سألتك إيه الـ Normal Heart Sounds؟ الجواب: <b><span dir="ltr">S1 &amp; S2</span> فقط!</b> S3 (Volume) و S4 (Pressure) بالـ <b>Bell</b> وهي غير طبيعية للبالغ.</p></div><div class="killer-card search-item" data-tab="tab1"><div class="killer-title">3. تصحيح Diaphragmatic Excursion</div><p>الطبيعي <b>Deep = 5–7 cm</b> و <b>Quiet = 3–5 cm</b>! وفي علامة الزفير التانية: <b>ارجع ابدأ طرق من تحت Inferior angle of scapula</b> مش من Mark 1!</p></div><div class="killer-card search-item" data-tab="tab1"><div class="killer-title">4. حسم د. دعاء في Trepopnea</div><p>في مرض الرئة الأحادي: الضيق والألم <b>يسوء لما ينام ع الجنب الـ Affected</b> ويرتاح ع الـ Unaffected. (لكن كوضعية تحسين PaO2 = Good Lung Down).</p></div><div class="killer-card search-item" data-tab="tab1"><div class="killer-title">5. يد المعالج في Diaphragmatic Ex</div><p>في الـ Assistance (نهاية الزفير) وفي الـ Resistance (منتصف الشهيق) <b>الاتنين بتزق إيدك Inward &amp; Upward</b>! والوزن (1.2–2.2 كجم) يزيد لو كمّل <b>15 د بدون Accessory</b>.</p></div><div class="killer-card search-item" data-tab="tab1"><div class="killer-title">6. Segmental vs Expansion + HTN PD</div><p>في <b>Segmental (علاج)</b> الإبهامين <b>لا يلتقيان</b> (في التقييم يتقابلان). وفي <b>HTN</b> ممنوع Percussion نهائياً — <b>Vibration فقط</b>! وللأطفال: سبابة/Thenar/سماعة.</p></div><div class="killer-card search-item" data-tab="tab1"><div class="killer-title">7. مصائد الـ 12 Segment بالـ PD</div><p><b>Rt Upper Posterior</b> سرير <b>Flat</b> vs <b>Lt Upper Posterior</b> رأس مرفوعة <b>45°</b>! و<b>Medial (Cardiac) Basal موجود في اليمين بس</b> (ينام ع اليمين + 45° رجل لفوق).</p></div><div class="killer-card search-item" data-tab="tab1"><div class="killer-title">8. مصائد الكحة والشفط (Q20–28)</div><p>Manual Cough كعب اليد بالـ Epigastric (<b>تجنب تماماً Xiphoid</b>!)؛ Ice stimulation <b>3–5 ثواني بس</b> (أطول يوقف الكحة 30د)؛ Suction ينظف <b>Trachea &amp; Mainstem فقط</b>!</p></div><div class="killer-card search-item" data-tab="tab1"><div class="killer-title">9. قاتلة الـ ECG (3rd Degree Block)</div><p>موجة Inverted P = AV junction؛ ST = امتلاء البطين + التاجي. <b>3rd Degree Complete AV Block = ممنوع أي PT نهائياً</b> لأنه يموت حتى يركب <b>Pacemaker</b>!</p></div><div class="killer-card search-item" data-tab="tab1"><div class="killer-title">10. فخ الـ DVT صـ 14 + PAD</div><p>مريض <b>DVT</b> ممنوع حتى <b>Deep Breathing</b> (ضغط سلبي يشقط الجلطة لـ PE قاتلة في 10د!) و<b>Homan's بركبة مثنية</b>! في <b>PAD</b> يرتاح عند ألم <b>3/4</b> وممنوع تمرين لو الضغط <b>&gt;200/110</b>.</p></div></div>
+      </div>
+
+      <div class="card search-item" data-tab="tab1">
+        <div class="card-head">
+          <h2>الجدول الذهبي للأرقام (مراجعة آخر نص ساعة قبل اللجنة)</h2>
+          <span class="pill pill-maroon">ملخص الأرقام</span>
+        </div>
+        <div class="tbl-wrap">
+          <table class="data-tbl">
+            <thead><tr><th>البند / الاختبار</th><th>الطبيعي / القياسي</th><th>الأرقام الفاصلة والمصائد</th></tr></thead>
+            <tbody><tr><td><b>Temp</b></td><td>Oral <span dir='ltr'>36.5–37.5°C</span> (2–5m)</td><td>Axillary <span dir='ltr'>+0.5</span> | Rectal <span dir='ltr'>-0.5</span> | Tympanic 1–2s | <span dir='ltr'>1°C ↑ = +10 bpm</span></td></tr><tr><td><b>Pulse, RR &amp; BP</b></td><td>HR <span dir='ltr'>60–100</span> | RR <span dir='ltr'>12–20</span> | BP <span dir='ltr'>&lt;120/80</span></td><td>I:E <span dir='ltr'>1:2</span> | Pulsus paradoxus <span dir='ltr'>&gt;10</span> | HTN <span dir='ltr'>&ge;140/90</span> | Silent gap check radial!</td></tr><tr><td><b>SpO2 &amp; Cyanosis</b></td><td>SpO2 <span dir='ltr'>95–100%</span> | Reduced Hb <span dir='ltr'>&gt;5 g/dL</span></td><td>COPD target <span dir='ltr'>88–92%</span> | Anemia masks cyanosis | Central (tongue) vs Peripheral (warming)</td></tr><tr><td><b>Edema &amp; Clubbing</b></td><td>Press <span dir='ltr'>&ge;2s</span> | Lovibond <span dir='ltr'>160°</span></td><td>+1 (2mm) · +2 (4mm/10–15s) · +3 (6mm/&gt;1m) · +4 (8mm/&gt;2m) | Ice <b>5–10m</b> | Clubbing <span dir='ltr'>&ge;180°</span></td></tr><tr><td><b>Chest Exam</b></td><td>AP:T <span dir='ltr'>1:2</span> | Crico-sternal <span dir='ltr'>3–4</span> fingers</td><td>Expansion: Apical 1–2, Upper 2–3, Mid 3–5, Post Basal 5–7 cm | Diaph Excur: <b>Deep 5–7 / Quiet 3–5 cm</b></td></tr><tr><td><b>Cardiac &amp; JVP</b></td><td>Apex <span dir='ltr'>Lt 5th ICS MCL</span> | Cycle 0.8s</td><td>Hepatojugular: <span dir='ltr'>45°</span> head Lt, RUQ <b>1 min</b> → <span dir='ltr'>&ge;7 cm</span> Cardiac | Thrill = Grade <b>4–6</b> | HF red flag <span dir='ltr'>&gt;2 kg/2–3d</span></td></tr><tr><td><b>Breathing &amp; PD</b></td><td>Max <b>2–4 reps</b> | Percussion <span dir='ltr'>~5 Hz</span></td><td>Weight 1.2–2.2 kg (advance <b>15m</b>) | Gulp 6–10 | Belt 150–200×30 | PD fast <b>2h</b>, 5–10m/pos, max 40–45m, 35°/45°, stop 24–48h</td></tr><tr><td><b>Arterial / ABI</b></td><td>ABI <span dir='ltr'>1.00–1.30</span> | CRT <span dir='ltr'>&lt;3s</span> | VFT <span dir='ltr'>&lt;15s</span></td><td>&gt;1.30 calcified (TBI!) | 0.91–0.99 border | 0.41–0.90 mild-mod | &le;0.40 severe | Fontaine <b>200m</b> | FITT <b>3/4 pain</b>, &gt;200/110 CI</td></tr><tr><td><b>ECG, PFTs &amp; ABG</b></td><td>PR <span dir='ltr'>0.12–0.20s</span> | QRS <span dir='ltr'>0.04–0.12s</span></td><td>Small □ 0.04s / Large 0.20s | Rule 300 vs <b>6s(30□)×10</b> | pH 7.35–7.45, PaO2 80–100, PaCO2 35–45, HCO3 22–26 | Type I &lt;60 / II +CO2&gt;50</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    
+        
+    <section id="tab_basic" class="tab-panel">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>خطوات الـ Basic Examination بالترتيب (28 صورة في 18 محطة)</h2>
+            <span style="color:var(--muted);font-size:0.86rem">من الرأس للقدم — كل حركة، بتعرف منها إيه بالنص، وإزاي تحفظها بسرعة</span>
+          </div>
+          <div class="score-actions">
+            <span class="pill pill-maroon" id="basic-prog-pill">0 / 18 خطوة</span>
+            <button type="button" class="btn-outline" id="recall-toggle-btn" onclick="toggleRecallMode()">🙈 اخفِ "بتعرف منها إيه" وسمّع لنفسك</button>
+          </div>
+        </div>
+        <div class="memo-flow">
+          <span class="stage-chip">1. اليدين والحيويات</span>
+          <span class="stage-chip">2. JVP والعيون والفم</span>
+          <span class="stage-chip">3. الصدر أماماً + الإبط</span>
+          <span class="stage-chip">4. العقد والظهر</span>
+          <span class="stage-chip">5. العجز والساقين</span>
+        </div>
+        <div class="memo-grid"><div class="box box-oral"><div class="box-lbl">فخ اليدين التوأم (<span dir="ltr">Fine tremor vs Asterixis</span>)</div>Fine tremor = <b><span dir="ltr">Beta-2 agonist</span></b> · Asterixis (Wrist back 15s) = <b><span dir="ltr">CO₂ retention</span></b> (ومعاه Bounding pulse).</div><div class="box box-oral"><div class="box-lbl">العيون (<span dir="ltr">Horner vs Anaemia</span>)</div>Conjunctival pallor = <b><span dir="ltr">Anaemia</span></b> · <b><span dir="ltr">PAM</span></b> في جفن واحد (Ptosis, Anhidrosis/Miosis, Enophthalmos) = <b><span dir="ltr">Horner's syndrome</span></b>.</div><div class="box box-oral"><div class="box-lbl">الفم 3 علامات بـ 3 كلمات (<span dir="ltr">Mouth</span>)</div>تحت اللسان أزرق = <b><span dir="ltr">Central cyanosis → Hypoxaemia</span></b> · زاوية الشفة = <b><span dir="ltr">Angular stomatitis → Iron deficiency</span></b> · بقع بيضاء = <b><span dir="ltr">Oral candidiasis → Steroid inhaler</span></b>.</div><div class="box box-oral"><div class="box-lbl">تباعد الشقوق (<span dir="ltr">JVP 3 Causes</span>)</div>3 أسباب لارتفاع JVP (بين رأسي SCM): <b>1) Right-sided heart failure (pulmonary HTN) · 2) Tricuspid regurgitation · 3) Constrictive pericarditis</b>.</div><div class="box box-oral"><div class="box-lbl">الندبات في الصدر (<span dir="ltr">Chest Scars — Front &amp; Axilla</span>)</div>Shoulder surgery scar · Chest <b>Thoracotomy</b> · وحذاري تنسى <b>Axilla</b> لإن فيها ندبة مخفية (<b>Posterolateral thoracotomy / Lobectomy</b>) + Pectus excavatum / carinatum / Hyperexpansion.</div><div class="box box-oral"><div class="box-lbl">إزاحة الـ Apex Beat (<span dir="ltr">5th ICS MCL — 3 Causes</span>)</div>مكانه الطبيعي: <b>5th intercostal space, mid-clavicular line</b>. أسباب إزاحته (3): <b>Ventricular hypertrophy · Large pleural effusion · Tension pneumothorax</b>.</div><div class="box box-oral"><div class="box-lbl">معادلة <span dir="ltr">Expansion</span> الموحدة (قدام وورا)</div><b>Symmetrical reduced</b> = Pulmonary fibrosis (تليف بالرئتين). <b>Asymmetrical reduced</b> = <b>3 P's</b> (Pneumothorax, Pneumonia, Pleural effusion).</div><div class="box box-oral"><div class="box-lbl">قاعدة الـ <span dir="ltr">Vocal Resonance</span> &amp; الرجلين (3x2)</div><b>زيادة (Increased — 3)</b>: Consolidation, Tumour, Lobar collapse. <b>نقص (Decreased — 2)</b>: Pleural effusion, Pneumothorax. و<b>Sacral + Pedal pitting oedema</b> = Right ventricular failure، أما Calf tenderness/swelling/erythema = <b>DVT</b>.</div></div>
+      </div>
+      <div id="basic-steps-wrap">
+        
+        <div class="card basic-step-card search-item" id="bstep-01">
+          <div class="card-head">
+            <div>
+              <span class="pill pill-green" style="margin-bottom:6px">المرحلة 1: اليدين والحيويات</span>
+              <h3 dir="ltr" style="margin-top:2px">1. Inspect the hands</h3>
+              <div style="font-size:0.84rem;color:var(--beige);font-weight:700;margin-top:2px">تفتيش الإيدين عامة (نظرة أولى)</div>
+            </div>
+            <label class="basic-check-pill">
+              <input type="checkbox" class="basic-cb" data-id="bstep-01" />
+              <span>تم حفظها</span>
+            </label>
+          </div>
+          <div class="fig-grid-1" style="margin-bottom:10px"><figure class="fig-card" onclick="openLightbox('./data/year-3/cvp/Basic/image_2026-12-15_01-57-34.png', '1. Inspect the hands — Colour abnormalities, Tar staining, Joint swelling, Finger clubbing')"><img src="./data/year-3/cvp/Basic/image_2026-12-15_01-57-34.png" alt="1. Inspect the hands — Colour abnormalities, Tar staining, Joint swelling, Finger clubbing" /><figcaption>1. Inspect the hands — Colour abnormalities, Tar staining, Joint swelling, Finger clubbing <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure></div>
+          <div class="box box-oral"><div class="box-lbl">بتعملها إزاي (التكنيك):</div>امسك يد المريض من راحة وكف اليد وقارن الـ Dorsal والـ Palmar aspects قدام عينك.</div>
+          <div class="box box-steps basic-ans" onclick="this.classList.toggle('revealed')">
+            <div class="box-lbl">بتعرف منها إيه (النص الحرفي من الصور — اضغط للتسميع):</div>
+            <div class="ans-body"><b>4 علامات مكتوبة في الصورة:</b> <span dir="ltr">Colour abnormalities</span> (شحوب/ازرقاق)، <span dir="ltr">Tar staining</span> (صبغة التبغ ع الأصابع)، <span dir="ltr">Joint swelling</span>، <span dir="ltr">Finger clubbing</span>.</div>
+          </div>
+          <div class="box box-tip"><div class="box-lbl">ربطة حفظ سريعة (في 3 ثواني):</div>أحفظها «4 كلمات بالترتيب»: لون (Colour) → سيجارة (Tar) → مفصل (Joint) → ضفر (Clubbing).</div>
+        </div>
+        
+        <div class="card basic-step-card search-item" id="bstep-02">
+          <div class="card-head">
+            <div>
+              <span class="pill pill-green" style="margin-bottom:6px">المرحلة 1: اليدين والحيويات</span>
+              <h3 dir="ltr" style="margin-top:2px">2. Inspect for finger clubbing (Schamroth&#x27;s window)</h3>
+              <div style="font-size:0.84rem;color:var(--beige);font-weight:700;margin-top:2px">اختبار تعجّر الأصابع — نافذة شامروث</div>
+            </div>
+            <label class="basic-check-pill">
+              <input type="checkbox" class="basic-cb" data-id="bstep-02" />
+              <span>تم حفظها</span>
+            </label>
+          </div>
+          <div class="fig-grid-1" style="margin-bottom:10px"><figure class="fig-card" onclick="openLightbox('./data/year-3/cvp/Basic/image_2026-12-15_01-57-47.png', '2. Inspect for finger clubbing — Loss of Schamroth&#x27;s window')"><img src="./data/year-3/cvp/Basic/image_2026-12-15_01-57-47.png" alt="2. Inspect for finger clubbing — Loss of Schamroth&#x27;s window" /><figcaption>2. Inspect for finger clubbing — Loss of Schamroth&#x27;s window <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure></div>
+          <div class="box box-oral"><div class="box-lbl">بتعملها إزاي (التكنيك):</div>خلي المريض يضم ظفرين متقابلين (مثلاً الإبهامين أو السبابتين) ضهر الضفر في ضهر الضفر قدام عينك.</div>
+          <div class="box box-steps basic-ans" onclick="this.classList.toggle('revealed')">
+            <div class="box-lbl">بتعرف منها إيه (النص الحرفي من الصور — اضغط للتسميع):</div>
+            <div class="ans-body"><b>النص الحرفي:</b> <span dir="ltr">Loss of Schamroth's window occurs in the context of finger clubbing</span> (اختفاء الفتحة المعينية المضيئة بين الضفرين يدل على Finger clubbing).</div>
+          </div>
+          <div class="box box-tip"><div class="box-lbl">ربطة حفظ سريعة (في 3 ثواني):</div>فتحة معينة = سليم؛ لو «اتقفلت النافذة» = Finger clubbing (وافتكر: COPD الصافي و Asthma الصافية مش بيعملوا Clubbing!).</div>
+        </div>
+        
+        <div class="card basic-step-card search-item" id="bstep-03">
+          <div class="card-head">
+            <div>
+              <span class="pill pill-green" style="margin-bottom:6px">المرحلة 1: اليدين والحيويات</span>
+              <h3 dir="ltr" style="margin-top:2px">3 &amp; 4. Fine tremor vs Asterixis (Flapping tremor)</h3>
+              <div style="font-size:0.84rem;color:var(--beige);font-weight:700;margin-top:2px">الرعشة الناعمة vs الرعشة الخافقة</div>
+            </div>
+            <label class="basic-check-pill">
+              <input type="checkbox" class="basic-cb" data-id="bstep-03" />
+              <span>تم حفظها</span>
+            </label>
+          </div>
+          <div class="fig-grid-2" style="margin-bottom:10px"><figure class="fig-card" onclick="openLightbox('./data/year-3/cvp/Basic/image_2026-12-15_01-58-17.png', '3. Inspect for fine tremor — Beta-2 agonist use')"><img src="./data/year-3/cvp/Basic/image_2026-12-15_01-58-17.png" alt="3. Inspect for fine tremor — Beta-2 agonist use" /><figcaption>3. Inspect for fine tremor — Beta-2 agonist use <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure><figure class="fig-card" onclick="openLightbox('./data/year-3/cvp/Basic/image_2026-12-15_01-58-28.png', '4. Inspect for asterixis — CO₂ retention (15 sec)')"><img src="./data/year-3/cvp/Basic/image_2026-12-15_01-58-28.png" alt="4. Inspect for asterixis — CO₂ retention (15 sec)" /><figcaption>4. Inspect for asterixis — CO₂ retention (15 sec) <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure></div>
+          <div class="box box-oral"><div class="box-lbl">بتعملها إزاي (التكنيك):</div>أولاً <b>Fine tremor:</b> افرد ذراعي المريض للأمام بالكف لأسفل وبص ع صوابعه. ثانياً <b>Asterixis:</b> خلي المريض يرفع كفه لفوق (Wrist extended upward) لمدة <b>15 ثانية</b> وراقب سقوط وخبطة الكف.</div>
+          <div class="box box-steps basic-ans" onclick="this.classList.toggle('revealed')">
+            <div class="box-lbl">بتعرف منها إيه (النص الحرفي من الصور — اضغط للتسميع):</div>
+            <div class="ans-body"><b>3. Fine tremor:</b> سببها <span dir="ltr">Beta-2 agonist use</span> (زي سالبوتامول/فنتولين).<br/><b>4. Asterixis:</b> سببها <span dir="ltr">Associated with CO₂ retention</span> (احتباس ثاني أكسيد الكربون — Type II Respiratory Failure).</div>
+          </div>
+          <div class="box box-tip"><div class="box-lbl">ربطة حفظ سريعة (في 3 ثواني):</div>ناعم = بخاخة (Beta-2 agonist) · بيرفرف لفوق 15ث = CO₂ محبوس جوه!</div>
+        </div>
+        
+        <div class="card basic-step-card search-item" id="bstep-04">
+          <div class="card-head">
+            <div>
+              <span class="pill pill-green" style="margin-bottom:6px">المرحلة 1: اليدين والحيويات</span>
+              <h3 dir="ltr" style="margin-top:2px">5 &amp; 6. Limb temperature &amp; Radial pulse</h3>
+              <div style="font-size:0.84rem;color:var(--beige);font-weight:700;margin-top:2px">حرارة الأطراف + النبض الكعبري</div>
+            </div>
+            <label class="basic-check-pill">
+              <input type="checkbox" class="basic-cb" data-id="bstep-04" />
+              <span>تم حفظها</span>
+            </label>
+          </div>
+          <div class="fig-grid-2" style="margin-bottom:10px"><figure class="fig-card" onclick="openLightbox('./data/year-3/cvp/Basic/image_2026-12-15_01-58-56.png', '5. Assess and compare limb temperature — Dorsum of fingers/hands')"><img src="./data/year-3/cvp/Basic/image_2026-12-15_01-58-56.png" alt="5. Assess and compare limb temperature — Dorsum of fingers/hands" /><figcaption>5. Assess and compare limb temperature — Dorsum of fingers/hands <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure><figure class="fig-card" onclick="openLightbox('./data/year-3/cvp/Basic/image_2026-12-15_01-59-15.png', '6. Radial pulse — Rate, rhythm &amp; Bounding pulse (CO₂ retention)')"><img src="./data/year-3/cvp/Basic/image_2026-12-15_01-59-15.png" alt="6. Radial pulse — Rate, rhythm &amp; Bounding pulse (CO₂ retention)" /><figcaption>6. Radial pulse — Rate, rhythm &amp; Bounding pulse (CO₂ retention) <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure></div>
+          <div class="box box-oral"><div class="box-lbl">بتعملها إزاي (التكنيك):</div><b>Limb temperature:</b> بضهر صوابعك/إيدك (<span dir="ltr">Dorsum</span>) المس الساعد واليدين وقارن اليمين بالشمال. بعدها حط 3 صوابع ع الشريان الكعبري (<span dir="ltr">Radial pulse</span>) وعد النبض.</div>
+          <div class="box box-steps basic-ans" onclick="this.classList.toggle('revealed')">
+            <div class="box-lbl">بتعرف منها إيه (النص الحرفي من الصور — اضغط للتسميع):</div>
+            <div class="ans-body"><b>5. Temp:</b> تقييم ومقارنة سخونة الأطراف.<br/><b>6. Radial pulse:</b> <span dir="ltr">Assess rate and rhythm</span> — والنص الذهبي: <span dir="ltr">Bounding pulse | CO₂ retention</span>.</div>
+          </div>
+          <div class="box box-tip"><div class="box-lbl">ربطة حفظ سريعة (في 3 ثواني):</div>ثلاث حاجات بيجيبوا <span dir="ltr">CO₂ retention</span> في الإيدين: <b>دفا في الأطراف + Asterixis + Bounding pulse</b>!</div>
+        </div>
+        
+        <div class="card basic-step-card search-item" id="bstep-05">
+          <div class="card-head">
+            <div>
+              <span class="pill pill-green" style="margin-bottom:6px">المرحلة 1: اليدين والحيويات</span>
+              <h3 dir="ltr" style="margin-top:2px">7. Respiratory rate</h3>
+              <div style="font-size:0.84rem;color:var(--beige);font-weight:700;margin-top:2px">معدل التنفس (بدون ما المريض ياخد باله)</div>
+            </div>
+            <label class="basic-check-pill">
+              <input type="checkbox" class="basic-cb" data-id="bstep-05" />
+              <span>تم حفظها</span>
+            </label>
+          </div>
+          <div class="fig-grid-1" style="margin-bottom:10px"><figure class="fig-card" onclick="openLightbox('./data/year-3/cvp/Basic/image_2026-12-15_01-59-39.png', '7. Respiratory rate — Normal 12–20 | Bradypnoea &lt;12 | Tachypnoea &gt;20 (Adults)')"><img src="./data/year-3/cvp/Basic/image_2026-12-15_01-59-39.png" alt="7. Respiratory rate — Normal 12–20 | Bradypnoea &lt;12 | Tachypnoea &gt;20 (Adults)" /><figcaption>7. Respiratory rate — Normal 12–20 | Bradypnoea &lt;12 | Tachypnoea &gt;20 (Adults) <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure></div>
+          <div class="box box-oral"><div class="box-lbl">بتعملها إزاي (التكنيك):</div>وإنت لسه ماسك معصم المريض كأنك بتعد النبض، بص سراً ع حركة صدره/بطنه لمدة 30 ثانية واضرب × 2.</div>
+          <div class="box box-steps basic-ans" onclick="this.classList.toggle('revealed')">
+            <div class="box-lbl">بتعرف منها إيه (النص الحرفي من الصور — اضغط للتسميع):</div>
+            <div class="ans-body"><b>الأرقام النصية في الصورة (<span dir="ltr">Adults only</span>):</b><br/>• <span dir="ltr">Normal | 12–20</span><br/>• <span dir="ltr">Bradypnoea | &lt;12</span><br/>• <span dir="ltr">Tachypnoea | &gt;20</span><br/><i>ملاحظة نصية: <span dir="ltr">These values only apply to adults</span>.</i></div>
+          </div>
+          <div class="box box-tip"><div class="box-lbl">ربطة حفظ سريعة (في 3 ثواني):</div>رقم <b>12–20</b> بس للبالغين — تحت 12 = Bradypnoea، فوق 20 = Tachypnoea.</div>
+        </div>
+        
+        <div class="card basic-step-card search-item" id="bstep-06">
+          <div class="card-head">
+            <div>
+              <span class="pill pill-green" style="margin-bottom:6px">المرحلة 2: الرقبة والوجه والعقد</span>
+              <h3 dir="ltr" style="margin-top:2px">8. Jugular venous pressure (JVP)</h3>
+              <div style="font-size:0.84rem;color:var(--beige);font-weight:700;margin-top:2px">ضغط الوريد الوداجي</div>
+            </div>
+            <label class="basic-check-pill">
+              <input type="checkbox" class="basic-cb" data-id="bstep-06" />
+              <span>تم حفظها</span>
+            </label>
+          </div>
+          <div class="fig-grid-1" style="margin-bottom:10px"><figure class="fig-card" onclick="openLightbox('./data/year-3/cvp/Basic/image_2026-12-15_02-01-13.png', '8. Jugular venous pressure (JVP) — Between 2 heads of SCM | RHF / TR / Constrictive pericarditis')"><img src="./data/year-3/cvp/Basic/image_2026-12-15_02-01-13.png" alt="8. Jugular venous pressure (JVP) — Between 2 heads of SCM | RHF / TR / Constrictive pericarditis" /><figcaption>8. Jugular venous pressure (JVP) — Between 2 heads of SCM | RHF / TR / Constrictive pericarditis <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure></div>
+          <div class="box box-oral"><div class="box-lbl">بتعملها إزاي (التكنيك):</div>السندة على زاوية <b>45°</b>، خلي المريض يلف راسه شوية لليسار. بص بين رأسي عضلة الـ SCM على نبض الـ IJV وقِس ارتفاعه عمودياً من <span dir="ltr">Sternal angle</span>.</div>
+          <div class="box box-steps basic-ans" onclick="this.classList.toggle('revealed')">
+            <div class="box-lbl">بتعرف منها إيه (النص الحرفي من الصور — اضغط للتسميع):</div>
+            <div class="ans-body"><b>النص الحرفي:</b> <span dir="ltr">Look between the two heads of sternocleidomastoid · Internal jugular vein (IJV) · JVP height from the sternal angle</span>.<br/><b>Causes of raised JVP (3):</b> <span dir="ltr">Right-sided heart failure (e.g. pulmonary hypertension), Tricuspid regurgitation, Constrictive pericarditis</span>.</div>
+          </div>
+          <div class="box box-tip"><div class="box-lbl">ربطة حفظ سريعة (في 3 ثواني):</div>أين تنظر؟ بين رأسي SCM · ارتفاع منين؟ Sternal angle · 3 أسباب؟ فشل أيمن (RHF) + ارتجاع ثلاثي (TR) + تليف تامور (Constrictive pericarditis).</div>
+        </div>
+        
+        <div class="card basic-step-card search-item" id="bstep-07">
+          <div class="card-head">
+            <div>
+              <span class="pill pill-green" style="margin-bottom:6px">المرحلة 2: الرقبة والوجه والعقد</span>
+              <h3 dir="ltr" style="margin-top:2px">9. Inspect the eyes</h3>
+              <div style="font-size:0.84rem;color:var(--beige);font-weight:700;margin-top:2px">فحص العينين والجفون</div>
+            </div>
+            <label class="basic-check-pill">
+              <input type="checkbox" class="basic-cb" data-id="bstep-07" />
+              <span>تم حفظها</span>
+            </label>
+          </div>
+          <div class="fig-grid-1" style="margin-bottom:10px"><figure class="fig-card" onclick="openLightbox('./data/year-3/cvp/Basic/image_2026-12-15_02-01-25.png', '9. Inspect the eyes — Conjunctival pallor (anaemia) &amp; Horner&#x27;s syndrome')"><img src="./data/year-3/cvp/Basic/image_2026-12-15_02-01-25.png" alt="9. Inspect the eyes — Conjunctival pallor (anaemia) &amp; Horner&#x27;s syndrome" /><figcaption>9. Inspect the eyes — Conjunctival pallor (anaemia) &amp; Horner&#x27;s syndrome <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure></div>
+          <div class="box box-oral"><div class="box-lbl">بتعملها إزاي (التكنيك):</div>اسحب الجفن السفلي برفق لأسفل وبص ع الملتحمة (<span dir="ltr">Lower conjunctiva</span>)، وقارن الجفن العلوي وحدقة العين في الناحيتين.</div>
+          <div class="box box-steps basic-ans" onclick="this.classList.toggle('revealed')">
+            <div class="box-lbl">بتعرف منها إيه (النص الحرفي من الصور — اضغط للتسميع):</div>
+            <div class="ans-body"><b>النتائج النصية:</b><br/>• <span dir="ltr">Conjunctival pallor | anaemia</span> (أنيميا).<br/>• <span dir="ltr">Ptosis, miosis, enophthalmos | Horner's syndrome</span> (ممكن بسبب Pancoast lung cancer!).</div>
+          </div>
+          <div class="box box-tip"><div class="box-lbl">ربطة حفظ سريعة (في 3 ثواني):</div>تحت الجفن باهت = <b>Anaemia</b> · جفن واقع + حدقة ضيقة + عين غائرة = <b>Horner's syndrome</b>.</div>
+        </div>
+        
+        <div class="card basic-step-card search-item" id="bstep-08">
+          <div class="card-head">
+            <div>
+              <span class="pill pill-green" style="margin-bottom:6px">المرحلة 2: الرقبة والوجه والعقد</span>
+              <h3 dir="ltr" style="margin-top:2px">10. Inspect the mouth</h3>
+              <div style="font-size:0.84rem;color:var(--beige);font-weight:700;margin-top:2px">فحص الفم واللسان والزوايا</div>
+            </div>
+            <label class="basic-check-pill">
+              <input type="checkbox" class="basic-cb" data-id="bstep-08" />
+              <span>تم حفظها</span>
+            </label>
+          </div>
+          <div class="fig-grid-1" style="margin-bottom:10px"><figure class="fig-card" onclick="openLightbox('./data/year-3/cvp/Basic/image_2026-12-15_02-01-38.png', '10. Inspect the mouth — Central cyanosis, Angular stomatitis, Oral candidiasis')"><img src="./data/year-3/cvp/Basic/image_2026-12-15_02-01-38.png" alt="10. Inspect the mouth — Central cyanosis, Angular stomatitis, Oral candidiasis" /><figcaption>10. Inspect the mouth — Central cyanosis, Angular stomatitis, Oral candidiasis <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure></div>
+          <div class="box box-oral"><div class="box-lbl">بتعملها إزاي (التكنيك):</div>اطلب من المريض يفتح بقه ويرفع لسانه لفوق (تحت اللسان)، وبص ع سقف الحلق وزوايا الشفة.</div>
+          <div class="box box-steps basic-ans" onclick="this.classList.toggle('revealed')">
+            <div class="box-lbl">بتعرف منها إيه (النص الحرفي من الصور — اضغط للتسميع):</div>
+            <div class="ans-body"><b>3 علامات نصية:</b><br/>• <span dir="ltr">Central cyanosis | hypoxaemia</span> (تحت اللسان)<br/>• <span dir="ltr">Angular stomatitis | iron deficiency</span> (تشقق زوايا الفم)<br/>• <span dir="ltr">Oral candidiasis | steroid inhaler use</span> (بقع بيضاء — فطريات من بخاخ الكورتيزون بدون مضمضة).</div>
+          </div>
+          <div class="box box-tip"><div class="box-lbl">ربطة حفظ سريعة (في 3 ثواني):</div>زرقان = O₂ قليل · زاوية فم = نقص حديد · فطر أبيض = بخاخ Steroid inhaler!</div>
+        </div>
+        
+        <div class="card basic-step-card search-item" id="bstep-09">
+          <div class="card-head">
+            <div>
+              <span class="pill pill-green" style="margin-bottom:6px">المرحلة 3: الصدر من الأمام</span>
+              <h3 dir="ltr" style="margin-top:2px">11 &amp; 12. Inspect the chest (Front &amp; Axilla)</h3>
+              <div style="font-size:0.84rem;color:var(--beige);font-weight:700;margin-top:2px">تفتيش الصدر من الأمام والإبط</div>
+            </div>
+            <label class="basic-check-pill">
+              <input type="checkbox" class="basic-cb" data-id="bstep-09" />
+              <span>تم حفظها</span>
+            </label>
+          </div>
+          <div class="fig-grid-2" style="margin-bottom:10px"><figure class="fig-card" onclick="openLightbox('./data/year-3/cvp/Basic/image_2026-12-15_02-01-54.png', '11. Inspect the chest (Front) — Scars, Pectus excavatum/carinatum, Hyperexpansion')"><img src="./data/year-3/cvp/Basic/image_2026-12-15_02-01-54.png" alt="11. Inspect the chest (Front) — Scars, Pectus excavatum/carinatum, Hyperexpansion" /><figcaption>11. Inspect the chest (Front) — Scars, Pectus excavatum/carinatum, Hyperexpansion <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure><figure class="fig-card" onclick="openLightbox('./data/year-3/cvp/Basic/image_2026-12-15_02-02-11.png', '12. Inspect the chest (Axilla) — Hidden thoracotomy / lobectomy scar')"><img src="./data/year-3/cvp/Basic/image_2026-12-15_02-02-11.png" alt="12. Inspect the chest (Axilla) — Hidden thoracotomy / lobectomy scar" /><figcaption>12. Inspect the chest (Axilla) — Hidden thoracotomy / lobectomy scar <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure></div>
+          <div class="box box-oral"><div class="box-lbl">بتعملها إزاي (التكنيك):</div>قف قدام المريض وافحص الصدر من كل الجوانب، ومتنساش ترفع ذراع المريض وتبص تحت الباط (<span dir="ltr">Axilla</span>) قدام المعيدة عشان دي الحركة اللي بتبين إنك فاهم!</div>
+          <div class="box box-steps basic-ans" onclick="this.classList.toggle('revealed')">
+            <div class="box-lbl">بتعرف منها إيه (النص الحرفي من الصور — اضغط للتسميع):</div>
+            <div class="ans-body"><b>11. Front:</b> <span dir="ltr">Note scar from shoulder surgery · Scars (e.g. thoracotomy), Pectus excavatum, Pectus carinatum, Hyperexpansion</span>.<br/><b>12. Axilla:</b> <span dir="ltr">Inspect the axilla for hidden scars (e.g. posterolateral thoracotomy | lobectomy)</span>.</div>
+          </div>
+          <div class="box box-tip"><div class="box-lbl">ربطة حفظ سريعة (في 3 ثواني):</div>4 حاجات قدام (ندبة كتف/صدر + Pectus excavatum + Pectus carinatum + Hyperexpansion) + سرّ الإبط = <b>Thoracotomy / Lobectomy scar</b>.</div>
+        </div>
+        
+        <div class="card basic-step-card search-item" id="bstep-10">
+          <div class="card-head">
+            <div>
+              <span class="pill pill-green" style="margin-bottom:6px">المرحلة 3: الصدر من الأمام</span>
+              <h3 dir="ltr" style="margin-top:2px">13. Palpate the apex beat</h3>
+              <div style="font-size:0.84rem;color:var(--beige);font-weight:700;margin-top:2px">تحديد مكان نبضة القمة</div>
+            </div>
+            <label class="basic-check-pill">
+              <input type="checkbox" class="basic-cb" data-id="bstep-10" />
+              <span>تم حفظها</span>
+            </label>
+          </div>
+          <div class="fig-grid-1" style="margin-bottom:10px"><figure class="fig-card" onclick="openLightbox('./data/year-3/cvp/Basic/image_2026-12-15_02-03-04.png', '13. Palpate the apex beat — 5th ICS, mid-clavicular line + causes of displacement')"><img src="./data/year-3/cvp/Basic/image_2026-12-15_02-03-04.png" alt="13. Palpate the apex beat — 5th ICS, mid-clavicular line + causes of displacement" /><figcaption>13. Palpate the apex beat — 5th ICS, mid-clavicular line + causes of displacement <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure></div>
+          <div class="box box-oral"><div class="box-lbl">بتعملها إزاي (التكنيك):</div>عد الضلوع من عند Angle of Louis (الضلع 2) وانزل لحد <b>5th ICS</b> عند خط منتصف الترقوة (<span dir="ltr">Mid-clavicular line</span>) ببطن إيدك ثم بأطراف صوابعك.</div>
+          <div class="box box-steps basic-ans" onclick="this.classList.toggle('revealed')">
+            <div class="box-lbl">بتعرف منها إيه (النص الحرفي من الصور — اضغط للتسميع):</div>
+            <div class="ans-body"><b>النص الحرفي:</b> <span dir="ltr">Fifth intercostal space in the mid-clavicular line</span>.<br/><b>Causes of displacement (3):</b> <span dir="ltr">Ventricular hypertrophy, Large pleural effusion, Tension pneumothorax</span>.</div>
+          </div>
+          <div class="box box-tip"><div class="box-lbl">ربطة حفظ سريعة (في 3 ثواني):</div>المكان: <b>5th ICS MCL</b> · لو اتزحزح: قلب كبير (Ventricular hypertrophy) أو ماية كتير (Large pleural effusion) أو هوا مضغوط (Tension pneumothorax) بيزقوه!</div>
+        </div>
+        
+        <div class="card basic-step-card search-item" id="bstep-11">
+          <div class="card-head">
+            <div>
+              <span class="pill pill-green" style="margin-bottom:6px">المرحلة 3: الصدر من الأمام</span>
+              <h3 dir="ltr" style="margin-top:2px">14. Assess chest expansion (Anterior)</h3>
+              <div style="font-size:0.84rem;color:var(--beige);font-weight:700;margin-top:2px">فحص تمدد الصدر من الأمام</div>
+            </div>
+            <label class="basic-check-pill">
+              <input type="checkbox" class="basic-cb" data-id="bstep-11" />
+              <span>تم حفظها</span>
+            </label>
+          </div>
+          <div class="fig-grid-1" style="margin-bottom:10px"><figure class="fig-card" onclick="openLightbox('./data/year-3/cvp/Basic/image_2026-12-15_02-03-22.png', '14. Assess chest expansion (Anterior) — Symmetrical vs Asymmetrical')"><img src="./data/year-3/cvp/Basic/image_2026-12-15_02-03-22.png" alt="14. Assess chest expansion (Anterior) — Symmetrical vs Asymmetrical" /><figcaption>14. Assess chest expansion (Anterior) — Symmetrical vs Asymmetrical <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure></div>
+          <div class="box box-oral"><div class="box-lbl">بتعملها إزاي (التكنيك):</div>لف صوابعك حوالين جانبي الصدر، قرّب الإبهامين عند خط النص بكشكشة جلد خفيفة، وقول للمريض «خد نفس عميق» وراقب تباعد الإبهامين بالتساوي.</div>
+          <div class="box box-steps basic-ans" onclick="this.classList.toggle('revealed')">
+            <div class="box-lbl">بتعرف منها إيه (النص الحرفي من الصور — اضغط للتسميع):</div>
+            <div class="ans-body"><b>أسباب نقص التمدد:</b><br/>• <span dir="ltr">Symmetrical | pulmonary fibrosis</span> (في الناحيتين مع بعض).<br/>• <span dir="ltr">Asymmetrical | pneumothorax, pneumonia, pleural effusion</span> (في جنب واحد فقط).</div>
+          </div>
+          <div class="box box-tip"><div class="box-lbl">ربطة حفظ سريعة (في 3 ثواني):</div>ناحيتين (Symmetrical) = تليف (<b>Pulmonary fibrosis</b>) · ناحية واحدة (Asymmetrical) = الـ <b>3 Ps</b> (Pneumothorax, Pneumonia, Pleural effusion).</div>
+        </div>
+        
+        <div class="card basic-step-card search-item" id="bstep-12">
+          <div class="card-head">
+            <div>
+              <span class="pill pill-green" style="margin-bottom:6px">المرحلة 3: الصدر من الأمام</span>
+              <h3 dir="ltr" style="margin-top:2px">15. Percuss the chest (Anterior)</h3>
+              <div style="font-size:0.84rem;color:var(--beige);font-weight:700;margin-top:2px">طرق الصدر من الأمام</div>
+            </div>
+            <label class="basic-check-pill">
+              <input type="checkbox" class="basic-cb" data-id="bstep-12" />
+              <span>تم حفظها</span>
+            </label>
+          </div>
+          <div class="fig-grid-1" style="margin-bottom:10px"><figure class="fig-card" onclick="openLightbox('./data/year-3/cvp/Basic/image_2026-12-15_02-03-38.png', '15. Percuss the chest (Anterior) — Resonant percussion notes (Normal)')"><img src="./data/year-3/cvp/Basic/image_2026-12-15_02-03-38.png" alt="15. Percuss the chest (Anterior) — Resonant percussion notes (Normal)" /><figcaption>15. Percuss the chest (Anterior) — Resonant percussion notes (Normal) <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure></div>
+          <div class="box box-oral"><div class="box-lbl">بتعملها إزاي (التكنيك):</div>ثبت صباعك الوسطى اليسار جوه الـ Intercostal space وارفَع باقي الصوابع، واضرب بوسطى اليمين بحركة الرسغ فقط وقارن اليمين بالشمال (من فوق القمم لتحت).</div>
+          <div class="box box-steps basic-ans" onclick="this.classList.toggle('revealed')">
+            <div class="box-lbl">بتعرف منها إيه (النص الحرفي من الصور — اضغط للتسميع):</div>
+            <div class="ans-body"><b>النص الحرفي:</b> <span dir="ltr">Resonant percussion notes (Normal finding)</span>.</div>
+          </div>
+          <div class="box box-tip"><div class="box-lbl">ربطة حفظ سريعة (في 3 ثواني):</div>الطبيعي = <b>Resonant</b> (رنان). (زائد للامتحان: <b>Hyperresonant</b> = Pneumothorax/Emphysema · <b>Dull</b> = Consolidation/Collapse · <b>Stony dull</b> = Pleural effusion).</div>
+        </div>
+        
+        <div class="card basic-step-card search-item" id="bstep-13">
+          <div class="card-head">
+            <div>
+              <span class="pill pill-green" style="margin-bottom:6px">المرحلة 3: الصدر من الأمام</span>
+              <h3 dir="ltr" style="margin-top:2px">16 &amp; 17. Auscultate the chest (Stridor vs Vesicular)</h3>
+              <div style="font-size:0.84rem;color:var(--beige);font-weight:700;margin-top:2px">السماعة: الاسترايدور vs الأصوات الطبيعية</div>
+            </div>
+            <label class="basic-check-pill">
+              <input type="checkbox" class="basic-cb" data-id="bstep-13" />
+              <span>تم حفظها</span>
+            </label>
+          </div>
+          <div class="fig-grid-2" style="margin-bottom:10px"><figure class="fig-card" onclick="openLightbox('./data/year-3/cvp/Basic/image_2026-12-15_02-04-43.png', '16. Auscultate the chest — Stridor (Upper airway obstruction)')"><img src="./data/year-3/cvp/Basic/image_2026-12-15_02-04-43.png" alt="16. Auscultate the chest — Stridor (Upper airway obstruction)" /><figcaption>16. Auscultate the chest — Stridor (Upper airway obstruction) <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure><figure class="fig-card" onclick="openLightbox('./data/year-3/cvp/Basic/image_2026-12-15_02-04-52.png', '17. Auscultate the chest — Vesicular breath sounds (Normal finding)')"><img src="./data/year-3/cvp/Basic/image_2026-12-15_02-04-52.png" alt="17. Auscultate the chest — Vesicular breath sounds (Normal finding)" /><figcaption>17. Auscultate the chest — Vesicular breath sounds (Normal finding) <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure></div>
+          <div class="box box-oral"><div class="box-lbl">بتعملها إزاي (التكنيك):</div>اسمع بالـ Diaphragm بتاعة السماعة فوق القصبة/الرقبة (للـ Stridor) ثم قارن جانبي الصدر من فوق لتحت في الشهيق والزفير الكامل.</div>
+          <div class="box box-steps basic-ans" onclick="this.classList.toggle('revealed')">
+            <div class="box-lbl">بتعرف منها إيه (النص الحرفي من الصور — اضغط للتسميع):</div>
+            <div class="ans-body"><b>16.</b> <span dir="ltr">Stridor (Upper airway obstruction)</span> (صوت صفير خشن في مجرى الهواء العلوي أثناء الشهيق).<br/><b>17.</b> <span dir="ltr">Vesicular breath sounds (Normal finding)</span> (الصوت التنفسي الطبيعي على أنسجة الرئة).</div>
+          </div>
+          <div class="box box-tip"><div class="box-lbl">ربطة حفظ سريعة (في 3 ثواني):</div>فوق في الرقبة عالي = <b>Stridor (Upper airway obstruction)</b> · ع الصدر هادي = <b>Vesicular (Normal)</b>.</div>
+        </div>
+        
+        <div class="card basic-step-card search-item" id="bstep-14">
+          <div class="card-head">
+            <div>
+              <span class="pill pill-green" style="margin-bottom:6px">المرحلة 3: الصدر من الأمام</span>
+              <h3 dir="ltr" style="margin-top:2px">18 &amp; 19. Assess vocal resonance (Anterior)</h3>
+              <div style="font-size:0.84rem;color:var(--beige);font-weight:700;margin-top:2px">الرنين الصوتي بالسماعة (الأمام)</div>
+            </div>
+            <label class="basic-check-pill">
+              <input type="checkbox" class="basic-cb" data-id="bstep-14" />
+              <span>تم حفظها</span>
+            </label>
+          </div>
+          <div class="fig-grid-2" style="margin-bottom:10px"><figure class="fig-card" onclick="openLightbox('./data/year-3/cvp/Basic/image_2026-12-15_02-06-25.png', '18. Assess vocal resonance (Anterior 1) — Increased: Consolidation, Tumour, Lobar collapse')"><img src="./data/year-3/cvp/Basic/image_2026-12-15_02-06-25.png" alt="18. Assess vocal resonance (Anterior 1) — Increased: Consolidation, Tumour, Lobar collapse" /><figcaption>18. Assess vocal resonance (Anterior 1) — Increased: Consolidation, Tumour, Lobar collapse <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure><figure class="fig-card" onclick="openLightbox('./data/year-3/cvp/Basic/image_2026-12-15_02-06-59.png', '19. Assess vocal resonance (Anterior 2) — Decreased: Pleural effusion, Pneumothorax')"><img src="./data/year-3/cvp/Basic/image_2026-12-15_02-06-59.png" alt="19. Assess vocal resonance (Anterior 2) — Decreased: Pleural effusion, Pneumothorax" /><figcaption>19. Assess vocal resonance (Anterior 2) — Decreased: Pleural effusion, Pneumothorax <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure></div>
+          <div class="box box-oral"><div class="box-lbl">بتعملها إزاي (التكنيك):</div>حط السماعة على نفس نقاط الطرق، وخلي المريض يكرر رقم «99» (<span dir="ltr">ninety-nine</span>) بصوت واضح وقارن اليمين بالشمال لحد قاعدة الرئة اليمنى.</div>
+          <div class="box box-steps basic-ans" onclick="this.classList.toggle('revealed')">
+            <div class="box-lbl">بتعرف منها إيه (النص الحرفي من الصور — اضغط للتسميع):</div>
+            <div class="ans-body"><b>18. Increased vocal resonance (3):</b> <span dir="ltr">Consolidation, Tumour, Lobar collapse</span>.<br/><b>19. Right lower lung field &amp; Decreased (2):</b> <span dir="ltr">Listen for increased vocal resonance over the right lower lung field · Decreased vocal resonance: Pleural effusion, Pneumothorax</span>.</div>
+          </div>
+          <div class="box box-tip"><div class="box-lbl">ربطة حفظ سريعة (في 3 ثواني):</div>بيزيد لما الهوا يتبدل بحاجة صلبة توصل الصوت (<b>Consolidation / Tumour / Lobar collapse</b>) · وبيقل لما يعزله ماية أو هوا برا الرئة (<b>Pleural effusion / Pneumothorax</b>).</div>
+        </div>
+        
+        <div class="card basic-step-card search-item" id="bstep-15">
+          <div class="card-head">
+            <div>
+              <span class="pill pill-green" style="margin-bottom:6px">المرحلة 4: العقد والصدر الخلفي</span>
+              <h3 dir="ltr" style="margin-top:2px">20. Palpate lymph nodes</h3>
+              <div style="font-size:0.84rem;color:var(--beige);font-weight:700;margin-top:2px">فحص الغدد الليمفاوية في الرقبة</div>
+            </div>
+            <label class="basic-check-pill">
+              <input type="checkbox" class="basic-cb" data-id="bstep-15" />
+              <span>تم حفظها</span>
+            </label>
+          </div>
+          <div class="fig-grid-1" style="margin-bottom:10px"><figure class="fig-card" onclick="openLightbox('./data/year-3/cvp/Basic/image_2026-12-15_02-07-36.png', '20. Palpate lymph nodes — Lung cancer, Tuberculosis, Sarcoidosis')"><img src="./data/year-3/cvp/Basic/image_2026-12-15_02-07-36.png" alt="20. Palpate lymph nodes — Lung cancer, Tuberculosis, Sarcoidosis" /><figcaption>20. Palpate lymph nodes — Lung cancer, Tuberculosis, Sarcoidosis <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure></div>
+          <div class="box box-oral"><div class="box-lbl">بتعملها إزاي (التكنيك):</div>من ورا المريض (عشان تتحكم صح)، حس بلبّ الصوابع سلسلة العقد في الرقبة وفوق الترقوة (<span dir="ltr">Cervical &amp; Supraclavicular</span>).</div>
+          <div class="box box-steps basic-ans" onclick="this.classList.toggle('revealed')">
+            <div class="box-lbl">بتعرف منها إيه (النص الحرفي من الصور — اضغط للتسميع):</div>
+            <div class="ans-body"><b>النص الحرفي:</b> <span dir="ltr">Causes of lymphadenopathy: Lung cancer, Tuberculosis, Sarcoidosis</span>.</div>
+          </div>
+          <div class="box box-tip"><div class="box-lbl">ربطة حفظ سريعة (في 3 ثواني):</div>تلات حاجات للغدد في الشست: <b>سرطان (Lung cancer) · درن (Tuberculosis) · ساركويد (Sarcoidosis)</b>.</div>
+        </div>
+        
+        <div class="card basic-step-card search-item" id="bstep-16">
+          <div class="card-head">
+            <div>
+              <span class="pill pill-green" style="margin-bottom:6px">المرحلة 4: العقد والصدر الخلفي</span>
+              <h3 dir="ltr" style="margin-top:2px">21, 22 &amp; 23. Posterior chest (Inspect, Expansion &amp; Percuss)</h3>
+              <div style="font-size:0.84rem;color:var(--beige);font-weight:700;margin-top:2px">الظهر: التفتيش + التمدد + الطرق</div>
+            </div>
+            <label class="basic-check-pill">
+              <input type="checkbox" class="basic-cb" data-id="bstep-16" />
+              <span>تم حفظها</span>
+            </label>
+          </div>
+          <div class="fig-grid-2" style="margin-bottom:10px"><figure class="fig-card" onclick="openLightbox('./data/year-3/cvp/Basic/image_2026-12-15_02-08-02.png', '21. Inspect the chest (Back) — Thoracotomy scars, Pectus, Hyperexpansion')"><img src="./data/year-3/cvp/Basic/image_2026-12-15_02-08-02.png" alt="21. Inspect the chest (Back) — Thoracotomy scars, Pectus, Hyperexpansion" /><figcaption>21. Inspect the chest (Back) — Thoracotomy scars, Pectus, Hyperexpansion <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure><figure class="fig-card" onclick="openLightbox('./data/year-3/cvp/Basic/image_2026-12-15_02-08-17.png', '22. Assess chest expansion (Posterior) — Symmetrical vs Asymmetrical')"><img src="./data/year-3/cvp/Basic/image_2026-12-15_02-08-17.png" alt="22. Assess chest expansion (Posterior) — Symmetrical vs Asymmetrical" /><figcaption>22. Assess chest expansion (Posterior) — Symmetrical vs Asymmetrical <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure><figure class="fig-card" onclick="openLightbox('./data/year-3/cvp/Basic/image_2026-12-15_02-08-50.png', '23. Percuss the chest (Posterior) — Arms crossed + Resonant normal notes')"><img src="./data/year-3/cvp/Basic/image_2026-12-15_02-08-50.png" alt="23. Percuss the chest (Posterior) — Arms crossed + Resonant normal notes" /><figcaption>23. Percuss the chest (Posterior) — Arms crossed + Resonant normal notes <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure></div>
+          <div class="box box-oral"><div class="box-lbl">بتعملها إزاي (التكنيك):</div>اطلب من المريض يربع إيديه ع كتافه (<span dir="ltr">Arms crossed over shoulders</span>) عشان يبعد الـ Scapulae لبرا، وكرر: Inspection → Expansion بالـ الإبهامين → Percussion على خط مستقيم بين الـ Scapula والعمود الفقري.</div>
+          <div class="box box-steps basic-ans" onclick="this.classList.toggle('revealed')">
+            <div class="box-lbl">بتعرف منها إيه (النص الحرفي من الصور — اضغط للتسميع):</div>
+            <div class="ans-body"><b>21. Inspect (Back):</b> <span dir="ltr">Scars (e.g. thoracotomy), Pectus excavatum, Pectus carinatum, Hyperexpansion</span>.<br/><b>22. Expansion (Post):</b> <span dir="ltr">Symmetrical | pulmonary fibrosis · Asymmetrical | pneumothorax, pneumonia, pleural effusion</span>.<br/><b>23. Percuss (Post):</b> <span dir="ltr">Resonant percussion notes (Normal finding)</span>.</div>
+          </div>
+          <div class="box box-tip"><div class="box-lbl">ربطة حفظ سريعة (في 3 ثواني):</div>ربع إيديه قدام عشان تفتح لوحي الكتف! ونفس نتايج الأمام بالظبط (<b>Symmetrical=Fibrosis / Asymmetrical=3 Ps / Normal=Resonant</b>).</div>
+        </div>
+        
+        <div class="card basic-step-card search-item" id="bstep-17">
+          <div class="card-head">
+            <div>
+              <span class="pill pill-green" style="margin-bottom:6px">المرحلة 4: العقد والصدر الخلفي</span>
+              <h3 dir="ltr" style="margin-top:2px">24 &amp; 25. Assess vocal resonance (Posterior)</h3>
+              <div style="font-size:0.84rem;color:var(--beige);font-weight:700;margin-top:2px">الرنين الصوتي بالسماعة (الظهر)</div>
+            </div>
+            <label class="basic-check-pill">
+              <input type="checkbox" class="basic-cb" data-id="bstep-17" />
+              <span>تم حفظها</span>
+            </label>
+          </div>
+          <div class="fig-grid-2" style="margin-bottom:10px"><figure class="fig-card" onclick="openLightbox('./data/year-3/cvp/Basic/image_2026-12-15_02-09-27.png', '24. Assess vocal resonance (Posterior 1) — Increased: Consolidation, Tumour, Lobar collapse')"><img src="./data/year-3/cvp/Basic/image_2026-12-15_02-09-27.png" alt="24. Assess vocal resonance (Posterior 1) — Increased: Consolidation, Tumour, Lobar collapse" /><figcaption>24. Assess vocal resonance (Posterior 1) — Increased: Consolidation, Tumour, Lobar collapse <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure><figure class="fig-card" onclick="openLightbox('./data/year-3/cvp/Basic/image_2026-12-15_02-09-37.png', '25. Assess vocal resonance (Posterior 2) — Decreased: Pleural effusion, Pneumothorax')"><img src="./data/year-3/cvp/Basic/image_2026-12-15_02-09-37.png" alt="25. Assess vocal resonance (Posterior 2) — Decreased: Pleural effusion, Pneumothorax" /><figcaption>25. Assess vocal resonance (Posterior 2) — Decreased: Pleural effusion, Pneumothorax <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure></div>
+          <div class="box box-oral"><div class="box-lbl">بتعملها إزاي (التكنيك):</div>والمريض لسه قاعد وإيديه مربعة، حط السماعة ع الظهر وقارن اليمين بالشمال نزولاً لقاعدة الرئة اليمنى وهو بيقول «99».</div>
+          <div class="box box-steps basic-ans" onclick="this.classList.toggle('revealed')">
+            <div class="box-lbl">بتعرف منها إيه (النص الحرفي من الصور — اضغط للتسميع):</div>
+            <div class="ans-body"><b>24. Increased vocal resonance:</b> <span dir="ltr">Consolidation, Tumour, Lobar collapse</span>.<br/><b>25. Decreased vocal resonance:</b> <span dir="ltr">Listen for increased vocal resonance over the right lower lung field · Decreased vocal resonance: Pleural effusion, Pneumothorax</span>.</div>
+          </div>
+          <div class="box box-tip"><div class="box-lbl">ربطة حفظ سريعة (في 3 ثواني):</div>نفس قاعدة الأمام بالحرف: يزيد في (<b>Consolidation / Tumour / Lobar collapse</b>) ويقل في (<b>Effusion / Pneumothorax</b>).</div>
+        </div>
+        
+        <div class="card basic-step-card search-item" id="bstep-18">
+          <div class="card-head">
+            <div>
+              <span class="pill pill-green" style="margin-bottom:6px">المرحلة 5: العجز والساقين</span>
+              <h3 dir="ltr" style="margin-top:2px">26, 27 &amp; 28. Sacral oedema &amp; Inspect/Palpate the legs</h3>
+              <div style="font-size:0.84rem;color:var(--beige);font-weight:700;margin-top:2px">تورم أسفل الظهر (Sacrum) + فحص الساقين</div>
+            </div>
+            <label class="basic-check-pill">
+              <input type="checkbox" class="basic-cb" data-id="bstep-18" />
+              <span>تم حفظها</span>
+            </label>
+          </div>
+          <div class="fig-grid-2" style="margin-bottom:10px"><figure class="fig-card" onclick="openLightbox('./data/year-3/cvp/Basic/image_2026-12-15_02-09-48.png', '26. Inspect &amp; palpate for sacral oedema — Right ventricular failure (pulmonary HTN)')"><img src="./data/year-3/cvp/Basic/image_2026-12-15_02-09-48.png" alt="26. Inspect &amp; palpate for sacral oedema — Right ventricular failure (pulmonary HTN)" /><figcaption>26. Inspect &amp; palpate for sacral oedema — Right ventricular failure (pulmonary HTN) <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure><figure class="fig-card" onclick="openLightbox('./data/year-3/cvp/Basic/image_2026-12-15_02-10-12.png', '27. Inspect the legs (Ankle) — Pitting pedal oedema vs DVT')"><img src="./data/year-3/cvp/Basic/image_2026-12-15_02-10-12.png" alt="27. Inspect the legs (Ankle) — Pitting pedal oedema vs DVT" /><figcaption>27. Inspect the legs (Ankle) — Pitting pedal oedema vs DVT <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure><figure class="fig-card" onclick="openLightbox('./data/year-3/cvp/Basic/image_2026-12-15_02-10-35.png', '28. Inspect the legs (Calf palpation) — Pitting oedema vs DVT tenderness/erythema')"><img src="./data/year-3/cvp/Basic/image_2026-12-15_02-10-35.png" alt="28. Inspect the legs (Calf palpation) — Pitting oedema vs DVT tenderness/erythema" /><figcaption>28. Inspect the legs (Calf palpation) — Pitting oedema vs DVT tenderness/erythema <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure></div>
+          <div class="box box-oral"><div class="box-lbl">بتعملها إزاي (التكنيك):</div><b>Sacrum:</b> للمريض الراقد في السرير، اضغط بإبهامك فوق العجز 5–10 ثواني وشوف هل يسيب حفرة. <b>Legs:</b> ابص ع الرجلين واضغط فوق الكاحل والـ Shin للـ Pitting oedema، وبعدين جسّ عضلة السمانة (<span dir="ltr">Calf palpation</span>) بلطف.</div>
+          <div class="box box-steps basic-ans" onclick="this.classList.toggle('revealed')">
+            <div class="box-lbl">بتعرف منها إيه (النص الحرفي من الصور — اضغط للتسميع):</div>
+            <div class="ans-body"><b>26. Sacral oedema:</b> <span dir="ltr">Associated with right ventricular failure (e.g. pulmonary hypertension)</span>.<br/><b>27 &amp; 28. Legs (Ankle &amp; Calf):</b> <span dir="ltr">Pitting pedal oedema | right ventricular failure · Calf tenderness, swelling and erythema | DVT</span>.</div>
+          </div>
+          <div class="box box-tip"><div class="box-lbl">ربطة حفظ سريعة (في 3 ثواني):</div>حفرة في الظهر أو الكاحل = <b>Right ventricular failure (Pulmonary HTN)</b> · وجع + تورم + احمرار في السمانة = <b>DVT</b> (وعلى طول ممنوع المشي والمساج والتنفس العميق!).</div>
+        </div>
+        
+      </div>
+    </section>
+    
+        <section id="tab2" class="tab-panel"><div class="card station-card search-item" data-tab="tab2"><div class="card-head"><div class="station-title-wrap"><label class="cb-pill"><input type="checkbox" class="prog-cb" data-id="st1" /> <span>اتدربت</span></label><h3>1. محطة الـ Edema (لوحدها عليها 5 درجات عملي!)</h3></div><span class="pill pill-maroon">🔥 5 درجات مؤكدة</span></div><div class="box box-steps"><div class="box-lbl">🛠️ تعمل إيه بإيدك (خطوة بخطوة):</div><ol><li>اكشف الساقين وقارن اليمين بالشمال (لون، لمعة جلد، قرح).</li><li>افحص الـ <b>Pitting</b> فوق عظمة (<span dir='ltr'>Dorsum of foot / Medial Malleolus / Anterior Tibia</span>؛ لو طريح فراش <span dir='ltr'>Sacrum</span>): اضغط بالإبهام بثبات <b>&ge; 2–5 ثواني</b> وارفع لقياس العمق وزمن العودة (<span dir='ltr'>+1</span>: 2mm فوري | <span dir='ltr'>+2</span>: 4mm 10–15s | <span dir='ltr'>+3</span>: 6mm &gt;1m | <span dir='ltr'>+4</span>: 8mm &gt;2m).</li><li>قِس محيط الرجل بالمازورة (<span dir='ltr'>Figure-of-8</span>) وقارن بالناحية التانية.</li><li>طبّق <b>RICE</b> في الورم الموضعي فقط: <b>Rest + Ice (5–10 min فقط!) + Compression + Elevation</b> فوق مستوى القلب + Ankle pumps (لو مفيش DVT).</li></ol></div><div class="box box-oral"><div class="box-lbl">🎙️ تقول إيه للدكتور وأنت شغال:</div><p>«قبل ما ألمس المريض أستبعد Cardiac Edema (ثنائية متناظرة Pitting مع RHF) لأن ممنوع تماماً أعملها PT أو Massage أو Elevation حتى لا يخش في Pulmonary Edema! في الموضعية بعمل Pitting &ge;2s و R.I.C.E والثلج 5–10 دقايق بس!»</p></div><div class="box box-trap"><div class="box-lbl">🚨 فخ هيكشفك لو وقعت فيه:</div><p>الثلج <b>15 دقيقة</b> غلط ويعمل Rebound Vasodilation يزود الورم! والضغط أقل من ثانيتين ينقصك.</p></div><div class="yt-grid"><a class="yt-card" href="https://www.youtube.com/shorts/3FbM9qyRvbU" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/3FbM9qyRvbU/hqdefault.jpg" alt="Pitting Edema: Health Assessment" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">Pitting Edema: Health Assessment</div><div class="yt-channel">القناة: <span dir="ltr">Level Up RN</span> · اختبار Pitting سريع</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a><a class="yt-card" href="https://www.youtube.com/shorts/L5OPkHeOsIU" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/L5OPkHeOsIU/hqdefault.jpg" alt="Pitting Edema Assessment: Grades 1+ to 4+" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">Pitting Edema Assessment: Grades 1+ to 4+</div><div class="yt-channel">القناة: <span dir="ltr">Jeffinitely Nursing!</span> · تدرج +1 إلى +4 عملي</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a></div></div><div class="card station-card search-item" data-tab="tab2"><div class="card-head"><div class="station-title-wrap"><label class="cb-pill"><input type="checkbox" class="prog-cb" data-id="st2" /> <span>اتدربت</span></label><h3>2. JVP & Hepatojugular Reflux (إجباري في الكارديو)</h3></div><span class="pill pill-maroon">أولوية قصوى</span></div><div class="box box-steps"><div class="box-lbl">🛠️ تعمل إيه بإيدك (خطوة بخطوة):</div><ol><li>قعّد المريض بزاوية <b><span dir='ltr'>45°</span> (Long sitting)</b> ووسادة تحت الرأس لإرخاء الـ SCM، ولف رأسه قليلاً <b>لليسار</b> لتكشف الوريد الوداجي الأيمن (<span dir='ltr'>Rt IJV</span>).</li><li>راقب نبضان الوريد الوداجي (مرئي غير محسوس، مزدوج الموجة، يختفي بالضغط بجذر الرقبة، ينخفض بالشهيق والجلوس).</li><li><b>اختبار Hepatojugular:</b> قوله يتنفس طبيعي من فمه (بلاش يكتم نفسه!) واضغط براحة يدك بثبات على الكبد (<b><span dir='ltr'>RUQ</span></b>) لمدة <b><span dir='ltr'>1 full minute</span></b>.</li><li>قِس الارتفاع الرأسي فوق <b><span dir='ltr'>Suprasternal Notch</span></b> (أو زاوية لويس).</li></ol></div><div class="box box-oral"><div class="box-lbl">🎙️ تقول إيه للدكتور وأنت شغال:</div><p>«بنعلق على 3 حاجات في Neck veins: محتقنة ولا لأ، نابضة ولا لأ، و Hepatojugular Reflux. لو فضل مرتفع <b>&ge; 7 cm</b> فوق Suprasternal notch = مشكلة قلب يمين (RHF)؛ لو <b>&lt; 7 cm</b> = مشكلة كبد!»</p></div><div class="box box-trap"><div class="box-lbl">🚨 فخ هيكشفك لو وقعت فيه:</div><p>أوعى تخلي المريض يلف راسه يمين (أنت بتفحص اليمين فلف الراس شمال!) وأوعى يكتم نفسه أثناء ضغط RUQ.</p></div><div class="yt-grid"><a class="yt-card" href="https://www.youtube.com/shorts/JH0v-8kmTJg" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/JH0v-8kmTJg/hqdefault.jpg" alt="Hepatojugular Reflux Test" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">Hepatojugular Reflux Test</div><div class="yt-channel">القناة: <span dir="ltr">Dr John Kiel</span> · خطوات Hepatojugular Reflux</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a><a class="yt-card" href="https://www.youtube.com/watch?v=rqdQV2M60ec" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/rqdQV2M60ec/hqdefault.jpg" alt="Cardiovascular Examination | OSCE Guide" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">Cardiovascular Examination | OSCE Guide</div><div class="yt-channel">القناة: <span dir="ltr">Geeky Medics</span> · فحص JVP في OSCE القلب (دقيقة 2:20)</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a></div></div><div class="card station-card search-item" data-tab="tab2"><div class="card-head"><div class="station-title-wrap"><label class="cb-pill"><input type="checkbox" class="prog-cb" data-id="st3" /> <span>اتدربت</span></label><h3>3. Apex Beat + Heart Valves (P-A-M-T vs 6 Areas) & S1–S4</h3></div><span class="pill pill-maroon">أولوية قصوى</span></div><div class="box box-steps"><div class="box-lbl">🛠️ تعمل إيه بإيدك (خطوة بخطوة):</div><ol><li>انظر بمحاذاة الصدر (<span dir='ltr'>Inspection</span>) ثم ضع كفك كاملاً أفقياً تحت الحلمة اليسرى (<span dir='ltr'>4th–6th ICS</span>) ثم حدد أبعد وأسفل ضربة بـ <b>1–2 أصابع</b>.</li><li><b>عد الضلوع قدام المعيدة</b> من <b>Angle of Louis (2nd Rib)</b> لتؤكد موقعها (<span dir='ltr'>Lt 5th ICS, ½ inch inside MCL</span>). إن لم تحسها اقلبه <b>Left Lateral</b> (للفحص فقط) أو حس اليمين (<span dir='ltr'>Dextrocardia</span>).</li><li>بالسماعة: <b>Diaphragm</b> (أصوات عالية: S1/S2/AR/MR) و <b>Bell</b> خفيف (S3/S4/MS rumble)، مع صباع ع الـ <b>Carotid</b> (الضربة مع النبض = S1). تنقل على الـ 6 مناطق: <span dir='ltr'>Rt 2nd (Aortic) · Lt 2nd (Pulmonary) · Lt 3rd (Erb's AR) · Lt 4th (Tricuspid) · Lt 5th MCL (Mitral)</span>.</li></ol></div><div class="box box-oral"><div class="box-lbl">🎙️ تقول إيه للدكتور وأنت شغال:</div><p>«الـ Normal Heart Sounds هما <b>S1 و S2 فقط</b>! 4 أسباب تغيّب الـ Apex: Obesity, Pericardial effusion, Severe Lt pleural effusion, MI. اللغط Grades 1–3 مسموع فقط، و <b>4–6 مسموع + Thrill</b>؛ و Pericardial rub مستمر حتى لو كتم نفسه عكس Pleural rub!»</p></div><div class="box box-trap"><div class="box-lbl">🚨 فخ هيكشفك لو وقعت فيه:</div><p>لو ذكرت S3/S4 ضمن الأصوات الطبيعية أو نسيت تعد الضلوع من Angle of Louis هتنقص فوراً!</p></div><div class="yt-grid"><a class="yt-card" href="https://www.youtube.com/watch?v=XU_xeUMJ3Zc" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/XU_xeUMJ3Zc/hqdefault.jpg" alt="Cardiovascular Examination | OSCE Guide (Alt)" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">Cardiovascular Examination | OSCE Guide (Alt)</div><div class="yt-channel">القناة: <span dir="ltr">Geeky Medics</span> · فحص Apex Beat و Auscultation كامل</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a></div></div><div class="card station-card search-item" data-tab="tab2"><div class="card-head"><div class="station-title-wrap"><label class="cb-pill"><input type="checkbox" class="prog-cb" data-id="st4" /> <span>اتدربت</span></label><h3>4. Chest Inspection + Trachea (3-Finger) + Chest Expansion (4 Zones)</h3></div><span class="pill pill-maroon">أساسي عملي</span></div><div class="box box-steps"><div class="box-lbl">🛠️ تعمل إيه بإيدك (خطوة بخطوة):</div><ol><li><b>Inspection:</b> قارن شكل الصدر (<span dir='ltr'>Normal AP:T = 1:2</span> vs <span dir='ltr'>Barrel 1:1</span>)، قِس <b>Crico-sternal distance</b> بعرض الأصابع (طبيعي <b>3–4</b>؛ يضيق &lt;2 في COPD)، شوف Subcostal angle (&le;90°) والندبات، وعُد التنفس <b>سراً وإيدك ع النبض</b>!</li><li><b>Trachea (3-Finger):</b> الذقن بالمنتصف والرقبة مثنية سنة لقدام ← السبابة والبنصر على طرفي الترقوة (<span dir='ltr'>SC joints</span>) والوسطى برفق في الـ Suprasternal notch تقارن الفراغ يمين وشمال (تُشد لنفس الجنب في Fibrosis/Collapse؛ تُدفع للعكس في Effusion/Pneumothorax).</li><li><b>Chest Expansion:</b> باليدين اجمع ثنية جلد بين الإبهامين بالمنتصف في أقصى زفير وراقب تباعدهم بالشهيق: <b>Apical (1–2 cm) · Upper 2nd–4th ICS (2–3 cm) · Middle Xiphoid (3–5 cm) · Post Basal T8–10 (5–7 cm)</b>.</li></ol></div><div class="box box-oral"><div class="box-lbl">🎙️ تقول إيه للدكتور وأنت شغال:</div><p>«بعلق في التنفس على 4 بنود: Rate (12–20), Rhythm (Cheyne-Stokes/Kussmaul/Biot/Apneustic), Type (Abdomino-thoracic في الذكور), Depth &amp; Accessory muscles. وفي Trachea لازم أثني الرقبة سنة وأبحث عن Trail sign.»</p></div><div class="box box-trap"><div class="box-lbl">🚨 فخ هيكشفك لو وقعت فيه:</div><p>ممنوع تضغط جامد على القصبة فتخنق المريض، وممنوع تعد التنفس بوضوح قدام المريض فيغير معدله!</p></div><div class="yt-grid"><a class="yt-card" href="https://www.youtube.com/watch?v=q6w3CClfhdk" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/q6w3CClfhdk/hqdefault.jpg" alt="Respiratory Examination | OSCE Guide" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">Respiratory Examination | OSCE Guide</div><div class="yt-channel">القناة: <span dir="ltr">Geeky Medics</span> · الفحص الصدري الكامل (Inspection, Trachea, Expansion)</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a></div></div><div class="card station-card search-item" data-tab="tab2"><div class="card-head"><div class="station-title-wrap"><label class="cb-pill"><input type="checkbox" class="prog-cb" data-id="st5" /> <span>اتدربت</span></label><h3>5. Tactile Vocal Fremitus (TVF — الحافة الزندية + 3 Cs)</h3></div><span class="pill pill-maroon">أساسي عملي</span></div><div class="box box-steps"><div class="box-lbl">🛠️ تعمل إيه بإيدك (خطوة بخطوة):</div><ol><li>قعّد المريض مستقيم واشرحله: «كل ما إيدي تلمس صدرك قول بوضوح وبنفس الصوت <b>أربعة وأربعين (44)</b> أو 99».</li><li>استخدم <b>الحافة الزندية ليد واحدة (<span dir='ltr'>Ulnar border</span>)</b> بالتبادل بين اليمين والشمال (الأدق من وضع إيدين مختلفين!) عبر القمم والأمام والإبطين والظهر بعيداً عن لوح الكتف والترقوة.</li></ol></div><div class="box box-oral"><div class="box-lbl">🎙️ تقول إيه للدكتور وأنت شغال:</div><p>«الطبيعي أقوى قليلاً أعلى اليمين. بيزيد TVF في الـ <b>3 Cs بشرط القصبة مفتوحة:</b> Consolidation (Pneumonia), Cavitation (Abscess), Compression/Solid mass. ويقل/يغيب في Effusion, Pneumothorax, Emphysema, Obstructed collapse.»</p></div><div class="box box-trap"><div class="box-lbl">🚨 فخ هيكشفك لو وقعت فيه:</div><p>أوعى تحط إيدك على لوح الكتف أو الترقوة، وممنوع تستخدم إيدين مختلفين قبل معايرة نفسك — اشتغل بـ Ulnar border ليد واحدة يمين ثم شمال!</p></div><div class="yt-grid"><a class="yt-card" href="https://www.youtube.com/watch?v=qUQDng7oF-A" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/qUQDng7oF-A/hqdefault.jpg" alt="Resp - Tactile and Vocal Fremitus Posterior" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">Resp - Tactile and Vocal Fremitus Posterior</div><div class="yt-channel">القناة: <span dir="ltr">Top Hat Tutorials</span> · تطبيق Tactile Vocal Fremitus الصحيح</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a></div></div><div class="card station-card search-item" data-tab="tab2"><div class="card-head"><div class="station-title-wrap"><label class="cb-pill"><input type="checkbox" class="prog-cb" data-id="st6" /> <span>اتدربت</span></label><h3>6. Chest Percussion + Traube + Diaphragmatic Excursion (تصحيح 5–7 سم!)</h3></div><span class="pill pill-maroon">أولوية قصوى</span></div><div class="box box-steps"><div class="box-lbl">🛠️ تعمل إيه بإيدك (خطوة بخطوة):</div><ol><li><b>Percussion:</b> اضغط الوسطى اليسرى (<span dir='ltr'>Pleximeter</span>) مسطحة جوه الـ <b>ICS موازية للضلوع</b> وارفع باقي الصوابع؛ اضرب عمودياً بالوسطى اليمنى بـ <b>حركة الرسغ فقط (<span dir='ltr'>Wrist flick</span>)</b> وارفع بسرعة.</li><li><b>حدود لازمة:</b> <span dir='ltr'>Bare Area (Lt 4th–6th ICS = Dull)</span> | <span dir='ltr'>Traube (Lt 6th rib, costal margin, Lt liver lobe, Spleen 9–11 = Tympanic)</span> | <span dir='ltr'>Liver starts Rt 5th ICS</span>.</li><li><b>Diaphragmatic Excursion (خلفي):</b> (أ) ياخد <b>شهيق كامل ويكتمه</b> ← اطرق لتحت ع الخط اللوحي لحد ما يقلب Dull ← علم <b>Mark 1</b> ثم يتنفس عادي. (ب) يفضّي <b>زفير كامل ويكتمه</b> ← 🚨 <b>ارجع ابدأ من تحت Inferior angle of scapula وانزل لتحت</b> لحد Dull ← علم <b>Mark 2</b>!</li></ol></div><div class="box box-oral"><div class="box-lbl">🎙️ تقول إيه للدكتور وأنت شغال:</div><p>«المسافة الطبيعية بالتصحيح الرسمي لسكشن 5 هي <b>5–7 cm في التنفس العميق (Deep)</b> و <b>3–5 cm في التنفس الهادئ (Quiet)</b>! والـ Stony dullness في Effusion vs Woody dull في Consolidation vs Hyper-resonance في Emphysema/Pneumothorax.»</p></div><div class="box box-trap"><div class="box-lbl">🚨 فخ هيكشفك لو وقعت فيه:</div><p>لو بدأت الخطوة التانية طالِع لفوق من Mark 1 أو ضربت بكوعك أو فوق الضلوع هتتقفش فوراً!</p></div><div class="yt-grid"><a class="yt-card" href="https://www.youtube.com/watch?v=8fO6DkX9d2c" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/8fO6DkX9d2c/hqdefault.jpg" alt="How to Perform Diaphragmatic Excursion" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">How to Perform Diaphragmatic Excursion</div><div class="yt-channel">القناة: <span dir="ltr">Med School Made Easy</span> · تطبيق Diaphragmatic Excursion عملي</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a></div></div><div class="card station-card search-item" data-tab="tab2"><div class="card-head"><div class="station-title-wrap"><label class="cb-pill"><input type="checkbox" class="prog-cb" data-id="st7" /> <span>اتدربت</span></label><h3>7. Chest Auscultation + Voice Resonance (I > E ليه؟)</h3></div><span class="pill pill-maroon">أساسي عملي</span></div><div class="box box-steps"><div class="box-lbl">🛠️ تعمل إيه بإيدك (خطوة بخطوة):</div><ol><li>المريض جالس، يتنفس أعمق قليلاً وبهدوء من <b>فم مفتوح (<span dir='ltr'>Open mouth</span>)</b>.</li><li>ضع الـ <b>Diaphragm</b> بإحكام على الجلد وقارن يمين بشمال (<span dir='ltr'>Ladder pattern</span>) أماماً وإبطاً وخلفاً لدورة شهيق وزفير كاملة في كل نقطة.</li><li>اختبر الصوت («قول 99» / «إييي»): لو 99 واضحة جداً = <b>Bronchophony / Whispering Pectoriloquy</b> (<span dir='ltr'>Consolidation</span>)؛ لو «إييي» اتقلبت «آااا» = <b>Egophony</b> (فوق <span dir='ltr'>Pleural Effusion</span>).</li></ol></div><div class="box box-oral"><div class="box-lbl">🎙️ تقول إيه للدكتور وأنت شغال:</div><p>«الـ Vesicular طبيعياً <b>I &gt; E (3:1) بدون وقفة</b> لأن الشهيق نشط للنهاية والزفير سلبي يخبو تدفقه سريعاً! الـ Bronchial طبيعي فوق القصبة بس (E &ge; I مع وقفة)؛ لو سُمع بالرئة = Consolidation/Cavitation! الـ Crepitations الناعمة بالقاعدة = LVF، والخشنة = Bronchiectasis.»</p></div><div class="box box-trap"><div class="box-lbl">🚨 فخ هيكشفك لو وقعت فيه:</div><p>لو خليت المريض يتنفس من أنفه هتسمع صوت هواء الأنف؛ ولو اتنفس بسرعة جامدة هيدوخ من Hyperventilation!</p></div><div class="yt-grid"><a class="yt-card" href="https://www.youtube.com/watch?v=q6w3CClfhdk" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/q6w3CClfhdk/hqdefault.jpg" alt="Respiratory Examination | OSCE Guide" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">Respiratory Examination | OSCE Guide</div><div class="yt-channel">القناة: <span dir="ltr">Geeky Medics</span> · Auscultation & Vocal Resonance (من OSCE Geeky Medics)</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a></div></div><div class="card station-card search-item" data-tab="tab2"><div class="card-head"><div class="station-title-wrap"><label class="cb-pill"><input type="checkbox" class="prog-cb" data-id="st8" /> <span>اتدربت</span></label><h3>8. Diaphragmatic & Segmental Breathing (فخاخ فيديو السكشن!)</h3></div><span class="pill pill-maroon">🔥 عالي التكرار</span></div><div class="box box-steps"><div class="box-lbl">🛠️ تعمل إيه بإيدك (خطوة بخطوة):</div><ol><li><b>Diaphragmatic:</b> وضع <span dir='ltr'>Semi-Fowler 45°</span> أو <span dir='ltr'>Hook-lying</span> (ثني الركب لإرخاء البطن). يد فوق ع الصدر العلوي (يثبت ولا يتحرك!) ويد ع البطن (<span dir='ltr'>Epigastrium</span>).</li><li><b>القوة اليدوية:</b> في الـ <b>Assistance</b> (نهاية الزفير) وفي الـ <b>Resistance</b> (منتصف الشهيق) <b>الاتنين بتزق إيدك Inward &amp; Upward</b>! كيس الرمل: <b>1.2–2.2 كجم</b> ويزيد لما يعمل <b>15 د من غير Accessory</b>.</li><li><b>Segmental (Lateral Costal):</b> راحتي يديك على جانبي الضلوع السفلية، إبهامين <b>لا يلتقيان</b>؛ في نهاية الزفير اعمل <span dir='ltr'>Quick Stretch (Inward &amp; Downward)</span> وفي الشهيق «زق إيدي لبره» وخفف المقاومة تدريجياً.</li></ol></div><div class="box box-oral"><div class="box-lbl">🎙️ تقول إيه للدكتور وأنت شغال:</div><p>«أولاً الـ 4 Precautions: ممنوع Forced exp (يعمل Bronchospasm)، ممنوع Prolonged exp (Gasping)، ممنوع Accessory muscles، وأقصانا <b>2–4 مرات ثم راحة</b> لتفادي Hyperventilation! وفي Segmental الإبهامين <b>مبيتقابلوش</b> عكس التقييم، وبنعالج بيه الـ Paradoxical breathing!»</p></div><div class="box box-trap"><div class="box-lbl">🚨 فخ هيكشفك لو وقعت فيه:</div><p>لو قلت Resistance لتحت أو عكست Assistance، أو كملت 6–8 مرات ورا بعض من غير راحة هتنقص في السكشن ده!</p></div><div class="yt-grid"><a class="yt-card" href="https://www.youtube.com/watch?v=W9Gx6sT-W1A" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/W9Gx6sT-W1A/hqdefault.jpg" alt="How to Do Diaphragmatic Breathing" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">How to Do Diaphragmatic Breathing</div><div class="yt-channel">القناة: <span dir="ltr">Hinge Health</span> · شرح Diaphragmatic Breathing</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a><a class="yt-card" href="https://www.youtube.com/watch?v=pk_6Q2g7pk4" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/pk_6Q2g7pk4/hqdefault.jpg" alt="Facilitatory Breathing (Lateral Costal)" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">Facilitatory Breathing (Lateral Costal)</div><div class="yt-channel">القناة: <span dir="ltr">PTReviewer</span> · Lateral Costal Segmental (1)</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a><a class="yt-card" href="https://www.youtube.com/watch?v=Xw0nZzQimtk" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/Xw0nZzQimtk/hqdefault.jpg" alt="LATERAL COSTAL BREATHING" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">LATERAL COSTAL BREATHING</div><div class="yt-channel">القناة: <span dir="ltr">K J Somaiya College of PT</span> · Lateral Costal Breathing (2)</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a></div></div><div class="card station-card search-item" data-tab="tab2"><div class="card-head"><div class="station-title-wrap"><label class="cb-pill"><input type="checkbox" class="prog-cb" data-id="st9" /> <span>اتدربت</span></label><h3>9. Pursed-Lip + ACBT (×8) + Autogenic (×5) + Incentive (SMI) & Devices</h3></div><span class="pill pill-maroon">🔥 الأعلى بـ PT11</span></div><div class="box box-steps"><div class="box-lbl">🛠️ تعمل إيه بإيدك (خطوة بخطوة):</div><ol><li><b>Pursed-Lip:</b> شهيق هادئ من الأنف 2 ثانية ← زفير بطيء 4 ثواني عبر شفايف مزمومة بدون نفخ خدود (<span dir='ltr'>Back pressure</span> يمنع انطباق الشعب في COPD/Asthma Attack).</li><li><b>ACBT (3 مراحل):</b> (1) Breathing control هادي ← (2) Thoracic Expansion (3 أنفاس عميقة مع <b>3s hold</b>) ← (3) Breathing control ← (4) FET (<span dir='ltr'>1–2 Huffs</span> بمزمار مفتوح ثم كحة).</li><li><b>Autogenic Drainage:</b> تنفس منخفض الحجم (<b>Unsticking</b>) ← متوسط (<b>Collecting</b>) ← عالي الحجم + Huff (<b>Evacuating</b>).</li><li><b>Incentive Spirometer (= SMI):</b> جالس منتصب، زفير عادي بره، شفط بطيء مستمر مع إغلاق الشفايف لرفع الكرة/المكبس و<b>ثبات 3–5 ثواني</b> (3–4 أنفاس وراحة؛ Volume <b>Voldyne/Coach</b> أدق من Flow <b>Tri-Flo</b>).</li></ol></div><div class="box box-oral"><div class="box-lbl">🎙️ تقول إيه للدكتور وأنت شغال:</div><p>«كمان عندنا 3 أجهزة/أساليب: <b>Glossopharyngeal (Gulp)</b> من 6–10 بلعات للـ High SCI C3–4 و Post-polio؛ <b>Belt Breathing</b> حزام 150–200×30 cm منزلي لكن <b>لا يعزل فص محدد</b>؛ و <b>Alternate Nostril</b> على معدة فاضية لمدة 5 دقايق للربو والتوتر.»</p></div><div class="box box-trap"><div class="box-lbl">🚨 فخ هيكشفك لو وقعت فيه:</div><p>🚨 الـ Incentive Spirometer جهاز <b>شهيق (Suck IN)</b> مش زفير! وأوعى تنسى: 3–4 أنفاس بس مش ورا بعض بسرعة فتجيب Hyperventilation/Bronchospasm!</p></div><div class="yt-grid"><a class="yt-card" href="https://www.youtube.com/watch?v=7kpJ0QlRss4" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/7kpJ0QlRss4/hqdefault.jpg" alt="Pursed Lip Breathing" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">Pursed Lip Breathing</div><div class="yt-channel">القناة: <span dir="ltr">American Lung Association</span> · Pursed-Lip Breathing</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a><a class="yt-card" href="https://www.youtube.com/watch?v=XvorhwGZGm8" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/XvorhwGZGm8/hqdefault.jpg" alt="Active Cycle of Breathing Technique (ACBT)" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">Active Cycle of Breathing Technique (ACBT)</div><div class="yt-channel">القناة: <span dir="ltr">NHS Plymouth PT</span> · ACBT الكامل (NHS)</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a><a class="yt-card" href="https://www.youtube.com/watch?v=adoNwg8dgGc" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/adoNwg8dgGc/hqdefault.jpg" alt="How to clear phlegm from chest | ACBT &amp; Huffing" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">How to clear phlegm from chest | ACBT &amp; Huffing</div><div class="yt-channel">القناة: <span dir="ltr">UCLH NHS</span> · ACBT & Huffing (UCLH)</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a><a class="yt-card" href="https://www.youtube.com/watch?v=_n0nuy8VWmI" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/_n0nuy8VWmI/hqdefault.jpg" alt="Autogenic Drainage" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">Autogenic Drainage</div><div class="yt-channel">القناة: <span dir="ltr">NHS Plymouth PT</span> · Autogenic Drainage (NHS)</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a><a class="yt-card" href="https://www.youtube.com/watch?v=pZxq6oroGhk" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/pZxq6oroGhk/hqdefault.jpg" alt="Incentive Spirometry Demonstration" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">Incentive Spirometry Demonstration</div><div class="yt-channel">القناة: <span dir="ltr">RegisteredNurseRN</span> · تطبيق Incentive Spirometer</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a></div></div><div class="card station-card search-item" data-tab="tab2"><div class="card-head"><div class="station-title-wrap"><label class="cb-pill"><input type="checkbox" class="prog-cb" data-id="st10" /> <span>اتدربت</span></label><h3>10. Postural Drainage (12 Segments) + Percussion vs Vibration vs Shaking</h3></div><span class="pill pill-maroon">🔥 الأعلى د. دعاء</span></div><div class="box box-steps"><div class="box-lbl">🛠️ تعمل إيه بإيدك (خطوة بخطوة):</div><ol><li>التحضير: صيام <b>&ge; 2 ساعة بعد الأكل</b>، تبخير/موسع قبلها بـ 15–20د، فوطة رقيقة على الجلد، مدة الوضع <b>5–10 د</b> والحد الأقصى للجلسة <b>40–45 د</b>. القاعدة: الفص المصاب <b>لفوق للسقف</b> والقصبة لتحت!</li><li><b>Percussion:</b> كف مقعّر (<span dir='ltr'>Cupped hand</span>) بحركة الرسغ ~<b>5 Hz</b> صوت أجوف في <b>الشهيق والزفير</b> (تجنب العمود الفقري والقص والثدي).</li><li><b>Vibration:</b> كفان مفرودان بشد عضلي ثابت في <b>الزفير فقط</b> (تردد عالي عمق قليل — 🚨 <b>البديل الآمن في HTN!</b>). <b>Shaking:</b> أعمق وتردد أقل في الزفير فقط.</li><li><b>الأوضاع الفخية:</b> Rt Upper Post = <b>Flat</b> vs Lt Upper Post = <b>Head-up 45°</b> | Middle &amp; Lingula = ربع لفة <b>للخلف</b> + 35° رجل | Basal = 45° رجل | <b>Medial Basal يمين بس</b> على الجنب اليمين + 45°!</li></ol></div><div class="box box-oral"><div class="box-lbl">🎙️ تقول إيه للدكتور وأنت شغال:</div><p>«بنوقف كورس PD لما الحرارة تختفي <b>24–48 ساعة</b> والبلغم &lt;25–30 mL. في <b>HTN</b> ممنوع Percussion وبنشتغل <b>Vibration فقط</b>. في <b>الأطفال</b> نستخدم السبابة أو Thenar/Hypothenar أو رأس السماعة المبطنة. ولو في ↑ICP / GERD / عملية عين نعمل <b>Modified PD (Flat/Semi-Fowler)</b>.»</p></div><div class="box box-trap"><div class="box-lbl">🚨 فخ هيكشفك لو وقعت فيه:</div><p>لو ضربت بكف مفرود (صفعة) أو نسيت فرق Rt vs Lt Upper Posterior أو عكست Medial Basal على الشمال = غلطة فادحة!</p></div><div class="fig-grid-2"><figure class="fig-card" onclick="openLightbox('./public/assets/exams/cvp/pd-overview-mechanics.jpg', 'لوحة (1): ميكانيكا Postural Drainage (الجاذبية + Percussion + Vibration + Cough)')"><img src="./public/assets/exams/cvp/pd-overview-mechanics.jpg" alt="لوحة (1): ميكانيكا Postural Drainage (الجاذبية + Percussion + Vibration + Cough)" /><figcaption>لوحة (1): ميكانيكا Postural Drainage (الجاذبية + Percussion + Vibration + Cough) <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure><figure class="fig-card" onclick="openLightbox('./public/assets/exams/cvp/pd-positions-upper-middle.jpg', 'لوحة (3): أوضاع الفصوص العلوية + Middle &amp; Lingula (Rt Flat vs Lt 45° Head-up)')"><img src="./public/assets/exams/cvp/pd-positions-upper-middle.jpg" alt="لوحة (3): أوضاع الفصوص العلوية + Middle &amp; Lingula (Rt Flat vs Lt 45° Head-up)" /><figcaption>لوحة (3): أوضاع الفصوص العلوية + Middle & Lingula (Rt Flat vs Lt 45° Head-up) <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure><figure class="fig-card" onclick="openLightbox('./public/assets/exams/cvp/pd-positions-lower-lobes.jpg', 'لوحة (4): أوضاع الفصوص السفلية والـ Medial Basal بالرئة اليمنى (45° Foot-up)')"><img src="./public/assets/exams/cvp/pd-positions-lower-lobes.jpg" alt="لوحة (4): أوضاع الفصوص السفلية والـ Medial Basal بالرئة اليمنى (45° Foot-up)" /><figcaption>لوحة (4): أوضاع الفصوص السفلية والـ Medial Basal بالرئة اليمنى (45° Foot-up) <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure><figure class="fig-card" onclick="openLightbox('./public/assets/exams/cvp/modified-pd.jpg', 'لوحة (5): Modified Postural Drainage (بدون Head-down في مرضى المخ والارتجاع)')"><img src="./public/assets/exams/cvp/modified-pd.jpg" alt="لوحة (5): Modified Postural Drainage (بدون Head-down في مرضى المخ والارتجاع)" /><figcaption>لوحة (5): Modified Postural Drainage (بدون Head-down في مرضى المخ والارتجاع) <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure></div><div class="yt-grid"><a class="yt-card" href="https://www.youtube.com/watch?v=vxFUPdFc1eM" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/vxFUPdFc1eM/hqdefault.jpg" alt="Postural drainage, percussion, vibration" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">Postural drainage, percussion, vibration</div><div class="yt-channel">القناة: <span dir="ltr">PT Keeps You Moving</span> · Postural Drainage + Percussion + Vibration</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a><a class="yt-card" href="https://www.youtube.com/watch?v=1oaePkHuNoQ" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/1oaePkHuNoQ/hqdefault.jpg" alt="Chest Percussion Skills Demonstration" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">Chest Percussion Skills Demonstration</div><div class="yt-channel">القناة: <span dir="ltr">Nursing School Explained</span> · شكل اليد في Chest Percussion</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a><a class="yt-card" href="https://www.youtube.com/watch?v=8Zb6ohZYO4M" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/8Zb6ohZYO4M/hqdefault.jpg" alt="Chest Vibration Skills Demonstration" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">Chest Vibration Skills Demonstration</div><div class="yt-channel">القناة: <span dir="ltr">Nursing School Explained</span> · تطبيق Chest Vibration بالزفير</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a></div></div><div class="card station-card search-item" data-tab="tab2"><div class="card-head"><div class="station-title-wrap"><label class="cb-pill"><input type="checkbox" class="prog-cb" data-id="st11" /> <span>اتدربت</span></label><h3>11. Huffing vs Coughing + Manual Assisted Cough (Quad Cough — Avoid Xiphoid!)</h3></div><span class="pill pill-maroon">🔥 د. دعاء Q20–28</span></div><div class="box box-steps"><div class="box-lbl">🛠️ تعمل إيه بإيدك (خطوة بخطوة):</div><ol><li><b>Huffing (FET):</b> خد نفس متوسط/عميق وطلّع الهوا بقوة وبفم ومزمار <b>مفتوح</b> («هاااا» كأنك بتغّبش مراية) — يزق البلغم من الشعب الطرفية (&gt; جيل 7) للمركزية بدون انطباق الشعب وآمن في CVA/Aneurysm.</li><li><b>Manual Assisted Cough (Quad Cough):</b> كعب اليدين على الـ <b>Epigastric area</b> (🚨 <b>بعيد تماماً عن Xiphoid Process!</b>). اطلب شهيق عميق ولحظة محاولة الكحة ادفع بسرعة وقوة محكومة <b>Inward &amp; Upward</b> تحت الحجاب.</li><li><b>بعد الجراحة (Splinted Cough):</b> يضم المريض مخدة بثبات على الجرح ثم يكح/يعمل Huff.</li></ol></div><div class="box box-oral"><div class="box-lbl">🎙️ تقول إيه للدكتور وأنت شغال:</div><p>«مراحل الكحة 5: Irritation → Deep Insp → Glottis Closure → Pressure (+30 to +100 cmH2O) → Sudden Opening. طرق التحفيز 8: أهمها Tracheal tickling فوق Suprasternal notch، <b>Quick Ice 3–5 sec بس</b> (أطول يوقف الكحة 30د!)، و <b>Suctioning بينظف Trachea &amp; Mainstem bronchi فقط</b>.»</p></div><div class="box box-trap"><div class="box-lbl">🚨 فخ هيكشفك لو وقعت فيه:</div><p>إياك تحط كعب إيدك على Xiphoid process أو تسيب ثلج التحفيز أكثر من 3–5 ثواني!</p></div><div class="fig-grid-2"><figure class="fig-card" onclick="openLightbox('./public/assets/exams/cvp/cough-airway-compression.jpg', 'لوحة (6): ميكانيكا انضغاط الشعب أثناء الكحة العنيفة vs الـ Huff')"><img src="./public/assets/exams/cvp/cough-airway-compression.jpg" alt="لوحة (6): ميكانيكا انضغاط الشعب أثناء الكحة العنيفة vs الـ Huff" /><figcaption>لوحة (6): ميكانيكا انضغاط الشعب أثناء الكحة العنيفة vs الـ Huff <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure><figure class="fig-card" onclick="openLightbox('./public/assets/exams/cvp/huff-vs-cough.jpg', 'لوحة (7): مقارنة Huffing (مزمار مفتوح — طرفية &gt;7) vs Coughing (مزمار مغلق — مركزية)')"><img src="./public/assets/exams/cvp/huff-vs-cough.jpg" alt="لوحة (7): مقارنة Huffing (مزمار مفتوح — طرفية &gt;7) vs Coughing (مزمار مغلق — مركزية)" /><figcaption>لوحة (7): مقارنة Huffing (مزمار مفتوح — طرفية >7) vs Coughing (مزمار مغلق — مركزية) <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure></div><div class="yt-grid"><a class="yt-card" href="https://www.youtube.com/watch?v=KTmELt49TUE" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/KTmELt49TUE/hqdefault.jpg" alt="How to perform a manually assisted cough" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">How to perform a manually assisted cough</div><div class="yt-channel">القناة: <span dir="ltr">ULHT Physiotherapy</span> · Manual Assisted Cough (ULHT Physio)</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a><a class="yt-card" href="https://www.youtube.com/watch?v=YRZb2ZZkTXg" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/YRZb2ZZkTXg/hqdefault.jpg" alt="How to perform and benefits of a quad cough" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">How to perform and benefits of a quad cough</div><div class="yt-channel">القناة: <span dir="ltr">QLI</span> · Quad Cough Hand Placement & Timing</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a></div></div><div class="card station-card search-item" data-tab="tab2"><div class="card-head"><div class="station-title-wrap"><label class="cb-pill"><input type="checkbox" class="prog-cb" data-id="st12" /> <span>اتدربت</span></label><h3>12. Arterial Exam (Buerger's + ABI + CRT) + Clubbing + Cyanosis + Pulse/BP</h3></div><span class="pill pill-maroon">عملي أوعية + عام</span></div><div class="box box-steps"><div class="box-lbl">🛠️ تعمل إيه بإيدك (خطوة بخطوة):</div><ol><li><b>Buerger's Test:</b> ارفع الساقين <b>45° لمدة 1–2 د</b> (شحوب الساق عند &lt;20° = قصور شديد) ← دلّي الساقين ع الحافة وقِس <b>Venous Filling Time</b> (الطبيعي <b>&lt;15 ثانية</b>؛ لو اتأخر + احمرار قرمزي = PAD).</li><li><b>ABI (Doppler):</b> أعلى ضغط كاحل (DP أو PT) ÷ أعلى ضغط ذراع (Brachial). <b>CRT:</b> اضغط الأصبع 5 ثواني يعود اللون في <b>&lt;3 ثواني</b>.</li><li><b>Schamroth Test للـ Clubbing:</b> ضم ظهري عقلة الإبهامين/السبابتين ← اختفاء الفتحة المعينية = <b>+ve Clubbing</b>.</li><li><b>Cyanosis Warming Test:</b> افتح فمه شوف <b>اللسان</b> (لو أزرق = Central لا يزول بالتدفئة؛ لو وردي والأصابع زرقاء وتدفى وتروح = Peripheral).</li><li><b>BP Trap:</b> حس النبض الكعبري وأنت بتنفخ الكاف لتجنب <b>Auscultatory Gap</b> ثم نزل ببطء 2–3 mmHg/s.</li></ol></div><div class="box box-oral"><div class="box-lbl">🎙️ تقول إيه للدكتور وأنت شغال:</div><p>«أرقام ABI: <b>&gt;1.30</b> متكلس غير قابل للانضغاط (اعمل TBI!) | <b>1.00–1.30</b> طبيعي | <b>0.91–0.99</b> حدّي | <b>0.41–0.90</b> بسيط-متوسط | <b>&le;0.40</b> شديد حرج! والـ Radial Pulse 7 بنود (A-Fib يعد 60 ثانية كاملة!).»</p></div><div class="box box-trap"><div class="box-lbl">🚨 فخ هيكشفك لو وقعت فيه:</div><p>إوعى تحسب ضغط شريان ساق على ذراع واحدة من غير ما تقيس الذراعين وتاخد الأعلى!</p></div><div class="yt-grid"><a class="yt-card" href="https://www.youtube.com/watch?v=FvA-2X28dnk" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/FvA-2X28dnk/hqdefault.jpg" alt="How to perform BUERGER&#x27;S TEST" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">How to perform BUERGER&#x27;S TEST</div><div class="yt-channel">القناة: <span dir="ltr">Trust me-ED</span> · تطبيق Buerger's Test عملي</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a><a class="yt-card" href="https://www.youtube.com/watch?v=_kC1tesu3Ag" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/_kC1tesu3Ag/hqdefault.jpg" alt="ABPI / ABI Measurement - OSCE Guide" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">ABPI / ABI Measurement - OSCE Guide</div><div class="yt-channel">القناة: <span dir="ltr">Geeky Medics</span> · قياس ABI/ABPI بالدوبلر (Geeky Medics)</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a></div></div></section>
+        <section id="tab3" class="tab-panel"><div class="card"><div class="card-head"><h2>المجموعة 1 — أسئلة د. دعاء علام (الشرايين + PD &amp; Cough)</h2><span class="pill pill-maroon">8 أسئلة</span></div><details class="qa-item search-item" data-tab="tab3" open><summary><span class="qa-q">س1: Arteriosclerosis vs Atherosclerosis + Risk Factors (د. دعاء Q1–Q4)</span><span class="qa-chev">▾</span></summary><div class="qa-a"><b>Arteriosclerosis (Mönckeberg):</b> ترسب <b>كالسيوم بالـ Tunica Media</b> → تيبس و <b><span dir='ltr'>ABI &gt; 1.30</span></b> بدون تضيق دهني.<br/><b>Atherosclerosis:</b> إصابة بطانة الـ <b>Intima</b> ← دخول LDL ← <b>Foam cells</b> ← Fatty streak ← <b>Fibrous cap / Atheroma</b> ← تضيق أو جلطة.<br/><b>عوامل الخطورة:</b> غير قابلة (سن، ذكور، وراثة) | قابلة: <b>التدخين (#1 للـ PAD!)</b>، سكر، ضغط، دهون LDL، سمنة، خمول.</div></details><details class="qa-item search-item" data-tab="tab3"><summary><span class="qa-q">س2: Vascular Claudication vs Neurogenic Pseudoclaudication + Fontaine + Leriche</span><span class="qa-chev">▾</span></summary><div class="qa-a"><b>الشرياني (PAD):</b> يظهر بعد <b>مسافة ثابتة</b> ويرتاح بـ <b>الوقوف ثابتاً (1–5 د)</b> (النبض الطرفي غائب). <b>العصبي (Lumbar Stenosis):</b> مسافة متغيرة ويرتاح بالـ <b>جلوس أو الانحناء للأمام (Shopping cart)</b> والنبض سليم.<br/><b>Leriche Syndrome (<span dir='ltr'>Aorto-iliac</span>):</b> ألم إليتين + غياب نبض الفخذ + عجز جنسي.<br/><b>Fontaine:</b> I بدون أعراض | <b>IIa (&gt;200 m)</b> | <b>IIb (&lt;200 m)</b> | <b>III ألم راحة ليلي</b> | <b>IV قرحة/غرغرينا</b>.</div></details><details class="qa-item search-item" data-tab="tab3"><summary><span class="qa-q">س3: Acute Limb Ischemia (6 Ps) + Buerger vs Raynaud (د. دعاء Q9–Q11)</span><span class="qa-chev">▾</span></summary><div class="qa-a"><b>ALI Emergency (4–6 hrs):</b> <b>Pain · Pallor · Pulselessness · Poikilothermia (برودة) · Paresthesia · Paralysis</b> ← 🚨 <b>ممنوع PT تماماً (جراحة أوعية فورية)!</b><br/><b>Buerger (TAO):</b> مدخنين شباب <b>&lt; 45 سنة</b> ← علاجه الأساسي والحتمي: <b>Complete Smoking Cessation</b>.<br/><b>Raynaud's:</b> انقباض وعائي بالبرد/التوتر يمر بـ 3 ألوان: <b>White (شحوب) ← Blue (زرقة) ← Red (احمرار)</b>.</div></details><details class="qa-item search-item" data-tab="tab3"><summary><span class="qa-q">س4: Arterial vs Venous Ulcer + PAD FITT & Buerger-Allen (د. دعاء Q12–Q15)</span><span class="qa-chev">▾</span></summary><div class="qa-a"><b>قرحة شريانية:</b> أصابع/كاحل وحشي، حادة محفورة <b>Punched-out</b>، شاحبة جافة، <b>ألم شديد يزيد برفع الساق</b>. <b>وريدية:</b> فوق الكاحل الإنسي (Gaiter)، بنية + ورم، ترتاح برفع الساق.<br/><b>PAD Walking FITT:</b> <span dir='ltr'>3–5×/wk · 30–60 min · &ge;12 wks</span>؛ يمشي لألم <b>3/4</b> ويرتاح حتى يختفي (🚨 <b>ممنوع 4/4</b>)؛ <b>ممنوع تمرين</b> لو Fontaine III/IV أو <b>BP &gt; 200/110</b>.<br/><b>Buerger-Allen:</b> رفع 45° (2–3 د) ← تدلية + Ankle pumps (2–3 د) ← راحة مسطح (3–5 د).</div></details><details class="qa-item search-item" data-tab="tab3"><summary><span class="qa-q">س5: موانع الـ PD و الـ Percussion (HTN والأطفال!) والـ Head-Down</span><span class="qa-chev">▾</span></summary><div class="qa-a"><b>موانع PD عامة:</b> قلب غير مستقر/MI/Arrhythmia، نزيف رئوي نشط (Hemoptysis)، استرواح غير مصرف، PE/DVT حاد، Status asthmaticus.<br/><b>موانع Percussion:</b> كسور/هشاشة/أورام ضلوع، جروح/حروق/ثدي، نقص صفائح، و 🚨 <b>HTN (يُمنع Percussion ونستخدم Vibration فقط!)</b>. للأطفال: سبابة/Thenar/سماعة.<br/><b>موانع Head-down (← نعمل Modified PD):</b> ↑ICP/جراحة مخ، ↑IOP/عملية عين/وجه، GERD/أكل قبلها بـ &lt;2 ساعة، ضغط غير منضبط، أورتوبنيا حادة.</div></details><details class="qa-item search-item" data-tab="tab3"><summary><span class="qa-q">س6: قواعد جلسة الـ PD + شروط التوقف + فخاخ الـ 12 Segment</span><span class="qa-chev">▾</span></summary><div class="qa-a"><b>الجلسة:</b> صيام <b>&ge; 2h</b>، تبخير قبلها 15–20 د، كل وضع <b>5–10 د</b>، أقصى جلسة <b>40–45 د</b>. <b>توقف الكورس:</b> بدون حرارة <b>24–48h</b> + بلغم &lt;25–30 mL.<br/><b>أهم 3 فخاخ أوضاع:</b> (1) <b>Rt Upper Posterior</b> = سرير Flat vs <b>Lt Upper Posterior</b> = رأس مرفوعة <b>45°</b> | (2) Middle &amp; Lingula = ربع لفة <b>للخلف</b> + 35° رجل | (3) <b>Medial Basal في اليمين فقط</b> (ينام ع اليمين + 45° رجل).</div></details><details class="qa-item search-item" data-tab="tab3"><summary><span class="qa-q">س7: مراحل الكحة الـ 5 + Huff vs Cough + 8 محفزات للكحة</span><span class="qa-chev">▾</span></summary><div class="qa-a"><b>5 مراحل:</b> Irritation ← Deep Insp ← Glottis Closure ← Pressure (+30 to +100 cmH2O) ← Expulsion.<br/><b>Huff (FET):</b> مزمار <b>مفتوح</b>، ضغط أقل (آمن لـ CVA/Aneurysm)، ينظف الشعب الطرفية (&gt;7). <b>Cough:</b> مزمار مغلق، مركزية (&lt;7).<br/><b>8 محفزات:</b> تنفس عميق، ترطيب، Huff، Tracheal tickling، Quick stretch/Vibration، جلوس وميل للأمام، <b>ثلج 3–5s بس</b> (أطول يثبط 30د!)، و <b>Suctioning (قصبة و Mainstem بس!)</b>.</div></details><details class="qa-item search-item" data-tab="tab3"><summary><span class="qa-q">س8: أنواع الـ Dyspnea + حسم د. دعاء في Trepopnea + NYHA</span><span class="qa-chev">▾</span></summary><div class="qa-a"><b>Orthopnea:</b> بالاستلقاء مسطحاً (LVF/MS، شلل حجاب ثنائي) | <b>PND:</b> يوقظ المريض مختنقاً بعد <b>1–2h</b> من النوم (LVF) | <b>Platypnea:</b> منتصب ويرتاح مسطحاً.<br/>🚨 <b>Trepopnea (حسم د. دعاء):</b> في مرض الرئة الأحادي: <b>الضيق والألم يسوء على الجنب الـ Affected ويرتاح ع الـ Unaffected</b>!<br/><b>NYHA:</b> I طبيعي | II مجهود عادي | III أقل من العادي | <b>IV ضيق بالراحة</b>.</div></details></div><div class="card"><div class="card-head"><h2>المجموعة 2 — أسئلة د. محمود لبيب (القلب + Open-Heart + ECG + 5 حالات)</h2><span class="pill pill-maroon">10 أسئلة</span></div><details class="qa-item search-item" data-tab="tab3"><summary><span class="qa-q">س9: Bronchial Asthma vs Cardiac Asthma (د. لبيب Q3/Q4 — الجدول المضمون!)</span><span class="qa-chev">▾</span></summary><div class="qa-a"><b>Bronchial:</b> شاب/تاريخ حساسية، نوبة فجراً، بلغم قليل لزج أبيض، <b>Expiratory Wheezes</b>، CXR انتفاخ؛ علاج: موسعات شعب + <b>Forward-lean + Pursed-lip</b> (🚨 <b>ممنوع Supine أثناء النوبة!</b>).<br/><b>Cardiac (Acute LVF):</b> كبير/ضغط/IHD/صمامات، <b>PND بعد 1–2h</b>، بلغم <b>وردي رغوي غزير</b>، <b>Basal Fine Crepitations + S3</b>، CXR تضخم قلب (Bat-wing)؛ علاج: Lasix + Morphine + O2 + Nitrates + جلوس بساقين متدليتين (🚨 <b>ممنوع PT في الطوارئ!</b>).</div></details><details class="qa-item search-item" data-tab="tab3"><summary><span class="qa-q">س10: Cardiac Edema: 4 آليات + 4 صفات + ليه ممنوع PT (د. لبيب Q15–17)</span><span class="qa-chev">▾</span></summary><div class="qa-a"><b>4 آليات:</b> ↑ Hydrostatic pressure (احتقان وريدي) + ↑ Na+/Water (RAAS/Aldosterone) + ↓ Oncotic pressure (كبد/نقص ألبيومين) + ↑ Capillary permeability (Hypoxia).<br/><b>4 صفات:</b> Pitting · Bilateral · Symmetrical · Dependent (قدمين بالمشي / Sacrum بالرقاد).<br/><b>ليه ممنوع Massage/Elevation/RICE؟</b> رجوع السوائل للقلب الفاشل يعمل حمل حاد ويسبب <b>Acute Pulmonary Edema</b>!</div></details><details class="qa-item search-item" data-tab="tab3"><summary><span class="qa-q">س11: جراحة القلب المفتوح: الماكينة + 5 مضاعفات رئوية (د. لبيب Q41 ×7)</span><span class="qa-chev">▾</span></summary><div class="qa-a"><b>CPB:</b> يسحب من SVC/IVC ← مؤكسج ← يضخ للـ Ascending Aorta، وتوقف القلب بمحلول <b>Cardioplegic بارد (3–5°C K+)</b>.<br/><b>الـ 5 مضاعفات بالترتيب:</b> (1) ألم وتقييد <b>Median Sternotomy</b> ← Atelectasis | (2) <b>PPPS (Pump lung)</b> التهاب وفقدان Surfactant | (3) <b>شلل Phrenic nerve الأيسر</b> بسبب التلج 3–5°C | (4) ضعف الحجاب من رقاد الـ <b>ICU 48–72h</b> | (5) <b>Aspiration pneumonia</b> وتجمع بلغم.<br/><b>أول PT:</b> Volume Incentive Spirometer + Splinted cough بمخدة + Sternal precautions (6–12 أسابيع).</div></details><details class="qa-item search-item" data-tab="tab3"><summary><span class="qa-q">س12: مكونات الصمامات (5 vs 3) + 7 نبضات صدرية + غياب الـ Apex (Q42)</span><span class="qa-chev">▾</span></summary><div class="qa-a"><b>المكونات (Q42):</b> <b>AV (Mitral/Tricuspid) = 5</b> (Annulus + Cusps + Commissures + <b>Chordae + Papillary</b>) | <b>Semilunar (Aortic/Pulmonary) = 3 فقط</b>!<br/><b>7 نبضات:</b> Apex · Lt parasternal (RVH) · <b>Epigastric (يسار RVH / وسط عميق AAA / يمين كبد TR)</b> · Pulmonary · Aortic · Suprasternal · Back.<br/><b>4 أسباب غياب Apex:</b> Obesity · Pericardial effusion · Severe Lt pleural effusion · MI (وافحص يمين لـ Dextrocardia).</div></details><details class="qa-item search-item" data-tab="tab3"><summary><span class="qa-q">س13: الأصوات (S1–S4) + انقسام S2 (3 أنواع) + اللغط والـ Rub</span><span class="qa-chev">▾</span></summary><div class="qa-a"><b>S1 (Lub):</b> قفل M/T مع Carotid | <b>S2 (Dub):</b> قفل A/P | <b>S3 (Bell):</b> Volume overload (HF/MR/TR) | <b>S4 (Bell):</b> Pressure overload (AS/HTN/PS). 🚨 الطبيعي <b>S1 &amp; S2 فقط!</b><br/><b>S2 Splitting:</b> طبيعي (شهيق) | <b>واسع (PS, RBBB)</b> | <b>ثابت واسع (ASD)</b> | <b>معكوس Paradoxical بالزفير (Severe AS, LBBB)</b>.<br/><b>Murmurs:</b> Systolic (AS, PS, MR, TR, VSD) | Diastolic (AR, PR, MS, TS) | <b>Continuous (PDA)</b>. Thrill يظهر في <b>Grades 4–6</b>. الـ <b>Pericardial rub</b> يستمر بكتم النفس عكس Pleural rub.</div></details><details class="qa-item search-item" data-tab="tab3"><summary><span class="qa-q">س14: أساسيات الـ ECG وفخاخ د. لبيب (محاضرة 10) + حساب المعدل</span><span class="qa-chev">▾</span></summary><div class="qa-a"><b>الورقة:</b> صغير = <b>0.04s</b> (0.1 mV) | كبير = <b>0.20s</b> (0.5 mV) | <b>PR = 0.12–0.20s</b> | <b>QRS = 0.04–0.12s</b>.<br/>🚨 <b>أسئلة لبيب صوت 10:</b> <b>Inverted P</b> في Lead II = بؤرة من الـ <b>AV Junction</b>! و <b>ST Segment</b> = <b>امتلاء البطينين + امتلاء الشرايين التاجية</b>!<br/><b>حساب HR:</b> منتظم = <b>300 ÷ المربعات الكبيرة</b> | غير منتظم (A-Fib) = <b>عدد R في 6 ثواني (30□) × 10</b>.<div style="margin-top:8px"><figure class="fig-card" onclick="openLightbox('./public/assets/exams/cvp/ecg-waves-and-leads.jpg', 'لوحة (8): موجات رسم القلب (0.04/0.20s · PR/QRS/ST) وأقطاب الـ 12-Lead MI')"><img src="./public/assets/exams/cvp/ecg-waves-and-leads.jpg" alt="لوحة (8): موجات رسم القلب (0.04/0.20s · PR/QRS/ST) وأقطاب الـ 12-Lead MI" /><figcaption>لوحة (8): موجات رسم القلب (0.04/0.20s · PR/QRS/ST) وأقطاب الـ 12-Lead MI <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure></div><div class="yt-grid" style="margin-top:8px"><a class="yt-card" href="https://www.youtube.com/watch?v=4mYB_ooOgMY" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/4mYB_ooOgMY/hqdefault.jpg" alt="How to Read an ECG | OSCE Guide" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">How to Read an ECG | OSCE Guide</div><div class="yt-channel">القناة: <span dir="ltr">Geeky Medics</span> · قراءة ECG كاملة (Geeky Medics)</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a><a class="yt-card" href="https://www.youtube.com/watch?v=9d8VGK5I2Ug" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/9d8VGK5I2Ug/hqdefault.jpg" alt="Heart Block | AV Block | ECG OSCE Guide" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">Heart Block | AV Block | ECG OSCE Guide</div><div class="yt-channel">القناة: <span dir="ltr">Geeky Medics</span> · تمييز 1st/2nd/3rd AV Blocks</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a></div></div></details><details class="qa-item search-item" data-tab="tab3"><summary><span class="qa-q">س15: أخطر حالات الـ ECG (3rd Block CI!) + A-Fib + جدول جلطة 12-Lead</span><span class="qa-chev">▾</span></summary><div class="qa-a"><b>AV Blocks:</b> 1st (PR&gt;0.20 ثابت) · 2nd Mobitz I (تطول وتقع) · Mobitz II (فجأة تقع — خطر). 🚨 <b>3rd Degree Complete Block:</b> انفصال تام بين P و QRS ← <b>ممنوع تماماً أي PT أو حركة (يموت!) إلا بعد تركيب Pacemaker!</b><br/><b>A-Fib:</b> Irregularly irregular + لا يوجد P + f-waves &ge;350/m (خطر جلطة مخية).<br/><b>12-Lead MI (ST Elevation):</b> Septal <b>V1–2</b> &amp; Anterior <b>V3–4 (LAD)</b> | Lateral <b>I, aVL, V5–6 (LCx)</b> | Inferior <b>II, III, aVF (RCA)</b>.</div></details><details class="qa-item search-item" data-tab="tab3"><summary><span class="qa-q">س16: تفريق آلام الصدر (Angina vs MI vs Dinitra 90% Neurosis) + Syncope</span><span class="qa-chev">▾</span></summary><div class="qa-a"><b>Angina:</b> عاصر 2–5 د (&lt;20 د) بالمجهود، يرتاح بالراحة أو <b>Dinitra في 2–3 د</b>. <b>MI:</b> &gt;20–30 د + عرق بارد ولا يرتاح بالراحة/النيترات (<b>Silent MI</b> بالسكر والسن الكبير!).<br/>🚨 <b>Q43 D.O.N.T:</b> <b>Cardiac Neurosis</b> تمثل ~<b>90%</b> (نغزة بأصبع تحت الحلمة) لا تتحسن بـ Dinitra!<br/><b>Syncope:</b> القلبي (AS/3rd Block/VT) مفاجئ <b>بدون إنذار وبدون عرق</b> vs <b>Vasovagal</b> بعرق غزير وغثيان.</div></details><details class="qa-item search-item" data-tab="tab3"><summary><span class="qa-q">س17: Fallot's Tetralogy + وضع القرفصاء + علامات RHF vs Low COP</span><span class="qa-chev">▾</span></summary><div class="qa-a"><b>Fallot (4):</b> Pulm Stenosis + VSD + Overriding Aorta + RVH (Boot-shaped heart). <b>ليه الطفل بيقعد Squatting؟</b> بيعصر الفخذي فيرفع <b>SVR</b> ← يقلل R-to-L shunt عبر VSD ← يزق الدم للرئة يتأكسد!<br/><b>RHF Congestion:</b> Edema + JVP&ge;7 + Tender liver + Ascites + Nocturia. <b>Low COP:</b> إجهاد + دوخة + برودة + Oliguria. 🚨 <b>تحذير HF:</b> زيادة وزن <b>&gt; 2 kg في 2–3 أيام</b> ← وقف تمرين!</div></details><details class="qa-item search-item" data-tab="tab3"><summary><span class="qa-q">س18: حالات د. لبيب الـ 5: Rheumatic Fever (Jones) + MS / MR / AS / AR</span><span class="qa-chev">▾</span></summary><div class="qa-a"><b>Rheumatic Fever (2 Major أو 1+2 Minor + Strep):</b> Major = <b>J-O-N-E-S</b> (Carditis, Migratory Polyarthritis, Sydenham Chorea, Erythema Marginatum, SC Nodules) — راحة تامة أثناء Active Carditis.<br/><b>MS:</b> Malar flush + Tapping apex + Mid-diastolic rumble (Bell, Lt lat) + A-Fib. <b>MR:</b> Pansystolic للإبط + S3.<br/><b>AS:</b> ذبحة + إغماء بدون عرق + نهجان + Ejection Rt 2nd ICS للـ Carotids (<b>Severe AS = PT CI!</b>). <b>AR:</b> Water-hammer pulse + Erb's Lt 3rd ICS.</div></details></div><div class="card"><div class="card-head"><h2>المجموعة 3 — الصدر + PFTs/ABG + DVT (تقفيل الشفوي)</h2><span class="pill pill-maroon">7 أسئلة</span></div><details class="qa-item search-item" data-tab="tab3"><summary><span class="qa-q">س19: جدول أمراض الصدر الـ 5 (فخاخ الفحص وخطة PT)</span><span class="qa-chev">▾</span></summary><div class="qa-a"><b>COPD/Emphysema:</b> Barrel 1:1، قصبة بالنص، <b>↓TVF، Hyper-resonant</b>، صوت ضعيف + زفير طويل ← Pursed-lip + Diaph + ACBT.<br/><b>Effusion:</b> انتفاخ، <b>قصبة مدفوعة للعكس، غائب TVF، Stony dull</b>، صوت غائب + Egophony ← ممنوع Head-down؛ بعد السحب Segmental + SMI.<br/><b>Consolidation (Pneumonia):</b> <b>قصبة بالنص، ↑↑TVF (3 Cs)، Woody dull، Bronchial breathing + Fine crep + Bronchophony</b>.<br/><b>Bronchiectasis/Abscess:</b> <b>Clubbing</b> + بلغم كريه 3 طبقات + Coarse crep ← PD 12 segments + Huff + ACBT.</div></details><details class="qa-item search-item" data-tab="tab3"><summary><span class="qa-q">س20: Lung Volumes &amp; Capacities + Spirometry (Obstructive vs Restrictive)</span><span class="qa-chev">▾</span></summary><div class="qa-a"><b>Volumes (4):</b> TV (500) · IRV (3000) · ERV (1100) · <b>RV (1200 — لا يُقاس بـ Simple Spirometry!)</b>.<br/><b>Capacities (4):</b> IC = TV+IRV · FRC = ERV+RV · VC = TV+IRV+ERV · TLC = VC+RV (~5800 mL).<br/><b>Obstructive:</b> <span dir='ltr'>FEV1/FVC &lt; 70%</span> + ↑RV/TLC | <b>Restrictive:</b> <span dir='ltr'>TLC &lt; 80%</span>، يقل FVC و FEV1 معاً فتكون <b>FEV1/FVC طبيعية أو عالية (&ge;75–80%)</b>!</div></details><details class="qa-item search-item" data-tab="tab3"><summary><span class="qa-q">س21: غازات الدم ABG + Respiratory Failure Type I vs II + O2 Devices</span><span class="qa-chev">▾</span></summary><div class="qa-a"><b>ABG Normal:</b> pH <b>7.35–7.45</b> | PaCO2 <b>35–45</b> | PaO2 <b>80–100</b> | HCO3⁻ <b>22–26</b>.<br/><b>Type I (Hypoxemic):</b> <span dir='ltr'>PaO2 &lt; 60</span> فقط (Pneumonia/PE/Edema) | <b>Type II (Hypercapnic):</b> <span dir='ltr'>PaO2 &lt; 60 + PaCO2 &gt; 50</span> (COPD متأخر، شلل عضلي).<br/>🚨 <b>جهاز الأكسجين الأمثل لـ Type II COPD:</b> <b>Venturi Mask</b> (تركيز ثابت 24–28% لهدف SpO2 88–92% بدون إطفاء الـ Hypoxic drive!).</div></details><details class="qa-item search-item" data-tab="tab3"><summary><span class="qa-q">س22: Cyanosis (5 آليات Hypoxemia) + Clubbing (4 Grades &amp; COPD Trap)</span><span class="qa-chev">▾</span></summary><div class="qa-a"><b>Cyanosis:</b> Reduced Hb &gt; <b>5 g/dL</b> (يغيب في الأنيميا!). <b>Central (اللسان أزرق، لا يزول بالتدفئة — Fallot/RF)</b> vs <b>Peripheral (اللسان وردي، يزول بالتدفئة — برد/PAD/Shock)</b>. <span dir='ltr'>V/Q Mismatch = #1 Hypoxemia</span>.<br/><b>Clubbing:</b> زاوية الظفر &ge;180° + <b>+ve Schamroth</b>. 4 درجات (1 ليونة ← 2 ضياع الزاوية ← 3 منقار الببغاء ← 4 عصا الطبل). 🚨 <b>COPD و Asthma الصافيين لا يعملان Clubbing!</b> (يحدث في Bronchiectasis / Abscess / Cancer / IPF / Fallot / IE).</div></details><details class="qa-item search-item" data-tab="tab3"><summary><span class="qa-q">س23: Hemoptysis vs Hematemesis + PE (10 min!) + Sputum &amp; Smoking Index</span><span class="qa-chev">▾</span></summary><div class="qa-a"><b>Hemoptysis:</b> كحة بعد دغدغة، أحمر فاتح رغوي قلوي، بلا Melena (TB, Bronchiectasis, Ca, MS, PE ← 🚨 <b>مانع مطلق للـ Percussion/PD!</b>). <b>Hematemesis:</b> قيء بني تفل قهوة حمضي + <b>Melena</b>.<br/><b>PE:</b> غالباً من DVT؛ الـ Saddle PE <b>تقتل في ~10 دقايق</b>! <b>بلغم:</b> وردي رغوي (LVF)، صدئ (Pneumonia)، 3 طبقات كريه (Abscess/Bronchiectasis). <b>Smoking Index:</b> سجاير/يوم × سنين (<b>Heavy &ge; 400</b>).</div></details><details class="qa-item search-item" data-tab="tab3"><summary><span class="qa-q">س24: 🚨 DVT صـ 14 (ممنوع حتى التنفس العميق!) + فخ Homan's Test</span><span class="qa-chev">▾</span></summary><div class="qa-a"><b>الكتاب العملي صـ 14:</b> مريض DVT المشتبه/النشط (&gt;3 سم تورم وسخونة بسمانة واحدة) <b>ممنوع تماماً</b> مشي ومساج الساق — <b>وممنوع حتى Deep Breathing Exercises</b> لأن الشهيق العميق يشقط الدم بالوريد الأجوف ويفلت الجلطة إلى <b>PE قاتلة</b>!<br/><b>فخ Homan's Test:</b> Passive Dorsiflexion للكاحل يكون <b>والركبة مثنية قليلاً (15–30°)</b> حتى لا يعطي شد العصب الوركي/السمانة ألماً كاذباً!</div></details><details class="qa-item search-item" data-tab="tab3"><summary><span class="qa-q">س25: Stress Test + 4 Cardiac Rehab Phases + Cor Pulmonale + Good-Lung-Down</span><span class="qa-chev">▾</span></summary><div class="qa-a"><b>Stress Test:</b> Bruce (تزيد كل 3د) / Modified Bruce (للمرضى مرحلة 0% و5%) / 6MWT. 🚨 <b>أوقف فوراً لو SBP نزل &ge;10 mmHg</b> مع الحمل أو ذبحة &ge;3/4 أو VT/ST↑.<br/><b>Rehab Phases:</b> I (ICU 1–4 METs) ← II (Outpatient ECG 12w, 40–80% HRR) ← III (صيانة) ← IV (منزلي).<br/><b>Cor Pulmonale:</b> نقص الأكسجين في COPD يقبض الشرايين الرئوية → Pulm HTN → فشل قلب أيمن ← ورم ساقين. <b>Good Lung Down:</b> البالغ في إصابة رئة واحدة تتحسن PaO2 عند الاستلقاء على الجنب السليم لأسفل.</div></details></div></section>
+        
+    <section id="tab4" class="tab-panel">
+      <div class="card search-item" data-tab="tab4"><div class="card-head"><h2>فيديوهات الكلية الموجودة على جهازك بالفعل (افتحها فوراً بدون نت!)</h2><span class="pill pill-green">ملفاتك المحلية (3)</span></div><div class="local-vids"><div class="local-vid-row"><div><b>Respiratory Examination - OSCE Guide (فيديو الفحص الصدري المرفق بالداتا)</b><div class="local-path" dir="ltr">D:\Coding\PT12\data\year-3\cvp\media\Respiratory Examination - OSCE Guide.mkv</div></div><a class="btn-outline" href="file:///D:/Coding/PT12/data/year-3/cvp/media/Respiratory%20Examination%20-%20OSCE%20Guide.mkv" target="_blank">فتح الملف محلياً ↗</a></div><div class="local-vid-row"><div><b>تسجيل السكشن العملي الكامل (تليجرام — ملف 1)</b><div class="local-path" dir="ltr">C:\Users\hemam\Downloads\Telegram Desktop\(1) VID20261111091906.mp4</div></div><a class="btn-outline" href="file:///C:/Users/hemam/Downloads/Telegram%20Desktop/(1)%20VID20261111091906.mp4" target="_blank">فتح الملف محلياً ↗</a></div><div class="local-vid-row"><div><b>تسجيل Breathing Exercises العملي (تليجرام — فيديو 2)</b><div class="local-path" dir="ltr">C:\Users\hemam\Downloads\Telegram Desktop\lv_0_٢٠٢٦١١٢٥١٦٤٢٤٣.mp4</div></div><a class="btn-outline" href="file:///C:/Users/hemam/Downloads/Telegram%20Desktop/lv_0_%D9%A2%D9%A0%D9%A2%D9%A6%D9%A1%D9%A1%D9%A2%D9%A5%D9%A1%D9%A6%D9%A4%D9%A2%D9%A4%D9%A3.mp4" target="_blank">فتح الملف محلياً ↗</a></div></div></div>
+
+      <div class="card search-item" data-tab="tab4">
+        <div class="card-head">
+          <h2>أطلس الصور الـ 8 (اضغط على أي صورة للتكبير بملء الشاشة)</h2>
+          <span class="pill pill-maroon">8 لوحات عالية الدقة</span>
+        </div>
+        <div class="fig-grid-2"><figure class="fig-card" onclick="openLightbox('./public/assets/exams/cvp/pd-overview-mechanics.jpg', 'لوحة (1): ميكانيكا Postural Drainage (الجاذبية + Percussion + Vibration + Cough)')"><img src="./public/assets/exams/cvp/pd-overview-mechanics.jpg" alt="لوحة (1): ميكانيكا Postural Drainage (الجاذبية + Percussion + Vibration + Cough)" /><figcaption>لوحة (1): ميكانيكا Postural Drainage (الجاذبية + Percussion + Vibration + Cough) <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure><figure class="fig-card" onclick="openLightbox('./public/assets/exams/cvp/lung-segments-map.jpg', 'لوحة (2): خريطة الفصوص الـ 12 في الرئتين (لاحظ Medial Basal يمين فقط)')"><img src="./public/assets/exams/cvp/lung-segments-map.jpg" alt="لوحة (2): خريطة الفصوص الـ 12 في الرئتين (لاحظ Medial Basal يمين فقط)" /><figcaption>لوحة (2): خريطة الفصوص الـ 12 في الرئتين (لاحظ Medial Basal يمين فقط) <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure><figure class="fig-card" onclick="openLightbox('./public/assets/exams/cvp/pd-positions-upper-middle.jpg', 'لوحة (3): أوضاع الفصوص العلوية + Middle &amp; Lingula (Rt Flat vs Lt 45° Head-up)')"><img src="./public/assets/exams/cvp/pd-positions-upper-middle.jpg" alt="لوحة (3): أوضاع الفصوص العلوية + Middle &amp; Lingula (Rt Flat vs Lt 45° Head-up)" /><figcaption>لوحة (3): أوضاع الفصوص العلوية + Middle & Lingula (Rt Flat vs Lt 45° Head-up) <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure><figure class="fig-card" onclick="openLightbox('./public/assets/exams/cvp/pd-positions-lower-lobes.jpg', 'لوحة (4): أوضاع الفصوص السفلية والـ Medial Basal بالرئة اليمنى (45° Foot-up)')"><img src="./public/assets/exams/cvp/pd-positions-lower-lobes.jpg" alt="لوحة (4): أوضاع الفصوص السفلية والـ Medial Basal بالرئة اليمنى (45° Foot-up)" /><figcaption>لوحة (4): أوضاع الفصوص السفلية والـ Medial Basal بالرئة اليمنى (45° Foot-up) <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure><figure class="fig-card" onclick="openLightbox('./public/assets/exams/cvp/modified-pd.jpg', 'لوحة (5): Modified Postural Drainage (بدون Head-down في مرضى المخ والارتجاع)')"><img src="./public/assets/exams/cvp/modified-pd.jpg" alt="لوحة (5): Modified Postural Drainage (بدون Head-down في مرضى المخ والارتجاع)" /><figcaption>لوحة (5): Modified Postural Drainage (بدون Head-down في مرضى المخ والارتجاع) <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure><figure class="fig-card" onclick="openLightbox('./public/assets/exams/cvp/cough-airway-compression.jpg', 'لوحة (6): ميكانيكا انضغاط الشعب أثناء الكحة العنيفة vs الـ Huff')"><img src="./public/assets/exams/cvp/cough-airway-compression.jpg" alt="لوحة (6): ميكانيكا انضغاط الشعب أثناء الكحة العنيفة vs الـ Huff" /><figcaption>لوحة (6): ميكانيكا انضغاط الشعب أثناء الكحة العنيفة vs الـ Huff <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure><figure class="fig-card" onclick="openLightbox('./public/assets/exams/cvp/huff-vs-cough.jpg', 'لوحة (7): مقارنة Huffing (مزمار مفتوح — طرفية &gt;7) vs Coughing (مزمار مغلق — مركزية)')"><img src="./public/assets/exams/cvp/huff-vs-cough.jpg" alt="لوحة (7): مقارنة Huffing (مزمار مفتوح — طرفية &gt;7) vs Coughing (مزمار مغلق — مركزية)" /><figcaption>لوحة (7): مقارنة Huffing (مزمار مفتوح — طرفية >7) vs Coughing (مزمار مغلق — مركزية) <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure><figure class="fig-card" onclick="openLightbox('./public/assets/exams/cvp/ecg-waves-and-leads.jpg', 'لوحة (8): موجات رسم القلب (0.04/0.20s · PR/QRS/ST) وأقطاب الـ 12-Lead MI')"><img src="./public/assets/exams/cvp/ecg-waves-and-leads.jpg" alt="لوحة (8): موجات رسم القلب (0.04/0.20s · PR/QRS/ST) وأقطاب الـ 12-Lead MI" /><figcaption>لوحة (8): موجات رسم القلب (0.04/0.20s · PR/QRS/ST) وأقطاب الـ 12-Lead MI <span class="zoom-tag">اضغط للتكبير</span></figcaption></figure></div>
+      </div>
+
+      <div class="card search-item" data-tab="tab4"><div class="card-head"><h2>فحص الصدر والأوعية العام</h2><span class="pill pill-maroon">5 فيديوهات</span></div><div class="yt-grid"><a class="yt-card" href="https://www.youtube.com/watch?v=q6w3CClfhdk" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/q6w3CClfhdk/hqdefault.jpg" alt="Respiratory Examination | OSCE Guide" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">Respiratory Examination | OSCE Guide</div><div class="yt-channel">القناة: <span dir="ltr">Geeky Medics</span> · فيديو تطبيقي موثق</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a><a class="yt-card" href="https://www.youtube.com/watch?v=qUQDng7oF-A" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/qUQDng7oF-A/hqdefault.jpg" alt="Resp - Tactile and Vocal Fremitus Posterior" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">Resp - Tactile and Vocal Fremitus Posterior</div><div class="yt-channel">القناة: <span dir="ltr">Top Hat Tutorials</span> · فيديو تطبيقي موثق</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a><a class="yt-card" href="https://www.youtube.com/watch?v=8fO6DkX9d2c" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/8fO6DkX9d2c/hqdefault.jpg" alt="How to Perform Diaphragmatic Excursion" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">How to Perform Diaphragmatic Excursion</div><div class="yt-channel">القناة: <span dir="ltr">Med School Made Easy</span> · فيديو تطبيقي موثق</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a><a class="yt-card" href="https://www.youtube.com/watch?v=FvA-2X28dnk" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/FvA-2X28dnk/hqdefault.jpg" alt="How to perform BUERGER&#x27;S TEST" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">How to perform BUERGER&#x27;S TEST</div><div class="yt-channel">القناة: <span dir="ltr">Trust me-ED</span> · فيديو تطبيقي موثق</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a><a class="yt-card" href="https://www.youtube.com/watch?v=_kC1tesu3Ag" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/_kC1tesu3Ag/hqdefault.jpg" alt="ABPI / ABI Measurement - OSCE Guide" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">ABPI / ABI Measurement - OSCE Guide</div><div class="yt-channel">القناة: <span dir="ltr">Geeky Medics</span> · فيديو تطبيقي موثق</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a></div></div><div class="card search-item" data-tab="tab4"><div class="card-head"><h2>فحص الكارديو و JVP و Edema و ECG</h2><span class="pill pill-maroon">7 فيديوهات</span></div><div class="yt-grid"><a class="yt-card" href="https://www.youtube.com/watch?v=rqdQV2M60ec" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/rqdQV2M60ec/hqdefault.jpg" alt="Cardiovascular Examination | OSCE Guide" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">Cardiovascular Examination | OSCE Guide</div><div class="yt-channel">القناة: <span dir="ltr">Geeky Medics</span> · فيديو تطبيقي موثق</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a><a class="yt-card" href="https://www.youtube.com/watch?v=XU_xeUMJ3Zc" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/XU_xeUMJ3Zc/hqdefault.jpg" alt="Cardiovascular Examination | OSCE Guide (Alt)" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">Cardiovascular Examination | OSCE Guide (Alt)</div><div class="yt-channel">القناة: <span dir="ltr">Geeky Medics</span> · فيديو تطبيقي موثق</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a><a class="yt-card" href="https://www.youtube.com/shorts/JH0v-8kmTJg" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/JH0v-8kmTJg/hqdefault.jpg" alt="Hepatojugular Reflux Test" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">Hepatojugular Reflux Test</div><div class="yt-channel">القناة: <span dir="ltr">Dr John Kiel</span> · فيديو تطبيقي موثق</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a><a class="yt-card" href="https://www.youtube.com/shorts/3FbM9qyRvbU" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/3FbM9qyRvbU/hqdefault.jpg" alt="Pitting Edema: Health Assessment" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">Pitting Edema: Health Assessment</div><div class="yt-channel">القناة: <span dir="ltr">Level Up RN</span> · فيديو تطبيقي موثق</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a><a class="yt-card" href="https://www.youtube.com/shorts/L5OPkHeOsIU" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/L5OPkHeOsIU/hqdefault.jpg" alt="Pitting Edema Assessment: Grades 1+ to 4+" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">Pitting Edema Assessment: Grades 1+ to 4+</div><div class="yt-channel">القناة: <span dir="ltr">Jeffinitely Nursing!</span> · فيديو تطبيقي موثق</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a><a class="yt-card" href="https://www.youtube.com/watch?v=4mYB_ooOgMY" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/4mYB_ooOgMY/hqdefault.jpg" alt="How to Read an ECG | OSCE Guide" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">How to Read an ECG | OSCE Guide</div><div class="yt-channel">القناة: <span dir="ltr">Geeky Medics</span> · فيديو تطبيقي موثق</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a><a class="yt-card" href="https://www.youtube.com/watch?v=9d8VGK5I2Ug" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/9d8VGK5I2Ug/hqdefault.jpg" alt="Heart Block | AV Block | ECG OSCE Guide" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">Heart Block | AV Block | ECG OSCE Guide</div><div class="yt-channel">القناة: <span dir="ltr">Geeky Medics</span> · فيديو تطبيقي موثق</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a></div></div><div class="card search-item" data-tab="tab4"><div class="card-head"><h2>تمارين التنفس و ACBT و Autogenic</h2><span class="pill pill-maroon">9 فيديوهات</span></div><div class="yt-grid"><a class="yt-card" href="https://www.youtube.com/watch?v=W9Gx6sT-W1A" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/W9Gx6sT-W1A/hqdefault.jpg" alt="How to Do Diaphragmatic Breathing" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">How to Do Diaphragmatic Breathing</div><div class="yt-channel">القناة: <span dir="ltr">Hinge Health</span> · فيديو تطبيقي موثق</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a><a class="yt-card" href="https://www.youtube.com/watch?v=pk_6Q2g7pk4" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/pk_6Q2g7pk4/hqdefault.jpg" alt="Facilitatory Breathing (Lateral Costal)" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">Facilitatory Breathing (Lateral Costal)</div><div class="yt-channel">القناة: <span dir="ltr">PTReviewer</span> · فيديو تطبيقي موثق</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a><a class="yt-card" href="https://www.youtube.com/watch?v=Xw0nZzQimtk" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/Xw0nZzQimtk/hqdefault.jpg" alt="LATERAL COSTAL BREATHING" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">LATERAL COSTAL BREATHING</div><div class="yt-channel">القناة: <span dir="ltr">K J Somaiya College of PT</span> · فيديو تطبيقي موثق</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a><a class="yt-card" href="https://www.youtube.com/watch?v=7kpJ0QlRss4" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/7kpJ0QlRss4/hqdefault.jpg" alt="Pursed Lip Breathing" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">Pursed Lip Breathing</div><div class="yt-channel">القناة: <span dir="ltr">American Lung Association</span> · فيديو تطبيقي موثق</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a><a class="yt-card" href="https://www.youtube.com/watch?v=pZxq6oroGhk" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/pZxq6oroGhk/hqdefault.jpg" alt="Incentive Spirometry Demonstration" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">Incentive Spirometry Demonstration</div><div class="yt-channel">القناة: <span dir="ltr">RegisteredNurseRN</span> · فيديو تطبيقي موثق</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a><a class="yt-card" href="https://www.youtube.com/watch?v=XvorhwGZGm8" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/XvorhwGZGm8/hqdefault.jpg" alt="Active Cycle of Breathing Technique (ACBT)" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">Active Cycle of Breathing Technique (ACBT)</div><div class="yt-channel">القناة: <span dir="ltr">NHS Plymouth PT</span> · فيديو تطبيقي موثق</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a><a class="yt-card" href="https://www.youtube.com/watch?v=adoNwg8dgGc" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/adoNwg8dgGc/hqdefault.jpg" alt="How to clear phlegm from chest | ACBT &amp; Huffing" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">How to clear phlegm from chest | ACBT &amp; Huffing</div><div class="yt-channel">القناة: <span dir="ltr">UCLH NHS</span> · فيديو تطبيقي موثق</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a><a class="yt-card" href="https://www.youtube.com/watch?v=_n0nuy8VWmI" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/_n0nuy8VWmI/hqdefault.jpg" alt="Autogenic Drainage" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">Autogenic Drainage</div><div class="yt-channel">القناة: <span dir="ltr">NHS Plymouth PT</span> · فيديو تطبيقي موثق</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a><a class="yt-card" href="https://www.youtube.com/watch?v=DsNrzFmmBsY" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/DsNrzFmmBsY/hqdefault.jpg" alt="Autogenic drainage | Physio" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">Autogenic drainage | Physio</div><div class="yt-channel">القناة: <span dir="ltr">Cystic Fibrosis Trust</span> · فيديو تطبيقي موثق</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a></div></div><div class="card search-item" data-tab="tab4"><div class="card-head"><h2>Postural Drainage والاهتزاز والكحة المساعدة</h2><span class="pill pill-maroon">5 فيديوهات</span></div><div class="yt-grid"><a class="yt-card" href="https://www.youtube.com/watch?v=vxFUPdFc1eM" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/vxFUPdFc1eM/hqdefault.jpg" alt="Postural drainage, percussion, vibration" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">Postural drainage, percussion, vibration</div><div class="yt-channel">القناة: <span dir="ltr">PT Keeps You Moving</span> · فيديو تطبيقي موثق</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a><a class="yt-card" href="https://www.youtube.com/watch?v=1oaePkHuNoQ" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/1oaePkHuNoQ/hqdefault.jpg" alt="Chest Percussion Skills Demonstration" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">Chest Percussion Skills Demonstration</div><div class="yt-channel">القناة: <span dir="ltr">Nursing School Explained</span> · فيديو تطبيقي موثق</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a><a class="yt-card" href="https://www.youtube.com/watch?v=8Zb6ohZYO4M" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/8Zb6ohZYO4M/hqdefault.jpg" alt="Chest Vibration Skills Demonstration" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">Chest Vibration Skills Demonstration</div><div class="yt-channel">القناة: <span dir="ltr">Nursing School Explained</span> · فيديو تطبيقي موثق</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a><a class="yt-card" href="https://www.youtube.com/watch?v=KTmELt49TUE" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/KTmELt49TUE/hqdefault.jpg" alt="How to perform a manually assisted cough" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">How to perform a manually assisted cough</div><div class="yt-channel">القناة: <span dir="ltr">ULHT Physiotherapy</span> · فيديو تطبيقي موثق</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a><a class="yt-card" href="https://www.youtube.com/watch?v=YRZb2ZZkTXg" target="_blank" rel="noopener noreferrer"><img class="yt-thumb" src="https://i.ytimg.com/vi/YRZb2ZZkTXg/hqdefault.jpg" alt="How to perform and benefits of a quad cough" loading="lazy" onerror="this.style.display='none'" /><div class="yt-meta"><div class="yt-title" dir="ltr">How to perform and benefits of a quad cough</div><div class="yt-channel">القناة: <span dir="ltr">QLI</span> · فيديو تطبيقي موثق</div><span class="yt-cta">شاهد الحركة على يوتيوب ↗</span></div></a></div></div>
+    </section>
+    
+        
+    <section id="tab5" class="tab-panel">
+      <div class="card score-bar">
+        <div>
+          <h2 style="margin:0;font-size:1.1rem">اختبار 20 فخ قاتل — قِس جاهزيتك قبل اللجنة</h2>
+          <span style="color:var(--muted);font-size:0.88rem">اضغط الإجابة يطلعلك التصحيح والتفسير فوراً</span>
+        </div>
+        <div class="score-actions">
+          <span class="pill pill-maroon" id="quiz-score">النتيجة: 0 / 20</span>
+          <button type="button" class="btn-outline" onclick="resetQuiz()">تصفير الاختبار</button>
+        </div>
+      </div>
+      <div class="card mcq-card" id="q1"><div class="mcq-stem"><b>1. في محطة الـ Edema (5 درجات)، أقصى مدة لتطبيق الثلج في RICE وأيهما ممنوع فيها RICE نهائياً؟</b></div><div class="mcq-opts"><button type="button" class="mcq-opt" data-q="q1" data-idx="0" onclick="answerMcq('q1', 0, 2)"><span class="opt-ltr">A</span><span>30 دقيقة ثلج؛ ممنوع في الالتهاب الموضعي فقط</span></button><button type="button" class="mcq-opt" data-q="q1" data-idx="1" onclick="answerMcq('q1', 1, 2)"><span class="opt-ltr">B</span><span>3–5 ثواني ثلج؛ يجب عمل Elevation للقلب المحتقن</span></button><button type="button" class="mcq-opt" data-q="q1" data-idx="2" onclick="answerMcq('q1', 2, 2)"><span class="opt-ltr">C</span><span>5–10 دقائق فقط (15د يعمل Vasodilation)؛ وممنوع PT/RICE تماماً في Cardiac Edema</span></button><button type="button" class="mcq-opt" data-q="q1" data-idx="3" onclick="answerMcq('q1', 3, 2)"><span class="opt-ltr">D</span><span>15 دقيقة ثلج؛ مسموح RICE في Cardiac Edema</span></button></div><div class="mcq-exp" id="exp-q1" style="display:none">تحذير السكشن: الثلج 5–10 د فقط (15د يعمل Hunting reaction)، والـ Cardiac Edema ممنوع عمل RICE/Massage لأنها تسبب Pulmonary Edema!</div></div><div class="card mcq-card" id="q2"><div class="mcq-stem"><b>2. إذا سألك الدكتور عن الـ Normal Heart Sounds، ما هي الإجابة الدقيقة؟</b></div><div class="mcq-opts"><button type="button" class="mcq-opt" data-q="q2" data-idx="0" onclick="answerMcq('q2', 0, 2)"><span class="opt-ltr">A</span><span>S1 و S2 و S3 في كل البالغين</span></button><button type="button" class="mcq-opt" data-q="q2" data-idx="1" onclick="answerMcq('q2', 1, 2)"><span class="opt-ltr">B</span><span>S1 و S2 و S4 دائماً</span></button><button type="button" class="mcq-opt" data-q="q2" data-idx="2" onclick="answerMcq('q2', 2, 2)"><span class="opt-ltr">C</span><span>S1 و S2 فقط (ولا يُذكر S3/S4 إلا لو سأل عن Abnormal/Gallop)</span></button><button type="button" class="mcq-opt" data-q="q2" data-idx="3" onclick="answerMcq('q2', 3, 2)"><span class="opt-ltr">D</span><span>Continuous machinery murmur مع S1</span></button></div><div class="mcq-exp" id="exp-q2" style="display:none">تريكة تسجيل المراجعة: قول S1 و S2 فقط في الطبيعي!</div></div><div class="card mcq-card" id="q3"><div class="mcq-stem"><b>3. حسب تصحيح تسجيل سكشن 5، ما قيمتا Diaphragmatic Excursion ومن أين تبدأ العلامة التانية؟</b></div><div class="mcq-opts"><button type="button" class="mcq-opt" data-q="q3" data-idx="0" onclick="answerMcq('q3', 0, 2)"><span class="opt-ltr">A</span><span>Deep 10 cm؛ نبدأ من الضلع الثاني</span></button><button type="button" class="mcq-opt" data-q="q3" data-idx="1" onclick="answerMcq('q3', 1, 2)"><span class="opt-ltr">B</span><span>Deep 3–5 cm و Quiet 5–7 cm؛ نصعد لأعلى من العلامة الأولى</span></button><button type="button" class="mcq-opt" data-q="q3" data-idx="2" onclick="answerMcq('q3', 2, 2)"><span class="opt-ltr">C</span><span>Deep 5–7 cm و Quiet 3–5 cm؛ نرجع نطرق لأسفل من تحت Inferior angle of scapula</span></button><button type="button" class="mcq-opt" data-q="q3" data-idx="3" onclick="answerMcq('q3', 3, 2)"><span class="opt-ltr">D</span><span>Deep 1–2 cm؛ نطرق على عظمة القص</span></button></div><div class="mcq-exp" id="exp-q3" style="display:none">الطبيعي Deep = 5–7 سم و Quiet = 3–5 سم، وعلامة الزفير تبدأ من تحت Inferior angle of scapula!</div></div><div class="card mcq-card" id="q4"><div class="mcq-stem"><b>4. في Diaphragmatic Breathing، ما اتجاه ضغط يد المعالج في Assistance (نهاية الزفير) vs Resistance (منتصف الشهيق)؟</b></div><div class="mcq-opts"><button type="button" class="mcq-opt" data-q="q4" data-idx="0" onclick="answerMcq('q4', 0, 3)"><span class="opt-ltr">A</span><span>Assistance للداخل والأعلى؛ Resistance للخارج والأسفل</span></button><button type="button" class="mcq-opt" data-q="q4" data-idx="1" onclick="answerMcq('q4', 1, 3)"><span class="opt-ltr">B</span><span>الاتنين بيدفعوا للخارج والأسفل</span></button><button type="button" class="mcq-opt" data-q="q4" data-idx="2" onclick="answerMcq('q4', 2, 3)"><span class="opt-ltr">C</span><span>تثبيت اليد فوق القص فقط بدون لمس البطن</span></button><button type="button" class="mcq-opt" data-q="q4" data-idx="3" onclick="answerMcq('q4', 3, 3)"><span class="opt-ltr">D</span><span>الاتنين بيدفعوا في نفس الاتجاه: Inward & Upward</span></button></div><div class="mcq-exp" id="exp-q4" style="display:none">من تريكات فيديو 2 المؤكدة: في المساعدة والمقاومة بتزق Inward & Upward!</div></div><div class="card mcq-card" id="q5"><div class="mcq-stem"><b>5. ما الحد الأقصى لعدد تكرارات تمرين التنفس المتتالية قبل الراحة ولماذا؟</b></div><div class="mcq-opts"><button type="button" class="mcq-opt" data-q="q5" data-idx="0" onclick="answerMcq('q5', 0, 1)"><span class="opt-ltr">A</span><span>مرة واحدة كل ساعة فقط</span></button><button type="button" class="mcq-opt" data-q="q5" data-idx="1" onclick="answerMcq('q5', 1, 1)"><span class="opt-ltr">B</span><span>2–4 مرات فقط ثم راحة لتجنب طرد CO2 و حدوث Hyperventilation وإغماء</span></button><button type="button" class="mcq-opt" data-q="q5" data-idx="2" onclick="answerMcq('q5', 2, 1)"><span class="opt-ltr">C</span><span>10 مرات سريعة بدون توقف</span></button><button type="button" class="mcq-opt" data-q="q5" data-idx="3" onclick="answerMcq('q5', 3, 1)"><span class="opt-ltr">D</span><span>15 تكراراً لمنع ضعف الحجاب</span></button></div><div class="mcq-exp" id="exp-q5" style="display:none">4 Precautions: الحد الأقصى 2–4 مرات ثم راحة!</div></div><div class="card mcq-card" id="q6"><div class="mcq-stem"><b>6. ما الفرق اليدوي الحاسم بين Segmental Breathing (علاج) و Chest Expansion (تقييم)؟</b></div><div class="mcq-opts"><button type="button" class="mcq-opt" data-q="q6" data-idx="0" onclick="answerMcq('q6', 0, 3)"><span class="opt-ltr">A</span><span>Segmental يُجرى فوق عظمة القص فقط</span></button><button type="button" class="mcq-opt" data-q="q6" data-idx="1" onclick="answerMcq('q6', 1, 3)"><span class="opt-ltr">B</span><span>الإبهامين يتقابلان ويتلامسان في الاتنين</span></button><button type="button" class="mcq-opt" data-q="q6" data-idx="2" onclick="answerMcq('q6', 2, 3)"><span class="opt-ltr">C</span><span>Expansion يمنع لمس الأضلاع</span></button><button type="button" class="mcq-opt" data-q="q6" data-idx="3" onclick="answerMcq('q6', 3, 3)"><span class="opt-ltr">D</span><span>في Segmental الإبهامين لا يلتقيان، بينما في Chest Expansion يتقابلان عند خط النص</span></button></div><div class="mcq-exp" id="exp-q6" style="display:none">في العلاج (Segmental) الإبهامين متباعدين على الفص؛ في التقييم (Expansion) بيتقابلوا بكشكشة الجلد!</div></div><div class="card mcq-card" id="q7"><div class="mcq-stem"><b>7. مريض ارتفاع ضغط الدم (HTN) ومحتاج جلسة Postural Drainage، ما القاعدة الصحيحة؟</b></div><div class="mcq-opts"><button type="button" class="mcq-opt" data-q="q7" data-idx="0" onclick="answerMcq('q7', 0, 0)"><span class="opt-ltr">A</span><span>يُمنع Percussion تماماً ونطبق Vibration فقط مع وضع آمن/Modified</span></button><button type="button" class="mcq-opt" data-q="q7" data-idx="1" onclick="answerMcq('q7', 1, 0)"><span class="opt-ltr">B</span><span>نرفع الضغط بالرأس لتحت 45° مع Percussion قوي</span></button><button type="button" class="mcq-opt" data-q="q7" data-idx="2" onclick="answerMcq('q7', 2, 0)"><span class="opt-ltr">C</span><span>نطبق Shaking مع Shivering خلال الشهيق</span></button><button type="button" class="mcq-opt" data-q="q7" data-idx="3" onclick="answerMcq('q7', 3, 0)"><span class="opt-ltr">D</span><span>نطبق Percussion على الرقبة فقط</span></button></div><div class="mcq-exp" id="exp-q7" style="display:none">د. دعاء: الضغط العالي يمنع Percussion ونستبدله بـ Vibration فقط (وفي الأطفال: سبابة/Thenar/رأس سماعة)!</div></div><div class="card mcq-card" id="q8"><div class="mcq-stem"><b>8. أي جملة صحيحة عن أوضاع الـ 12 Segment بالـ Postural Drainage؟</b></div><div class="mcq-opts"><button type="button" class="mcq-opt" data-q="q8" data-idx="0" onclick="answerMcq('q8', 0, 3)"><span class="opt-ltr">A</span><span>Rt Middle Lobe يأخذ ربع لفة للأمام</span></button><button type="button" class="mcq-opt" data-q="q8" data-idx="1" onclick="answerMcq('q8', 1, 3)"><span class="opt-ltr">B</span><span>Medial Basal موجود في الرئة اليسرى فقط</span></button><button type="button" class="mcq-opt" data-q="q8" data-idx="2" onclick="answerMcq('q8', 2, 3)"><span class="opt-ltr">C</span><span>Rt & Lt Upper Posterior كلاهما على سرير مائل 45° للرأس لأسفل</span></button><button type="button" class="mcq-opt" data-q="q8" data-idx="3" onclick="answerMcq('q8', 3, 3)"><span class="opt-ltr">D</span><span>Rt Upper Posterior على سرير Flat vs Lt Upper Posterior رأس مرفوعة 45°، والـ Medial Basal باليمين فقط</span></button></div><div class="mcq-exp" id="exp-q8" style="display:none">الثلاث فخاخ: Rt Upper Post فلات vs Lt 45° رأس لفوق؛ Middle/Lingula ربع لفة للخلف 35°؛ Medial Basal باليمين فقط!</div></div><div class="card mcq-card" id="q9"><div class="mcq-stem"><b>9. عند عمل Manual Assisted Cough (Quad Cough)، أين تضع كعب اليد وما العظمة المحظورة؟</b></div><div class="mcq-opts"><button type="button" class="mcq-opt" data-q="q9" data-idx="0" onclick="answerMcq('q9', 0, 1)"><span class="opt-ltr">A</span><span>على الجانب الأيسر من الصدر بين الضلع 4 و 5</span></button><button type="button" class="mcq-opt" data-q="q9" data-idx="1" onclick="answerMcq('q9', 1, 1)"><span class="opt-ltr">B</span><span>فوق Epigastric area دفعاً لـ Inward & Upward مع تجنب Xiphoid Process تماماً</span></button><button type="button" class="mcq-opt" data-q="q9" data-idx="2" onclick="answerMcq('q9', 2, 1)"><span class="opt-ltr">C</span><span>فوق Xiphoid Process للضغط المباشر</span></button><button type="button" class="mcq-opt" data-q="q9" data-idx="3" onclick="answerMcq('q9', 3, 1)"><span class="opt-ltr">D</span><span>تحت السرة دفعاً للأسفل</span></button></div><div class="mcq-exp" id="exp-q9" style="display:none">تجنب تماماً عظمة Xiphoid حتى لا تنكسر!</div></div><div class="card mcq-card" id="q10"><div class="mcq-stem"><b>10. ما أقصى مدة لوضع الثلج كمحفز للكحة، وما أقصى مدى تنظيف لجهاز Suctioning؟</b></div><div class="mcq-opts"><button type="button" class="mcq-opt" data-q="q10" data-idx="0" onclick="answerMcq('q10', 0, 3)"><span class="opt-ltr">A</span><span>ثلج دقيقتين؛ الشفط يصل إلى جيل 16</span></button><button type="button" class="mcq-opt" data-q="q10" data-idx="1" onclick="answerMcq('q10', 1, 3)"><span class="opt-ltr">B</span><span>الثلج ممنوع مع الكحة؛ الشفط ينظف الفم فقط</span></button><button type="button" class="mcq-opt" data-q="q10" data-idx="2" onclick="answerMcq('q10', 2, 3)"><span class="opt-ltr">C</span><span>ثلج 15 دقيقة؛ الشفط ينظف الحويصلات الطرفية</span></button><button type="button" class="mcq-opt" data-q="q10" data-idx="3" onclick="answerMcq('q10', 3, 3)"><span class="opt-ltr">D</span><span>ثلج 3–5 ثواني بس (أطول يوقف الكحة 30د)؛ والشفط ينظف Trachea & Mainstem bronchi فقط</span></button></div><div class="mcq-exp" id="exp-q10" style="display:none">من شرائح د. دعاء: ثلج التحفيز 3–5 ثواني، والشفط ينظف القصبة والـ Mainstem bronchi فقط!</div></div><div class="card mcq-card" id="q11"><div class="mcq-stem"><b>11. حسب الحسم الأخير من د. دعاء، كيف تؤثر وضعية Trepopnea على مريض إصابة الرئة الأحادية؟</b></div><div class="mcq-opts"><button type="button" class="mcq-opt" data-q="q11" data-idx="0" onclick="answerMcq('q11', 0, 2)"><span class="opt-ltr">A</span><span>يتحسن فقط في وضع الوقوف</span></button><button type="button" class="mcq-opt" data-q="q11" data-idx="1" onclick="answerMcq('q11', 1, 2)"><span class="opt-ltr">B</span><span>يتخنق لما ينام على الجنب السليم</span></button><button type="button" class="mcq-opt" data-q="q11" data-idx="2" onclick="answerMcq('q11', 2, 2)"><span class="opt-ltr">C</span><span>الضيق والألم يزدادان على الجنب الـ Affected ويرتاح على الـ Unaffected</span></button><button type="button" class="mcq-opt" data-q="q11" data-idx="3" onclick="answerMcq('q11', 3, 2)"><span class="opt-ltr">D</span><span>لا فرق بين الجنبين في Trepopnea</span></button></div><div class="mcq-exp" id="exp-q11" style="display:none">Trepopnea مع د. دعاء: الأعراض بتسوء على الـ Affected side وترتاح على السليم.</div></div><div class="card mcq-card" id="q12"><div class="mcq-stem"><b>12. مريض ECG ظهرت عنده P waves مستقلة منتظمة و QRS مستقلة بطيئة بدون أي علاقة (3rd-Degree AV Block). قرارك؟</b></div><div class="mcq-opts"><button type="button" class="mcq-opt" data-q="q12" data-idx="0" onclick="answerMcq('q12', 0, 0)"><span class="opt-ltr">A</span><span>ممنوع تماماً أي حركة أو علاج طبيعي لأنه قد يموت إلا بعد تركيب Pacemaker</span></button><button type="button" class="mcq-opt" data-q="q12" data-idx="1" onclick="answerMcq('q12', 1, 0)"><span class="opt-ltr">B</span><span>اعمل Postural Drainage بزاوية 45°</span></button><button type="button" class="mcq-opt" data-q="q12" data-idx="2" onclick="answerMcq('q12', 2, 0)"><span class="opt-ltr">C</span><span>طبق Incentive Spirometer 20 مرة متواصلة</span></button><button type="button" class="mcq-opt" data-q="q12" data-idx="3" onclick="answerMcq('q12', 3, 0)"><span class="opt-ltr">D</span><span>ابدأ تمارين مقاومة خفيفة فورياً</span></button></div><div class="mcq-exp" id="exp-q12" style="display:none">تأكيد المحاضرة العاشرة: 3rd Degree Complete AV Block = Absolute PT Contraindication حتى تركيب Pacemaker!</div></div><div class="card mcq-card" id="q13"><div class="mcq-stem"><b>13. في كويز د. لبيب (محاضرة 10)، على ماذا تدل Inverted P wave في Lead II، وماذا تمثل ST segment؟</b></div><div class="mcq-opts"><button type="button" class="mcq-opt" data-q="q13" data-idx="0" onclick="answerMcq('q13', 0, 1)"><span class="opt-ltr">A</span><span>Inverted P = Flutter؛ ST = تأخير AV node</span></button><button type="button" class="mcq-opt" data-q="q13" data-idx="1" onclick="answerMcq('q13', 1, 1)"><span class="opt-ltr">B</span><span>Inverted P = بؤرة AV Junctional؛ ST = امتلاء البطينين + امتلاء الشرايين التاجية</span></button><button type="button" class="mcq-opt" data-q="q13" data-idx="2" onclick="answerMcq('q13', 2, 1)"><span class="opt-ltr">C</span><span>Inverted P = Inferior MI؛ ST = ارتخاء الأذين</span></button><button type="button" class="mcq-opt" data-q="q13" data-idx="3" onclick="answerMcq('q13', 3, 1)"><span class="opt-ltr">D</span><span>Inverted P = SA node طبيعي؛ ST = انقباض الأذين</span></button></div><div class="mcq-exp" id="exp-q13" style="display:none">المصدر: تسجيل محاضرة 10 لدكتور لبيب نصاً!</div></div><div class="card mcq-card" id="q14"><div class="mcq-stem"><b>14. ما صحة العبارة التالية لمريض DVT نشط/مشتبه حسب الكتاب العملي صـ 14؟</b></div><div class="mcq-opts"><button type="button" class="mcq-opt" data-q="q14" data-idx="0" onclick="answerMcq('q14', 0, 1)"><span class="opt-ltr">A</span><span>ممنوع المشي فقط لكن مسموح بتمارين التنفس العميق لتنشيط الدم</span></button><button type="button" class="mcq-opt" data-q="q14" data-idx="1" onclick="answerMcq('q14', 1, 1)"><span class="opt-ltr">B</span><span>ممنوع المشي والمساج وحتى تمارين التنفس العميق (Deep Breathing) خشية PE قاتلة؛ و Homan's بركبة مثنية</span></button><button type="button" class="mcq-opt" data-q="q14" data-idx="2" onclick="answerMcq('q14', 2, 1)"><span class="opt-ltr">C</span><span>DVT تتحسن بـ Cupped percussion على السمانة</span></button><button type="button" class="mcq-opt" data-q="q14" data-idx="3" onclick="answerMcq('q14', 3, 1)"><span class="opt-ltr">D</span><span>يجب فحص Homan's بالركبة مفرودة تماماً 180°</span></button></div><div class="mcq-exp" id="exp-q14" style="display:none">الكتاب العملي صـ 14: حتى التنفس العميق ممنوع في DVT (بيخلق ضغط سلبي يشقط الجلطة!) و Homan's بركبة مثنية قليلاً!</div></div><div class="card mcq-card" id="q15"><div class="mcq-stem"><b>15. قياس ABI طلع 1.45 لمريض سكري؛ كيف تفسره؟ وما حد إيقاف المشي بالألم وضغط المنع في PAD؟</b></div><div class="mcq-opts"><button type="button" class="mcq-opt" data-q="q15" data-idx="0" onclick="answerMcq('q15', 0, 3)"><span class="opt-ltr">A</span><span>انسداد حرج شديد (&le;0.40)؛ يمشي لألم 1/4</span></button><button type="button" class="mcq-opt" data-q="q15" data-idx="1" onclick="answerMcq('q15', 1, 3)"><span class="opt-ltr">B</span><span>جلطة وريدية عميقة؛ ضغط المنع 110/70</span></button><button type="button" class="mcq-opt" data-q="q15" data-idx="2" onclick="answerMcq('q15', 2, 3)"><span class="opt-ltr">C</span><span>شرايين طبيعية تماماً؛ يمشي لألم 4/4؛ ضغط المنع &gt;140/90</span></button><button type="button" class="mcq-opt" data-q="q15" data-idx="3" onclick="answerMcq('q15', 3, 3)"><span class="opt-ltr">D</span><span>تكلس غير قابل للانضغاط (&gt;1.30 — اعمل TBI)؛ يقف عند ألم 3/4؛ وممنوع لو BP &gt;200/110</span></button></div><div class="mcq-exp" id="exp-q15" style="display:none">ABI &gt; 1.30 = تكلس (Medial Arteriosclerosis)؛ هدف المشي 3/4 ألم (ممنوع 4/4)؛ وضغط المنع &gt; 200/110!</div></div><div class="card mcq-card" id="q16"><div class="mcq-stem"><b>16. نتيجة Spirometry تظهر TLC = 65% و FVC منخفض مع FEV1/FVC = 84%. ما التشخيص؟</b></div><div class="mcq-opts"><button type="button" class="mcq-opt" data-q="q16" data-idx="0" onclick="answerMcq('q16', 0, 0)"><span class="opt-ltr">A</span><span>Restrictive Lung Disease (ينخفض الحجمان معاً فتبقى النسبة طبيعية أو مرتفعة)</span></button><button type="button" class="mcq-opt" data-q="q16" data-idx="1" onclick="answerMcq('q16', 1, 0)"><span class="opt-ltr">B</span><span>Normal lung function</span></button><button type="button" class="mcq-opt" data-q="q16" data-idx="2" onclick="answerMcq('q16', 2, 0)"><span class="opt-ltr">C</span><span>Severe COPD</span></button><button type="button" class="mcq-opt" data-q="q16" data-idx="3" onclick="answerMcq('q16', 3, 0)"><span class="opt-ltr">D</span><span>Acute Bronchial Asthma exacerbation</span></button></div><div class="mcq-exp" id="exp-q16" style="display:none">تريكة PFTs: في Restrictive ينقص FEV1 و FVC بالتناسب فتكون النسبة &ge;75–80% رغم انخفاض TLC &lt; 80%!</div></div><div class="card mcq-card" id="q17"><div class="mcq-stem"><b>17. أي جهاز أكسجين هو الأكثر أماناً لمرضى Type II Hypercapnic COPD (PaCO2 &gt; 50)؟</b></div><div class="mcq-opts"><button type="button" class="mcq-opt" data-q="q17" data-idx="0" onclick="answerMcq('q17', 0, 0)"><span class="opt-ltr">A</span><span>Venturi Mask (يعطي FiO2 ثابت بدقة 24–28% لهدف SpO2 88–92%)</span></button><button type="button" class="mcq-opt" data-q="q17" data-idx="1" onclick="answerMcq('q17', 1, 0)"><span class="opt-ltr">B</span><span>منع الأكسجين تماماً حتى لو SpO2 70%</span></button><button type="button" class="mcq-opt" data-q="q17" data-idx="2" onclick="answerMcq('q17', 2, 0)"><span class="opt-ltr">C</span><span>Simple mask بدون تنظيم</span></button><button type="button" class="mcq-opt" data-q="q17" data-idx="3" onclick="answerMcq('q17', 3, 0)"><span class="opt-ltr">D</span><span>Non-rebreather mask على 15 L/min</span></button></div><div class="mcq-exp" id="exp-q17" style="display:none">الـ Venturi Mask يضمن تركيزاً مضبوطاً حتى لا يسكت الـ Hypoxic respiratory drive!</div></div><div class="card mcq-card" id="q18"><div class="mcq-stem"><b>18. أي العلامات تفرق فوراً بين Cardiac Syncope (AS / 3rd Block) و Vasovagal Syncope؟</b></div><div class="mcq-opts"><button type="button" class="mcq-opt" data-q="q18" data-idx="0" onclick="answerMcq('q18', 0, 1)"><span class="opt-ltr">A</span><span>الاثنان لهما نفس العرض بلا فرق</span></button><button type="button" class="mcq-opt" data-q="q18" data-idx="1" onclick="answerMcq('q18', 1, 1)"><span class="opt-ltr">B</span><span>Cardiac يقع فجأة أثناء المجهود بدون إنذار وبدون عرق (NO Sweating)، عكس Vasovagal بعرق غزير</span></button><button type="button" class="mcq-opt" data-q="q18" data-idx="2" onclick="answerMcq('q18', 2, 1)"><span class="opt-ltr">C</span><span>Cardiac يسبقه غثيان وعرق بارد غزير</span></button><button type="button" class="mcq-opt" data-q="q18" data-idx="3" onclick="answerMcq('q18', 3, 1)"><span class="opt-ltr">D</span><span>Vasovagal يحدث أثناء النوم فقط</span></button></div><div class="mcq-exp" id="exp-q18" style="display:none">إغماء القلب خطير ومفاجئ وبدون عرق!</div></div><div class="card mcq-card" id="q19"><div class="mcq-stem"><b>19. لماذا يرتفع الـ Hepatojugular Reflux فوق &ge; 7 cm من Suprasternal Notch في الفشل القلبي الأيمن، وما وضع الفحص؟</b></div><div class="mcq-opts"><button type="button" class="mcq-opt" data-q="q19" data-idx="0" onclick="answerMcq('q19', 0, 0)"><span class="opt-ltr">A</span><span>Long sitting 45° ورأس لليسار وضغط RUQ دقيقة كاملة (&ge;7 cm = Cardiac vs &lt;7 cm = Liver)</span></button><button type="button" class="mcq-opt" data-q="q19" data-idx="1" onclick="answerMcq('q19', 1, 0)"><span class="opt-ltr">B</span><span>Prone مع ثني الركبة 90°</span></button><button type="button" class="mcq-opt" data-q="q19" data-idx="2" onclick="answerMcq('q19', 2, 0)"><span class="opt-ltr">C</span><span>Long sitting 90° وضغط ع البطن 5 ثواني</span></button><button type="button" class="mcq-opt" data-q="q19" data-idx="3" onclick="answerMcq('q19', 3, 0)"><span class="opt-ltr">D</span><span>Supine مسطح ورأس لليمين</span></button></div><div class="mcq-exp" id="exp-q19" style="display:none">45° ورأس شمال (نفحص Rt IJV) وضغط RUQ دقيقة كاملة!</div></div><div class="card mcq-card" id="q20"><div class="mcq-stem"><b>20. أي ثلاثي يشكل الـ '3 Cs' التي ترفع الـ TVF بشرط بقاء القصبة مفتوحة، وأي مرض لا يسبب Clubbing؟</b></div><div class="mcq-opts"><button type="button" class="mcq-opt" data-q="q20" data-idx="0" onclick="answerMcq('q20', 0, 2)"><span class="opt-ltr">A</span><span>Pneumothorax و Emphysema و Bronchitis</span></button><button type="button" class="mcq-opt" data-q="q20" data-idx="1" onclick="answerMcq('q20', 1, 2)"><span class="opt-ltr">B</span><span>Cardiac Edema و Ascites و Varicose veins</span></button><button type="button" class="mcq-opt" data-q="q20" data-idx="2" onclick="answerMcq('q20', 2, 2)"><span class="opt-ltr">C</span><span>Consolidation و Cavitation و Compression (و COPD/Asthma الصافيين لا يسببان Clubbing!)</span></button><button type="button" class="mcq-opt" data-q="q20" data-idx="3" onclick="answerMcq('q20', 3, 2)"><span class="opt-ltr">D</span><span>COPD و Asthma و Pleural Effusion</span></button></div><div class="mcq-exp" id="exp-q20" style="display:none">محاضرة 6: الـ 3 Cs تزود TVF، والـ COPD/Asthma غير المضاعفين لا يسببان Clubbing!</div></div>
+    </section>
+    
+      </main>
+    </div>
+  </div>
+
+  <div class="db-bottom-bar-wrap">
+    <nav class="db-bottom-bar" aria-label="أقسام الدليل السريعة">
+      <button type="button" class="db-bar-item is-active" data-target="tab1" onclick="switchTab('tab1')"><span>🧭</span><span>خطة</span></button>
+      <button type="button" class="db-bar-item" data-target="tab_basic" onclick="switchTab('tab_basic')"><span>🩺</span><span>أساسي</span></button>
+      <button type="button" class="db-bar-item" data-target="tab2" onclick="switchTab('tab2')"><span>🛠️</span><span>عملي</span></button>
+      <button type="button" class="db-bar-item" data-target="tab3" onclick="switchTab('tab3')"><span>🎙️</span><span>شفوي</span></button>
+      <button type="button" class="db-bar-item" data-target="tab4" onclick="switchTab('tab4')"><span>🖼️</span><span>أطلس</span></button>
+      <button type="button" class="db-bar-item" data-target="tab5" onclick="switchTab('tab5')"><span>✅</span><span>اختبار</span></button>
+    </nav>
+  </div>
+
+  <div id="lightbox" class="lb-backdrop" onclick="if(event.target===this) closeLightbox()">
+    <div class="lb-box">
+      <div class="lb-head">
+        <span id="lb-cap"></span>
+        <button type="button" class="btn-outline" onclick="closeLightbox()">إغلاق ×</button>
+      </div>
+      <img id="lb-img" src="" alt="تكبير اللوحة" />
+    </div>
+  </div>
+
+<script>
+  const MEM_STORE = {};
+  function safeGet(k) {
+    try { return localStorage.getItem(k); } catch (e) { return MEM_STORE[k] ?? null; }
+  }
+  function safeSet(k, v) {
+    MEM_STORE[k] = v;
+    try { localStorage.setItem(k, v); } catch (e) {}
+  }
+
+  let activeTab = safeGet('cvp_surv_tab') || 'tab1';
+
+  function focusSearch() {
+    const el = document.getElementById('global-search');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => el.focus(), 200);
+    }
+  }
+
+  function switchTab(id) {
+    activeTab = id;
+    safeSet('cvp_surv_tab', id);
+    const searchEl = document.getElementById('global-search');
+    if (searchEl && searchEl.value.trim()) {
+      searchEl.value = '';
+      runSearch('');
+    }
+    document.querySelectorAll('[data-target]').forEach(b => {
+      const act = b.dataset.target === id;
+      b.classList.toggle('is-active', act);
+      b.setAttribute('aria-selected', act ? 'true' : 'false');
+    });
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === id));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function updateProgress() {
+    const all = document.querySelectorAll('.prog-cb');
+    let checked = 0;
+    const saved = {};
+    all.forEach(cb => {
+      if (cb.checked) checked++;
+      saved[cb.dataset.id] = cb.checked;
+      const row = cb.closest('.task-row');
+      if (row) row.classList.toggle('done', cb.checked);
+    });
+    const pct = all.length ? Math.round((checked / all.length) * 100) : 0;
+    document.getElementById('progress-pill').textContent = `${checked} / ${all.length}`;
+    document.getElementById('hero-prog-txt').textContent = `التقدم: ${checked} من ${all.length} مهمة`;
+    document.getElementById('hero-prog-pct').textContent = `${pct}%`;
+    document.getElementById('hero-prog-bar').style.width = `${pct}%`;
+    document.getElementById('side-prog-txt').textContent = `${checked} / ${all.length} مهمة`;
+    document.getElementById('side-prog-pct').textContent = `${pct}%`;
+    document.getElementById('side-prog-bar').style.width = `${pct}%`;
+    safeSet('cvp_surv_prog', JSON.stringify(saved));
+  }
+
+  function initCheckboxes() {
+    let saved = {};
+    try { saved = JSON.parse(safeGet('cvp_surv_prog') || '{}'); } catch (e) {}
+    document.querySelectorAll('.prog-cb').forEach(cb => {
+      if (saved[cb.dataset.id]) cb.checked = true;
+      cb.addEventListener('change', updateProgress);
+    });
+    updateProgress();
+  }
+
+  function updateBasicProgress() {
+    const all = document.querySelectorAll('.basic-cb');
+    let checked = 0;
+    const saved = {};
+    all.forEach(cb => {
+      if (cb.checked) checked++;
+      saved[cb.dataset.id] = cb.checked;
+      const card = cb.closest('.basic-step-card');
+      if (card) card.classList.toggle('done', cb.checked);
+    });
+    const pill = document.getElementById('basic-prog-pill');
+    if (pill) pill.textContent = `${checked} / ${all.length} خطوة`;
+    safeSet('cvp_surv_basic', JSON.stringify(saved));
+  }
+
+  function initBasicCheckboxes() {
+    let saved = {};
+    try { saved = JSON.parse(safeGet('cvp_surv_basic') || '{}'); } catch (e) {}
+    document.querySelectorAll('.basic-cb').forEach(cb => {
+      if (saved[cb.dataset.id]) cb.checked = true;
+      cb.addEventListener('change', updateBasicProgress);
+    });
+    updateBasicProgress();
+  }
+
+  function toggleRecallMode() {
+    const wrap = document.getElementById('basic-steps-wrap');
+    const btn = document.getElementById('recall-toggle-btn');
+    if (!wrap || !btn) return;
+    const hidden = wrap.classList.toggle('recall-hidden');
+    if (hidden) {
+      document.querySelectorAll('.basic-ans').forEach(el => el.classList.remove('revealed'));
+      btn.textContent = '👁️ أظهر كل الإجابات';
+    } else {
+      btn.textContent = '🙈 اخفِ "بتعرف منها إيه" وسمّع لنفسك';
+    }
+  }
+
+  function runSearch(raw) {
+    const q = (raw || '').trim().toLowerCase();
+    const banner = document.getElementById('search-banner');
+    const items = document.querySelectorAll('.search-item');
+    const panels = document.querySelectorAll('.tab-panel');
+    if (!q) {
+      banner.style.display = 'none';
+      items.forEach(el => { el.style.display = ''; });
+      document.querySelectorAll('.tab-panel .card').forEach(c => { c.style.display = ''; });
+      panels.forEach(p => p.classList.toggle('active', p.id === activeTab));
+      return;
+    }
+    let hits = 0;
+    panels.forEach(p => p.classList.add('active'));
+    document.getElementById('tab5').classList.remove('active');
+    items.forEach(el => {
+      const txt = el.textContent.toLowerCase();
+      const matched = txt.includes(q);
+      el.style.display = matched ? '' : 'none';
+      if (matched) {
+        hits++;
+        if (el.tagName === 'DETAILS') el.setAttribute('open', 'open');
+      }
+    });
+    document.querySelectorAll('.tab-panel .card:not(.search-item)').forEach(c => {
+      const children = c.querySelectorAll('.search-item');
+      if (children.length > 0) {
+        const anyVis = Array.from(children).some(ch => ch.style.display !== 'none');
+        c.style.display = anyVis ? '' : 'none';
+      } else {
+        c.style.display = 'none';
+      }
+    });
+    banner.style.display = 'block';
+    banner.textContent = `نتائج البحث الفوري عن "${raw.trim()}": تم العثور على ${hits} عنصر مطابق عبر الدليل (امسح البحث للعودة للتبويب).`;
+  }
+
+  function openLightbox(src, cap) {
+    document.getElementById('lb-img').src = src;
+    document.getElementById('lb-cap').textContent = cap;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+
+  const quizAnswers = {};
+  function answerMcq(qid, chosenIdx, correctIdx) {
+    quizAnswers[qid] = chosenIdx === correctIdx;
+    const card = document.getElementById(qid);
+    card.querySelectorAll('.mcq-opt').forEach(btn => {
+      const bi = Number(btn.dataset.idx);
+      btn.classList.remove('correct', 'wrong');
+      if (bi === correctIdx) btn.classList.add('correct');
+      else if (bi === chosenIdx) btn.classList.add('wrong');
+    });
+    const exp = document.getElementById('exp-' + qid);
+    if (exp) exp.style.display = 'block';
+    const score = Object.values(quizAnswers).filter(Boolean).length;
+    document.getElementById('quiz-score').textContent = `النتيجة: ${score} / 20`;
+  }
+  function resetQuiz() {
+    Object.keys(quizAnswers).forEach(k => delete quizAnswers[k]);
+    document.querySelectorAll('.mcq-opt').forEach(b => b.classList.remove('correct', 'wrong'));
+    document.querySelectorAll('.mcq-exp').forEach(e => e.style.display = 'none');
+    document.getElementById('quiz-score').textContent = 'النتيجة: 0 / 20';
+  }
+
+  initCheckboxes();
+  initBasicCheckboxes();
+  if (activeTab !== 'tab1') switchTab(activeTab);
+</script>
+</body>
+</html>

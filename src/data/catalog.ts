@@ -444,6 +444,13 @@ export const COURSE_CATALOG: CourseCatalogItem[] = [
     shortTag: 'باثولوجي',
     exams: [
       {
+        route: '/year-3/pathology/final',
+        dataId: 'year-3__pathology__final',
+        type: 'fin',
+        label: 'فاينال سابق',
+        note: 'مراجعة وبنك أسئلة مُعاد صياغته من ملف الفاينالات فقط',
+      },
+      {
         route: '/year-3/pathology/quiz-ch3-4',
         dataId: 'year-3__pathology__quiz-ch3-4',
         type: 'mid',
