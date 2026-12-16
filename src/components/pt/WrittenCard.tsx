@@ -28,6 +28,7 @@ export default function WrittenCard({ q, isOpen, isDone, onToggleOpen, onToggleD
           <div className="ex-meta">
             <span className="pill pill-muted">W{q.num}</span>
             {q.badge && <span className={`pill ${q.isHot ? 'pill-hot' : 'pill-muted'}`}>{q.badge}</span>}
+            {q.sourceLabel && <span className="pill pill-muted">{q.sourceLabel}</span>}
             <CheckboxDoneChip checked={isDone} onToggle={onToggleDone} />
           </div>
         </>

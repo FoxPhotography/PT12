@@ -169,7 +169,9 @@ export default function ExamPage({
             badge: q.badge === 'dr' ? '★ أسئلة الدفعة' : q.badge === 'imp' ? 'مهم' : undefined,
             front: q.text,
             backHtml:
-              `<div class="enum-step" style="border-color:var(--green);color:var(--green-text)"><b>✓ الإجابة:</b> ${q.options[q.correctIndex] || ''}</div>` +
+              (q.correctIndex !== undefined
+                ? `<div class="enum-step" style="border-color:var(--green);color:var(--green-text)"><b>✓ الإجابة:</b> ${q.options[q.correctIndex] || ''}</div>`
+                : '<div class="hook-box">لا توجد إجابة مؤكدة لهذا السؤال في المصدر.</div>') +
               (q.explanation ? `<div class="hook-box"><b>💡 التوضيح:</b> ${q.explanation}</div>` : ''),
           });
         }
@@ -248,8 +250,9 @@ export default function ExamPage({
   };
 
   const totals = useMemo(() => {
-    if (!payload) return { mcqTotal: 0, mcqAnswered: 0, mcqCorrect: 0, writtenTotal: 0, oralTotal: 0, doneCount: 0, totalItems: 0, doneItems: 0, pct: 0 };
+    if (!payload) return { mcqTotal: 0, mcqScoredTotal: 0, mcqAnswered: 0, mcqCorrect: 0, writtenTotal: 0, oralTotal: 0, doneCount: 0, totalItems: 0, doneItems: 0, pct: 0 };
     let mcqTotal = 0;
+    let mcqScoredTotal = 0;
     let mcqCorrect = 0;
     let writtenTotal = 0;
     let oralTotal = 0;
@@ -257,7 +260,10 @@ export default function ExamPage({
       for (const g of s.mcqGroups) {
         for (const q of g.questions) {
           mcqTotal++;
-          if (progress.mcqAnswers[q.id] === q.correctIndex) mcqCorrect++;
+          if (q.correctIndex !== undefined) {
+            mcqScoredTotal++;
+            if (progress.mcqAnswers[q.id] === q.correctIndex) mcqCorrect++;
+          }
         }
       }
       writtenTotal += s.writtenQuestions.length;
@@ -268,7 +274,7 @@ export default function ExamPage({
     const totalItems = mcqTotal + writtenTotal + oralTotal;
     const doneItems = Math.min(totalItems, mcqAnswered + doneCount);
     const pct = totalItems > 0 ? Math.round((doneItems / totalItems) * 100) : 0;
-    return { mcqTotal, mcqAnswered, mcqCorrect, writtenTotal, oralTotal, doneCount, totalItems, doneItems, pct };
+    return { mcqTotal, mcqScoredTotal, mcqAnswered, mcqCorrect, writtenTotal, oralTotal, doneCount, totalItems, doneItems, pct };
   }, [payload, progress]);
 
   // Check which badge filters actually exist in currentSection (avoid empty dead filter buttons!)
@@ -476,7 +482,7 @@ export default function ExamPage({
                 <span>
                   التقدم: <strong style={{ color: 'var(--green-text)' }}>{totals.doneItems}</strong> من{' '}
                   <strong>{totals.totalItems}</strong>
-                  {totals.mcqTotal > 0 && ` · صح: ${totals.mcqCorrect}/${totals.mcqTotal}`}
+                  {totals.mcqScoredTotal > 0 && ` · صح: ${totals.mcqCorrect}/${totals.mcqScoredTotal}`}
                 </span>
                 <span className="pill pill-green" style={{ fontSize: 11 }}>{totals.pct}%</span>
               </div>

@@ -52,9 +52,10 @@ export interface McqQuestionData {
   num: number;
   text: string;
   options: string[];
-  correctIndex: number;
+  correctIndex?: number;
   badge?: 'dr' | 'imp' | 'tf' | 'high-yield';
   badgeLabel?: string;
+  sourceLabel?: string;
   explanation?: string;
 }
 
@@ -68,6 +69,7 @@ export interface WrittenQuestionData {
   num: number;
   question: string;
   badge?: string;
+  sourceLabel?: string;
   isHot?: boolean;
   points: string[];
   hook?: string;

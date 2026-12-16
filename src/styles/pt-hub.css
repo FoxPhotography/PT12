@@ -646,6 +646,11 @@ body {
   color: var(--text);
 }
 
+.mcq-opt.is-selected {
+  border-color: rgba(232, 210, 181, 0.7);
+  background: var(--surface-2);
+}
+
 .mcq-opt.is-dimmed {
   opacity: 0.45;
 }

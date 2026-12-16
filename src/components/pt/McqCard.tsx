@@ -14,7 +14,9 @@ export interface McqCardProps {
 export default function McqCard({ q, selectedOption, showAllMode, onSelect }: McqCardProps) {
   const answered = selectedOption !== undefined;
   const reveal = answered || showAllMode;
-  const isRight = answered && selectedOption === q.correctIndex;
+  const hasAnswerKey =
+    q.correctIndex !== undefined && q.correctIndex >= 0 && q.correctIndex < q.options.length;
+  const isRight = answered && hasAnswerKey && selectedOption === q.correctIndex;
 
   return (
     <SpotlightCard
@@ -35,10 +37,11 @@ export default function McqCard({ q, selectedOption, showAllMode, onSelect }: Mc
           {q.badge === 'dr' && <span className="pill pill-hot">{q.badgeLabel || '★ أسئلة الدفعة'}</span>}
           {q.badge === 'imp' && <span className="pill pill-amber">{q.badgeLabel || 'مهم'}</span>}
           {q.badge === 'tf' && <span className="pill pill-muted">T / F</span>}
+          {q.sourceLabel && <span className="pill pill-muted">{q.sourceLabel}</span>}
         </div>
         {answered && (
-          <span className={`pill ${isRight ? 'pill-green' : 'pill-hot'}`}>
-            {isRight ? '✓ صح' : '✗ راجع الإجابة'}
+          <span className={`pill ${hasAnswerKey ? (isRight ? 'pill-green' : 'pill-hot') : 'pill-muted'}`}>
+            {hasAnswerKey ? (isRight ? '✓ صح' : '✗ راجع الإجابة') : 'لا توجد إجابة مؤكدة في المصدر'}
           </span>
         )}
       </div>
@@ -47,13 +50,15 @@ export default function McqCard({ q, selectedOption, showAllMode, onSelect }: Mc
 
       <div className="mcq-options">
         {q.options.map((opt, idx) => {
-          const isCorrect = idx === q.correctIndex;
-          const isWrongSelected = answered && selectedOption === idx && !isCorrect;
+          const isCorrect = hasAnswerKey && idx === q.correctIndex;
+          const isSelected = answered && selectedOption === idx;
+          const isWrongSelected = hasAnswerKey && isSelected && !isCorrect;
           const cls = [
             'mcq-opt',
             reveal && isCorrect ? 'is-correct' : '',
             isWrongSelected ? 'is-wrong' : '',
-            reveal && !isCorrect && !isWrongSelected ? 'is-dimmed' : '',
+            !hasAnswerKey && isSelected ? 'is-selected' : '',
+            hasAnswerKey && reveal && !isCorrect && !isWrongSelected ? 'is-dimmed' : '',
           ]
             .filter(Boolean)
             .join(' ');
@@ -74,6 +79,19 @@ export default function McqCard({ q, selectedOption, showAllMode, onSelect }: Mc
       </div>
 
       <AnimatePresence initial={false}>
+        {reveal && !hasAnswerKey && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            style={{ overflow: 'hidden' }}
+          >
+            <div className="hook-box" style={{ marginTop: 12 }}>
+              لم يحدد المصدر إجابة موثوقة لهذا السؤال؛ إجابتك محفوظة للتدريب دون احتسابها صح أو خطأ.
+            </div>
+          </motion.div>
+        )}
         {reveal && q.explanation && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
