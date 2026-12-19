@@ -29,6 +29,11 @@
           "tone": "hot",
           "nodes": [
             {
+              "kind": "callout",
+              "label": "تقسيمة الشباتر بالمنهج + خريطة الأسئلة",
+              "html": "<b>الشامل</b> مُقسّم حسب الشباتر الـ 6 بالمنهج (<b>Ch 1</b> Nutrition · <b>Ch 2</b> Adaptation, Hypersensitivity &amp; Genetics · <b>Ch 3</b> Infectious · <b>Ch 4</b> Granulomas · <b>Ch 5</b> Neoplasia · <b>Ch 6</b> MSK)، وكل سؤال في الصفحتين مكتوب عليه اسم الشابتر والدرس مباشرة!"
+            },
+            {
               "kind": "compare",
               "title": "فخاخ الصح والغلط المتكررة (الكلمة اللي بتقلب الجملة)",
               "headers": [
@@ -89,7 +94,7 @@
               "correctIndex": 3,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 4 مرات",
-              "sourceLabel": "2020 · 2021 · 2022 · 2023 Model B",
+              "sourceLabel": "Ch 4 · Leprosy · 2020 · 2021 · 2022 · 2023 Model B",
               "explanation": "كلا النوعين يسببان آفات جلدية وعصبية وتقرحات تغذوية، بينما الآفات الحشوية (<b>Visceral lesions</b> بالكبد والطحال والخصية) تحدث في <b>Lepromatous فقط</b>!"
             },
             {
@@ -105,7 +110,7 @@
               "correctIndex": 2,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 4 مرات",
-              "sourceLabel": "2019 · 2023 Model B · 2023 Additional",
+              "sourceLabel": "Ch 6 · Bone Tumours · 2019 · 2023 Model B · 2023 Additional",
               "explanation": "انتبه لصيغة السؤال بدقة! <b>الأشيع إطلاقاً بالعظم = Metastatic tumours</b>؛ أما الأشيع <b>أوليّاً (PRIMARY)</b> = <b>Osteosarcoma</b>!"
             },
             {
@@ -121,7 +126,7 @@
               "correctIndex": 3,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 4 مرات",
-              "sourceLabel": "2018 · 2020 · 2021 · 2022",
+              "sourceLabel": "Ch 4 · Tuberculosis (TB) · 2018 · 2020 · 2021 · 2022",
               "explanation": "مرض بوت (<b>Pott's disease</b>) هو درن العمود الفقري (<b>Tuberculosis of vertebrae</b>)، ويدمر جسم الفقرة والغضروف بين الفقرات معاً."
             },
             {
@@ -137,7 +142,7 @@
               "correctIndex": 0,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 4 مرات",
-              "sourceLabel": "PT9 Recall (x4)",
+              "sourceLabel": "Ch 5 · Tumour Spread & Metastasis · PT9 Recall (x4)",
               "explanation": "<b>Metastasis</b> = «انتقال الموطن» (Transformation of residence)، و <b>Loss of polarity</b> = ابتعاد الأنوية وفقدان اتجاهها الطبيعي من الغشاء القاعدي."
             },
             {
@@ -153,7 +158,7 @@
               "correctIndex": 2,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "2022 · 2023 Additional",
+              "sourceLabel": "Ch 4 · Bilharziasis · 2022 · 2023 Additional",
               "explanation": "البقع الرملية (<b>Sandy patches</b>) — حبيبات صفراء من بويضات متكلسة وتليف — أشيع في المثانة البولية، بينما الـ <b>Polyps</b> أشيع في القولون."
             },
             {
@@ -169,7 +174,7 @@
               "correctIndex": 3,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "2021 · Source p22 · 2023 Model B",
+              "sourceLabel": "Ch 5 · Neoplasia & Nomenclature · 2021 · Source p22 · 2023 Model B",
               "explanation": "<b>Grade 4</b> (أقل تمايزاً / Anaplastic) و <b>Stage 4</b> لهما <b>أسوأ إنذار (Worst prognosis)</b>."
             },
             {
@@ -185,7 +190,7 @@
               "correctIndex": 3,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "2019 · 2020 · 2023 Model B",
+              "sourceLabel": "Ch 5 · Tumour Spread & Metastasis · 2019 · 2020 · 2023 Model B",
               "explanation": "الترتيب: 1. Initiation ← <b>2. Promotion</b> ← 3. Progression."
             },
             {
@@ -201,7 +206,7 @@
               "correctIndex": 2,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "2018 · 2020 · 2021",
+              "sourceLabel": "Ch 2 · Genetics & Chromosomes · 2018 · 2020 · 2021",
               "explanation": "السبب الأشيع في متلازمة داون (~95%) هو <b>Non-disjunction</b> مما ينتج عنه Trisomy 21 (47 كروموسوم)."
             },
             {
@@ -217,7 +222,7 @@
               "correctIndex": 3,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "2018 · 2021 · Source p22",
+              "sourceLabel": "Ch 3 · Fungal (Candida / Actinomycosis) · 2018 · 2021 · Source p22",
               "explanation": "تظهر <b>Systemic candidiasis</b> كحدث نهائي في المرضى شديدي ضعف المناعة (وهي أيضاً الأشد خطورة)."
             },
             {
@@ -233,7 +238,7 @@
               "correctIndex": 3,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "2019 · 2021 · Source p22",
+              "sourceLabel": "Ch 3 · Protozoa (Amoeba / Malaria / Toxo) · 2019 · 2021 · Source p22",
               "explanation": "القطط (فضلاتها) هي العائل النهائي لطفيل <b>Toxoplasma gondii (Toxoplasmosis)</b>."
             },
             {
@@ -249,7 +254,7 @@
               "correctIndex": 1,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "2021 · PT9 Recall",
+              "sourceLabel": "Ch 4 · Tuberculosis (TB) · 2021 · PT9 Recall",
               "explanation": "يحدث Primary complex في <b>4 مواقع فقط</b> (Lung, Intestine/ileocaecal, Tonsil, Skin)، ولا يوجد بالـ Kidney أو Liver أو Brain أو Spleen!"
             },
             {
@@ -265,7 +270,7 @@
               "correctIndex": 1,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "2020 · 2022",
+              "sourceLabel": "Ch 4 · Tuberculosis (TB) · 2020 · 2022",
               "explanation": "<b>Dry tuberculous peritonitis</b> يحدث مع مقاومة عالية وله <b>أفضل إنذار</b> (أما <b>Wet</b> فله أسوأ إنذار)."
             },
             {
@@ -281,7 +286,7 @@
               "correctIndex": 3,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "2020 · 2021 · 2022",
+              "sourceLabel": "Ch 4 · Syphilis · 2020 · 2021 · 2022",
               "explanation": "<b>Syphilitic rhagades</b> علامة للـ Early congenital syphilis، و <b>Interstitial keratitis / Clutton's joints</b> علامات للـ Late congenital syphilis — ليست في الثانوي المكتسب!"
             },
             {
@@ -297,7 +302,7 @@
               "correctIndex": 2,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "2020 · 2021 · 2022",
+              "sourceLabel": "Ch 4 · Syphilis · 2020 · 2021 · 2022",
               "explanation": "من علامات Late congenital (&gt; سنتين): <b>Sabre tibia، Clutton's joints، Saddle nose، و Hutchinson's triad</b>."
             },
             {
@@ -313,7 +318,7 @@
               "correctIndex": 1,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "2018 · 2019 · Source p22",
+              "sourceLabel": "Ch 4 · Tuberculosis (TB) · 2018 · 2019 · Source p22",
               "explanation": "<b><i>Schistosoma haematobium</i></b> يسبب سرطان المثانة البولية (أشيعًا Squamous cell carcinoma وكذلك Adenocarcinoma)."
             },
             {
@@ -329,7 +334,7 @@
               "correctIndex": 3,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "2019 · 2022",
+              "sourceLabel": "Ch 5 · Tumour Spread & Metastasis · 2019 · 2022",
               "explanation": "أشيع الأعضاء للانبثاث هي <b>Lung, Liver, Bone, Brain</b>؛ بينما الأعضاء النادرة هي <b>Spleen, Heart, Pancreas, Large intestine, Skeletal muscle</b>!"
             },
             {
@@ -345,7 +350,7 @@
               "correctIndex": 1,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "2020 · 2021 · 2022",
+              "sourceLabel": "Ch 6 · Bone Tumours · 2020 · 2021 · 2022",
               "explanation": "سرطان البروستاتا (<b>Prostatic carcinoma</b>) هو المثال الأشهر للانبثاثات المتصلبة المصلدة للعظم (<b>Osteosclerotic</b>)، بينما الباقي غالباً osteolytic."
             },
             {
@@ -361,7 +366,7 @@
               "correctIndex": 1,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "2021 · Source p22",
+              "sourceLabel": "Ch 6 · Bone Tumours · 2021 · Source p22",
               "explanation": "<b>Osteoclastoma (Giant cell tumour)</b> ورم خبيث موضعياً (<b>Locally malignant</b>) يتميز بمظهر <b>Egg-shell &amp; Honey-combed</b> حول الركبة."
             },
             {
@@ -377,7 +382,7 @@
               "correctIndex": 3,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "2023 Additional · PT9 Recall",
+              "sourceLabel": "Ch 3 · Viral Infections · 2023 Additional · PT9 Recall",
               "explanation": "فيروس <b>HPV (Papilloma virus)</b> يحفز انقسام وتكاثر الخلايا (<b>Cell proliferation</b> ← الثآليل والسرطانات)."
             },
             {
@@ -393,7 +398,7 @@
               "correctIndex": 0,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "2023 Model B · PT9 Recall",
+              "sourceLabel": "Ch 4 · Tuberculosis (TB) · 2023 Model B · PT9 Recall",
               "explanation": "يصيب الدرن الرئوي الثانوي قمة الرئة (<b>Apex</b>) لارتفاع نسبة الأكسجين وتناقص تصريف الليمف."
             },
             {
@@ -409,7 +414,7 @@
               "correctIndex": 3,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "2023 Model B · PT9 Recall (x3)",
+              "sourceLabel": "Ch 5 · Neoplasia & Nomenclature · 2023 Model B · PT9 Recall (x3)",
               "explanation": "الأورام الخبيثة للنسيج الضام تسمى <b>Sarcoma</b>، أما الظهارية فتسمى <b>Carcinoma</b>."
             },
             {
@@ -425,7 +430,7 @@
               "correctIndex": 3,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "PT9 Recall (x3)",
+              "sourceLabel": "Ch 1 · Vit D (Rickets / Osteomalacia) · PT9 Recall (x3)",
               "explanation": "<b>Trefoil pelvis</b> يضيق الحوض ويسبب تعثر الولادة (Obstructed labour) مستقبلاً عند الإناث."
             },
             {
@@ -441,7 +446,7 @@
               "correctIndex": 1,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "PT9 Recall (x4)",
+              "sourceLabel": "Ch 1 · Vitamin K Deficiency · PT9 Recall (x4)",
               "explanation": "فيتامين K يذوب في الدهون ويحتاج <b>Bile</b> لامتصاصه، لذا انسداد القنوات الصفراوية في <b>Obstructive jaundice</b> يمنع امتصاصه ويسبب نقص <b>Prothrombin</b> ونزيفاً."
             },
             {
@@ -457,7 +462,7 @@
               "correctIndex": 1,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "Source p19 · PT9 Recall",
+              "sourceLabel": "Ch 3 · Protozoa (Amoeba / Malaria / Toxo) · Source p19 · PT9 Recall",
               "explanation": "تنتقل الـ <b>Toxoplasmosis المكتسبة</b> عن طريق <b>الابتلاع (Ingestion)</b> إما لـ Oocysts من القطط أو لحم غير مطهو جيداً."
             },
             {
@@ -473,7 +478,7 @@
               "correctIndex": 2,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "2020 · 2022 · PT9 Recall",
+              "sourceLabel": "Ch 3 · Protozoa (Amoeba / Malaria / Toxo) · 2020 · 2022 · PT9 Recall",
               "explanation": "تنتقل <b>Malaria</b> بلدغة أنثى بعوضة الأنوفيليس (<b>Bite of vector</b>)."
             },
             {
@@ -489,7 +494,7 @@
               "correctIndex": 0,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "2020 · 2022",
+              "sourceLabel": "Ch 5 · Neoplasia & Nomenclature · 2020 · 2022",
               "explanation": "<b>Grade 1</b> (أعلى تمايزاً) و <b>Stage 1</b> (الأقل انتشاراً) لهما <b>أفضل إنذار (Best prognosis)</b>."
             },
             {
@@ -505,7 +510,7 @@
               "correctIndex": 0,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "2020 · 2021 · PT9 Recall",
+              "sourceLabel": "Ch 5 · Tumour Spread & Metastasis · 2020 · 2021 · PT9 Recall",
               "explanation": "<b>Brain</b> (مع الرئة والكبد والعظم) من المواقع الشائعة للانبثاث الدموي؛ عكس القلب والطحال والبنكرياس والقولون."
             },
             {
@@ -521,7 +526,7 @@
               "correctIndex": 3,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "PT9 Recall (x3)",
+              "sourceLabel": "Ch 6 · Bone Disorders · PT9 Recall (x3)",
               "explanation": "زيادة النشاط الحركي (<b>Increased physical activity</b>) تقوي العظم وتحميه، بعكس قلة الحركة/الشلل التي تسبب Disuse osteoporosis."
             }
           ]
@@ -540,7 +545,7 @@
               "correctIndex": 1,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 6 مرات",
-              "sourceLabel": "2020 · 2021 · 2022 · Source p20 · Source p21 · Source p24",
+              "sourceLabel": "Ch 4 · Bilharziasis · 2020 · 2021 · 2022 · Source p20 · Source p21 · Source p24",
               "explanation": "خطأ مزدوج ✗: العكس هو الصحيح دائماً: <b>Sandy patches</b> أشيع في <b>المثانة</b>، و <b>Polyps</b> أشيع في <b>القولون</b>!"
             },
             {
@@ -554,7 +559,7 @@
               "correctIndex": 1,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 6 مرات",
-              "sourceLabel": "2020 · 2021 · 2022 · Source p21 · Source p24 · PT9 Recall",
+              "sourceLabel": "Ch 6 · Bone Tumours · 2020 · 2021 · 2022 · Source p21 · Source p24 · PT9 Recall",
               "explanation": "خطأ ✗: جميع الأورام الثلاثة (Osteosarcoma, Osteoclastoma, Osteochondroma) موضعها الأشهر هو <b>حول مفصل الركبة (Around the KNEE joint)</b> وليس الورك أو الكاحل! (تصحيح مهم لـ 2022-tf-16!)."
             },
             {
@@ -568,7 +573,7 @@
               "correctIndex": 0,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 5 مرات",
-              "sourceLabel": "2020 · 2021 · 2022 · Source p21 · Source p24",
+              "sourceLabel": "Ch 2 · Genetics & Chromosomes · 2020 · 2021 · 2022 · Source p21 · Source p24",
               "explanation": "صحيح ✓: النمط الصبغي الطبيعي <span dir=\"ltr\">46</span> كروموسوماً (<span dir=\"ltr\">22</span> زوج جسدي + <span dir=\"ltr\">2</span> كروموسوم جنسي) — أي صياغة تقول 23/24 زوج جسدي أو sex chromosome واحد تبقى <b>False</b> فوراً!"
             },
             {
@@ -582,7 +587,7 @@
               "correctIndex": 1,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 5 مرات",
-              "sourceLabel": "2020 · 2021 · 2022 · Source p21 · Source p24",
+              "sourceLabel": "Ch 4 · Tuberculosis (TB) · 2020 · 2021 · 2022 · Source p21 · Source p24",
               "explanation": "خطأ ✗: تبقى البكتيريا <b>حية (Alive / Dormant)</b> داخل البؤر المتليفة المتكلسة وقد تنشط وتسبب Secondary TB! (وأي جملة تقول إن التكلس يقتلها = False)."
             },
             {
@@ -596,7 +601,7 @@
               "correctIndex": 1,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 5 مرات",
-              "sourceLabel": "2020 · 2021 · 2022 · Source p21 · Source p24",
+              "sourceLabel": "Ch 4 · Tuberculosis (TB) · 2020 · 2021 · 2022 · Source p21 · Source p24",
               "explanation": "خطأ ✗: لا يشترط عدوى خارجية جديدة، فغالباً يحدث بإعادة تنشيط بؤرة أولية قديمة (<b>Endogenous reactivation</b> بدون new infection)."
             },
             {
@@ -610,7 +615,7 @@
               "correctIndex": 0,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 5 مرات",
-              "sourceLabel": "2020 · 2021 · 2022 · Source p23 · Source p24",
+              "sourceLabel": "Ch 4 · Tuberculosis (TB) · 2020 · 2021 · 2022 · Source p23 · Source p24",
               "explanation": "صحيح ✓: هذا الفارق الأساسي عن سرطان العمود الفقري الذي يترك الغضروف سليماً، والخرّاج البارد في TB لا يُظهر علامات التهاب حاد!"
             },
             {
@@ -624,7 +629,7 @@
               "correctIndex": 1,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 5 مرات",
-              "sourceLabel": "Source p20 · Source p24 · PT9 Recall (x4)",
+              "sourceLabel": "Ch 5 · Neoplasia & Nomenclature · Source p20 · Source p24 · PT9 Recall (x4)",
               "explanation": "خطأ ✗: الخبيث في النسيج الضام يسمى <b>Sarcoma</b>، والـ <b>Carcinoma</b> للظهارية، والـ <b>-oma</b> تشير غالباً للورم الحميد بالنسيج الضام!"
             },
             {
@@ -638,7 +643,7 @@
               "correctIndex": 0,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 5 مرات",
-              "sourceLabel": "2020 · 2021 · 2022 · PT9 Recall (x4)",
+              "sourceLabel": "Ch 5 · Grading, Staging & Carcinogenesis · 2020 · 2021 · 2022 · PT9 Recall (x4)",
               "explanation": "صحيح ✓: إذا عكس الامتحان الترتيب (الأولى promotion) أو قال إن الهرمونات تعمل Initiation بدل Promotion فتكون <b>False</b>."
             },
             {
@@ -652,7 +657,7 @@
               "correctIndex": 0,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 4 مرات",
-              "sourceLabel": "2020 · 2021 · Source p19 · Source p21",
+              "sourceLabel": "Ch 2 · Genetics & Chromosomes · 2020 · 2021 · Source p19 · Source p21",
               "explanation": "صحيح ✓: عدد كروموسومات داون <b>47</b> نتيجة تكرار كروموسوم <b>21</b> — أي صياغة تقول 46 أو 48 أو كروموسوم 20 تبقى <b>False</b>."
             },
             {
@@ -666,7 +671,7 @@
               "correctIndex": 1,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 4 مرات",
-              "sourceLabel": "2021 · 2022 · Source p24 · PT9 Recall",
+              "sourceLabel": "Ch 2 · Genetics & Chromosomes · 2021 · 2022 · Source p24 · PT9 Recall",
               "explanation": "خطأ ✗: يوجد خط عرضي <b>واحد فقط (1 palmar crease / Simian crease)</b> في متلازمة داون، وأيضاً الوجه يتميز بـ Flat facial profile."
             },
             {
@@ -680,7 +685,7 @@
               "correctIndex": 0,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 4 مرات",
-              "sourceLabel": "2020 · 2021 · 2022 · PT9 Recall",
+              "sourceLabel": "Ch 2 · Genetics & Chromosomes · 2020 · 2021 · 2022 · PT9 Recall",
               "explanation": "صحيح ✓: كلها أسباب مثبتة للتشوهات الكروموسومية وأشهرها <b>Increased maternal age</b>."
             },
             {
@@ -694,7 +699,7 @@
               "correctIndex": 1,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 4 مرات",
-              "sourceLabel": "2021 · PT9 Recall (x4)",
+              "sourceLabel": "Ch 3 · Viral (HIV / AIDS) · 2021 · PT9 Recall (x4)",
               "explanation": "خطأ ✗: الهدف الأساسي لفيروس HIV هو خلايا <b>CD4+ T-helper lymphocytes</b> (وليس CD8+ ولا monocytes بشكل أساسي)."
             },
             {
@@ -708,7 +713,7 @@
               "correctIndex": 1,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 4 مرات",
-              "sourceLabel": "PT9 Recall (x4)",
+              "sourceLabel": "Ch 4 · Leprosy · PT9 Recall (x4)",
               "explanation": "خطأ مزدوج ✗: الجذام يصيب الأعصاب الطرفية بقوة (<b>Neural lesions</b>)، و lower thoracic/upper lumbar هي لـ <b>Pott's disease (TB)</b> وليس Leprosy!"
             },
             {
@@ -722,7 +727,7 @@
               "correctIndex": 1,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 4 مرات",
-              "sourceLabel": "Source p24 · PT9 Recall (x4)",
+              "sourceLabel": "Ch 4 · Syphilis · Source p24 · PT9 Recall (x4)",
               "explanation": "خطأ ✗: لا يُشترط ظهورها لحظة الولادة، فقد تظهر خلال <b>أول سنتين من العمر (&lt; 2 years)</b>. (تصحيح لعلامة الورقة على صـ 24!)."
             },
             {
@@ -736,7 +741,7 @@
               "correctIndex": 1,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 4 مرات",
-              "sourceLabel": "2020 · 2022 · Source p21 · PT9 Recall",
+              "sourceLabel": "Ch 4 · Bilharziasis · 2020 · 2022 · Source p21 · PT9 Recall",
               "explanation": "خطأ ✗: تسببه الـ <b>Cercaria</b> أثناء اختراقها الجلد، وليس البويضات ولا الديدان الميتة!"
             },
             {
@@ -750,7 +755,7 @@
               "correctIndex": 0,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 4 مرات",
-              "sourceLabel": "2021 · 2022 · Source p21 · PT9 Recall",
+              "sourceLabel": "Ch 5 · Neoplasia & Nomenclature · 2021 · 2022 · Source p21 · PT9 Recall",
               "explanation": "صحيح ✓: وإذا قال 'The higher the grade and stage, the better its prognosis' فهي <b>False</b>."
             },
             {
@@ -764,7 +769,7 @@
               "correctIndex": 0,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 4 مرات",
-              "sourceLabel": "2021 · 2022 · Source p24 · PT9 Recall",
+              "sourceLabel": "Ch 6 · Bone Tumours · 2021 · 2022 · Source p24 · PT9 Recall",
               "explanation": "صحيح ✓: كلاهما قد يتحول خبيثياً إلى <b>Osteosarcoma</b> في نسبة من الحالات."
             },
             {
@@ -778,7 +783,7 @@
               "correctIndex": 1,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 4 مرات",
-              "sourceLabel": "Source p23 · Source p24 · PT9 Recall (x4)",
+              "sourceLabel": "Ch 6 · Bone Tumours · Source p23 · Source p24 · PT9 Recall (x4)",
               "explanation": "خطأ ✗: <b>Osteoid osteoma</b> ورم <b>مؤلم جداً ليلاً</b> يرتاح بالأسبرين ويصيب <b>Long bones</b> (وليس الجمجمة!)؛ أما <b>Compact osteoma</b> بالجمجمة فغير مؤلم!"
             },
             {
@@ -792,7 +797,7 @@
               "correctIndex": 1,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 4 مرات",
-              "sourceLabel": "2021 · 2022 · PT9 Recall (x3)",
+              "sourceLabel": "Ch 6 · Joints (OA vs RA) · 2021 · 2022 · PT9 Recall (x3)",
               "explanation": "خطأ ✗: الشطر الثاني قلب المعنى! يصيب وزن الجسم نعم، لكن تيبس وألم <b>Osteoarthritis يزداد مع النشاط</b> ولا يتحسن بالنشاط (وإن قيل 'affects small peripheral joints' أو 'swan-neck' فهي False كذلك!)."
             },
             {
@@ -806,7 +811,7 @@
               "correctIndex": 1,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 4 مرات",
-              "sourceLabel": "2022 · Source p23 · PT9 Recall (x3)",
+              "sourceLabel": "Ch 6 · Joints (OA vs RA) · 2022 · Source p23 · PT9 Recall (x3)",
               "explanation": "خطأ كامل ✗: الروماتويد <b>متماثل (Symmetrical)</b> في <b>المفاصل الطرفية الصغيرة (Small peripheral joints)</b>، وتشوه <b>Swan-neck</b> يصيب <b>الأصابع (Fingers)</b> لا الرسغ!"
             },
             {
@@ -820,7 +825,7 @@
               "correctIndex": 0,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 4 مرات",
-              "sourceLabel": "2020 · 2021 · 2022 · Source p24",
+              "sourceLabel": "Ch 3 · Viral Infections · 2020 · 2021 · 2022 · Source p24",
               "explanation": "صحيح ✓: قد تقتل الخلية (Necrosis/Apoptosis) أو تحفز تكاثرها (Proliferation مثل HPV)."
             },
             {
@@ -834,7 +839,7 @@
               "correctIndex": 0,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 4 مرات",
-              "sourceLabel": "2020 · 2021 · 2022 · Source p21",
+              "sourceLabel": "Ch 4 · Bilharziasis · 2020 · 2021 · 2022 · Source p21",
               "explanation": "صحيح ✓: إذا قال الامتحان إن <b>Piles</b> تسبب Melena أو أن <b>Haemoptysis</b> من مضاعفات Portal HTN فتصبح الجملة <b>False فوراً</b>!"
             },
             {
@@ -848,7 +853,7 @@
               "correctIndex": 1,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "2021 · 2022 · Source p23",
+              "sourceLabel": "Ch 2 · Genetics & Chromosomes · 2021 · 2022 · Source p23",
               "explanation": "خطأ ✗: <b>Non-disjunction</b> تسبب خللاً في <b>عدد (Number)</b> الكروموسومات، وليس تركيبها."
             },
             {
@@ -862,7 +867,7 @@
               "correctIndex": 1,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "Source p24 · PT9 Recall (x3)",
+              "sourceLabel": "Ch 3 · Viral Infections · Source p24 · PT9 Recall (x3)",
               "explanation": "خطأ ✗: الخلايا الالتهابية الأساسية في العدوى الفيروسية هي <b>Lymphocytes (Mononuclear cells)</b> وليس Neutrophils."
             },
             {
@@ -876,7 +881,7 @@
               "correctIndex": 1,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "PT9 Recall (x3)",
+              "sourceLabel": "Ch 4 · Tuberculosis (TB) · PT9 Recall (x3)",
               "explanation": "خطأ ✗: لا يحدث في «أي عضو»، بل في <b>4 مواقع فقط</b> (Lung, Intestine/ileocaecal, Tonsil, Skin) — لا يحدث في Liver/Brain/Kidney/Spleen."
             },
             {
@@ -890,7 +895,7 @@
               "correctIndex": 0,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "2021 · 2022 · Source p23",
+              "sourceLabel": "Ch 4 · Tuberculosis (TB) · 2021 · 2022 · Source p23",
               "explanation": "صحيح ✓: <b>Lower thoracic &amp; upper lumbar vertebrae</b> (أي صياغة تقول lower lumbar &amp; upper sacral أو lower thoracic &amp; lower lumbar = <b>False</b>)."
             },
             {
@@ -904,7 +909,7 @@
               "correctIndex": 0,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "2020 · 2021 · 2022",
+              "sourceLabel": "Ch 4 · Syphilis · 2020 · 2021 · 2022",
               "explanation": "صحيح ✓: ولو بدل أحدهم بـ <b>Sabre tibia</b> أو <b>Saddle nose</b> تصبح الجملة <b>False فوراً</b>."
             },
             {
@@ -918,7 +923,7 @@
               "correctIndex": 0,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "Source p21 · Source p24 · PT9 Recall",
+              "sourceLabel": "Ch 5 · Tumour Spread & Metastasis · Source p21 · Source p24 · PT9 Recall",
               "explanation": "صحيح ✓: إذا عُكست الجملة (أي إذا قيل إن Grading يعني extent of spread كصفحة 24 #1) فتصبح <b>False</b> فوراً!"
             },
             {
@@ -932,7 +937,7 @@
               "correctIndex": 1,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "2022 · PT9 Recall",
+              "sourceLabel": "Ch 6 · Bone Tumours · 2022 · PT9 Recall",
               "explanation": "خطأ ✗: بدون كلمة Primary، أشيع ورم خبيث بالعظام هو <b>Metastatic tumours</b> (أكثر من Osteosarcoma)."
             },
             {
@@ -946,7 +951,7 @@
               "correctIndex": 1,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "2022 · Source p24 · PT9 Recall (x3)",
+              "sourceLabel": "Ch 6 · Neuromuscular · 2022 · Source p24 · PT9 Recall (x3)",
               "explanation": "خطأ مزدوج ✗: <b>Duchenne</b> مرض <b>وراثي (X-linked) وليس مناعياً</b> ناتج عن غياب الـ dystrophin؛ أما <b>Becker</b> فناتج عن <b>دِستروفين متحور/ناقص الوظيفة (Mutated dystrophin) وليس غيابه التام</b>!"
             },
             {
@@ -960,7 +965,7 @@
               "correctIndex": 0,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "Source p24 · PT9 Recall",
+              "sourceLabel": "Ch 2 · Genetics & Chromosomes · Source p24 · PT9 Recall",
               "explanation": "صحيح ✓: الطفرة تغيّر <b>دائم (Permanent)</b> في تسلسل الـ DNA، وإذا قيل «transient» فهي False."
             },
             {
@@ -974,7 +979,7 @@
               "correctIndex": 0,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "PT9 Recall (x3)",
+              "sourceLabel": "Ch 2 · Genetics & Chromosomes · PT9 Recall (x3)",
               "explanation": "صحيح ✓: فقدان مادة وراثية مهمة عبر <b>Deletion</b> يكون قاتلاً غالباً."
             },
             {
@@ -988,7 +993,7 @@
               "correctIndex": 0,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "Source p24 · PT9 Recall (x3)",
+              "sourceLabel": "Ch 3 · Viral Infections · Source p24 · PT9 Recall (x3)",
               "explanation": "صحيح ✓: الفيروسات طفيليات إجبارية داخل الخلايا (Obligate intracellular) لا تتكاثر خارج الخلية."
             },
             {
@@ -1002,7 +1007,7 @@
               "correctIndex": 1,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "PT9 Recall (x4)",
+              "sourceLabel": "Ch 3 · General Infections · PT9 Recall (x4)",
               "explanation": "خطأ ✗: حمى التيفود عدوى بكتيرية <b>حادة (Acute bacterial infection)</b>."
             },
             {
@@ -1016,7 +1021,7 @@
               "correctIndex": 1,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "Source p21 · Source p24",
+              "sourceLabel": "Ch 4 · Tuberculosis (TB) · Source p21 · Source p24",
               "explanation": "خطأ ✗: أشيع موضع لدرن الأمعاء هو الـ <b>Ileocaecal region</b> (أما Rectosigmoid فللبلهارسيا المعوية!)."
             },
             {
@@ -1030,7 +1035,7 @@
               "correctIndex": 1,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "2020 · Source p20 · Source p24",
+              "sourceLabel": "Ch 4 · Tuberculosis (TB) · 2020 · Source p20 · Source p24",
               "explanation": "خطأ ✗: فقط الـ <b>Dry type</b> يحدث مع <b>المناعة العالية والضراوة المنخفضة</b> وهو الأخف وليس الأشد! (الضراوة العالية + ضعف المقاومة تسبب Wet/Caseous)."
             },
             {
@@ -1044,7 +1049,7 @@
               "correctIndex": 1,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "2021 · Source p21 · Source p24",
+              "sourceLabel": "Ch 4 · Leprosy · 2021 · Source p21 · Source p24",
               "explanation": "خطأ ✗: الأخف (Mildest) هو <b>Tuberculoid leprosy</b>؛ أما Lepromatous فهو الأشد."
             },
             {
@@ -1058,7 +1063,7 @@
               "correctIndex": 1,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "2020 · 2021 · PT9 Recall",
+              "sourceLabel": "Ch 4 · Syphilis · 2020 · 2021 · PT9 Recall",
               "explanation": "خطأ ✗: نعم هي أعلى مرحلة في العدوى، لكن الغدد الليمفاوية المتضخمة فيها تكون <b>غير مؤلمة (Generalized PAINLESS lymphadenopathy)</b>!"
             },
             {
@@ -1072,7 +1077,7 @@
               "correctIndex": 1,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "2020 · 2021 · PT9 Recall",
+              "sourceLabel": "Ch 4 · Bilharziasis · 2020 · 2021 · PT9 Recall",
               "explanation": "خطأ ✗: العكس تماماً! <b><i>S. haematobium</i></b> للبلهارسيا البولية، و <b><i>S. mansoni</i></b> للبلهارسيا المعوية (القولون والكبد)."
             },
             {
@@ -1086,7 +1091,7 @@
               "correctIndex": 1,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "2022 · Source p21 · PT9 Recall",
+              "sourceLabel": "Ch 5 · Neoplasia & Nomenclature · 2022 · Source p21 · PT9 Recall",
               "explanation": "خطأ ✗: أصحاب البشرة السمراء (<b>Dark/Black races</b>) محميون بالميلانين لذا هم <b>أقل عرضة (less susceptible)</b> لسرطان الجلد من ذوي البشرة البيضاء!"
             },
             {
@@ -1100,7 +1105,7 @@
               "correctIndex": 0,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "Source p23 · Source p24 · PT9 Recall",
+              "sourceLabel": "Ch 5 · Grading, Staging & Carcinogenesis · Source p23 · Source p24 · PT9 Recall",
               "explanation": "صحيح ✓: العامل الوراثي يظهر بقوة في سرطان القولون (FAP/Lynch) وسرطان المبيض/الثدي (BRCA)."
             },
             {
@@ -1114,7 +1119,7 @@
               "correctIndex": 0,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "PT9 Recall (x3)",
+              "sourceLabel": "Ch 5 · Tumour Spread & Metastasis · PT9 Recall (x3)",
               "explanation": "صحيح ✓: القاعدة الذهبية: Carcinomas ← ليمفاوي مبكراً؛ Portal venous ← كبد؛ Direct spread ← along planes of least resistance."
             },
             {
@@ -1128,7 +1133,7 @@
               "correctIndex": 0,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "Source p24 · PT9 Recall (x3)",
+              "sourceLabel": "Ch 6 · Bone Tumours · Source p24 · PT9 Recall (x3)",
               "explanation": "صحيح ✓: يُسمى Giant cell tumour وسلوكه محلي الخباثة (Locally malignant)."
             },
             {
@@ -1142,7 +1147,7 @@
               "correctIndex": 0,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "PT9 Recall (x3)",
+              "sourceLabel": "Ch 6 · Neuromuscular · PT9 Recall (x3)",
               "explanation": "صحيح ✓: كليهما أمراض مناعية ذاتية للعضلات/الوصلة العصبية العضلية."
             },
             {
@@ -1156,7 +1161,7 @@
               "correctIndex": 0,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "PT9 Recall",
+              "sourceLabel": "Ch 1 · Vitamin K Deficiency · PT9 Recall",
               "explanation": "صحيح ✓: يحتاج فيتامين K لأملاح الصفراء ليُمتص من الأمعاء ويُكوّن الـ Prothrombin."
             },
             {
@@ -1170,7 +1175,7 @@
               "correctIndex": 0,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "2020 · Source p21 · Source p23",
+              "sourceLabel": "Ch 4 · Bilharziasis · 2020 · Source p21 · Source p23",
               "explanation": "صحيح ✓: تسبب البلهارسيا المعوية ديسنتاريا، ومع كثرة الزوائد والتليف يحدث ضيق وانسداد معوي."
             },
             {
@@ -1184,7 +1189,7 @@
               "correctIndex": 0,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "2020 · 2021 · Source p21",
+              "sourceLabel": "Ch 6 · Osteomyelitis · 2020 · 2021 · Source p21",
               "explanation": "صحيح ✓: ضعف العظم بالتهاب العظم المزمن أو الهشاشة (خاصة بالشلل/عدم الحركة) يعرض المريض للكسور المرضية."
             }
           ]
@@ -1198,7 +1203,7 @@
           "endNum": 79,
           "badge": "high-yield",
           "badgeLabel": "🔥 تكرر 3 مرات",
-          "sourceLabel": "2022 Matching",
+          "sourceLabel": "Ch 3 · Viral (HIV / AIDS) · 2022 Matching",
           "options": [
             "Rabies virus",
             "Human immunodeficiency virus (HIV)",
@@ -1243,7 +1248,7 @@
           "endNum": 83,
           "badge": "high-yield",
           "badgeLabel": "🔥 تكرر 3 مرات",
-          "sourceLabel": "2020, 2022 & p23 Matching",
+          "sourceLabel": "Ch 4 · Syphilis · 2020, 2022 & p23 Matching",
           "options": [
             "Caput medusa (Oesophageal varices)",
             "Langhans' giant cells",
@@ -1288,7 +1293,7 @@
           "endNum": 87,
           "badge": "dr",
           "badgeLabel": "📌 تكرر مرتين",
-          "sourceLabel": "2020 & 2021 Matching",
+          "sourceLabel": "Ch 4 · Syphilis · 2020 & 2021 Matching",
           "options": [
             "Primary acquired syphilis",
             "Early congenital syphilis",
@@ -1333,7 +1338,7 @@
           "endNum": 91,
           "badge": "dr",
           "badgeLabel": "📌 تكرر مرتين",
-          "sourceLabel": "2021 & p24 Matching",
+          "sourceLabel": "Ch 4 · Syphilis · 2021 & p24 Matching",
           "options": [
             "Sandy patches",
             "Gumma / Chancre",
@@ -1378,7 +1383,7 @@
           "num": 92,
           "question": "Enumerate the effects and complications of bilharzial hepatic fibrosis / portal hypertension.",
           "badge": "🔥 مقالي متكرر",
-          "sourceLabel": "2018, 2019 & p20",
+          "sourceLabel": "Ch 4 · Bilharziasis · 2018, 2019 & p20",
           "isHot": true,
           "points": [
             "1. <strong>Splenomegaly</strong> (bilharzial / congestive).",
@@ -1394,7 +1399,7 @@
           "num": 93,
           "question": "Enumerate the sites and components of primary TB complex, AND describe the gross picture of primary pulmonary complex.",
           "badge": "🔥 مقالي متكرر",
-          "sourceLabel": "2018 & 2019",
+          "sourceLabel": "Ch 4 · Granulomas Comparison · 2018 & 2019",
           "isHot": true,
           "points": [
             "<strong>4 Sites of Primary Complex (<span dir=\"ltr\">ONLY</span>):</strong> (1) <strong>Lung</strong> (commonest), (2) <strong>Intestine</strong> (ileocaecal), (3) <strong>Tonsil</strong>, (4) <strong>Skin</strong>.",
@@ -1412,7 +1417,7 @@
           "num": 94,
           "question": "Enumerate the types of chromosomal aberrations (abnormalities).",
           "badge": "🔥 مقالي متكرر",
-          "sourceLabel": "2019 Enumeration",
+          "sourceLabel": "Ch 2 · Genetics & Chromosomes · 2019 Enumeration",
           "isHot": true,
           "points": [
             "<strong>I. Numerical abnormalities (alteration in chromosomal number):</strong>",
@@ -1431,7 +1436,7 @@
           "num": 95,
           "question": "Enumerate the causes of chromosomal aberrations (abnormalities) and genetic diseases.",
           "badge": "🔥 مقالي متكرر",
-          "sourceLabel": "2018 & p20 Enumeration",
+          "sourceLabel": "Ch 2 · Genetics & Chromosomes · 2018 & p20 Enumeration",
           "isHot": true,
           "points": [
             "1. <strong>Increased (advanced) maternal age</strong> (&gt; 35 years — commonest cause of non-disjunction / Down syndrome).",
@@ -1470,7 +1475,7 @@
       ],
       "mcqGroups": [
         {
-          "title": "اختيار من متعدد — تكرار مرتين و 2023 Model B (27 سؤال)",
+          "title": "اختيار من متعدد — تكرار مرتين و 2023 Model B (29 سؤال)",
           "questions": [
             {
               "id": "gr-23",
@@ -1485,7 +1490,7 @@
               "correctIndex": 2,
               "badge": "dr",
               "badgeLabel": "📌 تكرر مرتين",
-              "sourceLabel": "2020 · 2023 Model B",
+              "sourceLabel": "Ch 4 · Bilharziasis · 2020 · 2023 Model B",
               "explanation": "الديدان البالغة <b>الميتة (Dead worms)</b> تفقد الغلاف الواقي وتنحشر بالرئة فتثير التهاباً نخرِيًا حاداً يُسمى <b>Verminous pneumonia</b>! (تصحيح مهم عن النسخة السابقة)."
             },
             {
@@ -1501,7 +1506,7 @@
               "correctIndex": 0,
               "badge": "dr",
               "badgeLabel": "📌 تكرر مرتين",
-              "sourceLabel": "2023 Model B",
+              "sourceLabel": "Ch 6 · Joints (OA vs RA) · 2023 Model B",
               "explanation": "فخ شهير من 2023 Model B (معلم عليه ★)! تيبس <b>Osteoarthritis</b> يسوء مع الاستخدام خلال اليوم (لا يتحسن بالنشاط!)، بينما تيبس الروماتويد يتحسن مع الحركة خلال اليوم!"
             },
             {
@@ -1517,7 +1522,7 @@
               "correctIndex": 2,
               "badge": "dr",
               "badgeLabel": "📌 تكرر مرتين",
-              "sourceLabel": "2022 · 2023 Model B",
+              "sourceLabel": "Ch 1 / Ch 6 · Osteodystrophies · 2022 · 2023 Model B",
               "explanation": "فرط نشاط الغدة الجار درقية المزمن (Prolonged hyperparathyroidism) يسبب <b>Osteitis fibrosa cystica</b> (زيادة تحلل العظم وظهور Brown tumours)."
             },
             {
@@ -1533,7 +1538,7 @@
               "correctIndex": 2,
               "badge": "dr",
               "badgeLabel": "📌 تكرر مرتين",
-              "sourceLabel": "2023 Model B · PT9 Recall",
+              "sourceLabel": "Ch 1 · Vit D (Rickets / Osteomalacia) · 2023 Model B · PT9 Recall",
               "explanation": "المظاهر خارج العظمية للكساح (Extraskeletal) هي <b>Pot-belly abdomen</b> (ضعف عضلات البطن) و Overweight و Lymphoid hyperplasia، أما الباقي فتشوهات هيكلية."
             },
             {
@@ -1549,7 +1554,7 @@
               "correctIndex": 3,
               "badge": "dr",
               "badgeLabel": "📌 تكرر مرتين",
-              "sourceLabel": "2023 Additional",
+              "sourceLabel": "Ch 2 · Genetics & Chromosomes · 2023 Additional",
               "explanation": "انتقال جزء مكسور من كروموسوم إلى آخر هو <b>Translocation</b> (تشوه تركيبي)."
             },
             {
@@ -1565,7 +1570,7 @@
               "correctIndex": 0,
               "badge": "dr",
               "badgeLabel": "📌 تكرر مرتين",
-              "sourceLabel": "2023 Model B · PT9 Recall",
+              "sourceLabel": "Ch 3 · Viral (HIV / AIDS) · 2023 Model B · PT9 Recall",
               "explanation": "<b>Hepatitis B virus (HBV)</b> هو فيروس <b>DNA</b> مسرطن يسبب سرطان الكبد؛ أما HCV و HIV و HTLV فجميعهم فيروسات <b>RNA</b>!"
             },
             {
@@ -1581,7 +1586,7 @@
               "correctIndex": 2,
               "badge": "dr",
               "badgeLabel": "📌 تكرر مرتين",
-              "sourceLabel": "2023 Model B · PT9 Recall",
+              "sourceLabel": "Ch 3 · General Infections · 2023 Model B · PT9 Recall",
               "explanation": "<b>Leprosy</b> (مثل TB و Syphilis) عدوى بكتيرية مزمنة؛ أما التيفود والكوليرا والديسنتاريا الباسيلارية فكلها عدوى <b>حادة</b>!"
             },
             {
@@ -1597,7 +1602,7 @@
               "correctIndex": 1,
               "badge": "dr",
               "badgeLabel": "📌 تكرر مرتين",
-              "sourceLabel": "2021 · 2023 Additional",
+              "sourceLabel": "Ch 4 · Bilharziasis · 2021 · 2023 Additional",
               "explanation": "<b>Bilharzial polyps</b> هي الآفة الأشيع في القولون؛ أما في المثانة فالأشيع Sandy patches."
             },
             {
@@ -1613,7 +1618,7 @@
               "correctIndex": 0,
               "badge": "dr",
               "badgeLabel": "📌 تكرر مرتين",
-              "sourceLabel": "2020 · 2023 Model B",
+              "sourceLabel": "Ch 4 · Bilharziasis · 2020 · 2023 Model B",
               "explanation": "<b>Fibrosis</b> بتحت الطبقة المخاطية (Submucosa) يحبس البويضات ويمنع نزولها بالبراز (Closed bilharziasis → يُشخص بـ Rectal snip)."
             },
             {
@@ -1629,7 +1634,7 @@
               "correctIndex": 3,
               "badge": "dr",
               "badgeLabel": "📌 تكرر مرتين",
-              "sourceLabel": "2021 · 2023 Model B",
+              "sourceLabel": "Ch 6 · Neuromuscular · 2021 · 2023 Model B",
               "explanation": "<b>Rickets</b> يتبع أمراض نقص التغذية/الفيتامينات (Vit D deficiency)، بينما الثلاثة الباقين يصنفون تحت <b>Osteodystrophies</b>."
             },
             {
@@ -1645,12 +1650,26 @@
               "correctIndex": 1,
               "badge": "dr",
               "badgeLabel": "📌 تكرر مرتين",
-              "sourceLabel": "2023 Model B",
+              "sourceLabel": "Ch 6 · Bone Tumours · 2023 Model B",
               "explanation": "مثلث كودمان (<b>Codman's triangle</b>) ومظهر أشعة الشمس (<b>Sun-ray</b>) يميزان <b>Osteosarcoma</b> بالأشعة."
             },
             {
-              "id": "ag-02",
+              "id": "nut-17",
               "num": 107,
+              "text": "Vit. C deficiency causes:",
+              "options": [
+                "Petechial hemorrhage",
+                "Prolonged hemorrhage"
+              ],
+              "correctIndex": 0,
+              "badge": "dr",
+              "badgeLabel": "📌 تكرر مرتين",
+              "sourceLabel": "Ch 1 · Vitamin C (Scurvy) · PT10 Channel",
+              "explanation": "نقص فيتامين C (<b>Scurvy</b>) يضعف الكولاجين وجدران الشعيرات الدموية فيسبب نزيفاً نقطياً (<b>Petechial hemorrhage</b>)، أما <b>Prolonged hemorrhage</b> بسبب نقص Prothrombin فتخص <b>Vitamin K</b>."
+            },
+            {
+              "id": "ag-02",
+              "num": 108,
               "text": "Which of the following chromosomal aberrations affects ONLY the chromosomal number, NOT structure?",
               "options": [
                 "Insertion",
@@ -1661,12 +1680,12 @@
               "correctIndex": 2,
               "badge": "dr",
               "badgeLabel": "📌 تكرر مرتين",
-              "sourceLabel": "2022",
+              "sourceLabel": "Ch 2 · Genetics & Chromosomes · 2022",
               "explanation": "<b>Non-disjunction</b> تغيّر عدد الكروموسومات (مثل 47 في Trisomy أو 45 في Monosomy)، بينما الباقي تغيرات تركيبية (Structural)."
             },
             {
               "id": "ag-04",
-              "num": 108,
+              "num": 109,
               "text": "What are the number of palmar creases in Down syndrome?",
               "options": [
                 "1",
@@ -1677,12 +1696,12 @@
               "correctIndex": 0,
               "badge": "dr",
               "badgeLabel": "📌 تكرر مرتين",
-              "sourceLabel": "2019 · Source p22",
+              "sourceLabel": "Ch 2 · Genetics & Chromosomes · 2019 · Source p22",
               "explanation": "تتميز اليد في متلازمة داون بوجود خط كف عرضي واحد <b>Single palmar crease (1)</b> فقط (Simian crease)."
             },
             {
               "id": "inf-06",
-              "num": 109,
+              "num": 110,
               "text": "What is the mode of infection by hepatitis B virus?",
               "options": [
                 "Bite of vector",
@@ -1693,12 +1712,12 @@
               "correctIndex": 3,
               "badge": "dr",
               "badgeLabel": "📌 تكرر مرتين",
-              "sourceLabel": "2021 · 2022",
+              "sourceLabel": "Ch 3 · Viral Infections · 2021 · 2022",
               "explanation": "فيروس <b>Hepatitis B</b> ينتقل عن طريق الدم والحقن الملوثة (<b>Injection / parenteral</b>)، بعكس Hepatitis A الذي ينتقل بالابتلاع."
             },
             {
               "id": "inf-12",
-              "num": 110,
+              "num": 111,
               "text": "What is the name of the parasitic disease that causes a liver abscess containing anchovy-sauce (chocolate-coloured) material?",
               "options": [
                 "Amoebiasis",
@@ -1709,12 +1728,12 @@
               "correctIndex": 0,
               "badge": "dr",
               "badgeLabel": "📌 تكرر مرتين",
-              "sourceLabel": "2018 · 2020",
+              "sourceLabel": "Ch 3 · Protozoa (Amoeba / Malaria / Toxo) · 2018 · 2020",
               "explanation": "خرّاج الكبد الأميبي (<b>Amoebic liver abscess</b>) يحتوي سائل نسيجي نخر بني يشبه صلصة الأنشوجة/الشوكولاتة (<b>وليس صديد Pus!</b>)."
             },
             {
               "id": "inf-14",
-              "num": 111,
+              "num": 112,
               "text": "Which of the following viral diseases is manifested by \"hydrophobia\"?",
               "options": [
                 "Chickenpox",
@@ -1725,12 +1744,28 @@
               "correctIndex": 3,
               "badge": "dr",
               "badgeLabel": "📌 تكرر مرتين",
-              "sourceLabel": "2018 · PT9 Recall",
+              "sourceLabel": "Ch 3 · Viral Infections · 2018 · PT9 Recall",
               "explanation": "فوبيا الماء (<b>Hydrophobia</b>) هي العلامة المميزة لداء الكلب (<b>Rabies</b>)."
             },
             {
+              "id": "inf-38",
+              "num": 113,
+              "text": "CNS pathology include:",
+              "options": [
+                "Microcephaly",
+                "Cerebral palsy",
+                "Encephalopathy",
+                "None of the above"
+              ],
+              "correctIndex": 2,
+              "badge": "dr",
+              "badgeLabel": "📌 تكرر مرتين",
+              "sourceLabel": "Ch 3 · Viral (HIV / AIDS) · Question Mark",
+              "explanation": "ضمن المظاهر العصبية لمرض <b>AIDS (Ch 3 — HIV)</b> تحت عنوان <b>CNS pathology</b> بالمنهج: meningitis، peripheral neuropathy، و <b>progressive encephalopathy (AIDS dementia complex)</b>."
+            },
+            {
               "id": "gr-01",
-              "num": 112,
+              "num": 114,
               "text": "Which of the following granulomatous diseases is characterized by caseation necrosis?",
               "options": [
                 "Leprosy",
@@ -1741,12 +1776,12 @@
               "correctIndex": 3,
               "badge": "dr",
               "badgeLabel": "📌 تكرر مرتين",
-              "sourceLabel": "2020 · 2022",
+              "sourceLabel": "Ch 4 · Syphilis · 2020 · 2022",
               "explanation": "النخر الجبني (<b>Caseation necrosis</b>) هو السمة المميزة لـ <b>Tuberculosis (TB)</b>."
             },
             {
               "id": "gr-06",
-              "num": 113,
+              "num": 115,
               "text": "What is the commonest site of affection in tuberculous enteritis (intestinal TB)?",
               "options": [
                 "Ascending colon",
@@ -1757,12 +1792,12 @@
               "correctIndex": 1,
               "badge": "dr",
               "badgeLabel": "📌 تكرر مرتين",
-              "sourceLabel": "2018",
+              "sourceLabel": "Ch 4 · Tuberculosis (TB) · 2018",
               "explanation": "أشيع موضع لدرن الأمعاء هو المنطقة اللفائفية الأعورية (<b>Ileocaecal region</b>) لكثرة الـ Peyer's patches فيها."
             },
             {
               "id": "gr-10",
-              "num": 114,
+              "num": 116,
               "text": "Which of the following types of tuberculous peritonitis has the worst prognosis?",
               "options": [
                 "Caseous",
@@ -1773,12 +1808,12 @@
               "correctIndex": 3,
               "badge": "dr",
               "badgeLabel": "📌 تكرر مرتين",
-              "sourceLabel": "2021",
+              "sourceLabel": "Ch 4 · Tuberculosis (TB) · 2021",
               "explanation": "<b>Wet (ascitic) type</b> يحدث مع ضعف المناعة وارتفاع ضراوة البكتيريا وله <b>أسوأ إنذار (Worst prognosis)</b>."
             },
             {
               "id": "gr-12",
-              "num": 115,
+              "num": 117,
               "text": "Cold abscess is present in which of the following diseases?",
               "options": [
                 "Leprosy",
@@ -1789,12 +1824,12 @@
               "correctIndex": 3,
               "badge": "dr",
               "badgeLabel": "📌 تكرر مرتين",
-              "sourceLabel": "2021 · Source p22",
+              "sourceLabel": "Ch 4 · Syphilis · 2021 · Source p22",
               "explanation": "الخرّاج البارد (<b>Cold abscess</b>) يتكون في الـ <b>Tuberculosis</b> ويحتوي مادة متجبنة (Caseous material) دون سخونة أو علامات التهاب حاد."
             },
             {
               "id": "gr-15",
-              "num": 116,
+              "num": 118,
               "text": "What is the severest form of leprosy?",
               "options": [
                 "Borderline leprosy",
@@ -1805,12 +1840,12 @@
               "correctIndex": 2,
               "badge": "dr",
               "badgeLabel": "📌 تكرر مرتين",
-              "sourceLabel": "2019 · Source p19",
+              "sourceLabel": "Ch 4 · Leprosy · 2019 · Source p19",
               "explanation": "النوع الأشد هو <b>Lepromatous leprosy (LL)</b> لضعف المناعة الخلوية؛ أما الأخف فهو Tuberculoid."
             },
             {
               "id": "gr-20",
-              "num": 117,
+              "num": 119,
               "text": "Hutchinson's triad is a characteristic feature of:",
               "options": [
                 "Secondary syphilis",
@@ -1821,12 +1856,12 @@
               "correctIndex": 3,
               "badge": "dr",
               "badgeLabel": "📌 تكرر مرتين",
-              "sourceLabel": "Source p19",
+              "sourceLabel": "Ch 4 · Syphilis · Source p19",
               "explanation": "ثالوث هتشينسون يميز <b>Late congenital syphilis</b> (Hutchinson's teeth + Interstitial keratitis + Nerve deafness)."
             },
             {
               "id": "gr-22",
-              "num": 118,
+              "num": 120,
               "text": "Which of the following stages of Schistosoma causes \"Swimmer's itch\"?",
               "options": [
                 "Cercaria",
@@ -1837,12 +1872,12 @@
               "correctIndex": 0,
               "badge": "dr",
               "badgeLabel": "📌 تكرر مرتين",
-              "sourceLabel": "2021",
+              "sourceLabel": "Ch 4 · Bilharziasis · 2021",
               "explanation": "تخترق الـ <b>Cercaria</b> الجلد فتسبب التهاب تحسسي موضعي اسمه <b>Swimmer's itch</b>."
             },
             {
               "id": "gr-24",
-              "num": 119,
+              "num": 121,
               "text": "Which of the following stages of Schistosoma causes the characteristic granulomatous reaction (Bilharzial granuloma)?",
               "options": [
                 "Dead ova",
@@ -1853,12 +1888,12 @@
               "correctIndex": 3,
               "badge": "dr",
               "badgeLabel": "📌 تكرر مرتين",
-              "sourceLabel": "2022",
+              "sourceLabel": "Ch 4 · Bilharziasis · 2022",
               "explanation": "<b>Living ova</b> (البويضات الحية) هي التي تثير <b>Bilharzial granuloma</b> المزمن (لاحظ أن ورقة 2022 كُتب فيها خطأً 'in tuberculosis' بدلاً من schistosomiasis)."
             },
             {
               "id": "gr-25",
-              "num": 120,
+              "num": 122,
               "text": "What is the commonest organ affected by bilharziasis in the urinary tract?",
               "options": [
                 "Kidney",
@@ -1869,12 +1904,12 @@
               "correctIndex": 3,
               "badge": "dr",
               "badgeLabel": "📌 تكرر مرتين",
-              "sourceLabel": "2019",
+              "sourceLabel": "Ch 4 · Bilharziasis · 2019",
               "explanation": "أشيع عضو يصاب ببلهارسيا الجهاز البولي هو <b>Urinary bladder</b> (خاصة الجدار الخلفي والمثلث في طبقة <b>Lamina propria</b>)."
             },
             {
               "id": "gr-29",
-              "num": 121,
+              "num": 123,
               "text": "Which of the following organs is the main site to which bilharziasis of the urinary bladder spreads?",
               "options": [
                 "Bone",
@@ -1885,12 +1920,12 @@
               "correctIndex": 2,
               "badge": "dr",
               "badgeLabel": "📌 تكرر مرتين",
-              "sourceLabel": "2020 · 2022",
+              "sourceLabel": "Ch 4 · Bilharziasis · 2020 · 2022",
               "explanation": "تنتشر بلهارسيا المثانة عبر الأوردة الحوضية والجهازية مباشرة إلى <b>الرئة (Lung)</b>، عكس بلهارسيا الأمعاء التي تذهب للكبد."
             },
             {
               "id": "gr-30",
-              "num": 122,
+              "num": 124,
               "text": "Which of the following organs is the main site to which bilharziasis of the intestine spreads?",
               "options": [
                 "Bone",
@@ -1901,17 +1936,17 @@
               "correctIndex": 3,
               "badge": "dr",
               "badgeLabel": "📌 تكرر مرتين",
-              "sourceLabel": "2021",
+              "sourceLabel": "Ch 4 · Bilharziasis · 2021",
               "explanation": "تنتشر بلهارسيا الأمعاء عبر الوريد البابي إلى <b>الكبد (Liver)</b> مسببة التليف البلهارسي وارتفاع ضغط البوابة."
             }
           ]
         },
         {
-          "title": "صواب وخطأ — مصايد القسم وتكرار مرتين (7 سؤال)",
+          "title": "صواب وخطأ — مصايد القسم وتكرار مرتين (5 سؤال)",
           "questions": [
             {
               "id": "nut-11",
-              "num": 123,
+              "num": 125,
               "text": "Harrison's sulcus is one of the skull deformities in rickets.",
               "options": [
                 "True",
@@ -1920,12 +1955,12 @@
               "correctIndex": 1,
               "badge": "dr",
               "badgeLabel": "📌 تكرر مرتين",
-              "sourceLabel": "2021 · Source p24",
+              "sourceLabel": "Ch 1 · Vit D (Rickets / Osteomalacia) · 2021 · Source p24",
               "explanation": "خطأ ✗: <b>Harrison's sulcus</b> تشوه في <b>القفص الصدري (Chest deformity)</b> مقابل ارتكاز الحجاب الحاجز، وليس في الجمجمة!"
             },
             {
               "id": "inf-21",
-              "num": 124,
+              "num": 126,
               "text": "Fungi (or bacteria) are the smallest microorganisms.",
               "options": [
                 "True",
@@ -1934,12 +1969,12 @@
               "correctIndex": 1,
               "badge": "dr",
               "badgeLabel": "📌 تكرر مرتين",
-              "sourceLabel": "2021 · 2022",
+              "sourceLabel": "Ch 3 · General Infections · 2021 · 2022",
               "explanation": "خطأ ✗: <b>الفيروسات (Viruses)</b> هي أصغر الكائنات الدقيقة (أصغر من البكتيريا والفطريات)."
             },
             {
               "id": "inf-22",
-              "num": 125,
+              "num": 127,
               "text": "HIV is a DNA virus (or Human T-cell lymphoma/leukaemia virus is a DNA virus).",
               "options": [
                 "True",
@@ -1948,12 +1983,12 @@
               "correctIndex": 1,
               "badge": "dr",
               "badgeLabel": "📌 تكرر مرتين",
-              "sourceLabel": "2022 · PT9 Recall",
+              "sourceLabel": "Ch 3 · Viral (HIV / AIDS) · 2022 · PT9 Recall",
               "explanation": "خطأ ✗: HIV ينتمي لعائلة HTLV وكلاهما فيروسات <b>RNA (Retroviruses)</b>، وكذلك HCV — بينما HBV و HPV فيروسات DNA."
             },
             {
               "id": "inf-26",
-              "num": 126,
+              "num": 128,
               "text": "Herpes simplex is manifested by painful vesicles along the distribution of nerves (dermatomal distribution).",
               "options": [
                 "True",
@@ -1962,12 +1997,12 @@
               "correctIndex": 1,
               "badge": "dr",
               "badgeLabel": "📌 تكرر مرتين",
-              "sourceLabel": "Source p23",
+              "sourceLabel": "Ch 3 · Viral Infections · Source p23",
               "explanation": "خطأ ✗: الفخ هنا في الاسم! الحويصلات المؤلمة على مسار العصب (Dermatomal) تميز <b>Herpes zoster (الشينجلز)</b>، وليس Herpes simplex."
             },
             {
               "id": "inf-29",
-              "num": 127,
+              "num": 129,
               "text": "Candida species are present normally in the human body, and Candidiasis is an opportunistic fungal (not protozoal) disease.",
               "options": [
                 "True",
@@ -1976,36 +2011,8 @@
               "correctIndex": 0,
               "badge": "dr",
               "badgeLabel": "📌 تكرر مرتين",
-              "sourceLabel": "Source p21 · Source p24",
+              "sourceLabel": "Ch 3 · Fungal (Candida / Actinomycosis) · Source p21 · Source p24",
               "explanation": "صحيح ✓: الكانديدا فطر انتهازي يعيش طبيعياً في الجسم (Commensal)، ولو ورد بسؤال أن Candidiasis مرض protozoal فهي <b>False</b>."
-            },
-            {
-              "id": "gr-33",
-              "num": 128,
-              "text": "The predominant cells in granulomas are modified lymphocytes called epithelioid cells.",
-              "options": [
-                "True",
-                "False"
-              ],
-              "correctIndex": 1,
-              "badge": "dr",
-              "badgeLabel": "📌 تكرر مرتين",
-              "sourceLabel": "2022 · Source p24",
-              "explanation": "خطأ ✗: خلايا الـ Epithelioid هي <b>Modified MACROPHAGES</b> منشطة (وليست lymphocytes) — صيغة 2021 الصحيحة قالت modified macrophages."
-            },
-            {
-              "id": "gr-43",
-              "num": 129,
-              "text": "Miliary tuberculosis occurs when a small number of virulent organisms invade the circulation in a patient with high resistance.",
-              "options": [
-                "True",
-                "False"
-              ],
-              "correctIndex": 1,
-              "badge": "dr",
-              "badgeLabel": "📌 تكرر مرتين",
-              "sourceLabel": "2022",
-              "explanation": "خطأ ✗: الـ <b>Miliary TB</b> يحتاج <b>عدداً كبيراً (Large number) + مناعة منخفضة (Low resistance)</b>! أما عدد قليل + مناعة عالية = Isolated organ TB."
             }
           ]
         }
@@ -2018,7 +2025,7 @@
           "endNum": 133,
           "badge": "dr",
           "badgeLabel": "🔗 سؤال توصيل",
-          "sourceLabel": "2023 Model B Matching",
+          "sourceLabel": "Ch 6 · Bone Tumours · 2023 Model B Matching",
           "options": [
             "Sun-ray appearance",
             "Albright syndrome",
@@ -2063,7 +2070,7 @@
           "endNum": 137,
           "badge": "dr",
           "badgeLabel": "🔗 سؤال توصيل",
-          "sourceLabel": "2022 Matching",
+          "sourceLabel": "Ch 6 · Bone Tumours · 2022 Matching",
           "options": [
             "Codman's triangle",
             "Mushroom-shaped",
@@ -2108,7 +2115,7 @@
           "endNum": 141,
           "badge": "dr",
           "badgeLabel": "📌 تكرر مرتين",
-          "sourceLabel": "2020 & 2021 Matching",
+          "sourceLabel": "Ch 3 · Viral (HIV / AIDS) · 2020 & 2021 Matching",
           "options": [
             "Anchovy sauce",
             "CD4+ T cells",
@@ -2153,7 +2160,7 @@
           "endNum": 145,
           "badge": "dr",
           "badgeLabel": "📌 تكرر مرتين",
-          "sourceLabel": "2020 & 2021 Matching",
+          "sourceLabel": "Ch 5 · Neoplasia & Nomenclature · 2020 & 2021 Matching",
           "options": [
             "Malignant tumour of surface epithelium",
             "Malignant / Benign tumour of connective tissue (-oma vs Sarcoma)",
@@ -2198,7 +2205,7 @@
           "num": 146,
           "question": "Enumerate the aetiological factors involved in the development of cancer (carcinogenesis), with an example for each.",
           "badge": "🔥 مقالي متكرر",
-          "sourceLabel": "2018 & p20 Enumeration",
+          "sourceLabel": "Ch 5 · Grading, Staging & Carcinogenesis · 2018 & p20 Enumeration",
           "isHot": true,
           "points": [
             "1. <strong>Chemical carcinogens:</strong> Aflatoxins (HCC), smoking hydrocarbons (lung cancer), aniline dyes (bladder).",
@@ -2216,7 +2223,7 @@
           "num": 147,
           "question": "Enumerate the methods of spread of malignant tumours.",
           "badge": "🔥 مقالي متكرر",
-          "sourceLabel": "2018 & 2019 Enumeration",
+          "sourceLabel": "Ch 5 · Tumour Spread & Metastasis · 2018 & 2019 Enumeration",
           "isHot": true,
           "points": [
             "1. <strong>Direct spread (local invasion):</strong> infiltration of adjacent tissues along <strong>planes of least resistance</strong>.",
@@ -2233,7 +2240,7 @@
           "num": 148,
           "question": "Enumerate the pathological features (manifestations) and transmission of AIDS.",
           "badge": "🔥 مقالي متكرر",
-          "sourceLabel": "2018 & 2019 Enumeration",
+          "sourceLabel": "Ch 3 · Viral (HIV / AIDS) · 2018 & 2019 Enumeration",
           "isHot": true,
           "points": [
             "<strong>Target:</strong> RNA retrovirus (HIV / HTLV) destroys <strong>CD4+ T-helper lymphocytes</strong>.",
@@ -2251,7 +2258,7 @@
           "num": 149,
           "question": "Enumerate the morphologic features (manifestations/forms) of candidiasis (moniliasis).",
           "badge": "🔥 مقالي متكرر",
-          "sourceLabel": "2019 & p20 Enumeration",
+          "sourceLabel": "Ch 3 · Fungal (Candida / Actinomycosis) · 2019 & p20 Enumeration",
           "isHot": true,
           "points": [
             "1. <strong>Oral thrush:</strong> creamy-white pseudomembranes on tongue/oral mucosa → painful ulcers.",
@@ -2267,7 +2274,7 @@
           "num": 150,
           "question": "Enumerate the complications of tuberculosis of the vertebrae (Pott's disease).",
           "badge": "🔥 مقالي متكرر",
-          "sourceLabel": "2018 & p20 Enumeration",
+          "sourceLabel": "Ch 4 · Tuberculosis (TB) · 2018 & p20 Enumeration",
           "isHot": true,
           "points": [
             "1. <strong>Angular kyphosis (humpback / gibbus deformity)</strong> due to anterior collapse of vertebral bodies.",

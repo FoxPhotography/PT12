@@ -43,7 +43,7 @@ def get_full_summaries():
                             [
                                 "<b>Vitamin C<br/>(Scurvy)</b>",
                                 "مطلوب لتكوين <b>Ground substance &amp; Collagen</b>",
-                                "1) <b>Bone fractures &amp; delayed healing</b><br/>2) Unhealthy bleeding gums/teeth<br/>3) Defective wound healing<br/>4) Defective capillary walls → <b>Petechial haemorrhages</b>",
+                                "1) <b>Bone fractures &amp; delayed healing</b><br/>2) <b>Bleeding gums</b> &amp; unhealthy teeth<br/>3) Defective wound healing<br/>4) Defective capillary walls → <b>Petechial haemorrhages</b>",
                                 "النزيف في Vit C نقاط صغيرة (Petechial) وضعف كولاجين؛ أما في Vit K بسبب نقص Prothrombin!",
                             ],
                         ],
@@ -189,7 +189,7 @@ def get_full_summaries():
             {
                 "id": "ag-genetics",
                 "title": "3) الوراثة، الطفرات، وتشوهات الكروموسومات (Down Syndrome & Aberrations)",
-                "badge": "Ch 7 · يتكرر سنوياً",
+                "badge": "Ch 2 · Genetics (يتكرر سنوياً)",
                 "tone": "hot",
                 "nodes": [
                     {
@@ -284,7 +284,7 @@ def get_full_summaries():
                             "<ul>"
                             "<li><b>HIV / AIDS:</b> فيروس <b>RNA</b> من عائلة <b>HTLV</b> (Human T-cell Leukemia/Lymphoma Virus — انتبه: <b>RNA وليس DNA!</b>). الخلية المستهدفة الأساسية هي <b>CD4+ T-helper lymphocytes</b> (<b>وليس CD8+ ولا Monocytes/Macrophages بشكل رئيسي</b>).</li>"
                             "<li><b>طرق انتقال HIV (<span dir=\"ltr\">3</span>):</b> (1) <b>Sexual</b> (الأشيع خصوصًا الشذوذ)، (2) <b>IV / Injection</b> (نقل دم، إبر ملوثة، زراعة أعضاء)، (3) <b>Maternal</b> (عبر المشيمة و<b>لبن الأم — Breast milk</b>!).</li>"
-                            "<li><b>مظاهر ومضاعفات AIDS (<span dir=\"ltr\">4</span>):</b> (1) عدوى انتهازية (TB, Candida, Herpes)، (2) أورام خبيثة: <b>Kaposi's sarcoma</b> (ورم وعائي مميز جداً بالامتحان!) و Non-Hodgkin B-cell lymphoma، (3) تلف الـ CNS (AIDS dementia)، (4) تضخم عام بالغدد الليمفاوية.</li>"
+                            "<li><b>مظاهر ومضاعفات AIDS (<span dir=\"ltr\">4</span>):</b> (1) عدوى انتهازية (TB, Candida, Herpes)، (2) أورام خبيثة: <b>Kaposi's sarcoma</b> (ورم وعائي مميز جداً بالامتحان!) و Non-Hodgkin B-cell lymphoma، (3) <b>CNS pathology</b> (meningitis, peripheral neuropathy, و <b>progressive encephalopathy / AIDS dementia complex</b>)، (4) تضخم عام بالغدد الليمفاوية.</li>"
                             "<li><b>Herpes Zoster vs Herpes Simplex:</b> <b>Herpes zoster</b> يظهر كـ <b>painful vesicles along the distribution of nerves (dermatomal distribution)</b> (وليس Herpes simplex!). بينما <b>Herpes simplex</b> يصيب الجلد/المخاطية كما يصيب <b>الجهاز العصبي (Viral encephalitis)</b>.</li>"
                             "<li><b>Hepatitis B vs HPV (Oncogenic DNA Viruses):</b> كلا من <b>Hepatitis B virus (HBV)</b> و <b>Human Papilloma Virus (HPV)</b> فيروسات <b>DNA</b> مسرطنة (وليست RNA!)، وفيروس Hepatitis يسبب <b>Inflammation</b>/نخر بالكبد، بينما HPV يسبب <b>Cell proliferation</b>.</li>"
                             "</ul>"
@@ -622,6 +622,11 @@ def get_expected_summaries():
                 "badge": "أعلى تكرار 2018–2023 + PT9",
                 "tone": "hot",
                 "nodes": [
+                    {
+                        "kind": "callout",
+                        "label": "تقسيمة الشباتر بالمنهج + خريطة الأسئلة",
+                        "html": "<b>الشامل</b> مُقسّم حسب الشباتر الـ 6 بالمنهج (<b>Ch 1</b> Nutrition · <b>Ch 2</b> Adaptation, Hypersensitivity &amp; Genetics · <b>Ch 3</b> Infectious · <b>Ch 4</b> Granulomas · <b>Ch 5</b> Neoplasia · <b>Ch 6</b> MSK)، وكل سؤال في الصفحتين مكتوب عليه اسم الشابتر والدرس مباشرة!",
+                    },
                     {
                         "kind": "compare",
                         "title": "فخاخ الصح والغلط المتكررة (الكلمة اللي بتقلب الجملة)",

@@ -27,47 +27,125 @@ from patho_questions import QUESTIONS, MATCHING_BLOCKS, WRITTEN_QUESTIONS  # noq
 SECTION_ORDER = [
     {
         'id': 'nutrition',
-        'label': '1. التغذية والفيتامينات والعظام (Nutrition & Rickets)',
-        'shortLabel': 'التغذية والعظام',
+        'label': 'Ch 1 · التغذية والفيتامينات والعظام (Nutrition & Rickets)',
+        'shortLabel': 'Ch 1 · التغذية والعظام',
         'icon': '🦴',
-        'source': 'Ch 1 Nutritional Disorders + 2018–2023 Finals & PT9',
+        'source': 'Ch 1 Nutritional Disorders + 2018–2023 Finals, PT9 & PT10',
     },
     {
         'id': 'adaptations-genetics',
-        'label': '2. التكيف الخلوي والمناعة والوراثة (Adaptations & Genetics)',
-        'shortLabel': 'التكيف والوراثة',
+        'label': 'Ch 2 · التكيف الخلوي والمناعة والوراثة (Adaptations & Genetics)',
+        'shortLabel': 'Ch 2 · التكيف والوراثة',
         'icon': '🧬',
         'source': 'Ch 2 Cell Adaptation, Hypersensitivity & Genetics + Finals',
     },
     {
         'id': 'infectious-general',
-        'label': '3. العدوى العامة والفيروسات والفطريات والطفيليات',
-        'shortLabel': 'العدوى والطفيليات',
+        'label': 'Ch 3 · العدوى العامة والفيروسات والفطريات والطفيليات',
+        'shortLabel': 'Ch 3 · العدوى والطفيليات',
         'icon': '🦠',
         'source': 'Ch 3 General, Viral, Fungal & Protozoal Infections + Finals',
     },
     {
         'id': 'granulomas',
-        'label': '4. الأورام الحبيبية (TB, Leprosy, Syphilis, Bilharziasis)',
-        'shortLabel': 'الأورام الحبيبية',
+        'label': 'Ch 4 · الأورام الحبيبية (TB, Leprosy, Syphilis, Bilharziasis)',
+        'shortLabel': 'Ch 4 · الأورام الحبيبية',
         'icon': '🫁',
-        'source': 'Ch 4–5 Specific Infective Granulomas + 2018–2023 Finals',
+        'source': 'Ch 4 Specific Infective Granulomas + 2018–2023 Finals',
     },
     {
         'id': 'neoplasia',
-        'label': '5. الأورام والسرطنة (Neoplasia & Carcinogenesis)',
-        'shortLabel': 'الأورام Neoplasia',
+        'label': 'Ch 5 · الأورام والسرطنة (Neoplasia & Carcinogenesis)',
+        'shortLabel': 'Ch 5 · الأورام Neoplasia',
         'icon': '🎯',
-        'source': 'Ch 6 Neoplasia & Tumour Behaviour + 2018–2023 Finals',
+        'source': 'Ch 5 Neoplasia & Tumour Behaviour + 2018–2023 Finals',
     },
     {
         'id': 'musculoskeletal',
-        'label': '6. أمراض وأورام العظام والمفاصل والعضلات (MSK)',
-        'shortLabel': 'العظام والمفاصل',
+        'label': 'Ch 6 · أمراض وأورام العظام والمفاصل والعضلات (MSK)',
+        'shortLabel': 'Ch 6 · العظام والمفاصل',
         'icon': '🩺',
-        'source': 'Ch 7 Musculoskeletal Pathology + 2018–2023 Finals',
+        'source': 'Ch 6 Musculoskeletal Pathology + 2018–2023 Finals',
     },
 ]
+
+
+def infer_chapter_tag(item):
+    """Map every question / matching block / written item to its exact Ch X · Subtopic tag."""
+    sec = item.get('section', '')
+    txt = ' '.join([
+        item.get('text', ''),
+        item.get('question', ''),
+        item.get('title', ''),
+        ' '.join(item.get('options', [])),
+        ' '.join(p.get('prompt', '') for p in item.get('pairs', [])),
+    ]).lower()
+
+    if sec == 'nutrition':
+        if any(k in txt for k in ['rickets', 'osteomalacia', 'craniotabes', 'fontanelle', 'harrison', 'pigeon', 'trefoil', 'lordosis', 'pot-belly', 'overweight', 'lymphoid']):
+            return 'Ch 1 · Vit D (Rickets / Osteomalacia)'
+        if any(k in txt for k in ['vitamin c', 'vit. c', 'scurvy', 'gums bleeding', 'petechial']):
+            return 'Ch 1 · Vitamin C (Scurvy)'
+        if any(k in txt for k in ['vitamin k', 'prothrombin', 'obstructive jaundice']):
+            return 'Ch 1 · Vitamin K Deficiency'
+        if any(k in txt for k in ['osteodystroph', 'hyperparathyroidism']):
+            return 'Ch 1 / Ch 6 · Osteodystrophies'
+        return 'Ch 1 · Nutritional Disorders'
+
+    if sec == 'adaptations-genetics':
+        if 'metaplasia' in txt or 'barrett' in txt:
+            return 'Ch 2 · Adaptation (Metaplasia)'
+        if any(k in txt for k in ['dysplasia', 'hyperplasia', 'hypertrophy', 'atrophy', 'poliomyelitis', 'pancreatic duct']):
+            return 'Ch 2 · Cell Adaptation'
+        if any(k in txt for k in ['hypersensitivity', 'ige', 'erythroblastosis', 'rh incompatibility']):
+            return 'Ch 2 · Hypersensitivity'
+        if any(k in txt for k in ['down', 'chromosome', 'chromosomal', 'karyotype', 'translocation', 'non-disjunction', 'deletion', 'mutation', 'trisomy', 'palmar']):
+            return 'Ch 2 · Genetics & Chromosomes'
+        return 'Ch 2 · Adaptation & Genetics'
+
+    if sec == 'infectious-general':
+        if any(k in txt for k in ['hiv', 'aids', 'cns pathology', 'cd4', 'kaposi']):
+            return 'Ch 3 · Viral (HIV / AIDS)'
+        if any(k in txt for k in ['candid', 'moniliasis', 'thrush', 'actino', 'sulphur']):
+            return 'Ch 3 · Fungal (Candida / Actinomycosis)'
+        if any(k in txt for k in ['amoeb', 'malaria', 'plasmodi', 'toxoplasm']):
+            return 'Ch 3 · Protozoa (Amoeba / Malaria / Toxo)'
+        if any(k in txt for k in ['rabies', 'hepatitis', 'herpes', 'varicella', 'hpv', 'virus', 'viral']):
+            return 'Ch 3 · Viral Infections'
+        return 'Ch 3 · General Infections'
+
+    if sec == 'granulomas':
+        if 'rhinoscleroma' in txt:
+            return 'Ch 4 · Rhinoscleroma'
+        if any(k in txt for k in ['tubercul', 'primary complex', 'ghon', 'pott', 'miliary', 'ileocaecal', 'caseation', 'cold abscess']) and 'leprosy' not in txt and 'syphilis' not in txt:
+            return 'Ch 4 · Tuberculosis (TB)'
+        if any(k in txt for k in ['leprosy', 'lepra', 'tuberculoid', 'lepromatous']) and 'syphilis' not in txt:
+            return 'Ch 4 · Leprosy'
+        if any(k in txt for k in ['syphil', 'chancre', 'gumma', 'clutton', 'hutchinson', 'sabre', 'pneumonia alba', 'rhagades', 'condyloma', 'saddle', 'alopecia']) and 'bilharz' not in txt:
+            return 'Ch 4 · Syphilis'
+        if any(k in txt for k in ['bilharz', 'schistosom', 'cercaria', 'sandy', 'verminous', 'swimmer', 'portal', 'caput', 'hematuria', 'rectosigmoid']) and 'tuberculosis' not in txt:
+            return 'Ch 4 · Bilharziasis'
+        return 'Ch 4 · Granulomas Comparison'
+
+    if sec == 'neoplasia':
+        if any(k in txt for k in ['metastas', 'spread', 'krukenberg', 'portal circulation', 'lymphatic', 'spleen']):
+            return 'Ch 5 · Tumour Spread & Metastasis'
+        if any(k in txt for k in ['grading', 'staging', 'initiation', 'promotion', 'progression', 'carcinogen', 'aflatoxin', 'uv ', 'hereditary', 'male']):
+            return 'Ch 5 · Grading, Staging & Carcinogenesis'
+        return 'Ch 5 · Neoplasia & Nomenclature'
+
+    if sec == 'musculoskeletal':
+        if any(k in txt for k in ['osteoarthritis', 'rheumatoid', 'osteophyte', 'pannus', 'morning stiffness', 'swan-neck']):
+            return 'Ch 6 · Joints (OA vs RA)'
+        if any(k in txt for k in ['myasthenia', 'dermatomyositis', 'duchenne', 'becker', 'dystroph']):
+            return 'Ch 6 · Neuromuscular'
+        if 'osteomyelit' in txt:
+            return 'Ch 6 · Osteomyelitis'
+        if any(k in txt for k in ['osteosarcoma', 'osteoclastoma', 'osteochondroma', 'osteoid', 'fibrous dysplasia', 'albright', 'codman', 'sun-ray', 'lipoma', 'metastases', 'prostatic']):
+            return 'Ch 6 · Bone Tumours'
+        return 'Ch 6 · Bone Disorders'
+
+    return sec
 
 
 def format_freq_label(freq_num):
@@ -94,6 +172,10 @@ def make_mcq_item(q, num):
         badge = 'imp'
         badge_label = 'مهم'
 
+    ch_tag = infer_chapter_tag(q)
+    src_str = ' · '.join(q.get('sources', []))
+    full_source = f'{ch_tag} · {src_str}' if src_str else ch_tag
+
     item = {
         'id': q['id'],
         'num': num,
@@ -102,7 +184,7 @@ def make_mcq_item(q, num):
         'correctIndex': q['correctIndex'],
         'badge': badge,
         'badgeLabel': badge_label,
-        'sourceLabel': ' · '.join(q.get('sources', [])),
+        'sourceLabel': full_source,
         'explanation': q['explanation'],
     }
     return item
@@ -133,6 +215,10 @@ def make_matching_item(mb, start_num):
         badge = mb.get('badge', 'imp')
         badge_label = '🔗 سؤال توصيل'
 
+    ch_tag = infer_chapter_tag(mb)
+    src_str = mb.get('sourceLabel', '')
+    full_source = f'{ch_tag} · {src_str}' if src_str else ch_tag
+
     block = {
         'id': mb['id'],
         'title': mb['title'],
@@ -140,7 +226,7 @@ def make_matching_item(mb, start_num):
         'endNum': end_num,
         'badge': badge,
         'badgeLabel': badge_label,
-        'sourceLabel': mb.get('sourceLabel', ''),
+        'sourceLabel': full_source,
         'options': list(mb['options']),
         'pairs': pairs,
     }
@@ -150,12 +236,15 @@ def make_matching_item(mb, start_num):
 def make_written_item(wq, num):
     freq_num = wq.get('freq_num', 1)
     freq_lbl = format_freq_label(freq_num)
+    ch_tag = infer_chapter_tag(wq)
+    src_str = wq.get('sourceLabel', '')
+    full_source = f'{ch_tag} · {src_str}' if src_str else ch_tag
     item = {
         'id': wq['id'],
         'num': num,
         'question': wq['question'],
         'badge': '🔥 مقالي متكرر' if freq_num >= 2 else '✍️ Enumerate محلول',
-        'sourceLabel': wq.get('sourceLabel', ''),
+        'sourceLabel': full_source,
         'isHot': bool(wq.get('isHot', False) or freq_num >= 2),
         'points': list(wq['points']),
     }

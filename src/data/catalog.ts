@@ -454,8 +454,8 @@ export const COURSE_CATALOG: CourseCatalogItem[] = [
         route: '/year-3/pathology/final',
         dataId: 'year-3__pathology__final',
         type: 'fin',
-        label: 'الشرح الكامل وبنك الفاينال (300 س)',
-        note: 'تلخيص المنهج كامل (6 أبواب) + 300 سؤال محلول + Matching تفاعلي + مقالي',
+        label: 'الشرح الكامل وبنك الفاينال (303 س)',
+        note: 'مقسم شباتر 1–6 بالترتيب + 303 سؤال محلول + Matching تفاعلي + مقالي',
       },
       {
         route: '/year-3/pathology/quiz-ch3-4',
