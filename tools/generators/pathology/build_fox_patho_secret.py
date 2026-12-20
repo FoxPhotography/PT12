@@ -466,7 +466,7 @@ def render_html(items, matching_cards, true_list, mc_list, stats):
       border-bottom: 1px solid var(--border);
       padding: 8px 12px 10px;
     }}
-    .topbar-inner {{ max-width: 920px; margin: 0 auto; }}
+    .topbar-inner {{ max-width: 1180px; margin: 0 auto; }}
     .title-row {{
       display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: nowrap;
     }}
@@ -511,20 +511,80 @@ def render_html(items, matching_cards, true_list, mc_list, stats):
     }}
     .search-box input:focus {{ border-color: var(--cream); }}
 
-    .filters-strip {{
-      display: flex; gap: 6px; overflow-x: auto; padding-top: 8px; scrollbar-width: none; -ms-overflow-style: none;
+    .menu-btn {{
+      border: 1px solid var(--border); background: var(--surface); color: var(--cream);
+      font-family: inherit; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 10px;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; white-space: nowrap;
     }}
-    @media (min-width: 680px) {{ .filters-strip {{ flex-wrap: wrap; overflow-x: visible; }} }}
-    .filters-strip::-webkit-scrollbar {{ display: none; }}
-    .chip {{
-      flex-shrink: 0; border: 1px solid var(--border); background: var(--surface); color: var(--muted);
-      font-family: inherit; font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 99px; cursor: pointer;
-      white-space: nowrap;
-    }}
-    .chip.is-active {{ background: var(--burgundy); border-color: #a93b2d; color: #fff; }}
+    @media (min-width: 960px) {{ .menu-btn {{ display: none; }} }}
 
-    /* Summary Intro Strip (scrollable, never sticky) */
-    .container {{ max-width: 920px; margin: 12px auto 0; padding: 0 12px; }}
+    /* Responsive App Shell: Right Sidebar on Desktop + Slide Drawer on Mobile */
+    .shell {{
+      max-width: 1180px; margin: 14px auto 0; padding: 0 12px;
+      display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start;
+    }}
+    @media (min-width: 960px) {{
+      .shell {{ grid-template-columns: 268px minmax(0, 1fr); gap: 18px; padding: 0 16px; }}
+    }}
+
+    .drawer-scrim {{
+      display: none; position: fixed; inset: 0; z-index: 60;
+      background: rgba(10, 9, 8, 0.72); backdrop-filter: blur(4px);
+    }}
+    .drawer-scrim.is-open {{ display: block; }}
+
+    .sidebar {{
+      position: fixed; top: 0; right: 0; bottom: 0; z-index: 70; width: min(300px, 86vw);
+      background: #1d1b18; border-left: 1px solid var(--border); padding: 14px 12px 24px;
+      overflow-y: auto; transform: translateX(100%); transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex; flex-direction: column; gap: 12px;
+    }}
+    .sidebar.is-open {{ transform: translateX(0); }}
+    .sb-close-row {{
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border-soft);
+    }}
+    .sb-title {{ font-size: 13.5px; font-weight: 800; color: var(--cream); }}
+    .sb-close-btn {{
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      width: 30px; height: 30px; border-radius: 8px; cursor: pointer; font-size: 15px; display: grid; place-items: center;
+    }}
+    @media (min-width: 960px) {{
+      .sidebar {{
+        position: sticky; top: 104px; bottom: auto; right: auto; width: auto; z-index: 10;
+        transform: none !important; border: 1px solid var(--border); border-radius: var(--radius);
+        background: var(--surface); max-height: calc(100vh - 120px); padding: 12px;
+      }}
+      .sb-close-row {{ padding-bottom: 8px; }}
+      .sb-close-btn {{ display: none; }}
+      .drawer-scrim {{ display: none !important; }}
+    }}
+
+    .sb-group {{ display: flex; flex-direction: column; gap: 6px; }}
+    .sb-kicker {{
+      font-size: 11px; font-weight: 800; color: var(--muted); padding: 0 4px; letter-spacing: 0.2px;
+    }}
+    .sb-divider {{ height: 1px; background: var(--border-soft); margin: 2px 0; }}
+    .sb-item {{
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      border: 1px solid var(--border-soft); background: rgba(255,255,255,0.025); color: var(--text);
+      font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 8px 10px;
+      border-radius: 10px; cursor: pointer; text-align: right; transition: background .15s ease, border-color .15s ease;
+    }}
+    .sb-item:hover {{ background: rgba(232,210,181,0.07); border-color: var(--border); }}
+    .sb-item.is-active {{ background: var(--burgundy); border-color: #a93b2d; color: #fff; }}
+    .sb-item.is-active .sb-count {{ background: rgba(0,0,0,0.28); color: #fff; border-color: transparent; }}
+    .sb-item-true {{ border-color: var(--green-border); background: var(--green-bg); color: var(--green); }}
+    .sb-item-true.is-active {{ background: #4a5d32; border-color: var(--green); color: #fff; }}
+    .sb-item-mc {{ border-color: rgba(234,184,108,0.45); background: var(--amber-bg); color: var(--amber); }}
+    .sb-item-mc.is-active {{ background: #8a5a19; border-color: var(--amber); color: #fff; }}
+    .sb-count {{
+      font-family: 'Inter', system-ui, sans-serif; font-size: 11px; font-weight: 700;
+      padding: 2px 7px; border-radius: 99px; background: rgba(255,255,255,0.07);
+      border: 1px solid var(--border-soft); color: var(--muted); flex-shrink: 0;
+    }}
+    .main-col {{ min-width: 0; }}
+    .container {{ margin: 0; padding: 0; max-width: none; }}
     .intro-card {{
       background: linear-gradient(135deg, rgba(138,42,31,0.22), rgba(34,32,28,0.96));
       border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 12px;
@@ -761,6 +821,7 @@ def render_html(items, matching_cards, true_list, mc_list, stats):
     <div class="topbar-inner">
       <div class="title-row">
         <div class="brand">
+          <button class="menu-btn" id="openDrawer" type="button" aria-label="فتح القائمة">☰ الأقسام</button>
           <span class="brand-dot"></span>
           <h1>خلاصة الباثو — {stats['total']} سؤال بالأهمية</h1>
         </div>
@@ -776,22 +837,40 @@ def render_html(items, matching_cards, true_list, mc_list, stats):
           <input id="searchInput" type="search" placeholder="ابحث بكلمة أو رقم سؤال..." autocomplete="off" />
         </div>
       </div>
-      <div class="filters-strip" id="filtersStrip">
-        <button class="chip is-active" data-filter="all" type="button">الكل ({stats['total']})</button>
-        <button class="chip" data-filter="must" type="button">🔥 الأعلى توقعاً ({stats['must']})</button>
-        <button class="chip" data-filter="rotate" type="button">🎯 تناوب متكرر ({stats['rotate']})</button>
-        <button class="chip" data-filter="pt11new" type="button">🆕 جديد PT11 ({stats['pt11new']})</button>
-        <button class="chip" data-filter="mcq" type="button">MCQ ({stats['mcq']})</button>
-        <button class="chip" data-filter="tf" type="button">T / F ({stats['tf']})</button>
-        <button class="chip" data-filter="matching" type="button">🔗 توصيل ({stats['matchPairs']})</button>
-        <button class="chip" data-filter="unsaved" type="button">لسه ما اتحفظش</button>
-        <button class="chip chip-true" data-filter="true28" type="button">✓ احفظ دول True بس ({stats['trueRule']})</button>
-        <button class="chip chip-mc" data-filter="mostcommon" type="button">🃏 كاردات Most Common ({stats['mostCommon']})</button>
-      </div>
     </div>
   </header>
 
-  <main class="container">
+  <div class="drawer-scrim" id="drawerScrim"></div>
+
+  <div class="shell">
+    <aside class="sidebar" id="filtersStrip" aria-label="الأقسام والفلاتر">
+      <div class="sb-close-row">
+        <span class="sb-title">الأقسام والفلاتر</span>
+        <button class="sb-close-btn" id="closeDrawer" type="button" aria-label="إغلاق القائمة">✕</button>
+      </div>
+
+      <div class="sb-group">
+        <div class="sb-kicker">فلاتر الأسئلة ({stats['total']})</div>
+        <button class="sb-item is-active" data-filter="all" type="button"><span>الكل</span><span class="sb-count">{stats['total']}</span></button>
+        <button class="sb-item" data-filter="must" type="button"><span>🔥 الأعلى توقعاً</span><span class="sb-count">{stats['must']}</span></button>
+        <button class="sb-item" data-filter="rotate" type="button"><span>🎯 تناوب متكرر</span><span class="sb-count">{stats['rotate']}</span></button>
+        <button class="sb-item" data-filter="pt11new" type="button"><span>🆕 جديد PT11</span><span class="sb-count">{stats['pt11new']}</span></button>
+        <button class="sb-item" data-filter="mcq" type="button"><span>MCQ</span><span class="sb-count">{stats['mcq']}</span></button>
+        <button class="sb-item" data-filter="tf" type="button"><span>True / False</span><span class="sb-count">{stats['tf']}</span></button>
+        <button class="sb-item" data-filter="matching" type="button"><span>🔗 توصيل</span><span class="sb-count">{stats['matchPairs']}</span></button>
+        <button class="sb-item" data-filter="unsaved" type="button"><span>لسه ما اتحفظش</span><span class="sb-count">•••</span></button>
+      </div>
+
+      <div class="sb-divider"></div>
+
+      <div class="sb-group">
+        <div class="sb-kicker">كبسولات الحفظ السريع</div>
+        <button class="sb-item sb-item-true" data-filter="true28" type="button"><span>✓ احفظ دول True بس</span><span class="sb-count">{stats['trueRule']}</span></button>
+        <button class="sb-item sb-item-mc" data-filter="mostcommon" type="button"><span>🃏 كاردات Most Common</span><span class="sb-count">{stats['mostCommon']}</span></button>
+      </div>
+    </aside>
+
+    <main class="main-col">
     <section class="intro-card">
       <div class="intro-title">الورقة الواحدة: PT11 + أعلى أسئلة التكرار والتناوب (من غير شباتر ولا تكرار)</div>
       <p class="intro-sub">مترتّبة من الأعلى توقعاً للامتحان للأقل، كل سؤال برقم مستقل من 1 لـ {stats['total']} — افتح وضع البصمجة واحفظ السؤال بالاجابة والزتونة، وبعدها قلّب على «اختبر نفسك».</p>
@@ -813,11 +892,12 @@ def render_html(items, matching_cards, true_list, mc_list, stats):
 
     <div class="q-list" id="qList"></div>
 
-    <div class="footer-actions">
-      <button class="btn-ghost" id="resetSaved" type="button">تصفير علامات الحفظ</button>
-      <button class="btn-ghost" id="scrollTop" type="button">↑ فوق</button>
-    </div>
-  </main>
+      <div class="footer-actions">
+        <button class="btn-ghost" id="resetSaved" type="button">تصفير علامات الحفظ</button>
+        <button class="btn-ghost" id="scrollTop" type="button">↑ فوق</button>
+      </div>
+    </main>
+  </div>
 
   <script id="payload" type="application/json">{data_json}</script>
   <script>
@@ -1144,13 +1224,24 @@ def render_html(items, matching_cards, true_list, mc_list, stats):
         state.q = e.target.value;
         render();
       }});
-      document.getElementById('filtersStrip').addEventListener('click', (e) => {{
-        const btn = e.target.closest('.chip');
-        if (!btn) return;
-        document.querySelectorAll('.chip').forEach(c => c.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        state.filter = btn.dataset.filter;
+      function setDrawer(open) {{
+        document.getElementById('filtersStrip').classList.toggle('is-open', open);
+        document.getElementById('drawerScrim').classList.toggle('is-open', open);
+      }}
+      function selectFilter(f) {{
+        document.querySelectorAll('.sb-item').forEach(c => c.classList.toggle('is-active', c.dataset.filter === f));
+        state.filter = f;
+        setDrawer(false);
         render();
+        window.scrollTo({{ top: 0, behavior: 'smooth' }});
+      }}
+      document.getElementById('openDrawer').addEventListener('click', () => setDrawer(true));
+      document.getElementById('closeDrawer').addEventListener('click', () => setDrawer(false));
+      document.getElementById('drawerScrim').addEventListener('click', () => setDrawer(false));
+      document.getElementById('filtersStrip').addEventListener('click', (e) => {{
+        const btn = e.target.closest('.sb-item');
+        if (!btn) return;
+        selectFilter(btn.dataset.filter);
       }});
       document.getElementById('qList').addEventListener('click', (e) => {{
         const save = e.target.closest('[data-save]');
@@ -1244,22 +1335,8 @@ def render_html(items, matching_cards, true_list, mc_list, stats):
         persist();
         render();
       }});
-      document.getElementById('openTrueRule').addEventListener('click', () => {{
-        document.querySelectorAll('.chip').forEach(c => c.classList.remove('is-active'));
-        const chip = document.querySelector('.chip[data-filter="true28"]');
-        if (chip) chip.classList.add('is-active');
-        state.filter = 'true28';
-        render();
-        document.getElementById('qList').scrollIntoView({{ behavior: 'smooth', block: 'start' }});
-      }});
-      document.getElementById('openMostCommon').addEventListener('click', () => {{
-        document.querySelectorAll('.chip').forEach(c => c.classList.remove('is-active'));
-        const chip = document.querySelector('.chip[data-filter="mostcommon"]');
-        if (chip) chip.classList.add('is-active');
-        state.filter = 'mostcommon';
-        render();
-        document.getElementById('qList').scrollIntoView({{ behavior: 'smooth', block: 'start' }});
-      }});
+      document.getElementById('openTrueRule').addEventListener('click', () => selectFilter('true28'));
+      document.getElementById('openMostCommon').addEventListener('click', () => selectFilter('mostcommon'));
       document.getElementById('scrollTop').addEventListener('click', () => window.scrollTo({{ top: 0, behavior: 'smooth' }}));
 
       render();
