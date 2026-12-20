@@ -84,10 +84,10 @@ def infer_chapter_tag(item):
     if sec == 'nutrition':
         if any(k in txt for k in ['rickets', 'osteomalacia', 'craniotabes', 'fontanelle', 'harrison', 'pigeon', 'trefoil', 'lordosis', 'pot-belly', 'overweight', 'lymphoid']):
             return 'Ch 1 · Vit D (Rickets / Osteomalacia)'
-        if any(k in txt for k in ['vitamin c', 'vit. c', 'scurvy', 'gums bleeding', 'petechial']):
-            return 'Ch 1 · Vitamin C (Scurvy)'
         if any(k in txt for k in ['vitamin k', 'prothrombin', 'obstructive jaundice']):
             return 'Ch 1 · Vitamin K Deficiency'
+        if any(k in txt for k in ['vitamin c', 'vit. c', 'scurvy', 'gums bleeding', 'petechial']):
+            return 'Ch 1 · Vitamin C (Scurvy)'
         if any(k in txt for k in ['osteodystroph', 'hyperparathyroidism']):
             return 'Ch 1 / Ch 6 · Osteodystrophies'
         return 'Ch 1 · Nutritional Disorders'
@@ -130,7 +130,7 @@ def infer_chapter_tag(item):
     if sec == 'neoplasia':
         if any(k in txt for k in ['metastas', 'spread', 'krukenberg', 'portal circulation', 'lymphatic', 'spleen']):
             return 'Ch 5 · Tumour Spread & Metastasis'
-        if any(k in txt for k in ['grading', 'staging', 'initiation', 'promotion', 'progression', 'carcinogen', 'aflatoxin', 'uv ', 'hereditary', 'male']):
+        if any(k in txt for k in ['grading', 'grade', 'differentiated', 'staging', 'initiation', 'promotion', 'progression', 'carcinogen', 'aflatoxin', 'uv ', 'hereditary', 'male', 'smoked fish', 'diet']):
             return 'Ch 5 · Grading, Staging & Carcinogenesis'
         return 'Ch 5 · Neoplasia & Nomenclature'
 

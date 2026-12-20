@@ -6,10 +6,10 @@
   "year": 3,
   "term": 1,
   "type": "fin",
-  "title": "Pathology II — الشرح الكامل وبنك الفاينال (303 سؤال)",
-  "badge": "ملخص شامل + 303 سؤال محلول + Matching حقيقي",
+  "title": "Pathology II — الشرح الكامل وبنك الفاينال (322 سؤال)",
+  "badge": "ملخص شامل + 322 سؤال محلول + Matching حقيقي",
   "h1": "Pathology II — المراجعة الشاملة وبنك الفاينال",
-  "subtitle": "ملخص المنهج بالكامل في 6 أبواب مع جداول المقارنة وفخاخ الامتحانات، متبوعًا ببنك 303 سؤال مرقّم تسلسليًا من 1 إلى 303 (MCQ، True/False، Matching تفاعلي عمود أ ↔ عمود ب، و Enumerate محلول بالكامل).",
+  "subtitle": "ملخص المنهج بالكامل في 6 أبواب مع جداول المقارنة وفخاخ الامتحانات، متبوعًا ببنك 322 سؤال مرقّم تسلسليًا من 1 إلى 322 (MCQ، True/False، Matching تفاعلي عمود أ ↔ عمود ب، و Enumerate محلول بالكامل).",
   "sourcePdf": {
     "href": "/data/sources/patho-prev-finals.pdf",
     "label": "ملف الفاينالات الأصلي (67 صفحة)"
@@ -150,7 +150,7 @@
       ],
       "mcqGroups": [
         {
-          "title": "أسئلة الاختيار من متعدد — MCQ (8 سؤال)",
+          "title": "أسئلة الاختيار من متعدد — MCQ (9 سؤال)",
           "questions": [
             {
               "id": "nut-01",
@@ -277,6 +277,22 @@
               "badgeLabel": "📌 تكرر مرتين",
               "sourceLabel": "Ch 1 · Vitamin C (Scurvy) · PT10 Channel",
               "explanation": "نزيف والتهاب اللثة وخلخلة الأسنان (<b>Bleeding gums &amp; unhealthy teeth</b>) من العلامات المميزة لنقص <b>Vitamin C (Scurvy)</b>."
+            },
+            {
+              "id": "nut-19",
+              "num": 9,
+              "text": "Vitamin K deficiency may occur due to prolonged use of:",
+              "options": [
+                "Broad-spectrum antibiotics",
+                "Antihistamines",
+                "Antacids",
+                "Vitamin C supplements"
+              ],
+              "correctIndex": 0,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "sourceLabel": "Ch 1 · Vitamin K Deficiency · PT11",
+              "explanation": "الاستخدام المطوّل للـ <b>broad-spectrum antibiotics</b> يقتل بكتيريا الأمعاء المُصنّعة لفيتامين K (إضافة من امتحان PT11)."
             }
           ]
         },
@@ -285,7 +301,7 @@
           "questions": [
             {
               "id": "nut-07",
-              "num": 9,
+              "num": 10,
               "text": "Vitamin K deficiency may occur in obstructive jaundice due to blocked bile ducts impairing vitamin K absorption.",
               "options": [
                 "True",
@@ -299,7 +315,7 @@
             },
             {
               "id": "nut-08",
-              "num": 10,
+              "num": 11,
               "text": "Pigeon chest is one of the deformities occurring in osteomalacia.",
               "options": [
                 "True",
@@ -313,7 +329,7 @@
             },
             {
               "id": "nut-09",
-              "num": 11,
+              "num": 12,
               "text": "Lymphoid hyperplasia is one of the extraskeletal lesions in rickets.",
               "options": [
                 "True",
@@ -327,7 +343,7 @@
             },
             {
               "id": "nut-10",
-              "num": 12,
+              "num": 13,
               "text": "Vitamin C deficiency may cause bone fractures and defective bone healing.",
               "options": [
                 "True",
@@ -341,7 +357,7 @@
             },
             {
               "id": "nut-11",
-              "num": 13,
+              "num": 14,
               "text": "Harrison's sulcus is one of the skull deformities in rickets.",
               "options": [
                 "True",
@@ -355,7 +371,7 @@
             },
             {
               "id": "nut-12",
-              "num": 14,
+              "num": 15,
               "text": "Delayed closure of fontanelles occurs due to vitamin C deficiency.",
               "options": [
                 "True",
@@ -369,7 +385,7 @@
             },
             {
               "id": "nut-13",
-              "num": 15,
+              "num": 16,
               "text": "Osteomalacia occurs due to vitamin D deficiency in children.",
               "options": [
                 "True",
@@ -383,7 +399,7 @@
             },
             {
               "id": "nut-14",
-              "num": 16,
+              "num": 17,
               "text": "Rickets is a bone condition characterized by excessive mineralization of growing bones.",
               "options": [
                 "True",
@@ -397,7 +413,7 @@
             },
             {
               "id": "nut-15",
-              "num": 17,
+              "num": 18,
               "text": "Decrease of prothrombin with haemorrhagic tendency is caused by vitamin D deficiency.",
               "options": [
                 "True",
@@ -411,7 +427,7 @@
             },
             {
               "id": "nut-16",
-              "num": 18,
+              "num": 19,
               "text": "Overweight is an extraskeletal lesion in rickets.",
               "options": [
                 "True",
@@ -572,11 +588,11 @@
       ],
       "mcqGroups": [
         {
-          "title": "أسئلة الاختيار من متعدد — MCQ (9 سؤال)",
+          "title": "أسئلة الاختيار من متعدد — MCQ (10 سؤال)",
           "questions": [
             {
               "id": "ag-01",
-              "num": 19,
+              "num": 20,
               "text": "Which of the following chromosomal aberrations occurs in Down syndrome?",
               "options": [
                 "Insertion",
@@ -592,7 +608,7 @@
             },
             {
               "id": "ag-02",
-              "num": 20,
+              "num": 21,
               "text": "Which of the following chromosomal aberrations affects ONLY the chromosomal number, NOT structure?",
               "options": [
                 "Insertion",
@@ -608,7 +624,7 @@
             },
             {
               "id": "ag-03",
-              "num": 21,
+              "num": 22,
               "text": "What is the term defined as \"transfer of a broken segment of one chromosome to another chromosome\"?",
               "options": [
                 "Insertion",
@@ -624,7 +640,7 @@
             },
             {
               "id": "ag-04",
-              "num": 22,
+              "num": 23,
               "text": "What are the number of palmar creases in Down syndrome?",
               "options": [
                 "1",
@@ -640,7 +656,7 @@
             },
             {
               "id": "ag-05",
-              "num": 23,
+              "num": 24,
               "text": "Which of the following adaptations occur in Barrett's oesophagus?",
               "options": [
                 "Atrophy",
@@ -656,7 +672,7 @@
             },
             {
               "id": "ag-06",
-              "num": 24,
+              "num": 25,
               "text": "What is the type of metaplasia occurring in the bronchus in chronic smokers?",
               "options": [
                 "Cartilaginous",
@@ -672,7 +688,7 @@
             },
             {
               "id": "ag-07",
-              "num": 25,
+              "num": 26,
               "text": "Which of the following types of atrophy occurs in the brain due to cerebral atherosclerosis?",
               "options": [
                 "Endocrine",
@@ -688,7 +704,7 @@
             },
             {
               "id": "ag-08",
-              "num": 26,
+              "num": 27,
               "text": "Increase in the size of a tissue or organ resulting from increase in the number of its constituent cells is called:",
               "options": [
                 "Atrophy",
@@ -704,7 +720,7 @@
             },
             {
               "id": "ag-09",
-              "num": 27,
+              "num": 28,
               "text": "Rh incompatibility (erythroblastosis foetalis) is an example for:",
               "options": [
                 "Type I hypersensitivity",
@@ -717,6 +733,22 @@
               "badgeLabel": "مهم",
               "sourceLabel": "Ch 2 · Hypersensitivity · Source p19",
               "explanation": "تدمير كرات الدم الحمراء بالأجسام المضادة IgG (Anti-D) يمثل <b>Type II (Cytotoxic) hypersensitivity</b>."
+            },
+            {
+              "id": "ag-30",
+              "num": 29,
+              "text": "Trisomy refers to which of the following changes in genetic material?",
+              "options": [
+                "Loss of a chromosome",
+                "Gain (addition) of an extra chromosome",
+                "Inversion of a chromosomal segment",
+                "Decrease in gene activity"
+              ],
+              "correctIndex": 1,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "sourceLabel": "Ch 2 · Genetics & Chromosomes · PT11",
+              "explanation": "<b>Trisomy</b> تعني زيادة/إضافة كروموسوم (gain of an extra chromosome، مثل Down syndrome = 47) — إضافة من امتحان PT11."
             }
           ]
         },
@@ -725,7 +757,7 @@
           "questions": [
             {
               "id": "ag-10",
-              "num": 28,
+              "num": 30,
               "text": "In chronic smokers, the bronchial epithelium shows columnar metaplasia.",
               "options": [
                 "True",
@@ -739,7 +771,7 @@
             },
             {
               "id": "ag-11",
-              "num": 29,
+              "num": 31,
               "text": "Endometrial hyperplasia is caused by estrogenic excess.",
               "options": [
                 "True",
@@ -753,7 +785,7 @@
             },
             {
               "id": "ag-12",
-              "num": 30,
+              "num": 32,
               "text": "Adaptive hypertrophy occurs in one kidney after removal of the other one.",
               "options": [
                 "True",
@@ -767,7 +799,7 @@
             },
             {
               "id": "ag-13",
-              "num": 31,
+              "num": 33,
               "text": "Squamous metaplasia means change of stratified squamous epithelium to another type of epithelium.",
               "options": [
                 "True",
@@ -781,7 +813,7 @@
             },
             {
               "id": "ag-14",
-              "num": 32,
+              "num": 34,
               "text": "Epithelial metaplasia may transform into cancer.",
               "options": [
                 "True",
@@ -795,7 +827,7 @@
             },
             {
               "id": "ag-15",
-              "num": 33,
+              "num": 35,
               "text": "In dysplasia, the cells show decreased mitotic activity.",
               "options": [
                 "True",
@@ -809,7 +841,7 @@
             },
             {
               "id": "ag-16",
-              "num": 34,
+              "num": 36,
               "text": "In dysplasia, the size of the nucleus becomes smaller than normal cells.",
               "options": [
                 "True",
@@ -823,7 +855,7 @@
             },
             {
               "id": "ag-17",
-              "num": 35,
+              "num": 37,
               "text": "Hyperplasia is an increase in the size of a tissue or organ resulting from an increase in the number of its constituent cells.",
               "options": [
                 "True",
@@ -837,7 +869,7 @@
             },
             {
               "id": "ag-18",
-              "num": 36,
+              "num": 38,
               "text": "Atrophy of the thymus after puberty is an example of physiologic atrophy.",
               "options": [
                 "True",
@@ -851,7 +883,7 @@
             },
             {
               "id": "ag-19",
-              "num": 37,
+              "num": 39,
               "text": "Poliomyelitis is one of the causes of neuropathic atrophy.",
               "options": [
                 "True",
@@ -865,7 +897,7 @@
             },
             {
               "id": "ag-20",
-              "num": 38,
+              "num": 40,
               "text": "Type I hypersensitivity is mediated by IgE.",
               "options": [
                 "True",
@@ -879,7 +911,7 @@
             },
             {
               "id": "ag-21",
-              "num": 39,
+              "num": 41,
               "text": "Mutation is a permanent (irreversible) alteration in the DNA sequence that makes up a gene.",
               "options": [
                 "True",
@@ -893,7 +925,7 @@
             },
             {
               "id": "ag-22",
-              "num": 40,
+              "num": 42,
               "text": "Non-disjunction causes abnormalities in the chromosomal structure.",
               "options": [
                 "True",
@@ -907,7 +939,7 @@
             },
             {
               "id": "ag-23",
-              "num": 41,
+              "num": 43,
               "text": "Translocation causes abnormalities in the chromosomal structure.",
               "options": [
                 "True",
@@ -921,7 +953,7 @@
             },
             {
               "id": "ag-24",
-              "num": 42,
+              "num": 44,
               "text": "Translocation is transfer of a broken segment of one chromosome to another chromosome.",
               "options": [
                 "True",
@@ -935,7 +967,7 @@
             },
             {
               "id": "ag-25",
-              "num": 43,
+              "num": 45,
               "text": "Deletion is fatal due to loss of genetic material.",
               "options": [
                 "True",
@@ -949,7 +981,7 @@
             },
             {
               "id": "ag-26",
-              "num": 44,
+              "num": 46,
               "text": "The normal human karyotype is 22 pairs of autosomes and 2 sex chromosomes (total 46).",
               "options": [
                 "True",
@@ -963,7 +995,7 @@
             },
             {
               "id": "ag-27",
-              "num": 45,
+              "num": 47,
               "text": "In Down syndrome, the chromosomal count is 47 due to trisomy of chromosome 21.",
               "options": [
                 "True",
@@ -977,7 +1009,7 @@
             },
             {
               "id": "ag-28",
-              "num": 46,
+              "num": 48,
               "text": "In Down syndrome, the hand shows 2 palmar creases (or 3 palmar creases).",
               "options": [
                 "True",
@@ -991,7 +1023,7 @@
             },
             {
               "id": "ag-29",
-              "num": 47,
+              "num": 49,
               "text": "Increased maternal age, hypoxia, infections, and nutritional disturbances during pregnancy may cause chromosomal aberrations.",
               "options": [
                 "True",
@@ -1010,8 +1042,8 @@
         {
           "id": "mb-adapt-2020",
           "title": "تكيف الخلايا (Atrophy vs Metaplasia — 2020 Matching)",
-          "startNum": 48,
-          "endNum": 51,
+          "startNum": 50,
+          "endNum": 53,
           "badge": "dr",
           "badgeLabel": "🔗 سؤال توصيل",
           "sourceLabel": "Ch 2 · Adaptation (Metaplasia) · 2020 Matching",
@@ -1024,28 +1056,28 @@
           "pairs": [
             {
               "id": "p20m-33",
-              "num": 48,
+              "num": 50,
               "prompt": "Barrett's oesophagus",
               "correctOptionIndex": 3,
               "explanation": "Columnar metaplasia أسفل المريء."
             },
             {
               "id": "p20m-34",
-              "num": 49,
+              "num": 51,
               "prompt": "Poliomyelitis",
               "correctOptionIndex": 2,
               "explanation": "Neuropathic atrophy للعضلات."
             },
             {
               "id": "p20m-35",
-              "num": 50,
+              "num": 52,
               "prompt": "Pancreatic duct (obstruction)",
               "correctOptionIndex": 0,
               "explanation": "انسداد القناة يسبب Disuse atrophy لعنبات البنكرياس الخارجية."
             },
             {
               "id": "p20m-36",
-              "num": 51,
+              "num": 53,
               "prompt": "Urinary bladder bilharziasis",
               "correctOptionIndex": 1,
               "explanation": "تحول حرشفي بالظهارة البولية (Squamous metaplasia)."
@@ -1056,7 +1088,7 @@
       "writtenQuestions": [
         {
           "id": "wr-atrophy",
-          "num": 52,
+          "num": 54,
           "question": "Enumerate the types of pathologic atrophy (with example for each).",
           "badge": "✍️ Enumerate محلول",
           "sourceLabel": "Ch 2 · Cell Adaptation · 2018 Enumeration",
@@ -1073,7 +1105,7 @@
         },
         {
           "id": "wr-hypertrophy",
-          "num": 53,
+          "num": 55,
           "question": "Enumerate the causes and types of hypertrophy.",
           "badge": "✍️ Enumerate محلول",
           "sourceLabel": "Ch 2 · Cell Adaptation · Source p20 Enumeration",
@@ -1088,7 +1120,7 @@
         },
         {
           "id": "wr-chrom-types",
-          "num": 54,
+          "num": 56,
           "question": "Enumerate the types of chromosomal aberrations (abnormalities).",
           "badge": "🔥 مقالي متكرر",
           "sourceLabel": "Ch 2 · Genetics & Chromosomes · 2019 Enumeration",
@@ -1107,7 +1139,7 @@
         },
         {
           "id": "wr-chrom-causes",
-          "num": 55,
+          "num": 57,
           "question": "Enumerate the causes of chromosomal aberrations (abnormalities) and genetic diseases.",
           "badge": "🔥 مقالي متكرر",
           "sourceLabel": "Ch 2 · Genetics & Chromosomes · 2018 & p20 Enumeration",
@@ -1239,11 +1271,11 @@
       ],
       "mcqGroups": [
         {
-          "title": "أسئلة الاختيار من متعدد — MCQ (18 سؤال)",
+          "title": "أسئلة الاختيار من متعدد — MCQ (19 سؤال)",
           "questions": [
             {
               "id": "inf-01",
-              "num": 56,
+              "num": 58,
               "text": "Which of the following types of candidiasis can be introduced to the patient by iatrogenic means?",
               "options": [
                 "Candidal vaginitis",
@@ -1259,7 +1291,7 @@
             },
             {
               "id": "inf-02",
-              "num": 57,
+              "num": 59,
               "text": "Which of the following types of candidiasis occur in patients with impaired immune system?",
               "options": [
                 "Candidal vaginitis",
@@ -1275,7 +1307,7 @@
             },
             {
               "id": "inf-03",
-              "num": 58,
+              "num": 60,
               "text": "Which of the following is a common site for cutaneous candidiasis?",
               "options": [
                 "Abdomen",
@@ -1291,7 +1323,7 @@
             },
             {
               "id": "inf-04",
-              "num": 59,
+              "num": 61,
               "text": "What is the name of the parasitic disease that can be transmitted to humans from infected cats?",
               "options": [
                 "Amoebiasis",
@@ -1307,7 +1339,7 @@
             },
             {
               "id": "inf-05",
-              "num": 60,
+              "num": 62,
               "text": "Acquired infection by toxoplasmosis occurs primarily by:",
               "options": [
                 "Inhalation",
@@ -1323,7 +1355,7 @@
             },
             {
               "id": "inf-06",
-              "num": 61,
+              "num": 63,
               "text": "What is the mode of infection by hepatitis B virus?",
               "options": [
                 "Bite of vector",
@@ -1339,7 +1371,7 @@
             },
             {
               "id": "inf-07",
-              "num": 62,
+              "num": 64,
               "text": "Which of the following is a DNA oncogenic virus?",
               "options": [
                 "Hepatitis B",
@@ -1355,7 +1387,7 @@
             },
             {
               "id": "inf-08",
-              "num": 63,
+              "num": 65,
               "text": "What is the effect of human papilloma virus (HPV) on the cells?",
               "options": [
                 "Apoptosis",
@@ -1371,7 +1403,7 @@
             },
             {
               "id": "inf-09",
-              "num": 64,
+              "num": 66,
               "text": "What is the main effect of hepatitis virus on liver cells?",
               "options": [
                 "Apoptosis",
@@ -1387,7 +1419,7 @@
             },
             {
               "id": "inf-10",
-              "num": 65,
+              "num": 67,
               "text": "What is the name of the parasitic disease transmitted to humans by a bite of a vector?",
               "options": [
                 "Amoebiasis",
@@ -1403,7 +1435,7 @@
             },
             {
               "id": "inf-11",
-              "num": 66,
+              "num": 68,
               "text": "What is the most dangerous type of plasmodia (malaria)?",
               "options": [
                 "Falciparum",
@@ -1419,7 +1451,7 @@
             },
             {
               "id": "inf-12",
-              "num": 67,
+              "num": 69,
               "text": "What is the name of the parasitic disease that causes a liver abscess containing anchovy-sauce (chocolate-coloured) material?",
               "options": [
                 "Amoebiasis",
@@ -1435,7 +1467,7 @@
             },
             {
               "id": "inf-13",
-              "num": 68,
+              "num": 70,
               "text": "Dysentery occurs characteristically in which of the following diseases?",
               "options": [
                 "Amoebiasis",
@@ -1451,7 +1483,7 @@
             },
             {
               "id": "inf-14",
-              "num": 69,
+              "num": 71,
               "text": "Which of the following viral diseases is manifested by \"hydrophobia\"?",
               "options": [
                 "Chickenpox",
@@ -1467,7 +1499,7 @@
             },
             {
               "id": "inf-15",
-              "num": 70,
+              "num": 72,
               "text": "Which of the following granulomas is characterized grossly by \"Sulphur granules\"?",
               "options": [
                 "Actinomycosis",
@@ -1483,7 +1515,7 @@
             },
             {
               "id": "inf-16",
-              "num": 71,
+              "num": 73,
               "text": "Which of the following is NOT a protozoal disease?",
               "options": [
                 "Amoebiasis",
@@ -1499,7 +1531,7 @@
             },
             {
               "id": "inf-17",
-              "num": 72,
+              "num": 74,
               "text": "Which of the following is a chronic bacterial infection?",
               "options": [
                 "Bacillary dysentery",
@@ -1515,7 +1547,7 @@
             },
             {
               "id": "inf-38",
-              "num": 73,
+              "num": 75,
               "text": "CNS pathology include:",
               "options": [
                 "Microcephaly",
@@ -1528,6 +1560,22 @@
               "badgeLabel": "📌 تكرر مرتين",
               "sourceLabel": "Ch 3 · Viral (HIV / AIDS) · Question Mark",
               "explanation": "ضمن المظاهر العصبية لمرض <b>AIDS (Ch 3 — HIV)</b> تحت عنوان <b>CNS pathology</b> بالمنهج: meningitis، peripheral neuropathy، و <b>progressive encephalopathy (AIDS dementia complex)</b>."
+            },
+            {
+              "id": "inf-39",
+              "num": 76,
+              "text": "Viruses are classified primarily according to their:",
+              "options": [
+                "Cell wall thickness",
+                "Type of nucleic acid (DNA or RNA)",
+                "Motility by flagella",
+                "Metabolic enzymes"
+              ],
+              "correctIndex": 1,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "sourceLabel": "Ch 3 · Viral Infections · PT11",
+              "explanation": "تُصنّف الفيروسات أساساً حسب نوع الحمض النووي (<b>Nucleic acid: DNA or RNA</b>) — إضافة من امتحان PT11."
             }
           ]
         },
@@ -1536,7 +1584,7 @@
           "questions": [
             {
               "id": "inf-18",
-              "num": 74,
+              "num": 77,
               "text": "Replication of viruses occurs only intracellularly.",
               "options": [
                 "True",
@@ -1550,7 +1598,7 @@
             },
             {
               "id": "inf-19",
-              "num": 75,
+              "num": 78,
               "text": "The most common inflammatory cells in viral inflammation are neutrophils.",
               "options": [
                 "True",
@@ -1564,7 +1612,7 @@
             },
             {
               "id": "inf-20",
-              "num": 76,
+              "num": 79,
               "text": "Viruses can cause cell death and cell proliferation.",
               "options": [
                 "True",
@@ -1578,7 +1626,7 @@
             },
             {
               "id": "inf-21",
-              "num": 77,
+              "num": 80,
               "text": "Fungi (or bacteria) are the smallest microorganisms.",
               "options": [
                 "True",
@@ -1592,7 +1640,7 @@
             },
             {
               "id": "inf-22",
-              "num": 78,
+              "num": 81,
               "text": "HIV is a DNA virus (or Human T-cell lymphoma/leukaemia virus is a DNA virus).",
               "options": [
                 "True",
@@ -1606,7 +1654,7 @@
             },
             {
               "id": "inf-23",
-              "num": 79,
+              "num": 82,
               "text": "Human papilloma virus (HPV) is an RNA oncogenic virus.",
               "options": [
                 "True",
@@ -1620,7 +1668,7 @@
             },
             {
               "id": "inf-24",
-              "num": 80,
+              "num": 83,
               "text": "The main target for HIV is CD8+ cells (or monocytes and macrophages).",
               "options": [
                 "True",
@@ -1634,7 +1682,7 @@
             },
             {
               "id": "inf-25",
-              "num": 81,
+              "num": 84,
               "text": "AIDS can be transmitted from the mother to the baby through breast milk.",
               "options": [
                 "True",
@@ -1648,7 +1696,7 @@
             },
             {
               "id": "inf-26",
-              "num": 82,
+              "num": 85,
               "text": "Herpes simplex is manifested by painful vesicles along the distribution of nerves (dermatomal distribution).",
               "options": [
                 "True",
@@ -1662,7 +1710,7 @@
             },
             {
               "id": "inf-27",
-              "num": 83,
+              "num": 86,
               "text": "Herpes simplex is one of the viral diseases affecting the nervous system.",
               "options": [
                 "True",
@@ -1676,7 +1724,7 @@
             },
             {
               "id": "inf-28",
-              "num": 84,
+              "num": 87,
               "text": "Rabies is a fatal viral disease affecting the respiratory system.",
               "options": [
                 "True",
@@ -1690,7 +1738,7 @@
             },
             {
               "id": "inf-29",
-              "num": 85,
+              "num": 88,
               "text": "Candida species are present normally in the human body, and Candidiasis is an opportunistic fungal (not protozoal) disease.",
               "options": [
                 "True",
@@ -1704,7 +1752,7 @@
             },
             {
               "id": "inf-30",
-              "num": 86,
+              "num": 89,
               "text": "Organisms become pathogenic when there is a balance between host immunity and organism virulence.",
               "options": [
                 "True",
@@ -1718,7 +1766,7 @@
             },
             {
               "id": "inf-31",
-              "num": 87,
+              "num": 90,
               "text": "Candidal vaginitis is a rare form of candidiasis with yellow curdy discharge.",
               "options": [
                 "True",
@@ -1732,7 +1780,7 @@
             },
             {
               "id": "inf-32",
-              "num": 88,
+              "num": 91,
               "text": "In amoebic liver abscess, the abscess cavity contains pus.",
               "options": [
                 "True",
@@ -1746,7 +1794,7 @@
             },
             {
               "id": "inf-33",
-              "num": 89,
+              "num": 92,
               "text": "Amoeboma is an inflammatory thickening of the colonic wall that may be clinically misdiagnosed as carcinoma.",
               "options": [
                 "True",
@@ -1760,7 +1808,7 @@
             },
             {
               "id": "inf-34",
-              "num": 90,
+              "num": 93,
               "text": "Typhoid fever is a chronic bacterial infection.",
               "options": [
                 "True",
@@ -1774,7 +1822,7 @@
             },
             {
               "id": "inf-35",
-              "num": 91,
+              "num": 94,
               "text": "Oral thrush (oral candidiasis) forms creamy white pseudomembranes leaving small superficial ulcerations with surrounding erythema.",
               "options": [
                 "True",
@@ -1788,7 +1836,7 @@
             },
             {
               "id": "inf-36",
-              "num": 92,
+              "num": 95,
               "text": "Malarial pigment (haemozoin) accumulates in cells of the reticuloendothelial system (RES), resulting in hepatosplenomegaly.",
               "options": [
                 "True",
@@ -1802,7 +1850,7 @@
             },
             {
               "id": "inf-37",
-              "num": 93,
+              "num": 96,
               "text": "Acquired toxoplasmosis commonly affects cervical lymph nodes with reactive follicular hyperplasia and microgranulomata, whereas congenital toxoplasmosis may cause repeated abortion.",
               "options": [
                 "True",
@@ -1821,8 +1869,8 @@
         {
           "id": "mb-vir-trans-1",
           "title": "طرق انتقال الفيروسات (2022 Matching)",
-          "startNum": 94,
-          "endNum": 97,
+          "startNum": 97,
+          "endNum": 100,
           "badge": "high-yield",
           "badgeLabel": "🔥 تكرر 3 مرات",
           "sourceLabel": "Ch 3 · Viral (HIV / AIDS) · 2022 Matching",
@@ -1835,28 +1883,28 @@
           "pairs": [
             {
               "id": "p22m-21",
-              "num": 94,
+              "num": 97,
               "prompt": "Sexual transmission",
               "correctOptionIndex": 1,
               "explanation": "HIV ينتقل جنسياً أو بالدم أو من الأم."
             },
             {
               "id": "p22m-22",
-              "num": 95,
+              "num": 98,
               "prompt": "Ingestion",
               "correctOptionIndex": 3,
               "explanation": "Hepatitis A ينتقل عن طريق الطعام والشراب الملوث (Feco-oral)."
             },
             {
               "id": "p22m-23",
-              "num": 96,
+              "num": 99,
               "prompt": "Inoculation",
               "correctOptionIndex": 2,
               "explanation": "Varicella zoster مقيد في نموذج الامتحان بـ Inoculation."
             },
             {
               "id": "p22m-24",
-              "num": 97,
+              "num": 100,
               "prompt": "Bites of vectors",
               "correctOptionIndex": 0,
               "explanation": "Rabies ينتقل بعضّة الحيوانات المصابة."
@@ -1866,8 +1914,8 @@
         {
           "id": "mb-vir-trans-2",
           "title": "طرق انتقال الفيروسات بالاستنشاق (2021 & p23 Matching)",
-          "startNum": 98,
-          "endNum": 101,
+          "startNum": 101,
+          "endNum": 104,
           "badge": "dr",
           "badgeLabel": "📌 تكرر مرتين",
           "sourceLabel": "Ch 3 · Viral Infections · 2021 & Source p23 Matching",
@@ -1880,28 +1928,28 @@
           "pairs": [
             {
               "id": "p21m-21",
-              "num": 98,
+              "num": 101,
               "prompt": "Inhalation",
               "correctOptionIndex": 1,
               "explanation": "Influenza virus ينتقل بالرذاذ والاستنشاق."
             },
             {
               "id": "p21m-22",
-              "num": 99,
+              "num": 102,
               "prompt": "Ingestion",
               "correctOptionIndex": 3,
               "explanation": "Hepatitis A virus ينتقل بالابتلاع."
             },
             {
               "id": "p21m-23",
-              "num": 100,
+              "num": 103,
               "prompt": "Inoculation",
               "correctOptionIndex": 2,
               "explanation": "Varicella zoster virus."
             },
             {
               "id": "p21m-24",
-              "num": 101,
+              "num": 104,
               "prompt": "Bites of vectors",
               "correctOptionIndex": 0,
               "explanation": "Rabies virus عبر عضّة الحيوان."
@@ -1911,8 +1959,8 @@
         {
           "id": "mb-inf-routes",
           "title": "طرق العدوى المتنوعة: TB / Malaria / AIDS / VZV (p24 Matching)",
-          "startNum": 102,
-          "endNum": 105,
+          "startNum": 105,
+          "endNum": 108,
           "badge": "imp",
           "badgeLabel": "🔗 سؤال توصيل",
           "sourceLabel": "Ch 3 · Viral (HIV / AIDS) · Source p24 Matching",
@@ -1925,28 +1973,28 @@
           "pairs": [
             {
               "id": "p24m-37",
-              "num": 102,
+              "num": 105,
               "prompt": "Inoculation",
               "correctOptionIndex": 3,
               "explanation": "في تصنيف المحاضرة: Varicella-zoster virus يُطابق هنا مع Inoculation، بينما AIDS بالحقن/الدم (تصحيح لتبديل الطالب بين C و D على صـ 24)."
             },
             {
               "id": "p24m-38",
-              "num": 103,
+              "num": 106,
               "prompt": "Injection",
               "correctOptionIndex": 2,
               "explanation": "AIDS (HIV) ينتقل بالحقن الملوث ونقل الدم."
             },
             {
               "id": "p24m-39",
-              "num": 104,
+              "num": 107,
               "prompt": "Inhalation",
               "correctOptionIndex": 0,
               "explanation": "Pulmonary tuberculosis ينتقل باستنشاق الرذاذ."
             },
             {
               "id": "p24m-40",
-              "num": 105,
+              "num": 108,
               "prompt": "Bite of a vector",
               "correctOptionIndex": 1,
               "explanation": "Malaria بلدغة أنثى Anopheles."
@@ -1956,8 +2004,8 @@
         {
           "id": "mb-inf-patho-1",
           "title": "أمراض العدوى وخصائصها — المجموعة الأولى (2020 & 2021)",
-          "startNum": 106,
-          "endNum": 109,
+          "startNum": 109,
+          "endNum": 112,
           "badge": "dr",
           "badgeLabel": "📌 تكرر مرتين",
           "sourceLabel": "Ch 3 · Viral (HIV / AIDS) · 2020 & 2021 Matching",
@@ -1970,28 +2018,28 @@
           "pairs": [
             {
               "id": "p21m-29",
-              "num": 106,
+              "num": 109,
               "prompt": "HIV",
               "correctOptionIndex": 1,
               "explanation": "يصيب ويدمر خلايا CD4+ T-helper."
             },
             {
               "id": "p21m-30",
-              "num": 107,
+              "num": 110,
               "prompt": "Moniliasis (Candidiasis)",
               "correctOptionIndex": 3,
               "explanation": "Oral thrush أشيع أشكال الكانديدا المخاطية."
             },
             {
               "id": "p21m-31",
-              "num": 108,
+              "num": 111,
               "prompt": "Amoebiasis",
               "correctOptionIndex": 0,
               "explanation": "خرّاج الكبد الأميبي يحتوي مادة Anchovy sauce."
             },
             {
               "id": "p21m-32",
-              "num": 109,
+              "num": 112,
               "prompt": "Rabies",
               "correctOptionIndex": 2,
               "explanation": "يتظاهر بـ Hydrophobia (رهاب الماء)."
@@ -2001,8 +2049,8 @@
         {
           "id": "mb-inf-patho-2",
           "title": "أمراض العدوى ومضاعفاتها — المجموعة الثانية (2022 & p22)",
-          "startNum": 110,
-          "endNum": 113,
+          "startNum": 113,
+          "endNum": 116,
           "badge": "dr",
           "badgeLabel": "📌 تكرر مرتين",
           "sourceLabel": "Ch 3 · Viral (HIV / AIDS) · 2022 & Source p22 Matching",
@@ -2015,28 +2063,28 @@
           "pairs": [
             {
               "id": "p22m-29",
-              "num": 110,
+              "num": 113,
               "prompt": "HIV",
               "correctOptionIndex": 1,
               "explanation": "Kaposi's sarcoma ورم وعائي مصاحب للإيدز."
             },
             {
               "id": "p22m-30",
-              "num": 111,
+              "num": 114,
               "prompt": "Moniliasis",
               "correctOptionIndex": 3,
               "explanation": "التهاب ما حول الظفر (Paronychia)."
             },
             {
               "id": "p22m-31",
-              "num": 112,
+              "num": 115,
               "prompt": "Amoebiasis",
               "correctOptionIndex": 0,
               "explanation": "تسبب Amoebic liver abscess وكذلك Rectal prolapse."
             },
             {
               "id": "p22m-32",
-              "num": 113,
+              "num": 116,
               "prompt": "Rabies",
               "correctOptionIndex": 2,
               "explanation": "Hydrophobia."
@@ -2046,8 +2094,8 @@
         {
           "id": "mb-inf-modes-p24",
           "title": "طرق الإصابة في Rabies و Toxoplasmosis و Leprosy و Candidiasis (p24)",
-          "startNum": 114,
-          "endNum": 117,
+          "startNum": 117,
+          "endNum": 120,
           "badge": "imp",
           "badgeLabel": "🔗 سؤال توصيل",
           "sourceLabel": "Ch 3 · Fungal (Candida / Actinomycosis) · Source p24 Matching",
@@ -2060,28 +2108,28 @@
           "pairs": [
             {
               "id": "p24m-29",
-              "num": 114,
+              "num": 117,
               "prompt": "Rabies",
               "correctOptionIndex": 1,
               "explanation": "عضّة حيوان مسعور (Bite of infected animals)."
             },
             {
               "id": "p24m-30",
-              "num": 115,
+              "num": 118,
               "prompt": "Toxoplasmosis",
               "correctOptionIndex": 3,
               "explanation": "أكل لحوم غير مطهية جيداً تحتوي حويصلات."
             },
             {
               "id": "p24m-31",
-              "num": 116,
+              "num": 119,
               "prompt": "Leprosy",
               "correctOptionIndex": 0,
               "explanation": "مخالطة مباشرة طويلة لمريض غير معالج."
             },
             {
               "id": "p24m-32",
-              "num": 117,
+              "num": 120,
               "prompt": "Candidiasis",
               "correctOptionIndex": 2,
               "explanation": "عدوى انتهازية (Opportunistic infection)."
@@ -2092,7 +2140,7 @@
       "writtenQuestions": [
         {
           "id": "wr-viral-modes",
-          "num": 118,
+          "num": 121,
           "question": "Enumerate the modes of infection by viral diseases (with an example for each).",
           "badge": "✍️ Enumerate محلول",
           "sourceLabel": "Ch 3 · Viral Infections · 2019 Enumeration",
@@ -2110,7 +2158,7 @@
         },
         {
           "id": "wr-aids",
-          "num": 119,
+          "num": 122,
           "question": "Enumerate the pathological features (manifestations) and transmission of AIDS.",
           "badge": "🔥 مقالي متكرر",
           "sourceLabel": "Ch 3 · Viral (HIV / AIDS) · 2018 & 2019 Enumeration",
@@ -2128,7 +2176,7 @@
         },
         {
           "id": "wr-candida",
-          "num": 120,
+          "num": 123,
           "question": "Enumerate the morphologic features (manifestations/forms) of candidiasis (moniliasis).",
           "badge": "🔥 مقالي متكرر",
           "sourceLabel": "Ch 3 · Fungal (Candida / Actinomycosis) · 2019 & p20 Enumeration",
@@ -2144,7 +2192,7 @@
         },
         {
           "id": "wr-amoeba",
-          "num": 121,
+          "num": 124,
           "question": "Enumerate the complications of amoebic colitis.",
           "badge": "✍️ Enumerate محلول",
           "sourceLabel": "Ch 3 · Protozoa (Amoeba / Malaria / Toxo) · 2019 Enumeration",
@@ -2161,7 +2209,7 @@
         },
         {
           "id": "wr-actino",
-          "num": 122,
+          "num": 125,
           "question": "Enumerate the four clinical types of actinomycosis.",
           "badge": "🔥 مقالي متكرر",
           "sourceLabel": "Ch 3 · Fungal (Candida / Actinomycosis) · 2018 & p20 Enumeration",
@@ -2334,11 +2382,11 @@
       ],
       "mcqGroups": [
         {
-          "title": "أسئلة الاختيار من متعدد — MCQ (32 سؤال)",
+          "title": "أسئلة الاختيار من متعدد — MCQ (40 سؤال)",
           "questions": [
             {
               "id": "gr-01",
-              "num": 123,
+              "num": 126,
               "text": "Which of the following granulomatous diseases is characterized by caseation necrosis?",
               "options": [
                 "Leprosy",
@@ -2354,7 +2402,7 @@
             },
             {
               "id": "gr-02",
-              "num": 124,
+              "num": 127,
               "text": "Which of the following is NOT a component of the primary complex in tuberculosis?",
               "options": [
                 "Tuberculous arteritis",
@@ -2370,7 +2418,7 @@
             },
             {
               "id": "gr-03",
-              "num": 125,
+              "num": 128,
               "text": "Which of the following is NOT a site of primary complex in tuberculosis?",
               "options": [
                 "Intestine",
@@ -2386,7 +2434,7 @@
             },
             {
               "id": "gr-04",
-              "num": 126,
+              "num": 129,
               "text": "Ghon's focus is a component of which of the following primary complexes?",
               "options": [
                 "Intestinal",
@@ -2402,7 +2450,7 @@
             },
             {
               "id": "gr-05",
-              "num": 127,
+              "num": 130,
               "text": "Which of the following is NOT a mode of infection by tuberculosis?",
               "options": [
                 "Inhalation",
@@ -2418,7 +2466,7 @@
             },
             {
               "id": "gr-06",
-              "num": 128,
+              "num": 131,
               "text": "What is the commonest site of affection in tuberculous enteritis (intestinal TB)?",
               "options": [
                 "Ascending colon",
@@ -2434,7 +2482,7 @@
             },
             {
               "id": "gr-07",
-              "num": 129,
+              "num": 132,
               "text": "What is the site of the lung commonly affected by secondary pulmonary tuberculosis?",
               "options": [
                 "Apex",
@@ -2450,7 +2498,7 @@
             },
             {
               "id": "gr-08",
-              "num": 130,
+              "num": 133,
               "text": "Which of the following is a complication of secondary intestinal tuberculosis?",
               "options": [
                 "Bleeding per rectum",
@@ -2466,7 +2514,7 @@
             },
             {
               "id": "gr-09",
-              "num": 131,
+              "num": 134,
               "text": "Which of the following types of tuberculous peritonitis has the best prognosis?",
               "options": [
                 "Caseous",
@@ -2482,7 +2530,7 @@
             },
             {
               "id": "gr-10",
-              "num": 132,
+              "num": 135,
               "text": "Which of the following types of tuberculous peritonitis has the worst prognosis?",
               "options": [
                 "Caseous",
@@ -2498,7 +2546,7 @@
             },
             {
               "id": "gr-11",
-              "num": 133,
+              "num": 136,
               "text": "What is Pott's disease (or diagnosis in a male with low backache & lower thoracic vertebral/IVD destruction)?",
               "options": [
                 "Tuberculosis of long bones",
@@ -2514,7 +2562,7 @@
             },
             {
               "id": "gr-12",
-              "num": 134,
+              "num": 137,
               "text": "Cold abscess is present in which of the following diseases?",
               "options": [
                 "Leprosy",
@@ -2530,7 +2578,7 @@
             },
             {
               "id": "gr-13",
-              "num": 135,
+              "num": 138,
               "text": "What is the content of a cold abscess?",
               "options": [
                 "Blood",
@@ -2546,7 +2594,7 @@
             },
             {
               "id": "gr-14",
-              "num": 136,
+              "num": 139,
               "text": "Which of the following granulomatous diseases is characterized by a long incubation period?",
               "options": [
                 "Leprosy",
@@ -2562,7 +2610,7 @@
             },
             {
               "id": "gr-15",
-              "num": 137,
+              "num": 140,
               "text": "What is the severest form of leprosy?",
               "options": [
                 "Borderline leprosy",
@@ -2578,7 +2626,7 @@
             },
             {
               "id": "gr-16",
-              "num": 138,
+              "num": 141,
               "text": "Which of the following lesions occur ONLY in lepromatous leprosy (and NOT in tuberculoid leprosy)?",
               "options": [
                 "Neural lesions",
@@ -2594,7 +2642,7 @@
             },
             {
               "id": "gr-17",
-              "num": 139,
+              "num": 142,
               "text": "Chancre is present in which of the following diseases?",
               "options": [
                 "Leprosy",
@@ -2610,7 +2658,7 @@
             },
             {
               "id": "gr-18",
-              "num": 140,
+              "num": 143,
               "text": "Which of the following is NOT a manifestation of secondary acquired syphilis?",
               "options": [
                 "Alopecia",
@@ -2626,7 +2674,7 @@
             },
             {
               "id": "gr-19",
-              "num": 141,
+              "num": 144,
               "text": "Which of the following is a late manifestation of congenital syphilis?",
               "options": [
                 "Mucous patches",
@@ -2642,7 +2690,7 @@
             },
             {
               "id": "gr-20",
-              "num": 142,
+              "num": 145,
               "text": "Hutchinson's triad is a characteristic feature of:",
               "options": [
                 "Secondary syphilis",
@@ -2658,7 +2706,7 @@
             },
             {
               "id": "gr-21",
-              "num": 143,
+              "num": 146,
               "text": "Which of the following stages of syphilis is manifested by corneal opacity?",
               "options": [
                 "Early congenital syphilis",
@@ -2674,7 +2722,7 @@
             },
             {
               "id": "gr-22",
-              "num": 144,
+              "num": 147,
               "text": "Which of the following stages of Schistosoma causes \"Swimmer's itch\"?",
               "options": [
                 "Cercaria",
@@ -2690,7 +2738,7 @@
             },
             {
               "id": "gr-23",
-              "num": 145,
+              "num": 148,
               "text": "Which of the following stages of Schistosoma causes \"verminous pneumonia\"?",
               "options": [
                 "Cercaria",
@@ -2706,7 +2754,7 @@
             },
             {
               "id": "gr-24",
-              "num": 146,
+              "num": 149,
               "text": "Which of the following stages of Schistosoma causes the characteristic granulomatous reaction (Bilharzial granuloma)?",
               "options": [
                 "Dead ova",
@@ -2722,7 +2770,7 @@
             },
             {
               "id": "gr-25",
-              "num": 147,
+              "num": 150,
               "text": "What is the commonest organ affected by bilharziasis in the urinary tract?",
               "options": [
                 "Kidney",
@@ -2738,7 +2786,7 @@
             },
             {
               "id": "gr-26",
-              "num": 148,
+              "num": 151,
               "text": "Terminal haematuria occurs characteristically in which of the following diseases?",
               "options": [
                 "Leprosy",
@@ -2754,7 +2802,7 @@
             },
             {
               "id": "gr-27",
-              "num": 149,
+              "num": 152,
               "text": "Which of the following lesions is more common in the urinary bladder than in intestinal bilharziasis (calcified ova + fibrosis forming yellowish granules)?",
               "options": [
                 "Fibrosis",
@@ -2770,7 +2818,7 @@
             },
             {
               "id": "gr-28",
-              "num": 150,
+              "num": 153,
               "text": "Which of the following infective agents may cause urinary bladder carcinoma?",
               "options": [
                 "Mycobacterium tuberculosis",
@@ -2786,7 +2834,7 @@
             },
             {
               "id": "gr-29",
-              "num": 151,
+              "num": 154,
               "text": "Which of the following organs is the main site to which bilharziasis of the urinary bladder spreads?",
               "options": [
                 "Bone",
@@ -2802,7 +2850,7 @@
             },
             {
               "id": "gr-30",
-              "num": 152,
+              "num": 155,
               "text": "Which of the following organs is the main site to which bilharziasis of the intestine spreads?",
               "options": [
                 "Bone",
@@ -2818,7 +2866,7 @@
             },
             {
               "id": "gr-31",
-              "num": 153,
+              "num": 156,
               "text": "Which of the following lesions are the most common in intestinal bilharziasis?",
               "options": [
                 "Fibrosis",
@@ -2834,7 +2882,7 @@
             },
             {
               "id": "gr-32",
-              "num": 154,
+              "num": 157,
               "text": "Which of the following lesions is responsible for the development of \"closed intestinal bilharziasis\"?",
               "options": [
                 "Fibrosis",
@@ -2847,6 +2895,134 @@
               "badgeLabel": "📌 تكرر مرتين",
               "sourceLabel": "Ch 4 · Bilharziasis · 2020 · 2023 Model B",
               "explanation": "<b>Fibrosis</b> بتحت الطبقة المخاطية (Submucosa) يحبس البويضات ويمنع نزولها بالبراز (Closed bilharziasis → يُشخص بـ Rectal snip)."
+            },
+            {
+              "id": "gr-78",
+              "num": 158,
+              "text": "The lymphoid cells that are usually present in a granuloma are:",
+              "options": [
+                "Plasma cells",
+                "B cells",
+                "T cells",
+                "NK cells"
+              ],
+              "correctIndex": 2,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "sourceLabel": "Ch 4 · Granulomas Comparison · PT11",
+              "explanation": "الخلايا الليمفاوية الأساسية بالجرانيولوما هي <b>T cells</b> (Lymphocytes mainly T cells) — إضافة من امتحان PT11."
+            },
+            {
+              "id": "gr-79",
+              "num": 159,
+              "text": "In a granuloma, fibrosis by proliferating fibroblasts at the periphery represents a feature of:",
+              "options": [
+                "Necrosis",
+                "Healing",
+                "Malignant transformation",
+                "Acute suppuration"
+              ],
+              "correctIndex": 1,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "sourceLabel": "Ch 4 · Granulomas Comparison · PT11",
+              "explanation": "<b>Fibrosis is a feature of healing</b> بتكاثر الخلايا الليفية على محيط الجرانيولوما — إضافة من امتحان PT11."
+            },
+            {
+              "id": "gr-80",
+              "num": 160,
+              "text": "Only two types of Mycobacterium tuberculosis cause disease in humans. They are:",
+              "options": [
+                "Human and avian",
+                "Human and bovine",
+                "Bovine and murine",
+                "Human and marine"
+              ],
+              "correctIndex": 1,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "sourceLabel": "Ch 4 · Tuberculosis (TB) · PT11",
+              "explanation": "النوعان الممرضان للإنسان فقط هما <b>human and bovine types</b> — إضافة من امتحان PT11."
+            },
+            {
+              "id": "gr-81",
+              "num": 161,
+              "text": "Bilharzial polyps are described morphologically as:",
+              "options": [
+                "Flat yellowish granules",
+                "Finger-like processes with a granulation tissue core",
+                "Flask-shaped ulcers",
+                "Painless punched-out ulcers"
+              ],
+              "correctIndex": 1,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "sourceLabel": "Ch 4 · Bilharziasis · PT11",
+              "explanation": "<b>Finger-like processes</b> ذات لب من نسيج حبيبي بلهارسي مغطى بمخاطية متضخمة — إضافة من امتحان PT11."
+            },
+            {
+              "id": "gr-82",
+              "num": 162,
+              "text": "Most deposited Bilharzia ova escaping in urine and stools cause recurrent bleeding mainly due to:",
+              "options": [
+                "Portal vein thrombosis",
+                "Injury by spines of the ova",
+                "Exotoxins secreted by worms",
+                "Calcification of submucosa"
+              ],
+              "correctIndex": 1,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "sourceLabel": "Ch 4 · Bilharziasis · PT11",
+              "explanation": "النزيف المتكرر سببه <b>injury by spines of the ova</b> أثناء خروجها بالبول أو البراز — إضافة من امتحان PT11."
+            },
+            {
+              "id": "gr-83",
+              "num": 163,
+              "text": "Rupture of oesophageal varices in portal hypertension leads characteristically to:",
+              "options": [
+                "Haemoptysis",
+                "Haematemesis",
+                "Terminal haematuria",
+                "Epistaxis"
+              ],
+              "correctIndex": 1,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "sourceLabel": "Ch 4 · Bilharziasis · PT11",
+              "explanation": "انفجار دوالي المريء يسبب <b>haematemesis</b> (قيء دم) بخلاف البواسير التي تسبب bleeding per rectum — إضافة من امتحان PT11."
+            },
+            {
+              "id": "gr-84",
+              "num": 164,
+              "text": "The primary syphilitic chancre typically appears how long after exposure to infection?",
+              "options": [
+                "2–3 days",
+                "2–4 weeks",
+                "2–3 months",
+                "2–4 years"
+              ],
+              "correctIndex": 1,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "sourceLabel": "Ch 4 · Syphilis · PT11",
+              "explanation": "الزهري الأولي (<b>Chancre</b>) يظهر خلال <b>2–4 weeks</b> بعد التعرض للعدوى — إضافة من امتحان PT11."
+            },
+            {
+              "id": "gr-85",
+              "num": 165,
+              "text": "Secondary acquired syphilis typically appears how long after exposure due to inadequate treatment?",
+              "options": [
+                "2–4 weeks",
+                "2–3 months",
+                "2–5 years",
+                "10–20 years"
+              ],
+              "correctIndex": 1,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "sourceLabel": "Ch 4 · Syphilis · PT11",
+              "explanation": "الزهري الثانوي يظهر خلال <b>2–3 months</b> بعد التعرض بسبب عدم كفاية العلاج — إضافة من امتحان PT11."
             }
           ]
         },
@@ -2855,7 +3031,7 @@
           "questions": [
             {
               "id": "gr-33",
-              "num": 155,
+              "num": 166,
               "text": "The predominant cells in granulomas are modified lymphocytes called epithelioid cells.",
               "options": [
                 "True",
@@ -2869,7 +3045,7 @@
             },
             {
               "id": "gr-34",
-              "num": 156,
+              "num": 167,
               "text": "Tuberculosis is a chronic infective bacterial granulomatous disease.",
               "options": [
                 "True",
@@ -2883,7 +3059,7 @@
             },
             {
               "id": "gr-35",
-              "num": 157,
+              "num": 168,
               "text": "In tuberculosis, the bacteria die within the healed lesions.",
               "options": [
                 "True",
@@ -2897,7 +3073,7 @@
             },
             {
               "id": "gr-36",
-              "num": 158,
+              "num": 169,
               "text": "Secondary tuberculosis always occurs due to new infection by Mycobacterium tuberculosis.",
               "options": [
                 "True",
@@ -2911,7 +3087,7 @@
             },
             {
               "id": "gr-37",
-              "num": 159,
+              "num": 170,
               "text": "Primary intestinal tuberculosis occurs by the human type of Mycobacterium tuberculosis.",
               "options": [
                 "True",
@@ -2925,7 +3101,7 @@
             },
             {
               "id": "gr-38",
-              "num": 160,
+              "num": 171,
               "text": "Tuberculosis can be transmitted through inoculation through the skin.",
               "options": [
                 "True",
@@ -2939,7 +3115,7 @@
             },
             {
               "id": "gr-39",
-              "num": 161,
+              "num": 172,
               "text": "Diabetes mellitus is a contributing (predisposing) factor to infection by tuberculosis.",
               "options": [
                 "True",
@@ -2953,7 +3129,7 @@
             },
             {
               "id": "gr-40",
-              "num": 162,
+              "num": 173,
               "text": "Primary tuberculosis complex consists of tuberculous lesion, lymphangitis and lymphadenitis, and it occurs in any organ.",
               "options": [
                 "True",
@@ -2967,7 +3143,7 @@
             },
             {
               "id": "gr-41",
-              "num": 163,
+              "num": 174,
               "text": "The most common site for intestinal tuberculosis is the rectosigmoid region (or large intestine).",
               "options": [
                 "True",
@@ -2981,7 +3157,7 @@
             },
             {
               "id": "gr-42",
-              "num": 164,
+              "num": 175,
               "text": "Secondary intestinal tuberculosis causes ulcers and may be complicated by septic peritonitis.",
               "options": [
                 "True",
@@ -2995,7 +3171,7 @@
             },
             {
               "id": "gr-43",
-              "num": 165,
+              "num": 176,
               "text": "Miliary tuberculosis occurs when a small number of virulent organisms invade the circulation in a patient with high resistance.",
               "options": [
                 "True",
@@ -3009,7 +3185,7 @@
             },
             {
               "id": "gr-44",
-              "num": 166,
+              "num": 177,
               "text": "Isolated organ tuberculosis occurs when a large number of virulent organisms invade the circulation in a patient with high resistance.",
               "options": [
                 "True",
@@ -3023,7 +3199,7 @@
             },
             {
               "id": "gr-45",
-              "num": 167,
+              "num": 178,
               "text": "Encysted (or dry severe) type of tuberculous peritonitis occurs when the resistance of the patient is high.",
               "options": [
                 "True",
@@ -3037,7 +3213,7 @@
             },
             {
               "id": "gr-46",
-              "num": 168,
+              "num": 179,
               "text": "The most common site of tuberculous osteomyelitis is short bones and flat bones.",
               "options": [
                 "True",
@@ -3051,7 +3227,7 @@
             },
             {
               "id": "gr-47",
-              "num": 169,
+              "num": 180,
               "text": "The most common site for Pott's disease is the lower thoracic and upper lumbar vertebrae.",
               "options": [
                 "True",
@@ -3065,7 +3241,7 @@
             },
             {
               "id": "gr-48",
-              "num": 170,
+              "num": 181,
               "text": "Pott's disease causes destruction of the vertebral body and intervertebral disc, complicated by kyphosis, cold abscess and paraplegia.",
               "options": [
                 "True",
@@ -3079,7 +3255,7 @@
             },
             {
               "id": "gr-49",
-              "num": 171,
+              "num": 182,
               "text": "In tuberculosis, the cold abscess shows signs of acute inflammation.",
               "options": [
                 "True",
@@ -3093,7 +3269,7 @@
             },
             {
               "id": "gr-50",
-              "num": 172,
+              "num": 183,
               "text": "Leprosy is a chronic granulomatous disease characterized by a short incubation period.",
               "options": [
                 "True",
@@ -3107,7 +3283,7 @@
             },
             {
               "id": "gr-51",
-              "num": 173,
+              "num": 184,
               "text": "Leprosy does not affect the nervous system, and its most common sites are lower thoracic and upper lumbar vertebrae.",
               "options": [
                 "True",
@@ -3121,7 +3297,7 @@
             },
             {
               "id": "gr-52",
-              "num": 174,
+              "num": 185,
               "text": "The mildest form of leprosy is lepromatous leprosy.",
               "options": [
                 "True",
@@ -3135,7 +3311,7 @@
             },
             {
               "id": "gr-53",
-              "num": 175,
+              "num": 186,
               "text": "Lepromatous leprosy is characterized by large numbers of macrophages with pale foamy cytoplasm (Lepra cells).",
               "options": [
                 "True",
@@ -3149,7 +3325,7 @@
             },
             {
               "id": "gr-54",
-              "num": 176,
+              "num": 187,
               "text": "Syphilis may be transmitted by transfusion of infected blood.",
               "options": [
                 "True",
@@ -3163,7 +3339,7 @@
             },
             {
               "id": "gr-55",
-              "num": 177,
+              "num": 188,
               "text": "The chancre heals without scarring only when the patient is treated.",
               "options": [
                 "True",
@@ -3177,7 +3353,7 @@
             },
             {
               "id": "gr-56",
-              "num": 178,
+              "num": 189,
               "text": "Secondary syphilis is the highly infective stage and manifests with generalized painful lymphadenopathy.",
               "options": [
                 "True",
@@ -3191,7 +3367,7 @@
             },
             {
               "id": "gr-57",
-              "num": 179,
+              "num": 190,
               "text": "Condyloma lata is a manifestation of tertiary syphilis.",
               "options": [
                 "True",
@@ -3205,7 +3381,7 @@
             },
             {
               "id": "gr-58",
-              "num": 180,
+              "num": 191,
               "text": "Gumma is a diffuse lesion occurring in tertiary acquired syphilis.",
               "options": [
                 "True",
@@ -3219,7 +3395,7 @@
             },
             {
               "id": "gr-59",
-              "num": 181,
+              "num": 192,
               "text": "Clutton's joint and Hutchinson's teeth are manifestations of early congenital (or secondary acquired) syphilis.",
               "options": [
                 "True",
@@ -3233,7 +3409,7 @@
             },
             {
               "id": "gr-60",
-              "num": 182,
+              "num": 193,
               "text": "Early manifestations of congenital syphilis must appear on the baby at birth.",
               "options": [
                 "True",
@@ -3247,7 +3423,7 @@
             },
             {
               "id": "gr-61",
-              "num": 183,
+              "num": 194,
               "text": "Pneumonia alba is a manifestation of late congenital syphilis.",
               "options": [
                 "True",
@@ -3261,7 +3437,7 @@
             },
             {
               "id": "gr-62",
-              "num": 184,
+              "num": 195,
               "text": "Syphilitic epiphysitis and syphilitic rhagades are early manifestations of congenital syphilis.",
               "options": [
                 "True",
@@ -3275,7 +3451,7 @@
             },
             {
               "id": "gr-63",
-              "num": 185,
+              "num": 196,
               "text": "Hutchinson's triad consists of Hutchinson's teeth, nerve deafness, and interstitial keratitis.",
               "options": [
                 "True",
@@ -3289,7 +3465,7 @@
             },
             {
               "id": "gr-64",
-              "num": 186,
+              "num": 197,
               "text": "Late manifestations of congenital syphilis affect the nose (saddle-shaped nose deformity).",
               "options": [
                 "True",
@@ -3303,7 +3479,7 @@
             },
             {
               "id": "gr-65",
-              "num": 187,
+              "num": 198,
               "text": "Schistosoma mansoni causes urinary bilharziasis (while S. haematobium affects bladder lamina propria).",
               "options": [
                 "True",
@@ -3317,7 +3493,7 @@
             },
             {
               "id": "gr-66",
-              "num": 188,
+              "num": 199,
               "text": "In bilharziasis, living worms (or bilharzia worms as a rule) excite a severe necrotizing granulomatous inflammatory reaction around them.",
               "options": [
                 "True",
@@ -3331,7 +3507,7 @@
             },
             {
               "id": "gr-67",
-              "num": 189,
+              "num": 200,
               "text": "Swimmer's itch is a lesion caused by living (or dead) bilharzia ova.",
               "options": [
                 "True",
@@ -3345,7 +3521,7 @@
             },
             {
               "id": "gr-68",
-              "num": 190,
+              "num": 201,
               "text": "Verminous pneumonia is a lesion caused by living bilharzia ova.",
               "options": [
                 "True",
@@ -3359,7 +3535,7 @@
             },
             {
               "id": "gr-69",
-              "num": 191,
+              "num": 202,
               "text": "Bilharzial polyps are more common in the urinary bladder than in the colon, whereas sandy patches are more common in the colon.",
               "options": [
                 "True",
@@ -3373,7 +3549,7 @@
             },
             {
               "id": "gr-70",
-              "num": 192,
+              "num": 203,
               "text": "The commonest site of affection in intestinal bilharziasis is the ascending colon.",
               "options": [
                 "True",
@@ -3387,7 +3563,7 @@
             },
             {
               "id": "gr-71",
-              "num": 193,
+              "num": 204,
               "text": "Intestinal schistosomiasis can always be diagnosed by stool analysis.",
               "options": [
                 "True",
@@ -3401,7 +3577,7 @@
             },
             {
               "id": "gr-72",
-              "num": 194,
+              "num": 205,
               "text": "Intestinal bilharziasis may cause dysentery and extensive polyps may cause intestinal stenosis.",
               "options": [
                 "True",
@@ -3415,7 +3591,7 @@
             },
             {
               "id": "gr-73",
-              "num": 195,
+              "num": 206,
               "text": "There is no definite relation between intestinal bilharziasis and carcinoma of the colon.",
               "options": [
                 "True",
@@ -3429,7 +3605,7 @@
             },
             {
               "id": "gr-74",
-              "num": 196,
+              "num": 207,
               "text": "Chronic renal failure may occur as a complication of urinary bilharziasis.",
               "options": [
                 "True",
@@ -3443,7 +3619,7 @@
             },
             {
               "id": "gr-75",
-              "num": 197,
+              "num": 208,
               "text": "Portal hypertension is a complication of urinary (not hepatic/intestinal) bilharziasis.",
               "options": [
                 "True",
@@ -3457,7 +3633,7 @@
             },
             {
               "id": "gr-76",
-              "num": 198,
+              "num": 209,
               "text": "Caput medusa, portal vein thrombosis, and piles (whose rupture causes bleeding per rectum, NOT melena) are effects of portal hypertension.",
               "options": [
                 "True",
@@ -3471,7 +3647,7 @@
             },
             {
               "id": "gr-77",
-              "num": 199,
+              "num": 210,
               "text": "Leprosy is transmitted congenitally/transplacentally from an infected mother to the fetus during pregnancy.",
               "options": [
                 "True",
@@ -3490,8 +3666,8 @@
         {
           "id": "mb-syph-1",
           "title": "مراحل الزهري — المجموعة الأولى (2022 Matching)",
-          "startNum": 200,
-          "endNum": 203,
+          "startNum": 211,
+          "endNum": 214,
           "badge": "dr",
           "badgeLabel": "🔗 سؤال توصيل",
           "sourceLabel": "Ch 4 · Syphilis · 2022 Matching",
@@ -3504,28 +3680,28 @@
           "pairs": [
             {
               "id": "p22m-25",
-              "num": 200,
+              "num": 211,
               "prompt": "Alopecia",
               "correctOptionIndex": 3,
               "explanation": "ثعلبة متقطعة بالرأس في المرحلة الثانوية المكتسبة."
             },
             {
               "id": "p22m-26",
-              "num": 201,
+              "num": 212,
               "prompt": "Diffuse syphilitic reaction",
               "correctOptionIndex": 0,
               "explanation": "تفاعل التهابي منتشر يصيب CVS &amp; CNS في <b>Tertiary acquired syphilis</b> (تم تصحيحها حسب ورقة 2022!)."
             },
             {
               "id": "p22m-27",
-              "num": 202,
+              "num": 213,
               "prompt": "Syphilitic epiphysitis",
               "correctOptionIndex": 1,
               "explanation": "تصيب العظام النامية في Early congenital (&lt; سنتين)."
             },
             {
               "id": "p22m-28",
-              "num": 203,
+              "num": 214,
               "prompt": "Deafness (8th nerve)",
               "correctOptionIndex": 2,
               "explanation": "جزء من Hutchinson's triad في Late congenital (&gt; سنتين)."
@@ -3535,8 +3711,8 @@
         {
           "id": "mb-syph-2",
           "title": "مراحل الزهري — Chancre و Pneumonia alba و Saddle nose (2020 & 2021)",
-          "startNum": 204,
-          "endNum": 207,
+          "startNum": 215,
+          "endNum": 218,
           "badge": "dr",
           "badgeLabel": "📌 تكرر مرتين",
           "sourceLabel": "Ch 4 · Syphilis · 2020 & 2021 Matching",
@@ -3549,28 +3725,28 @@
           "pairs": [
             {
               "id": "p21m-25",
-              "num": 204,
+              "num": 215,
               "prompt": "Alopecia",
               "correctOptionIndex": 3,
               "explanation": "Secondary acquired syphilis."
             },
             {
               "id": "p21m-26",
-              "num": 205,
+              "num": 216,
               "prompt": "Chancre",
               "correctOptionIndex": 0,
               "explanation": "Primary acquired syphilis."
             },
             {
               "id": "p21m-27",
-              "num": 206,
+              "num": 217,
               "prompt": "Pneumonia alba",
               "correctOptionIndex": 1,
               "explanation": "Early congenital syphilis."
             },
             {
               "id": "p21m-28",
-              "num": 207,
+              "num": 218,
               "prompt": "Saddle-shaped nose deformity",
               "correctOptionIndex": 2,
               "explanation": "Late congenital syphilis."
@@ -3580,8 +3756,8 @@
         {
           "id": "mb-syph-3",
           "title": "مراحل الزهري — Gumma و Cirrhosis و Clutton's joint (p23 Matching)",
-          "startNum": 208,
-          "endNum": 211,
+          "startNum": 219,
+          "endNum": 222,
           "badge": "imp",
           "badgeLabel": "🔗 سؤال توصيل",
           "sourceLabel": "Ch 4 · Syphilis · Source p23 Matching",
@@ -3594,28 +3770,28 @@
           "pairs": [
             {
               "id": "p23m-29",
-              "num": 208,
+              "num": 219,
               "prompt": "Alopecia",
               "correctOptionIndex": 3,
               "explanation": "Secondary acquired syphilis."
             },
             {
               "id": "p23m-30",
-              "num": 209,
+              "num": 220,
               "prompt": "Gumma",
               "correctOptionIndex": 0,
               "explanation": "الكتلة الموضعية المميزة للـ Tertiary acquired."
             },
             {
               "id": "p23m-31",
-              "num": 210,
+              "num": 221,
               "prompt": "Syphilitic liver cirrhosis",
               "correctOptionIndex": 1,
               "explanation": "Early congenital syphilis."
             },
             {
               "id": "p23m-32",
-              "num": 211,
+              "num": 222,
               "prompt": "Clutton's joint",
               "correctOptionIndex": 2,
               "explanation": "ارتشاح المفاصل غير المؤلم في Late congenital."
@@ -3625,8 +3801,8 @@
         {
           "id": "mb-gran-1",
           "title": "أمراض الجرانيلوما الأربعة — المجموعة الأولى (2020, 2022 & p23)",
-          "startNum": 212,
-          "endNum": 215,
+          "startNum": 223,
+          "endNum": 226,
           "badge": "high-yield",
           "badgeLabel": "🔥 تكرر 3 مرات",
           "sourceLabel": "Ch 4 · Syphilis · 2020, 2022 & p23 Matching",
@@ -3639,28 +3815,28 @@
           "pairs": [
             {
               "id": "gr1-33",
-              "num": 212,
+              "num": 223,
               "prompt": "Tuberculosis",
               "correctOptionIndex": 1,
               "explanation": "خلايا لانجهانس العملاقة مميزة للدرن."
             },
             {
               "id": "gr1-34",
-              "num": 213,
+              "num": 224,
               "prompt": "Leprosy",
               "correctOptionIndex": 2,
               "explanation": "تأثر الأعصاب وقرح التغذية (Trophic lesions) بالجذام."
             },
             {
               "id": "gr1-35",
-              "num": 214,
+              "num": 225,
               "prompt": "Syphilis",
               "correctOptionIndex": 3,
               "explanation": "Gumma بالزهري الثالث."
             },
             {
               "id": "gr1-36",
-              "num": 215,
+              "num": 226,
               "prompt": "Schistosomiasis",
               "correctOptionIndex": 0,
               "explanation": "مضاعفات Portal HTN في البلهارسيا الكبدية (Caput medusa / Oesophageal varices)."
@@ -3670,8 +3846,8 @@
         {
           "id": "mb-gran-2",
           "title": "أمراض الجرانيلوما الأربعة — Caseation و Sandy patches (2021 & p24)",
-          "startNum": 216,
-          "endNum": 219,
+          "startNum": 227,
+          "endNum": 230,
           "badge": "dr",
           "badgeLabel": "📌 تكرر مرتين",
           "sourceLabel": "Ch 4 · Syphilis · 2021 & p24 Matching",
@@ -3684,28 +3860,28 @@
           "pairs": [
             {
               "id": "gr2-33",
-              "num": 216,
+              "num": 227,
               "prompt": "Tuberculosis",
               "correctOptionIndex": 2,
               "explanation": "Caseation necrosis المميزة للـ TB."
             },
             {
               "id": "gr2-34",
-              "num": 217,
+              "num": 228,
               "prompt": "Leprosy",
               "correctOptionIndex": 3,
               "explanation": "التلف العصبي والقرح التغذوية."
             },
             {
               "id": "gr2-35",
-              "num": 218,
+              "num": 229,
               "prompt": "Syphilis",
               "correctOptionIndex": 1,
               "explanation": "Chancre بالأولية / Gumma بالثالثة."
             },
             {
               "id": "gr2-36",
-              "num": 219,
+              "num": 230,
               "prompt": "Schistosomiasis",
               "correctOptionIndex": 0,
               "explanation": "Sandy patches بالمثانة البولية."
@@ -3716,7 +3892,7 @@
       "writtenQuestions": [
         {
           "id": "wr-tb-primary",
-          "num": 220,
+          "num": 231,
           "question": "Enumerate the sites and components of primary TB complex, AND describe the gross picture of primary pulmonary complex.",
           "badge": "🔥 مقالي متكرر",
           "sourceLabel": "Ch 4 · Granulomas Comparison · 2018 & 2019",
@@ -3734,7 +3910,7 @@
         },
         {
           "id": "wr-tb-perit",
-          "num": 221,
+          "num": 232,
           "question": "Enumerate the types of tuberculous peritonitis.",
           "badge": "✍️ Enumerate محلول",
           "sourceLabel": "Ch 4 · Tuberculosis (TB) · 2019 Enumeration",
@@ -3749,7 +3925,7 @@
         },
         {
           "id": "wr-tb-potts",
-          "num": 222,
+          "num": 233,
           "question": "Enumerate the complications of tuberculosis of the vertebrae (Pott's disease).",
           "badge": "🔥 مقالي متكرر",
           "sourceLabel": "Ch 4 · Tuberculosis (TB) · 2018 & p20 Enumeration",
@@ -3765,7 +3941,7 @@
         },
         {
           "id": "wr-rhino",
-          "num": 223,
+          "num": 234,
           "question": "Describe the gross picture of rhinoscleroma.",
           "badge": "✍️ Enumerate محلول",
           "sourceLabel": "Ch 4 · Rhinoscleroma · 2018 Gross Description",
@@ -3781,7 +3957,7 @@
         },
         {
           "id": "wr-syph-early",
-          "num": 224,
+          "num": 235,
           "question": "Enumerate the early manifestations of congenital syphilis (< 2 years).",
           "badge": "✍️ Enumerate محلول",
           "sourceLabel": "Ch 4 · Syphilis · 2018 Enumeration",
@@ -3798,7 +3974,7 @@
         },
         {
           "id": "wr-syph-2ry",
-          "num": 225,
+          "num": 236,
           "question": "Enumerate the manifestations of secondary acquired syphilis.",
           "badge": "🔥 مقالي متكرر",
           "sourceLabel": "Ch 4 · Syphilis · 2019 & p20 Enumeration",
@@ -3813,7 +3989,7 @@
         },
         {
           "id": "wr-bilh-int",
-          "num": 226,
+          "num": 237,
           "question": "Enumerate the pathological features of bilharzial intestinal lesions.",
           "badge": "✍️ Enumerate محلول",
           "sourceLabel": "Ch 4 · Bilharziasis · 2018 Enumeration",
@@ -3831,7 +4007,7 @@
         },
         {
           "id": "wr-bilh-portal",
-          "num": 227,
+          "num": 238,
           "question": "Enumerate the effects and complications of bilharzial hepatic fibrosis / portal hypertension.",
           "badge": "🔥 مقالي متكرر",
           "sourceLabel": "Ch 4 · Bilharziasis · 2018, 2019 & p20",
@@ -3959,11 +4135,11 @@
       ],
       "mcqGroups": [
         {
-          "title": "أسئلة الاختيار من متعدد — MCQ (12 سؤال)",
+          "title": "أسئلة الاختيار من متعدد — MCQ (20 سؤال)",
           "questions": [
             {
               "id": "neo-01",
-              "num": 228,
+              "num": 239,
               "text": "What is the term given to a malignant tumour of connective tissue origin?",
               "options": [
                 "Adenocarcinoma",
@@ -3979,7 +4155,7 @@
             },
             {
               "id": "neo-02",
-              "num": 229,
+              "num": 240,
               "text": "Which of the following is a malignant tumour of epithelial origin?",
               "options": [
                 "Bilharzioma",
@@ -3995,7 +4171,7 @@
             },
             {
               "id": "neo-03",
-              "num": 230,
+              "num": 241,
               "text": "Which of the following tumour grades (or stages) has the best prognosis?",
               "options": [
                 "Grade 1 / Stage 1",
@@ -4006,12 +4182,12 @@
               "correctIndex": 0,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "Ch 5 · Neoplasia & Nomenclature · 2020 · 2022",
+              "sourceLabel": "Ch 5 · Grading, Staging & Carcinogenesis · 2020 · 2022",
               "explanation": "<b>Grade 1</b> (أعلى تمايزاً) و <b>Stage 1</b> (الأقل انتشاراً) لهما <b>أفضل إنذار (Best prognosis)</b>."
             },
             {
               "id": "neo-04",
-              "num": 231,
+              "num": 242,
               "text": "Which of the following tumour grades (or stages) has the worst prognosis?",
               "options": [
                 "Grade 1 / Stage 1",
@@ -4022,12 +4198,12 @@
               "correctIndex": 3,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 3 مرات",
-              "sourceLabel": "Ch 5 · Neoplasia & Nomenclature · 2021 · Source p22 · 2023 Model B",
+              "sourceLabel": "Ch 5 · Grading, Staging & Carcinogenesis · 2021 · Source p22 · 2023 Model B",
               "explanation": "<b>Grade 4</b> (أقل تمايزاً / Anaplastic) و <b>Stage 4</b> لهما <b>أسوأ إنذار (Worst prognosis)</b>."
             },
             {
               "id": "neo-05",
-              "num": 232,
+              "num": 243,
               "text": "What is the name of the second stage of carcinogenesis?",
               "options": [
                 "Initiation",
@@ -4043,7 +4219,7 @@
             },
             {
               "id": "neo-06",
-              "num": 233,
+              "num": 244,
               "text": "What is the name of the third stage of carcinogenesis?",
               "options": [
                 "Initiation",
@@ -4059,7 +4235,7 @@
             },
             {
               "id": "neo-07",
-              "num": 234,
+              "num": 245,
               "text": "Which of the following is NOT a common site of metastases in malignant tumours?",
               "options": [
                 "Bone / Brain",
@@ -4075,7 +4251,7 @@
             },
             {
               "id": "neo-08",
-              "num": 235,
+              "num": 246,
               "text": "Which of the following is a common site of metastases in malignant tumours?",
               "options": [
                 "Brain",
@@ -4091,7 +4267,7 @@
             },
             {
               "id": "neo-09",
-              "num": 236,
+              "num": 247,
               "text": "Which of the following tumours send metastases primarily to the liver?",
               "options": [
                 "Ovarian carcinoma",
@@ -4107,7 +4283,7 @@
             },
             {
               "id": "neo-10",
-              "num": 237,
+              "num": 248,
               "text": "Which of the following tumours send metastases primarily to the lung?",
               "options": [
                 "Colonic carcinoma",
@@ -4123,7 +4299,7 @@
             },
             {
               "id": "neo-11",
-              "num": 238,
+              "num": 249,
               "text": "What is the most likely method of spread of a malignant tumour of the kidney to the urinary bladder?",
               "options": [
                 "Direct implantation",
@@ -4139,7 +4315,7 @@
             },
             {
               "id": "neo-12",
-              "num": 239,
+              "num": 250,
               "text": "What does the term \"Metastasis\" literally mean, and what is \"Loss of polarity\"?",
               "options": [
                 "Transformation of residence; nuclei lie away from the basement membrane",
@@ -4152,6 +4328,134 @@
               "badgeLabel": "🔥 تكرر 4 مرات",
               "sourceLabel": "Ch 5 · Tumour Spread & Metastasis · PT9 Recall (x4)",
               "explanation": "<b>Metastasis</b> = «انتقال الموطن» (Transformation of residence)، و <b>Loss of polarity</b> = ابتعاد الأنوية وفقدان اتجاهها الطبيعي من الغشاء القاعدي."
+            },
+            {
+              "id": "neo-33",
+              "num": 251,
+              "text": "Benign tumours differ from malignant tumours in that:",
+              "options": [
+                "Malignant tumours are always localized",
+                "Benign tumours lead to death",
+                "Malignant tumours invade and destroy surrounding tissues",
+                "Benign tumours grow rapidly"
+              ],
+              "correctIndex": 2,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "sourceLabel": "Ch 5 · Neoplasia & Nomenclature · PT11",
+              "explanation": "الأورام الخبيثة تغزو وتدمر الأنسجة المحيطة (<b>invade and destroy surrounding tissues</b>) وقد تسبب الوفاة — إضافة من امتحان PT11."
+            },
+            {
+              "id": "neo-34",
+              "num": 252,
+              "text": "A benign tumour of fibrous tissue is called:",
+              "options": [
+                "Fibrosarcoma",
+                "Lipoma",
+                "Fibroma",
+                "Chondroma"
+              ],
+              "correctIndex": 2,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "sourceLabel": "Ch 5 · Neoplasia & Nomenclature · PT11",
+              "explanation": "ورم النسيج الليفي الحميد = <b>Fibroma</b> — إضافة من امتحان PT11."
+            },
+            {
+              "id": "neo-35",
+              "num": 253,
+              "text": "The prefix used for a tumour originating from cartilage is:",
+              "options": [
+                "Osteo-",
+                "Fibro-",
+                "Lipo-",
+                "Chondro-"
+              ],
+              "correctIndex": 3,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "sourceLabel": "Ch 5 · Neoplasia & Nomenclature · PT11",
+              "explanation": "<b>Chondro-</b> تعني غضروف (Cartilage) مثل Chondroma / Chondrosarcoma — إضافة من امتحان PT11."
+            },
+            {
+              "id": "neo-36",
+              "num": 254,
+              "text": "Transfer of cancer from the lower lip to the opposing upper lip by direct contact is called:",
+              "options": [
+                "Transcoelomic spread",
+                "Direct implantation",
+                "Transluminal implantation",
+                "Blood spread"
+              ],
+              "correctIndex": 1,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "sourceLabel": "Ch 5 · Tumour Spread & Metastasis · PT11",
+              "explanation": "مثال الانتقال بالتماس المباشر بين الشفتين = <b>Direct implantation</b> — إضافة من امتحان PT11."
+            },
+            {
+              "id": "neo-37",
+              "num": 255,
+              "text": "An intermediate grade (moderately differentiated) tumour is classified as:",
+              "options": [
+                "Grade I",
+                "Grade II",
+                "Grade III",
+                "Grade IV"
+              ],
+              "correctIndex": 1,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "sourceLabel": "Ch 5 · Grading, Staging & Carcinogenesis · PT11",
+              "explanation": "<b>Grade II</b> = intermediate grade (moderately differentiated) — إضافة من امتحان PT11."
+            },
+            {
+              "id": "neo-38",
+              "num": 256,
+              "text": "Which of the following is an example of a physical carcinogen linked to leukemia, osteosarcoma, and lung cancer?",
+              "options": [
+                "Aflatoxins",
+                "Ionizing radiations",
+                "Smoked fish",
+                "High-fat diet"
+              ],
+              "correctIndex": 1,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "sourceLabel": "Ch 5 · Grading, Staging & Carcinogenesis · PT11",
+              "explanation": "<b>Ionizing radiations</b> من المسرطنات الفيزيائية المرتبطة باللوكيميا وسرطان العظم والرئة — إضافة من امتحان PT11."
+            },
+            {
+              "id": "neo-39",
+              "num": 257,
+              "text": "Diet rich in smoked fish is specifically related to:",
+              "options": [
+                "Colorectal cancer",
+                "Gastric cancer",
+                "Thyroid carcinoma",
+                "Urinary bladder cancer"
+              ],
+              "correctIndex": 1,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "sourceLabel": "Ch 5 · Grading, Staging & Carcinogenesis · PT11",
+              "explanation": "<b>Smoked fish → gastric cancer</b> (أما high-fat diet → colorectal cancer) — إضافة من امتحان PT11."
+            },
+            {
+              "id": "neo-40",
+              "num": 258,
+              "text": "Males are generally more susceptible to cancer; however, which carcinoma predominates in females?",
+              "options": [
+                "Prostatic carcinoma",
+                "Thyroid carcinoma",
+                "Gastric carcinoma",
+                "Squamous cell lung carcinoma"
+              ],
+              "correctIndex": 1,
+              "badge": "imp",
+              "badgeLabel": "مهم",
+              "sourceLabel": "Ch 5 · Grading, Staging & Carcinogenesis · PT11",
+              "explanation": "<b>Thyroid carcinoma</b> من السرطانات الأكثر شيوعاً في الإناث رغم أن الذكور أعلى إجمالاً — إضافة من امتحان PT11."
             }
           ]
         },
@@ -4160,7 +4464,7 @@
           "questions": [
             {
               "id": "neo-13",
-              "num": 240,
+              "num": 259,
               "text": "The common term used for all malignant tumours is cancer.",
               "options": [
                 "True",
@@ -4174,7 +4478,7 @@
             },
             {
               "id": "neo-14",
-              "num": 241,
+              "num": 260,
               "text": "Malignant tumours of mesenchymal (or connective tissue) origin are called carcinomas (or \"-oma\" means malignant connective tissue).",
               "options": [
                 "True",
@@ -4188,7 +4492,7 @@
             },
             {
               "id": "neo-15",
-              "num": 242,
+              "num": 261,
               "text": "Papilloma is a malignant tumour of glandular epithelium.",
               "options": [
                 "True",
@@ -4202,7 +4506,7 @@
             },
             {
               "id": "neo-16",
-              "num": 243,
+              "num": 262,
               "text": "Any malignant tumour begins by a single transformed cell.",
               "options": [
                 "True",
@@ -4216,7 +4520,7 @@
             },
             {
               "id": "neo-17",
-              "num": 244,
+              "num": 263,
               "text": "Malignant cells usually have small nuclei.",
               "options": [
                 "True",
@@ -4230,7 +4534,7 @@
             },
             {
               "id": "neo-18",
-              "num": 245,
+              "num": 264,
               "text": "Grading of malignant tumours means the degree of differentiation (similarity to normal cells), whereas staging means the extent of spread.",
               "options": [
                 "True",
@@ -4244,7 +4548,7 @@
             },
             {
               "id": "neo-19",
-              "num": 246,
+              "num": 265,
               "text": "The lower the tumour grade and stage, the better its prognosis.",
               "options": [
                 "True",
@@ -4253,12 +4557,12 @@
               "correctIndex": 0,
               "badge": "high-yield",
               "badgeLabel": "🔥 تكرر 4 مرات",
-              "sourceLabel": "Ch 5 · Neoplasia & Nomenclature · 2021 · 2022 · Source p21 · PT9 Recall",
+              "sourceLabel": "Ch 5 · Grading, Staging & Carcinogenesis · 2021 · 2022 · Source p21 · PT9 Recall",
               "explanation": "صحيح ✓: وإذا قال 'The higher the grade and stage, the better its prognosis' فهي <b>False</b>."
             },
             {
               "id": "neo-20",
-              "num": 247,
+              "num": 266,
               "text": "Initiation is the first irreversible mutation step in carcinogenesis, followed by promotion (where hormones act as promoters).",
               "options": [
                 "True",
@@ -4272,7 +4576,7 @@
             },
             {
               "id": "neo-21",
-              "num": 248,
+              "num": 267,
               "text": "Aflatoxins are examples of physical carcinogens.",
               "options": [
                 "True",
@@ -4286,7 +4590,7 @@
             },
             {
               "id": "neo-22",
-              "num": 249,
+              "num": 268,
               "text": "Dark races are more susceptible to skin cancer than white races.",
               "options": [
                 "True",
@@ -4300,7 +4604,7 @@
             },
             {
               "id": "neo-23",
-              "num": 250,
+              "num": 269,
               "text": "Hereditary predisposition plays a role in carcinoma of the colon and carcinoma of the ovary.",
               "options": [
                 "True",
@@ -4314,7 +4618,7 @@
             },
             {
               "id": "neo-24",
-              "num": 251,
+              "num": 270,
               "text": "Males are generally more susceptible to cancer than females.",
               "options": [
                 "True",
@@ -4328,7 +4632,7 @@
             },
             {
               "id": "neo-25",
-              "num": 252,
+              "num": 271,
               "text": "Carcinomas spread early by lymphatics to lymph nodes, and portal circulation carries metastases mainly to the liver.",
               "options": [
                 "True",
@@ -4342,7 +4646,7 @@
             },
             {
               "id": "neo-26",
-              "num": 253,
+              "num": 272,
               "text": "Krukenberg tumour is an example of direct implantation (rather than transcoelomic spread).",
               "options": [
                 "True",
@@ -4356,7 +4660,7 @@
             },
             {
               "id": "neo-27",
-              "num": 254,
+              "num": 273,
               "text": "Metastases are rare in the spleen.",
               "options": [
                 "True",
@@ -4370,7 +4674,7 @@
             },
             {
               "id": "neo-28",
-              "num": 255,
+              "num": 274,
               "text": "Direct local spread of malignant tumours tends to occur along anatomical planes of least resistance.",
               "options": [
                 "True",
@@ -4389,8 +4693,8 @@
         {
           "id": "mb-neo-1",
           "title": "تسمية الأورام الأساسية (2020 & 2021 Matching)",
-          "startNum": 256,
-          "endNum": 259,
+          "startNum": 275,
+          "endNum": 278,
           "badge": "dr",
           "badgeLabel": "📌 تكرر مرتين",
           "sourceLabel": "Ch 5 · Neoplasia & Nomenclature · 2020 & 2021 Matching",
@@ -4403,28 +4707,28 @@
           "pairs": [
             {
               "id": "neo-29",
-              "num": 256,
+              "num": 275,
               "prompt": "Papilloma",
               "correctOptionIndex": 3,
               "explanation": "ورم حميد بالظهارة السطحية."
             },
             {
               "id": "neo-30",
-              "num": 257,
+              "num": 276,
               "prompt": "Carcinoma",
               "correctOptionIndex": 0,
               "explanation": "ورم خبيث بالظهارة."
             },
             {
               "id": "neo-31",
-              "num": 258,
+              "num": 277,
               "prompt": "Sarcoma (2020) / -oma (2021)",
               "correctOptionIndex": 1,
               "explanation": "Sarcoma = خبيث بالنسيج الضام؛ و لاحقة -oma = حميد بالنسيج الضام عادةً."
             },
             {
               "id": "neo-32",
-              "num": 259,
+              "num": 278,
               "prompt": "Adenoma",
               "correctOptionIndex": 2,
               "explanation": "ورم حميد من أصل غدي (Glandular)."
@@ -4434,8 +4738,8 @@
         {
           "id": "mb-neo-2",
           "title": "أمثلة تسمية الأورام النوعية (Liposarcoma / Osteoma / Chondrosarcoma — p24)",
-          "startNum": 260,
-          "endNum": 263,
+          "startNum": 279,
+          "endNum": 282,
           "badge": "imp",
           "badgeLabel": "🔗 سؤال توصيل",
           "sourceLabel": "Ch 5 · Neoplasia & Nomenclature · Source p24 Matching",
@@ -4448,28 +4752,28 @@
           "pairs": [
             {
               "id": "p24m-33",
-              "num": 260,
+              "num": 279,
               "prompt": "Liposarcoma",
               "correctOptionIndex": 2,
               "explanation": "Malignant tumour of fat (Lipo + sarcoma)."
             },
             {
               "id": "p24m-34",
-              "num": 261,
+              "num": 280,
               "prompt": "Osteoma",
               "correctOptionIndex": 3,
               "explanation": "Benign tumour of bone (Osteo + oma)."
             },
             {
               "id": "p24m-35",
-              "num": 262,
+              "num": 281,
               "prompt": "Papilloma",
               "correctOptionIndex": 0,
               "explanation": "Benign tumour of surface epithelium."
             },
             {
               "id": "p24m-36",
-              "num": 263,
+              "num": 282,
               "prompt": "Chondrosarcoma",
               "correctOptionIndex": 1,
               "explanation": "Malignant tumour of cartilage (Chondro + sarcoma)."
@@ -4480,7 +4784,7 @@
       "writtenQuestions": [
         {
           "id": "wr-neo-factors",
-          "num": 264,
+          "num": 283,
           "question": "Enumerate the aetiological factors involved in the development of cancer (carcinogenesis), with an example for each.",
           "badge": "🔥 مقالي متكرر",
           "sourceLabel": "Ch 5 · Grading, Staging & Carcinogenesis · 2018 & p20 Enumeration",
@@ -4498,7 +4802,7 @@
         },
         {
           "id": "wr-neo-spread",
-          "num": 265,
+          "num": 284,
           "question": "Enumerate the methods of spread of malignant tumours.",
           "badge": "🔥 مقالي متكرر",
           "sourceLabel": "Ch 5 · Tumour Spread & Metastasis · 2018 & 2019 Enumeration",
@@ -4515,7 +4819,7 @@
         },
         {
           "id": "wr-neo-cells",
-          "num": 266,
+          "num": 285,
           "question": "Enumerate the cellular criteria of malignant tumours (anaplasia).",
           "badge": "✍️ Enumerate محلول",
           "sourceLabel": "Ch 5 · Neoplasia & Nomenclature · 2019 Enumeration",
@@ -4674,7 +4978,7 @@
           "questions": [
             {
               "id": "msk-01",
-              "num": 267,
+              "num": 286,
               "text": "Which of the following is NOT related to osteodystrophies?",
               "options": [
                 "Fibrous dysplasia",
@@ -4690,7 +4994,7 @@
             },
             {
               "id": "msk-02",
-              "num": 268,
+              "num": 287,
               "text": "All of the following are causes of osteoporosis EXCEPT:",
               "options": [
                 "Senility / Postmenopausal state",
@@ -4706,7 +5010,7 @@
             },
             {
               "id": "msk-03",
-              "num": 269,
+              "num": 288,
               "text": "Which of the following tumours causes osteosclerotic bone metastases?",
               "options": [
                 "Colorectal carcinoma",
@@ -4722,7 +5026,7 @@
             },
             {
               "id": "msk-04",
-              "num": 270,
+              "num": 289,
               "text": "What is the most common malignant bone tumour overall (vs most common PRIMARY malignant bone tumour)?",
               "options": [
                 "Chondrosarcoma",
@@ -4738,7 +5042,7 @@
             },
             {
               "id": "msk-05",
-              "num": 271,
+              "num": 290,
               "text": "Which of the following benign bone tumours occurs commonly around the knee joint?",
               "options": [
                 "Chondroma",
@@ -4754,7 +5058,7 @@
             },
             {
               "id": "msk-06",
-              "num": 272,
+              "num": 291,
               "text": "Which of the following is a locally malignant tumour of bone?",
               "options": [
                 "Osteochondroma",
@@ -4770,7 +5074,7 @@
             },
             {
               "id": "msk-07",
-              "num": 273,
+              "num": 292,
               "text": "Which of the following tumours is characterized radiologically by \"Codman's triangle\"?",
               "options": [
                 "Osteochondroma",
@@ -4786,7 +5090,7 @@
             },
             {
               "id": "msk-08",
-              "num": 274,
+              "num": 293,
               "text": "Osteophytes are characteristic for which of the following types of arthritis?",
               "options": [
                 "Acute rheumatic",
@@ -4802,7 +5106,7 @@
             },
             {
               "id": "msk-09",
-              "num": 275,
+              "num": 294,
               "text": "Which of the following diseases is characterized by classic prolonged \"morning stiffness\" of small joints?",
               "options": [
                 "Osteoarthritis",
@@ -4818,7 +5122,7 @@
             },
             {
               "id": "msk-10",
-              "num": 276,
+              "num": 295,
               "text": "Which of the following types of arthritis is characterized by \"joint stiffness in the morning that WORSENS during the day\"?",
               "options": [
                 "Osteoarthritis",
@@ -4839,7 +5143,7 @@
           "questions": [
             {
               "id": "msk-11",
-              "num": 277,
+              "num": 296,
               "text": "Paget's disease of bone and fibrous dysplasia may transform into a malignant tumour (osteosarcoma).",
               "options": [
                 "True",
@@ -4853,7 +5157,7 @@
             },
             {
               "id": "msk-12",
-              "num": 278,
+              "num": 297,
               "text": "Osteoid osteoma is a painless tumour (or compact osteoma is a painful tumour relieved by aspirin) and usually occurs in skull bones.",
               "options": [
                 "True",
@@ -4867,7 +5171,7 @@
             },
             {
               "id": "msk-13",
-              "num": 279,
+              "num": 298,
               "text": "The most common site for osteosarcoma (or osteoclastoma / osteochondroma) is the bones around the hip joint or ankle joint.",
               "options": [
                 "True",
@@ -4881,7 +5185,7 @@
             },
             {
               "id": "msk-14",
-              "num": 280,
+              "num": 299,
               "text": "Osteosarcoma is the most common malignant bone tumour (more common than metastases).",
               "options": [
                 "True",
@@ -4895,7 +5199,7 @@
             },
             {
               "id": "msk-15",
-              "num": 281,
+              "num": 300,
               "text": "Osteoclastoma is a locally malignant bone tumour characterized by giant cells and egg-shell appearance.",
               "options": [
                 "True",
@@ -4909,7 +5213,7 @@
             },
             {
               "id": "msk-16",
-              "num": 282,
+              "num": 301,
               "text": "Metastases from malignant tumours in the vertebral column cause destruction of the vertebral body and intervertebral disc.",
               "options": [
                 "True",
@@ -4923,7 +5227,7 @@
             },
             {
               "id": "msk-17",
-              "num": 283,
+              "num": 302,
               "text": "Metastases from prostatic carcinoma classically cause osteolytic lesions and pathological bone fractures.",
               "options": [
                 "True",
@@ -4937,7 +5241,7 @@
             },
             {
               "id": "msk-18",
-              "num": 284,
+              "num": 303,
               "text": "Osteomyelitis and osteoporosis may be complicated by pathological fracture (and osteoporosis occurs in paralyzed patients).",
               "options": [
                 "True",
@@ -4951,7 +5255,7 @@
             },
             {
               "id": "msk-19",
-              "num": 285,
+              "num": 304,
               "text": "Osteolytic lesions (or osteoporosis) cause bone thickening.",
               "options": [
                 "True",
@@ -4965,7 +5269,7 @@
             },
             {
               "id": "msk-20",
-              "num": 286,
+              "num": 305,
               "text": "Osteoarthritis affects mainly weight-bearing joints, and its joint stiffness improves with activity.",
               "options": [
                 "True",
@@ -4979,7 +5283,7 @@
             },
             {
               "id": "msk-21",
-              "num": 287,
+              "num": 306,
               "text": "Rheumatoid arthritis has an asymmetrical distribution affecting primarily the axial skeleton and wrist swan-neck deformity.",
               "options": [
                 "True",
@@ -4993,7 +5297,7 @@
             },
             {
               "id": "msk-22",
-              "num": 288,
+              "num": 307,
               "text": "Myasthenia gravis is caused by autoantibodies against the postsynaptic acetylcholine receptors, and dermatomyositis presents with muscle weakness and skin rash.",
               "options": [
                 "True",
@@ -5007,7 +5311,7 @@
             },
             {
               "id": "msk-23",
-              "num": 289,
+              "num": 308,
               "text": "Duchenne muscular dystrophy is an autoimmune disease, while Becker muscular dystrophy occurs due to complete absence of the dystrophin gene.",
               "options": [
                 "True",
@@ -5021,7 +5325,7 @@
             },
             {
               "id": "msk-24",
-              "num": 290,
+              "num": 309,
               "text": "Osteopetrosis is characterized by bone thickening and increased density (marble bone), whereas osteoporosis results from reduced bone matrix.",
               "options": [
                 "True",
@@ -5040,8 +5344,8 @@
         {
           "id": "mb-msk-types",
           "title": "تصنيف أورام العظام والنسيج الضام (Source p23 Matching)",
-          "startNum": 291,
-          "endNum": 294,
+          "startNum": 310,
+          "endNum": 313,
           "badge": "imp",
           "badgeLabel": "🔗 سؤال توصيل",
           "sourceLabel": "Ch 6 · Bone Tumours · Source p23 Matching",
@@ -5054,28 +5358,28 @@
           "pairs": [
             {
               "id": "p23m-33",
-              "num": 291,
+              "num": 310,
               "prompt": "Lipoma",
               "correctOptionIndex": 2,
               "explanation": "ورم دهني حميد."
             },
             {
               "id": "p23m-34",
-              "num": 292,
+              "num": 311,
               "prompt": "Osteoclastoma",
               "correctOptionIndex": 1,
               "explanation": "ورم عظمي خبيث موضعياً (Locally malignant)."
             },
             {
               "id": "p23m-35",
-              "num": 293,
+              "num": 312,
               "prompt": "Adenoma",
               "correctOptionIndex": 3,
               "explanation": "ورم غدي حميد."
             },
             {
               "id": "p23m-36",
-              "num": 294,
+              "num": 313,
               "prompt": "Osteochondroma",
               "correctOptionIndex": 0,
               "explanation": "يتكون من عظم مغطى بغضروف (Bone + Cartilage)."
@@ -5085,8 +5389,8 @@
         {
           "id": "mb-msk-2022",
           "title": "أورام العظام بالأعراض والشكل المميز (2022 Matching)",
-          "startNum": 295,
-          "endNum": 298,
+          "startNum": 314,
+          "endNum": 317,
           "badge": "dr",
           "badgeLabel": "🔗 سؤال توصيل",
           "sourceLabel": "Ch 6 · Bone Tumours · 2022 Matching",
@@ -5099,28 +5403,28 @@
           "pairs": [
             {
               "id": "p22m-37",
-              "num": 295,
+              "num": 314,
               "prompt": "Osteoid osteoma",
               "correctOptionIndex": 2,
               "explanation": "ألم ليلي شديد يتحسن بالأسبرين (Nocturnal pain)."
             },
             {
               "id": "p22m-38",
-              "num": 296,
+              "num": 315,
               "prompt": "Osteoclastoma",
               "correctOptionIndex": 3,
               "explanation": "غني بـ Multinucleated giant cells."
             },
             {
               "id": "p22m-39",
-              "num": 297,
+              "num": 316,
               "prompt": "Osteochondroma",
               "correctOptionIndex": 1,
               "explanation": "نمو خارجي يشبه عيش الغراب (Mushroom-shaped)."
             },
             {
               "id": "p22m-40",
-              "num": 298,
+              "num": 317,
               "prompt": "Osteosarcoma",
               "correctOptionIndex": 0,
               "explanation": "مثلث كودمان الإشعاعي (Codman's triangle)."
@@ -5130,8 +5434,8 @@
         {
           "id": "mb-msk-2023",
           "title": "أورام العظام بالأشعة والمتلازمات (2023 Model B Matching)",
-          "startNum": 299,
-          "endNum": 302,
+          "startNum": 318,
+          "endNum": 321,
           "badge": "dr",
           "badgeLabel": "🔗 سؤال توصيل",
           "sourceLabel": "Ch 6 · Bone Tumours · 2023 Model B Matching",
@@ -5144,28 +5448,28 @@
           "pairs": [
             {
               "id": "p23b-21",
-              "num": 299,
+              "num": 318,
               "prompt": "Osteochondroma",
               "correctOptionIndex": 3,
               "explanation": "Mushroom-shaped."
             },
             {
               "id": "p23b-22",
-              "num": 300,
+              "num": 319,
               "prompt": "Osteoclastoma",
               "correctOptionIndex": 2,
               "explanation": "Honey-combed / soap-bubble appearance."
             },
             {
               "id": "p23b-23",
-              "num": 301,
+              "num": 320,
               "prompt": "Fibrous dysplasia",
               "correctOptionIndex": 1,
               "explanation": "ترتبط بمتلازمة <b>Albright syndrome</b> (تم تصحيح الخطأ المطبعي 'A bright band' بناءً على صـ 25!)."
             },
             {
               "id": "p23b-24",
-              "num": 302,
+              "num": 321,
               "prompt": "Osteosarcoma",
               "correctOptionIndex": 0,
               "explanation": "Sun-ray (sunburst) periosteal reaction."
@@ -5176,7 +5480,7 @@
       "writtenQuestions": [
         {
           "id": "wr-msk-om",
-          "num": 303,
+          "num": 322,
           "question": "Enumerate the complications of osteomyelitis.",
           "badge": "✍️ Enumerate محلول",
           "sourceLabel": "Ch 6 · Osteomyelitis · 2019 Enumeration",

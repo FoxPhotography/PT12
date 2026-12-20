@@ -448,7 +448,7 @@ export const COURSE_CATALOG: CourseCatalogItem[] = [
         dataId: 'year-3__pathology__final-pt11',
         type: 'fin',
         label: 'امتحان PT11',
-        note: '108 سؤال مُسترجع من الدفعة اللي فاتت (مقسم Ch 1–Ch 6 + نسبة التكرار)',
+        note: '108 سؤال — المصدر: كومنتات ألترا داتا (Ch 1–Ch 6 + نسبة التكرار)',
       },
       {
         route: '/year-3/pathology/expected',
@@ -461,8 +461,8 @@ export const COURSE_CATALOG: CourseCatalogItem[] = [
         route: '/year-3/pathology/final',
         dataId: 'year-3__pathology__final',
         type: 'fin',
-        label: 'الشرح الكامل وبنك الفاينال (303 س)',
-        note: 'مقسم شباتر 1–6 بالترتيب + 303 سؤال محلول + Matching تفاعلي + مقالي',
+        label: 'الشرح الكامل وبنك الفاينال (322 س)',
+        note: 'مقسم شباتر 1–6 + 322 سؤال محلول (شامل الـ 19 نقطة الجديدة من PT11) + Matching تفاعلي',
       },
       {
         route: '/year-3/pathology/quiz-ch3-4',
