@@ -611,7 +611,6 @@ def render_html(items, matching_cards, true_list, stats):
       </div>
       <div class="filters-strip" id="filtersStrip">
         <button class="chip is-active" data-filter="all" type="button">الكل ({stats['total']})</button>
-        <button class="chip chip-true" data-filter="true28" type="button">✓ احفظ دول True بس ({stats['trueRule']})</button>
         <button class="chip" data-filter="must" type="button">🔥 الأعلى توقعاً ({stats['must']})</button>
         <button class="chip" data-filter="rotate" type="button">🎯 تناوب متكرر ({stats['rotate']})</button>
         <button class="chip" data-filter="pt11new" type="button">🆕 جديد PT11 ({stats['pt11new']})</button>
@@ -619,6 +618,7 @@ def render_html(items, matching_cards, true_list, stats):
         <button class="chip" data-filter="tf" type="button">T / F ({stats['tf']})</button>
         <button class="chip" data-filter="matching" type="button">🔗 توصيل ({stats['matchPairs']})</button>
         <button class="chip" data-filter="unsaved" type="button">لسه ما اتحفظش</button>
+        <button class="chip chip-true" data-filter="true28" type="button">✓ احفظ دول True بس ({stats['trueRule']})</button>
       </div>
     </div>
   </header>
