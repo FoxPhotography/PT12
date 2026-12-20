@@ -295,11 +295,61 @@ def build_items():
         'rotate': sum(1 for i in items if i['tier_key'] == 'rotate'),
         'reserve': sum(1 for i in items if i['tier_key'] == 'reserve'),
     }
-    return items, matching_cards, stats
+
+    # Shortest high-yield TRUE-only T/F memorization list (all 22 freq>=3 + 6 classic freq==2 = 28 exact)
+    TRUE_FLIP_WARNS = {
+        'ag-26': 'لو قال 23 أو 24 زوج autosomes أو sex chromosome واحد ← False فوراً.',
+        'gr-48': 'لو قال Pott\'s بيحفظ الـ disc أو لا يسبب paraplegia ← False (ده Metastases!).',
+        'neo-20': 'لو قال hormones = initiators أو initiation reversible ← False.',
+        'ag-27': 'لو قال 46 أو 48 كروموسوم أو Trisomy 20 ← False.',
+        'ag-29': 'كلهم أسباب مثبتة للتشوهات الكروموسومية وأشهرهم maternal age > 35.',
+        'msk-11': 'لو قال Osteoma أو Osteochondroma بيتحولوا عادةً بنفس الدرجة انتبه؛ الصيغة دي لـ Paget\'s & Fibrous dysplasia.',
+        'neo-19': 'لو قال Higher grade/stage = better prognosis ← False (العكس!).',
+        'gr-76': 'لو قال Piles تسبب Melena أو Portal HTN يسبب Haemoptysis ← False فوراً!',
+        'inf-20': 'لو قال cell death فقط أو proliferation فقط بالنفي ← False.',
+        'gr-47': 'لو قال cervical أو lower lumbar/sacral أو إن Leprosy بتصيبهم ← False.',
+        'gr-63': 'الثالوث ده تحديداً لـ Late congenital syphilis (لو قال early أو شال واحدة ← False).',
+        'neo-18': 'لو بدّل تعريف Grading بـ Staging (extent of spread) ← False!',
+        'ag-21': 'لو قال temporary أو reversible alteration ← False.',
+        'ag-25': 'Deletion = فقدان مادة وراثية ← قاتل (Fatal).',
+        'inf-18': 'لو قال الفيروس بيتكاثر خارج الخلايا (extracellularly) ← False.',
+        'msk-15': 'لو قال benign أو malignant أو حول الكاحل ← False (حول الركبة + locally malignant).',
+        'msk-22': 'Myasthenia = anti-ACh receptors · Dermatomyositis = muscle weakness + skin rash.',
+        'neo-23': 'الوراثة لها دور في سرطان القولون والمبيض (Colon & Ovary).',
+        'neo-25': 'Carcinoma ← lymphatics مبكراً · Portal ← liver (لو قال Sarcoma lymphatics مبكراً ← False).',
+        'gr-72': 'البلهارسيا المعوية تسبب dysentery والبوليبات الكثيرة تعمل انسداد/ضيق.',
+        'msk-18': 'لو قال إن Osteoporosis لا تحدث بالشلل ← False.',
+        'nut-07': 'لو قال Obstructive jaundice يمنع امتصاص Vit C أو Vit D ← False (الصح Vit K!).',
+        'gr-73': 'لو قال البلهارسيا المعوية تسبب سرطان القولون بوضوح ← False حسب نص المنهج.',
+        'inf-29': 'لو قال Candidiasis = protozoal أو مش موجودة طبيعياً ← False.',
+        'gr-42': 'Secondary intestinal TB = ulcers وقد تُثقب وتعمل septic peritonitis.',
+        'gr-53': 'Lepra foamy cells خاصة بـ Lepromatous (لو قال Tuberculoid ← False!).',
+        'gr-64': 'Saddle nose = Late congenital (لو قال early ← False!).',
+        'neo-27': 'الطحال والقلب والعضلات نادر جداً يجيلهم انبثاثات (لو قال common ← False).',
+    }
+    true_extra_ids = ['gr-73', 'inf-29', 'gr-42', 'gr-53', 'gr-64', 'neo-27']
+    true_pool = [
+        q for q in QUESTIONS
+        if q['qtype'] == 'tf' and q['correctIndex'] == 0 and (q['freq'] >= 3 or q['id'] in true_extra_ids)
+    ]
+    true_pool.sort(key=lambda q: (-q['freq'], -q['expected_priority'], q['id']))
+    true_list = []
+    for t_idx, q in enumerate(true_pool, 1):
+        true_list.append({
+            'num': t_idx,
+            'uid': 't_' + q['id'],
+            'text': q['text'],
+            'freq': q['freq'],
+            'sources': ' · '.join(q.get('sources', [])[:2]),
+            'flip_warn': TRUE_FLIP_WARNS.get(q['id'], concise_hook(q['explanation'])),
+        })
+    assert len(true_list) == 28, f'Expected 28 true rules, got {len(true_list)}'
+    stats['trueRule'] = len(true_list)
+    return items, matching_cards, true_list, stats
 
 
-def render_html(items, matching_cards, stats):
-    data_json = json.dumps({'items': items, 'matching': matching_cards, 'stats': stats}, ensure_ascii=False)
+def render_html(items, matching_cards, true_list, stats):
+    data_json = json.dumps({'items': items, 'matching': matching_cards, 'trueList': true_list, 'stats': stats}, ensure_ascii=False)
     # Escape closing script tag safely
     data_json = data_json.replace('</script>', '<\\/script>')
 
@@ -519,6 +569,24 @@ def render_html(items, matching_cards, stats):
       font-size: 12px; font-weight: 700; padding: 7px 14px; border-radius: 10px; cursor: pointer;
     }}
     .empty {{ text-align: center; color: var(--muted); padding: 36px 12px; font-size: 13.5px; }}
+    .true-teaser {{
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      margin-top: 10px; width: 100%; border: 1px solid var(--green-border); background: var(--green-bg);
+      color: var(--green); border-radius: 10px; padding: 8px 11px; font-family: inherit;
+      font-size: 12px; font-weight: 700; cursor: pointer; text-align: right;
+    }}
+    .true-rule-box {{
+      background: linear-gradient(135deg, rgba(194,208,159,0.16), rgba(34,32,28,0.96));
+      border: 1px solid var(--green-border); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 10px;
+    }}
+    .true-rule-title {{ font-size: 14px; font-weight: 800; color: var(--green); margin-bottom: 4px; }}
+    .true-rule-sub {{ font-size: 12px; color: #e2d9cb; margin: 0; line-height: 1.55; }}
+    .true-pill {{
+      font-family: 'Inter', system-ui, sans-serif; font-weight: 800; font-size: 11px;
+      background: var(--green); color: #191815; padding: 2px 9px; border-radius: 99px;
+    }}
+    .chip-true {{ border-color: var(--green-border); color: var(--green); background: var(--green-bg); }}
+    .chip-true.is-active {{ background: #4a5d32; border-color: var(--green); color: #fff; }}
   </style>
 </head>
 <body>
@@ -543,6 +611,7 @@ def render_html(items, matching_cards, stats):
       </div>
       <div class="filters-strip" id="filtersStrip">
         <button class="chip is-active" data-filter="all" type="button">الكل ({stats['total']})</button>
+        <button class="chip chip-true" data-filter="true28" type="button">✓ احفظ دول True بس ({stats['trueRule']})</button>
         <button class="chip" data-filter="must" type="button">🔥 الأعلى توقعاً ({stats['must']})</button>
         <button class="chip" data-filter="rotate" type="button">🎯 تناوب متكرر ({stats['rotate']})</button>
         <button class="chip" data-filter="pt11new" type="button">🆕 جديد PT11 ({stats['pt11new']})</button>
@@ -564,6 +633,10 @@ def render_html(items, matching_cards, stats):
         <div class="stat-box"><div class="stat-num">{stats['tf']}</div><div class="stat-lbl">True / False</div></div>
         <div class="stat-box"><div class="stat-num">{stats['matchBlocks']} ({stats['matchPairs']})</div><div class="stat-lbl">سؤالين توصيل</div></div>
       </div>
+      <button class="true-teaser" id="openTrueRule" type="button">
+        <span>✓ قاعدة الصح والغلط: احفظ {stats['trueRule']} جملة TRUE بس وأي حاجة غيرهم اختارها FALSE</span>
+        <span>افتحهم ←</span>
+      </button>
     </section>
 
     <div class="q-list" id="qList"></div>
@@ -641,6 +714,44 @@ def render_html(items, matching_cards, stats):
       function render() {{
         const list = document.getElementById('qList');
         const out = [];
+
+        if (state.filter === 'true28') {{
+          const q = state.q.trim().toLowerCase();
+          out.push(`
+            <div class="true-rule-box">
+              <div class="true-rule-title">✓ قاعدة الصح والغلط: احفظ الـ ${{DATA.trueList.length}} جملة دول TRUE فقط</div>
+              <p class="true-rule-sub">
+                دول أعلى <b>${{DATA.trueList.length}}</b> جملة <b>TRUE</b> متكررة في امتحانات القسم. احفظهم، ولو قابلت في الامتحان جملة T/F غيرهم (خاصة لو فيها عكس كلمة أو تعميم زي <i>always / only / never / does not affect</i>) اختار <b>FALSE</b>!
+                <br/><span style="color:#eab86c;">⚠️ تنبيه سريع:</span> لو جات جملة جديدة تماماً بتقول تعريف كتابي بديهي ومباشر (خصوصاً في <b>Ch 2 الوراثة والتكيف</b> أو <b>Ch 5 Neoplasia</b>) اقرأ معناها قبل ما تختار False.
+              </p>
+            </div>
+          `);
+          let shown = 0;
+          for (const t of DATA.trueList) {{
+            if (q && !(`t${{t.num}} ${{t.num}} ${{t.text}} ${{t.flip_warn}} ${{t.sources}}`).toLowerCase().includes(q)) continue;
+            shown++;
+            const isSaved = !!state.saved[t.uid];
+            out.push(`
+              <article class="q-card${{isSaved ? ' is-saved' : ''}}">
+                <div class="q-head">
+                  <div class="badges">
+                    <span class="num-pill">T${{t.num}}</span>
+                    <span class="true-pill">TRUE ✓</span>
+                    <span class="pill pill-muted">تكرر ${{t.freq}}x</span>
+                    <span class="pill pill-muted">${{esc(t.sources)}}</span>
+                  </div>
+                  <button class="save-btn${{isSaved ? ' is-saved' : ''}}" type="button" data-save="${{t.uid}}">${{isSaved ? '✓ حفظته' : 'احفظه'}}</button>
+                </div>
+                <div class="q-text">${{esc(t.text)}}</div>
+                <div class="hook" style="border-right-color:var(--green);"><b>⚠️ لو اتقلبت تبقى False:</b> ${{esc(t.flip_warn)}}</div>
+              </article>
+            `);
+          }}
+          if (!shown) out.push('<div class="empty">مفيش جمل مطابقة للبحث.</div>');
+          list.innerHTML = out.join('');
+          updateProgress();
+          return;
+        }}
 
         for (const it of DATA.items) {{
           if (!matchesFilter(it, false)) continue;
@@ -790,6 +901,14 @@ def render_html(items, matching_cards, stats):
         persist();
         render();
       }});
+      document.getElementById('openTrueRule').addEventListener('click', () => {{
+        document.querySelectorAll('.chip').forEach(c => c.classList.remove('is-active'));
+        const chip = document.querySelector('.chip[data-filter="true28"]');
+        if (chip) chip.classList.add('is-active');
+        state.filter = 'true28';
+        render();
+        document.getElementById('qList').scrollIntoView({{ behavior: 'smooth', block: 'start' }});
+      }});
       document.getElementById('scrollTop').addEventListener('click', () => window.scrollTo({{ top: 0, behavior: 'smooth' }}));
 
       render();
@@ -801,9 +920,9 @@ def render_html(items, matching_cards, stats):
 
 
 def main():
-    items, matching_cards, stats = build_items()
+    items, matching_cards, true_list, stats = build_items()
     os.makedirs(os.path.dirname(OUT_HTML), exist_ok=True)
-    html_out = render_html(items, matching_cards, stats)
+    html_out = render_html(items, matching_cards, true_list, stats)
     with open(OUT_HTML, 'w', encoding='utf-8') as f:
         f.write(html_out)
 
