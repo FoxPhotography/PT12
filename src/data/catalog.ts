@@ -444,6 +444,13 @@ export const COURSE_CATALOG: CourseCatalogItem[] = [
     shortTag: 'باثولوجي',
     exams: [
       {
+        route: '/year-3/pathology/final-pt11',
+        dataId: 'year-3__pathology__final-pt11',
+        type: 'fin',
+        label: 'امتحان PT11',
+        note: '108 سؤال مُسترجع من الدفعة اللي فاتت (مقسم Ch 1–Ch 6 + نسبة التكرار)',
+      },
+      {
         route: '/year-3/pathology/expected',
         dataId: 'year-3__pathology__expected',
         type: 'fin',
