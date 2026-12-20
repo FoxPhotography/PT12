@@ -345,11 +345,79 @@ def build_items():
         })
     assert len(true_list) == 28, f'Expected 28 true rules, got {len(true_list)}'
     stats['trueRule'] = len(true_list)
-    return items, matching_cards, true_list, stats
+
+    # Exact 47 "Most Common" flashcards transcribed verbatim from ALL "Most Common" Questions (3 pages)
+    most_common_cards = [
+        # A) Most Common "Site" (18)
+        ('site', 'A) Site', 'Most common site of amoebic liver abscess', ['Upper right lobe'], ''),
+        ('site', 'A) Site', 'Most common site of lymph node enlargement in toxoplasmosis', ['Cervical group'], ''),
+        ('site', 'A) Site', 'Most common site of T.B.', ['Lung'], ''),
+        ('site', 'A) Site', 'Most common site of Secondary T.B.', ['"Apex" of lung'], ''),
+        ('site', 'A) Site', 'Most common site of intestinal / Enteritis T.B.', ['Ileocecal region'], ''),
+        ('site', 'A) Site', 'Most common site of Bone / osteomyelitis T.B.', ['End of long bones & Vertebrae'], ''),
+        ('site', 'A) Site', "Most common site of Pott's disease / Vertebral T.B.", ['Lower thoracic & upper lumbar [T6 : L3]'], ''),
+        ('site', 'A) Site', 'Most common site of Bilharzial cystitis', ['Anatomically: Trigone', 'Histologically: Lamina propria'], ''),
+        ('site', 'A) Site', 'Most common site of Large intestine / colon bilharziasis', ['Anatomically: Rectosigmoid', 'Histologically: Submucosa'], ''),
+        ('site', 'A) Site', 'Most common site of Sandy Patches', ['Bladder'], ''),
+        ('site', 'A) Site', 'Most common site of bilharzial polyps', ['Intestine'], ''),
+        ('site', 'A) Site', 'Most common site of Schistosoma haematobium & Schistosoma mansoni', ['S. haematobium: Genitourinary system & Lung', 'S. mansoni: GIT'], ''),
+        ('site', 'A) Site', 'Most common site of compact [ivory] osteoma', ['Skull'], ''),
+        ('site', 'A) Site', 'Most common site of: Osteosarcoma · Osteoclastoma (GCT) · Osteochondromas', ['[Distal] lower Femur & [Proximal] upper tibia (around Knee)'], ''),
+        ('site', 'A) Site', 'Most common site of osteoarthritis [OA] / [DJD]', ['Knee'], ''),
+        ('site', 'A) Site', 'Most common site of Rheumatoid arthritis [Rh]', ['Hand & Fingers'], ''),
+        ('site', 'A) Site', 'Most common site of Metastasis in bone', ['Axial bones (Skull, ribs, vertebrae) + Humerus + Femur + Pelvis'], 'ملحوظة: مكتوبة في أصل الملف سهواً Axillary والمقصود Axial.'),
+        ('site', 'A) Site', 'Most common site of metastasis drained by:', ['Systemic circulation: Lung', 'Portal circulation: Liver'], ''),
+        # B) Most Common "Form / Type" (23)
+        ('form', 'B) Form / Type', 'Most common type of characteristic cell of viral infection [Inflammation]', ['Macrophages & lymphocytes'], ''),
+        ('form', 'B) Form / Type', 'Most common type of Pneumonia [with adults]', ['Bacterial Pneumonia'], ''),
+        ('form', 'B) Form / Type', 'Most common type of cells that is affected by AIDS', ['CD4+ T-cells'], ''),
+        ('form', 'B) Form / Type', 'Most common type of Fungal infection', ['Candidal (Candida albicans, occasionally Candida tropicalis)'], ''),
+        ('form', 'B) Form / Type', 'Most common form of Mucocutaneous candidiasis', ['Oral thrush'], ''),
+        ('form', 'B) Form / Type', 'Most common type of Amoebic infection', ['Amoebic colitis'], ''),
+        ('form', 'B) Form / Type', "Most common characteristic cell of T.B.", ["Langhans' giant cells"], ''),
+        ('form', 'B) Form / Type', 'Most common type of T.B. in adults, middle age & old age', ['Secondary T.B.'], ''),
+        ('form', 'B) Form / Type', 'Most common type of T.B. in childhood', ['Primary T.B.'], ''),
+        ('form', 'B) Form / Type', 'Most common severe type of leprosy', ['Lepromatous leprosy'], ''),
+        ('form', 'B) Form / Type', 'Most common mild type of leprosy', ['Tuberculoid leprosy'], ''),
+        ('form', 'B) Form / Type', 'Most common type of osteoarthritis [OA] / [DJD]', ['Old age: Primary OA', 'Younger age: Secondary OA'], ''),
+        ('form', 'B) Form / Type', 'Most common form of metastasis', ['Osteolytic'], ''),
+        ('form', 'B) Form / Type', 'Most common dangerous form of Plasmodia of malaria', ['Plasmodium falciparum'], ''),
+        ('form', 'B) Form / Type', 'Most common chronic disorders of synovial joints', ['Osteoarthritis [OA]'], ''),
+        ('form', 'B) Form / Type', 'Most common benign cartilage-forming lesions', ['Osteochondromas'], ''),
+        ('form', 'B) Form / Type', 'Most common Malignant bone tumour', ['Metastasis'], ''),
+        ('form', 'B) Form / Type', 'Most common Primary malignant bone tumour', ['Osteosarcoma'], ''),
+        ('form', 'B) Form / Type', 'Most common Gender with:', ['Cancer (in general): Males', 'Thyroid cancer: Females', 'Myasthenia gravis: Females'], ''),
+        ('form', 'B) Form / Type', 'Most common intestinal infection of Man', ['Amoebiasis'], ''),
+        ('form', 'B) Form / Type', 'Most common seasonal infection', ['Influenza'], ''),
+        ('form', 'B) Form / Type', 'Most common chromosomal aberration', ['Down syndrome'], ''),
+        ('form', 'B) Form / Type', 'Most common deformity in:', ['Osteomalacia: Lumbar lordosis', 'Rickets: Dorsal kyphosis'], ''),
+        # C) Most Common "Route / Spread" (4)
+        ('route', 'C) Route / Spread', 'Most common route of spread of AIDS', ['Sexual'], ''),
+        ('route', 'C) Route / Spread', 'Most common route of spread of T.B.', ['Lymphatic'], ''),
+        ('route', 'C) Route / Spread', 'Most common route of spread of Bilharziasis', ['Swimmers [in stagnant water] (مياه راكدة)'], ''),
+        ('route', 'C) Route / Spread', 'Most common route of spread of Syphilis', ['Sexual'], ''),
+        # D) Most Common "Cause" (2)
+        ('cause', 'D) Cause', 'Most common cause of leukemia', ['Translocation of chromosome'], ''),
+        ('cause', 'D) Cause', 'Most common cause of Mental retardation', ['Down syndrome'], ''),
+    ]
+    mc_list = []
+    for i, (cat, cat_lbl, q_txt, ans_list, note) in enumerate(most_common_cards, 1):
+        mc_list.append({
+            'num': i,
+            'uid': f'mc_{i}',
+            'cat': cat,
+            'catLabel': cat_lbl,
+            'q': q_txt,
+            'ans': ans_list,
+            'note': note,
+        })
+    assert len(mc_list) == 47
+    stats['mostCommon'] = len(mc_list)
+    return items, matching_cards, true_list, mc_list, stats
 
 
-def render_html(items, matching_cards, true_list, stats):
-    data_json = json.dumps({'items': items, 'matching': matching_cards, 'trueList': true_list, 'stats': stats}, ensure_ascii=False)
+def render_html(items, matching_cards, true_list, mc_list, stats):
+    data_json = json.dumps({'items': items, 'matching': matching_cards, 'trueList': true_list, 'mcList': mc_list, 'stats': stats}, ensure_ascii=False)
     # Escape closing script tag safely
     data_json = data_json.replace('</script>', '<\\/script>')
 
@@ -446,6 +514,7 @@ def render_html(items, matching_cards, true_list, stats):
     .filters-strip {{
       display: flex; gap: 6px; overflow-x: auto; padding-top: 8px; scrollbar-width: none; -ms-overflow-style: none;
     }}
+    @media (min-width: 680px) {{ .filters-strip {{ flex-wrap: wrap; overflow-x: visible; }} }}
     .filters-strip::-webkit-scrollbar {{ display: none; }}
     .chip {{
       flex-shrink: 0; border: 1px solid var(--border); background: var(--surface); color: var(--muted);
@@ -587,6 +656,104 @@ def render_html(items, matching_cards, true_list, stats):
     }}
     .chip-true {{ border-color: var(--green-border); color: var(--green); background: var(--green-bg); }}
     .chip-true.is-active {{ background: #4a5d32; border-color: var(--green); color: #fff; }}
+    .chip-mc {{ border-color: rgba(234,184,108,0.48); color: var(--amber); background: var(--amber-bg); }}
+    .chip-mc.is-active {{ background: #8a5a19; border-color: var(--amber); color: #fff; }}
+    .quiz-bar {{
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 8px 12px; margin-bottom: 10px;
+    }}
+    .quiz-score {{ font-size: 12.5px; font-weight: 700; color: var(--cream); }}
+    .quiz-reset-btn {{
+      border: 1px solid rgba(217,83,79,0.5); background: var(--burgundy-soft); color: #ffd4cc;
+      font-family: inherit; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 99px; cursor: pointer;
+    }}
+    .mc-teaser {{
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      margin-top: 7px; width: 100%; border: 1px solid rgba(234,184,108,0.45); background: var(--amber-bg);
+      color: var(--amber); border-radius: 10px; padding: 8px 11px; font-family: inherit;
+      font-size: 12px; font-weight: 700; cursor: pointer; text-align: right;
+    }}
+    /* 3D Flip Flashcards (Most Common) */
+    .mc-toolbar {{
+      display: flex; flex-direction: column; gap: 8px;
+      background: linear-gradient(135deg, rgba(234,184,108,0.14), rgba(34,32,28,0.96));
+      border: 1px solid rgba(234,184,108,0.38); border-radius: var(--radius); padding: 12px; margin-bottom: 10px;
+    }}
+    .mc-head-row {{ display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }}
+    .mc-title {{ font-size: 14px; font-weight: 800; color: var(--amber); }}
+    .mc-subpills {{ display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }}
+    .mc-subpills::-webkit-scrollbar {{ display: none; }}
+    .mc-sub {{
+      flex-shrink: 0; border: 1px solid var(--border); background: rgba(23,22,19,0.55); color: var(--muted);
+      font-family: inherit; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 99px; cursor: pointer;
+    }}
+    .mc-sub.is-active {{ background: var(--amber); border-color: var(--amber); color: #191815; }}
+    .mc-view-btns {{ display: flex; gap: 6px; flex-wrap: wrap; }}
+    .mc-deck-wrap {{ display: flex; flex-direction: column; align-items: center; gap: 10px; }}
+    .mc-scene {{
+      width: 100%; max-width: 640px; min-height: 225px; perspective: 1100px; cursor: pointer;
+    }}
+    .mc-card-3d {{
+      position: relative; width: 100%; min-height: 225px; transform-style: preserve-3d;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    }}
+    .mc-card-3d.is-flipped {{ transform: rotateY(180deg); }}
+    .mc-face {{
+      position: absolute; inset: 0; width: 100%; min-height: 225px;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      border-radius: 18px; padding: 16px 18px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      border: 1px solid var(--border);
+    }}
+    .mc-front {{
+      background: linear-gradient(160deg, #2a2620, #1f1d19);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    }}
+    .mc-back {{
+      background: linear-gradient(160deg, #25301f, #1d2419);
+      border-color: var(--green-border);
+      transform: rotateY(180deg);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    }}
+    .mc-face-top {{ display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }}
+    .mc-face-q {{
+      direction: ltr; text-align: center; font-family: 'Inter', system-ui, sans-serif;
+      font-size: 18px; font-weight: 700; color: var(--cream); line-height: 1.4;
+      margin: 14px 0; flex: 1; display: flex; align-items: center; justify-content: center;
+    }}
+    .mc-face-a {{
+      direction: ltr; text-align: center; font-family: 'Inter', system-ui, sans-serif;
+      font-size: 17.5px; font-weight: 700; color: var(--green); line-height: 1.45;
+      margin: 10px 0; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    }}
+    .mc-ans-bullet {{
+      background: rgba(194,208,159,0.12); border: 1px solid var(--green-border); border-radius: 10px;
+      padding: 6px 12px; width: fit-content; max-width: 100%;
+    }}
+    .mc-note {{
+      font-size: 11.5px; color: var(--amber); text-align: center; margin-top: 2px; direction: rtl;
+    }}
+    .mc-hint {{
+      text-align: center; font-size: 11.5px; color: var(--muted); font-weight: 700;
+    }}
+    .mc-nav-row {{
+      display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; width: 100%; max-width: 640px;
+    }}
+    .mc-btn {{
+      border: 1px solid var(--border); background: var(--surface); color: var(--cream);
+      font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 8px 14px; border-radius: 10px; cursor: pointer;
+    }}
+    .mc-btn-primary {{ background: var(--burgundy); border-color: #a93b2d; color: #fff; }}
+    .mc-btn-green {{ background: var(--green-bg); border-color: var(--green-border); color: var(--green); }}
+    .mc-grid {{
+      display: grid; grid-template-columns: 1fr; gap: 10px;
+    }}
+    @media (min-width: 680px) {{ .mc-grid {{ grid-template-columns: 1fr 1fr; }} }}
+    .mc-grid .mc-scene, .mc-grid .mc-card-3d, .mc-grid .mc-face {{ min-height: 158px; }}
+    .mc-grid .mc-face {{ padding: 12px 13px; border-radius: 14px; }}
+    .mc-grid .mc-face-q {{ font-size: 14px; margin: 8px 0; }}
+    .mc-grid .mc-face-a {{ font-size: 13.5px; margin: 6px 0; }}
   </style>
 </head>
 <body>
@@ -619,6 +786,7 @@ def render_html(items, matching_cards, true_list, stats):
         <button class="chip" data-filter="matching" type="button">🔗 توصيل ({stats['matchPairs']})</button>
         <button class="chip" data-filter="unsaved" type="button">لسه ما اتحفظش</button>
         <button class="chip chip-true" data-filter="true28" type="button">✓ احفظ دول True بس ({stats['trueRule']})</button>
+        <button class="chip chip-mc" data-filter="mostcommon" type="button">🃏 كاردات Most Common ({stats['mostCommon']})</button>
       </div>
     </div>
   </header>
@@ -636,6 +804,10 @@ def render_html(items, matching_cards, true_list, stats):
       <button class="true-teaser" id="openTrueRule" type="button">
         <span>✓ قاعدة الصح والغلط: احفظ {stats['trueRule']} جملة TRUE بس وأي حاجة غيرهم اختارها FALSE</span>
         <span>افتحهم ←</span>
+      </button>
+      <button class="mc-teaser" id="openMostCommon" type="button">
+        <span>🃏 كاردات Most Common ({stats['mostCommon']} كارت): اضغط على الكارت يلف ويجيبلك الإجابة</span>
+        <span>افتح الكاردات ←</span>
       </button>
     </section>
 
@@ -663,6 +835,11 @@ def render_html(items, matching_cards, true_list, stats):
 
       const expandedOpts = {{}};
       const revealedMatch = {{}};
+      const flippedMc = {{}};
+      let mcCat = 'all';
+      let mcView = 'deck';
+      let mcIdx = 0;
+      let mcOrder = DATA.mcList.map((_, i) => i);
       const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 
       function persist() {{
@@ -715,6 +892,99 @@ def render_html(items, matching_cards, true_list, stats):
         const list = document.getElementById('qList');
         const out = [];
 
+        if (state.filter === 'mostcommon') {{
+          const q = state.q.trim().toLowerCase();
+          const ordered = mcOrder.map(i => DATA.mcList[i]);
+          const pool = ordered.filter(c => {{
+            if (mcCat === 'unsaved' && state.saved[c.uid]) return false;
+            else if (mcCat !== 'all' && mcCat !== 'unsaved' && c.cat !== mcCat) return false;
+            if (q && !(`mc${{c.num}} ${{c.num}} ${{c.catLabel}} ${{c.q}} ${{c.ans.join(' ')}} ${{c.note}}`).toLowerCase().includes(q)) return false;
+            return true;
+          }});
+          const mcSaved = DATA.mcList.filter(c => state.saved[c.uid]).length;
+          if (mcIdx >= pool.length) mcIdx = 0;
+          if (mcIdx < 0) mcIdx = Math.max(0, pool.length - 1);
+
+          const headerHtml = `
+            <div class="mc-toolbar">
+              <div class="mc-head-row">
+                <span class="mc-title">🃏 كاردات ALL "Most Common" (${{mcSaved}} / ${{DATA.mcList.length}} محفوظ)</span>
+                <div class="mc-view-btns">
+                  <button type="button" class="mc-sub${{mcView === 'deck' ? ' is-active' : ''}}" data-mcview="deck">🃏 كارت واحد</button>
+                  <button type="button" class="mc-sub${{mcView === 'grid' ? ' is-active' : ''}}" data-mcview="grid">🗂️ عرض الكل</button>
+                  <button type="button" class="mc-sub" data-mcshuffle="1">🔀 خلط</button>
+                </div>
+              </div>
+              <div class="mc-subpills">
+                <button type="button" class="mc-sub${{mcCat === 'all' ? ' is-active' : ''}}" data-mccat="all">الكل (47)</button>
+                <button type="button" class="mc-sub${{mcCat === 'site' ? ' is-active' : ''}}" data-mccat="site">A) Site (18)</button>
+                <button type="button" class="mc-sub${{mcCat === 'form' ? ' is-active' : ''}}" data-mccat="form">B) Form / Type (23)</button>
+                <button type="button" class="mc-sub${{mcCat === 'route' ? ' is-active' : ''}}" data-mccat="route">C) Route (4)</button>
+                <button type="button" class="mc-sub${{mcCat === 'cause' ? ' is-active' : ''}}" data-mccat="cause">D) Cause (2)</button>
+                <button type="button" class="mc-sub${{mcCat === 'unsaved' ? ' is-active' : ''}}" data-mccat="unsaved">لسه ما اتحفظش</button>
+              </div>
+            </div>
+          `;
+
+          function renderFlipCard(c) {{
+            const isFlip = !!flippedMc[c.uid];
+            const isSaved = !!state.saved[c.uid];
+            const ansHtml = c.ans.map(a => `<div class="mc-ans-bullet">${{esc(a)}}</div>`).join('');
+            const noteHtml = c.note ? `<div class="mc-note">${{esc(c.note)}}</div>` : '';
+            return `
+              <div class="mc-scene" data-mcflip="${{c.uid}}" role="button" tabindex="0" aria-label="اقلب الكارت">
+                <div class="mc-card-3d${{isFlip ? ' is-flipped' : ''}}">
+                  <div class="mc-face mc-front">
+                    <div class="mc-face-top">
+                      <span class="num-pill">MC #${{c.num}}</span>
+                      <span class="pill pill-match">${{esc(c.catLabel)}}</span>
+                      <span class="pill ${{isSaved ? 'pill-new' : 'pill-muted'}}">${{isSaved ? '✓ محفوظ' : 'سؤال'}}</span>
+                    </div>
+                    <div class="mc-face-q">${{esc(c.q)}}</div>
+                    <div class="mc-hint">اضغط على الكارت عشان يلف ويجيب الإجابة ↻</div>
+                  </div>
+                  <div class="mc-face mc-back">
+                    <div class="mc-face-top">
+                      <span class="num-pill">MC #${{c.num}}</span>
+                      <span class="true-pill">الإجابة ✓</span>
+                      <button type="button" class="save-btn${{isSaved ? ' is-saved' : ''}}" data-save="${{c.uid}}">${{isSaved ? '✓ حفظته' : 'احفظه'}}</button>
+                    </div>
+                    <div class="mc-face-a">${{ansHtml}}${{noteHtml}}</div>
+                    <div class="mc-hint">اضغط تاني عشان ترجع للسؤال ↺</div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }}
+
+          if (!pool.length) {{
+            list.innerHTML = headerHtml + '<div class="empty">مفيش كاردات مطابقة.</div>';
+            updateProgress();
+            return;
+          }}
+
+          if (mcView === 'deck') {{
+            const cur = pool[mcIdx];
+            const isSaved = !!state.saved[cur.uid];
+            list.innerHTML = headerHtml + `
+              <div class="mc-deck-wrap">
+                <div style="font-size:12px;color:var(--muted);font-weight:700;">كارت ${{mcIdx + 1}} من ${{pool.length}}</div>
+                ${{renderFlipCard(cur)}}
+                <div class="mc-nav-row">
+                  <button type="button" class="mc-btn" data-mcnav="-1">→ السابق</button>
+                  <button type="button" class="mc-btn mc-btn-primary" data-mcflip="${{cur.uid}}">↻ اقلب الكارت</button>
+                  <button type="button" class="mc-btn mc-btn-green" data-save="${{cur.uid}}">${{isSaved ? '✓ حفظته' : 'احفظه'}}</button>
+                  <button type="button" class="mc-btn" data-mcnav="1">التالي ←</button>
+                </div>
+              </div>
+            `;
+          }} else {{
+            list.innerHTML = headerHtml + `<div class="mc-grid">${{pool.map(renderFlipCard).join('')}}</div>`;
+          }}
+          updateProgress();
+          return;
+        }}
+
         if (state.filter === 'true28') {{
           const q = state.q.trim().toLowerCase();
           out.push(`
@@ -751,6 +1021,24 @@ def render_html(items, matching_cards, true_list, stats):
           list.innerHTML = out.join('');
           updateProgress();
           return;
+        }}
+
+        if (state.mode === 'quiz') {{
+          let qAnswered = 0;
+          let qRight = 0;
+          for (const it of DATA.items) {{
+            const pk = state.quiz[it.uid];
+            if (pk !== undefined) {{
+              qAnswered++;
+              if (pk === it.correctIndex) qRight++;
+            }}
+          }}
+          out.push(`
+            <div class="quiz-bar">
+              <span class="quiz-score">🧪 نتيجتك الحالية: ${{qRight}} صح من ${{qAnswered}} مجاوب (إجمالي ${{DATA.items.length}})</span>
+              <button type="button" class="quiz-reset-btn" data-quizreset="1">↻ إعادة الاختبار</button>
+            </div>
+          `);
         }}
 
         for (const it of DATA.items) {{
@@ -892,6 +1180,61 @@ def render_html(items, matching_cards, true_list, stats):
         if (mrev) {{
           revealedMatch[mrev.dataset.mrev] = true;
           render();
+          return;
+        }}
+        const qreset = e.target.closest('[data-quizreset]');
+        if (qreset) {{
+          state.quiz = {{}};
+          Object.keys(revealedMatch).forEach(k => delete revealedMatch[k]);
+          render();
+          window.scrollTo({{ top: 0, behavior: 'smooth' }});
+          return;
+        }}
+        const mcview = e.target.closest('[data-mcview]');
+        if (mcview) {{
+          mcView = mcview.dataset.mcview;
+          render();
+          return;
+        }}
+        const mccat = e.target.closest('[data-mccat]');
+        if (mccat) {{
+          mcCat = mccat.dataset.mccat;
+          mcIdx = 0;
+          render();
+          return;
+        }}
+        const mcshuf = e.target.closest('[data-mcshuffle]');
+        if (mcshuf) {{
+          for (let i = mcOrder.length - 1; i > 0; i--) {{
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = mcOrder[i]; mcOrder[i] = mcOrder[j]; mcOrder[j] = tmp;
+          }}
+          mcIdx = 0;
+          render();
+          return;
+        }}
+        const mcnav = e.target.closest('[data-mcnav]');
+        if (mcnav) {{
+          const delta = Number(mcnav.dataset.mcnav);
+          const q = state.q.trim().toLowerCase();
+          const poolLen = DATA.mcList.filter(c => {{
+            if (mcCat === 'unsaved' && state.saved[c.uid]) return false;
+            else if (mcCat !== 'all' && mcCat !== 'unsaved' && c.cat !== mcCat) return false;
+            if (q && !(`mc${{c.num}} ${{c.num}} ${{c.catLabel}} ${{c.q}} ${{c.ans.join(' ')}} ${{c.note}}`).toLowerCase().includes(q)) return false;
+            return true;
+          }}).length || 1;
+          mcIdx = (mcIdx + delta + poolLen) % poolLen;
+          render();
+          return;
+        }}
+        const mcflip = e.target.closest('[data-mcflip]');
+        if (mcflip) {{
+          const id = mcflip.dataset.mcflip;
+          flippedMc[id] = !flippedMc[id];
+          const cardEl = document.querySelector(`.mc-scene[data-mcflip="${{id}}"] .mc-card-3d`);
+          if (cardEl) cardEl.classList.toggle('is-flipped', !!flippedMc[id]);
+          else render();
+          return;
         }}
       }});
       document.getElementById('resetSaved').addEventListener('click', () => {{
@@ -909,6 +1252,14 @@ def render_html(items, matching_cards, true_list, stats):
         render();
         document.getElementById('qList').scrollIntoView({{ behavior: 'smooth', block: 'start' }});
       }});
+      document.getElementById('openMostCommon').addEventListener('click', () => {{
+        document.querySelectorAll('.chip').forEach(c => c.classList.remove('is-active'));
+        const chip = document.querySelector('.chip[data-filter="mostcommon"]');
+        if (chip) chip.classList.add('is-active');
+        state.filter = 'mostcommon';
+        render();
+        document.getElementById('qList').scrollIntoView({{ behavior: 'smooth', block: 'start' }});
+      }});
       document.getElementById('scrollTop').addEventListener('click', () => window.scrollTo({{ top: 0, behavior: 'smooth' }}));
 
       render();
@@ -920,9 +1271,9 @@ def render_html(items, matching_cards, true_list, stats):
 
 
 def main():
-    items, matching_cards, true_list, stats = build_items()
+    items, matching_cards, true_list, mc_list, stats = build_items()
     os.makedirs(os.path.dirname(OUT_HTML), exist_ok=True)
-    html_out = render_html(items, matching_cards, true_list, stats)
+    html_out = render_html(items, matching_cards, true_list, mc_list, stats)
     with open(OUT_HTML, 'w', encoding='utf-8') as f:
         f.write(html_out)
 
