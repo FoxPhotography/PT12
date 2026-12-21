@@ -953,9 +953,9 @@ def build_raw_questions():
         q('tf_bp_nonpad', 'tf',
           'Back pack with non-padded straps dig into shoulders causing lower back and shoulder pain.',
           TF_OPTS, 1,
-          ['PT7 #27'],
+          ['PT7 #27', 'PT10 Poll'],
           hook='UPPER back and shoulder pain (lec1-slides p44) مش lower back!',
-          weight=4),
+          weight=5),
 
         q('tf_bp_tingle', 'tf',
           'Arms and hands will tingle and become weak due to nerve compression during dealing with back pack with non-padded straps.',
@@ -977,6 +977,28 @@ def build_raw_questions():
           ['PT7 #30'],
           hook='SCOLIOSIS deformity مش kyphosis! (lec1-slides p45).',
           weight=4),
+
+        # EXTRA VERIFIED QUESTIONS (PT10 Poll / Yara Helal Dec 21)
+        q('mc_bp_proximal', 'mcq',
+          'If you have to wear a backpack you should put the weight',
+          ['Proximal to shoulders', 'Distal from the shoulders'], 0,
+          ['PT10 Poll'],
+          hook='الوزن التقيل يكون قريب من الضهر/فوق قريب من الكتف (Proximal) لتقليل الـ lever arm والـ posterior COG shift (lec1-slides p36: close to child\'s back).',
+          weight=5),
+
+        q('tf_spondylo_5', 'tf',
+          'Spondylolisthesis has 5 grades of severity.',
+          TF_OPTS, 0,
+          ['Extra Q (Meyerding)'],
+          hook='تصنيف Meyerding الرسمي 5 درجات: I (0–25%) · II (26–50%) · III (51–75%) · IV (76–100%) · V (>100% spondyloptosis). ملحوظة: خارج الداتا والتفريغات بس جت ضمن سؤال.',
+          weight=3),
+
+        q('mc_comp_eye_dist', 'mcq',
+          'Recommended distance between eye and computer screen is :',
+          ['18–28 inches (45–70 cm)', '5–10 inches (12–25 cm)', '50–60 inches (125–150 cm)'], 0,
+          ['Lec 7 Note (Computers)'],
+          hook='الرقم ده متداري في داتا محاضرة Ergonomics of Computer (7 A-ERGONOMICS COMPUTERS LONG) وتم التنبيه عليه في جروب الدفعة!',
+          weight=10),
     ]
 
     # Fix clean label on tf_sel_tool source list
@@ -1019,7 +1041,9 @@ def build_raw_questions():
         else:
             it['tier_key'] = 'bank'
             it['badge_kind'] = 'muted'
-            it['prob_label'] = f"📌 {'PT8' if any('PT8' in z for z in it['sources']) else 'PT7'}"
+            src0 = it['sources'][0]
+            lbl = 'PT8' if 'PT8' in src0 else ('PT7' if 'PT7' in src0 else ('Lec 7' if 'Lec 7' in src0 else ('PT10' if 'PT10' in src0 else 'إضافي')))
+            it['prob_label'] = f"📌 {lbl}"
 
     items.sort(key=lambda x: (-x['score'], x['kind'] != 'mcq', x['uid']))
 
@@ -1062,6 +1086,8 @@ FLASHCARDS = [
     ('f22', 'مقارنة الأنظمة', 'Simple vs Complex Ergosystem', ['Simple: 1 human + 1 machine', 'Complex: 1 human + diff machines OR several humans + 1 machine'], ''),
     ('f23', 'مقارنة الأنظمة', 'Physical vs Social Environment', ['Physical: noise, vibration, light, climate, chemicals', 'Social: family, colleagues'], 'PT7/PT8 #44 & #45 بيعكسوهم'),
     ('f24', 'إصابات الضهر', '5 Common Occupational Back Injuries', ['Strains/sprains: 1-time lift', 'Facet joint: ribs meet spine (hard to breathe)', 'Disk erosion: prolonged pressure', 'Sciatica: buttock swelling → leg', 'Herniated disc: nucleus protrudes'], '4–5 أسئلة في PT11!'),
+    ('f25', 'أرقام مهمة', 'المسافة المناسبة بين العين وشاشة الكمبيوتر (Lec 7)؟', ['18–28 inches (45–70 cm)'], 'رقم متداري في داتا 7 A-ERGONOMICS COMPUTERS LONG!'),
+    ('f26', 'أرقام مهمة', 'عدد درجات شدة الـ Spondylolisthesis (Meyerding)؟', ['5 grades (I: 0–25% … V: >100% spondyloptosis)'], 'خارج الداتا — سؤال إضافي مؤكد!'),
 ]
 
 
@@ -1549,7 +1575,7 @@ def render_html(items, true_list, stats):
           <div class="stat-box"><div class="stat-num">80</div><div class="stat-lbl">امتحان الفاينل (بدون ريتين)</div></div>
         </div>
         <div class="fix-note" style="margin-top:10px;border-right-color:var(--amber);background:var(--amber-bg);color:var(--cream);">
-          <b>⚠️ تنبيه مهم:</b> ذاكروا محاضرة <b>Ergonomics of Computer</b> كويس من <b>الكتاب</b> (تتذاكر من الداتا عادي بس الكتاب أجمع)، لأن هيجي عليها <b>أسئلة كتير وسهلة ومضمونة</b>!
+          <b>⚠️ تنبيه مهم:</b> ذاكروا محاضرة <b>Ergonomics of Computer</b> كويس من <b>الكتاب</b> (تتذاكر من الداتا عادي بس الكتاب أجمع)، لأن هيجي عليها <b>أسئلة كتير وسهلة ومضمونة</b>! (ملحوظة مستخبية في الداتا: المسافة بين العين والشاشة = <b>18–28 inches / 45–70 cm</b> · وخارج المنهج: <i>posture, dental, industry</i>).
         </div>
         <div class="teaser-row">
           <button class="teaser-btn t-blue" id="openBlueprint" type="button">
