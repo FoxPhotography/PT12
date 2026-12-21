@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PT 11 — Ergonomics (41 سؤال MCQ) | pivot · PT12</title>
+  <meta name="description" content="تجميعة امتحان PT 11 لمادة Ergonomics (41 سؤال MCQ بدون تكرار وبدون مقالي) — المصدر: كومنتات Ultradata PT11." />
+  <meta property="og:title" content="PT 11 — Ergonomics (41 سؤال) | pivot" />
+  <meta property="og:description" content="كل أسئلة PT 11 المجمّعة في Ergonomics بصيغة MCQ مع وضع البصمجة واختبر نفسك وتصحيح الفخاخ." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #191815; --surface: #22201c; --surface-2: #2c2924;
+      --border: rgba(251, 230, 206, 0.14); --border-soft: rgba(251, 230, 206, 0.08);
+      --cream: #fbe6ce; --text: #f3eadc; --muted: #b6b1a3;
+      --burgundy: #8a2a1f; --burgundy-soft: rgba(138, 42, 31, 0.24);
+      --green: #c2d09f; --green-bg: rgba(194, 208, 159, 0.14); --green-border: rgba(194, 208, 159, 0.42);
+      --amber: #eab86c; --amber-bg: rgba(234, 184, 108, 0.14);
+      --red: #f28b82; --red-bg: rgba(242, 139, 130, 0.15);
+      --blue: #8ec5fc; --blue-bg: rgba(142, 197, 252, 0.13);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background:
+        radial-gradient(900px 420px at 85% -10%, rgba(138, 42, 31, 0.22), transparent 60%),
+        radial-gradient(700px 360px at 10% 0%, rgba(142, 197, 252, 0.10), transparent 55%),
+        var(--bg);
+      color: var(--text); font-family: 'Cairo', system-ui, sans-serif;
+      line-height: 1.55; overflow-x: hidden; min-height: 100vh;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(25, 24, 21, 0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border); padding: 10px 14px;
+    }
+    .topbar-inner { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+    .title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 3px var(--blue-bg); flex-shrink: 0; }
+    .brand h1 { margin: 0; font-size: 15.5px; font-weight: 800; color: var(--cream); }
+    .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .back-pill, .counter-pill {
+      text-decoration: none; font-size: 11.5px; font-weight: 700; color: var(--cream);
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 3px 10px; border-radius: 99px; white-space: nowrap;
+    }
+    .prog-track { height: 4px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; }
+    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--blue), var(--amber), var(--green)); transition: width .25s ease; }
+    .controls-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .mode-switch { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 3px; flex-shrink: 0; }
+    .mode-btn { border: 0; background: transparent; color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+    .mode-btn.is-active { background: var(--cream); color: #191815; }
+    .search-box { flex: 1; min-width: 170px; }
+    .search-box input { width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; color: var(--cream); font-family: inherit; font-size: 13px; padding: 7px 11px; outline: none; }
+    .menu-btn {
+      display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--cream); font-family: inherit; font-size: 12px; font-weight: 700;
+      padding: 4px 10px; border-radius: 99px; cursor: pointer; white-space: nowrap;
+    }
+    .drawer-scrim { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(10,9,8,0.65); backdrop-filter: blur(3px); }
+    .drawer-scrim.is-open { display: block; }
+    .shell { max-width: 1180px; margin: 0 auto; padding: 14px 14px 56px; display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
+    .main-col { min-width: 0; }
+    .sidebar {
+      position: fixed; top: 0; right: 0; bottom: 0; width: 266px; max-width: 86vw; z-index: 70;
+      background: #1e1c18; border-left: 1px solid var(--border); padding: 14px 12px 28px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 10px;
+      transform: translateX(105%); transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: -12px 0 36px rgba(0,0,0,0.45);
+    }
+    .sidebar.is-open { transform: translateX(0); }
+    .sb-close-row { display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--border-soft); }
+    .sb-title { font-size: 13px; font-weight: 800; color: var(--cream); }
+    .sb-close-btn { border: 1px solid var(--border); background: var(--surface-2); color: var(--cream); border-radius: 8px; width: 28px; height: 28px; cursor: pointer; }
+    .sb-kicker { font-size: 10.5px; font-weight: 800; color: var(--muted); padding: 0 8px 2px; }
+    .sb-item {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      border: 1px solid transparent; background: transparent; color: var(--muted);
+      font-family: inherit; font-size: 12.5px; font-weight: 700; text-align: right;
+      padding: 8px 10px; border-radius: 10px; cursor: pointer;
+    }
+    .sb-item:hover { background: rgba(255,255,255,0.05); color: var(--cream); }
+    .sb-item.is-active { background: var(--burgundy); border-color: #a93b2d; color: #fff; }
+    .sb-count { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 99px; background: rgba(255,255,255,0.08); color: var(--cream); }
+    .sb-item.is-active .sb-count { background: rgba(0,0,0,0.28); color: #fff; }
+    @media (min-width: 960px) {
+      .menu-btn, .sb-close-row, .drawer-scrim { display: none !important; }
+      .shell { grid-template-columns: 256px minmax(0, 1fr); gap: 18px; }
+      .sidebar {
+        position: sticky; top: 108px; right: auto; bottom: auto; width: auto; max-width: none; transform: none !important;
+        z-index: 10; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: none;
+      }
+    }
+    .intro-card {
+      background: linear-gradient(135deg, rgba(142, 197, 252, 0.14), rgba(34, 32, 28, 0.96));
+      border: 1px solid rgba(142, 197, 252, 0.28); border-radius: var(--radius); padding: 13px 15px; margin-bottom: 12px;
+    }
+    .intro-title { font-size: 14.5px; font-weight: 800; color: var(--cream); margin-bottom: 4px; }
+    .intro-sub { font-size: 12.2px; color: #ddd2c0; margin: 0 0 10px; line-height: 1.55; }
+    .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    @media (max-width: 540px) {
+      .stat-grid { grid-template-columns: repeat(2, 1fr); }
+      .topbar { padding: 8px 10px; }
+      .brand h1 { font-size: 13.5px; }
+      .back-pill, .counter-pill { font-size: 10.5px; padding: 2px 8px; }
+    }
+    .stat-box { background: rgba(23,22,19,0.55); border: 1px solid var(--border-soft); border-radius: 10px; padding: 7px 9px; text-align: center; }
+    .stat-num { font-size: 16px; font-weight: 800; color: var(--cream); }
+    .stat-lbl { font-size: 10.5px; color: var(--muted); }
+    .q-list { display: flex; flex-direction: column; gap: 10px; }
+    .q-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 13px; }
+    .q-card.is-saved { border-color: var(--green-border); background: linear-gradient(180deg, rgba(194,208,159,0.06), var(--surface)); }
+    .q-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .num-pill { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 11.5px; background: var(--cream); color: #191815; padding: 2px 8px; border-radius: 99px; }
+    .pill { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 99px; border: 1px solid transparent; }
+    .pill-hot { background: var(--burgundy-soft); border-color: rgba(217,83,79,0.45); color: #ffcac2; }
+    .pill-amber { background: var(--amber-bg); border-color: rgba(234,184,108,0.4); color: var(--amber); }
+    .pill-new { background: var(--blue-bg); border-color: rgba(142,197,252,0.4); color: var(--blue); }
+    .pill-fix { background: var(--red-bg); border-color: rgba(242,139,130,0.48); color: #ffd4cc; }
+    .src-line { font-size: 10.8px; color: var(--muted); margin-bottom: 6px; direction: ltr; text-align: left; font-family: 'Inter', sans-serif; }
+    .save-btn { border: 1px solid var(--border); background: rgba(255,255,255,0.04); color: var(--muted); font-family: inherit; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px; cursor: pointer; }
+    .save-btn.is-saved { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
+    .q-text { direction: ltr; text-align: left; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; color: var(--cream); line-height: 1.48; margin-bottom: 8px; }
+    .cram-ans { direction: ltr; text-align: left; font-family: 'Inter', sans-serif; display: flex; align-items: center; gap: 8px; background: var(--green-bg); border: 1px solid var(--green-border); color: var(--green); border-radius: 10px; padding: 8px 11px; font-size: 13.5px; font-weight: 700; }
+    .show-opts-btn { margin-top: 6px; border: 0; background: none; color: var(--muted); font-family: inherit; font-size: 11px; cursor: pointer; text-decoration: underline; padding: 2px 0; }
+    .mini-opts { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 5px; direction: ltr; }
+    .mini-opt { font-family: 'Inter', sans-serif; font-size: 11.5px; padding: 3px 8px; border-radius: 8px; border: 1px solid var(--border-soft); color: var(--muted); background: rgba(255,255,255,0.03); }
+    .mini-opt.is-right { color: var(--green); border-color: var(--green-border); background: var(--green-bg); font-weight: 600; }
+    .quiz-opts { display: grid; grid-template-columns: 1fr; gap: 6px; direction: ltr; }
+    @media (min-width: 640px) { .quiz-opts { grid-template-columns: 1fr 1fr; } }
+    .quiz-opt { display: flex; align-items: center; gap: 8px; text-align: left; font-family: 'Inter', sans-serif; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 8px 10px; border-radius: 10px; font-size: 13px; cursor: pointer; }
+    .quiz-opt .ltr { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; font-weight: 700; font-size: 11px; background: rgba(255,255,255,0.08); flex-shrink: 0; }
+    .quiz-opt.is-correct { background: var(--green-bg); border-color: var(--green-border); color: var(--green); font-weight: 700; }
+    .quiz-opt.is-wrong { background: var(--red-bg); border-color: rgba(242,139,130,0.55); color: var(--red); }
+    .hook { margin-top: 7px; font-size: 12px; color: #ddd2c0; background: rgba(255,255,255,0.04); border-right: 3px solid var(--green); border-radius: 6px; padding: 5px 9px; }
+    .fix-note { margin-top: 6px; font-size: 12px; color: #ffd4cc; background: var(--red-bg); border-right: 3px solid var(--red); border-radius: 6px; padding: 6px 9px; }
+    .quiz-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; }
+    .quiz-score { font-size: 12.5px; font-weight: 700; color: var(--cream); }
+    .quiz-reset-btn { border: 1px solid rgba(217,83,79,0.5); background: var(--burgundy-soft); color: #ffd4cc; font-family: inherit; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 99px; cursor: pointer; }
+    .footer-actions { margin-top: 16px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .btn-ghost { border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 700; padding: 7px 14px; border-radius: 10px; cursor: pointer; }
+    .empty { text-align: center; color: var(--muted); padding: 36px 12px; font-size: 13.5px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="title-row">
+        <div class="brand">
+          <button class="menu-btn" id="openDrawer" type="button" aria-label="فتح القائمة">☰ الأقسام</button>
+          <span class="brand-dot"></span>
+          <h1>PT 11 — Ergonomics (41 سؤال)</h1>
+        </div>
+        <div class="nav-links">
+          <a class="back-pill" href="/year-3/ergonomics/final">البنك الشامل</a>
+          <a class="back-pill" href="/">← الرئيسية</a>
+          <span class="counter-pill" id="savedCounter">حفظت 0 / 41</span>
+        </div>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+      <div class="controls-row">
+        <div class="mode-switch" role="tablist">
+          <button class="mode-btn is-active" id="modeCram" type="button">👀 وضع البصمجة</button>
+          <button class="mode-btn" id="modeQuiz" type="button">🧪 اختبر نفسك</button>
+        </div>
+        <div class="search-box">
+          <input id="searchInput" type="search" placeholder="ابحث بكلمة أو رقم سؤال..." autocomplete="off" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-scrim" id="drawerScrim"></div>
+
+  <div class="shell">
+    <aside class="sidebar" id="filtersStrip" aria-label="الأقسام والفلاتر">
+      <div class="sb-close-row">
+        <span class="sb-title">الأقسام والفلاتر</span>
+        <button class="sb-close-btn" id="closeDrawer" type="button" aria-label="إغلاق القائمة">✕</button>
+      </div>
+      <div class="sb-kicker">امتحان PT 11 (41)</div>
+      <button class="sb-item is-active" data-filter="all" type="button"><span>الكل</span><span class="sb-count">41</span></button>
+      <button class="sb-item" data-filter="repeat" type="button"><span>🔥 متكرر مع السنين السابقة</span><span class="sb-count">33</span></button>
+      <button class="sb-item" data-filter="new" type="button"><span>🆕 صياغة PT 11 الجديدة</span><span class="sb-count">9</span></button>
+      <button class="sb-item" data-filter="fixes" type="button"><span>⚠️ فخاخ وتصحيحات</span><span class="sb-count">4</span></button>
+      <button class="sb-item" data-filter="unsaved" type="button"><span>لسه ما اتحفظش</span><span class="sb-count">•••</span></button>
+    </aside>
+
+    <main class="main-col">
+      <section class="intro-card">
+        <div class="intro-title">امتحان PT 11 — Ergonomics (بصيغة MCQ فقط)</div>
+        <p class="intro-sub">
+          المصدر: <b>كومنتات Ultradata PT11</b> مدموجة بدون تكرار مع نفس أسئلتها في <b>Ergonomics Bank</b> —
+          وكل سؤال تحلّه صح من أول مرة في «اختبر نفسك» بيتعلّم <b>✓ حفظته</b> تلقائياً (وتقدر تشيله بإيدك عادي).
+        </p>
+        <div class="stat-grid">
+          <div class="stat-box"><div class="stat-num">41</div><div class="stat-lbl">سؤال فريد (MCQ)</div></div>
+          <div class="stat-box"><div class="stat-num">33</div><div class="stat-lbl">متكرر من السابق</div></div>
+          <div class="stat-box"><div class="stat-num">9</div><div class="stat-lbl">صياغة جديدة</div></div>
+          <div class="stat-box"><div class="stat-num">4</div><div class="stat-lbl">فخاخ وتصحيحات</div></div>
+        </div>
+        <div class="fix-note" style="margin-top:10px;border-right-color:var(--amber);background:var(--amber-bg);color:var(--cream);">
+          <b>⚠️ فخ PT 11 الشهير («Both are true»):</b> الدكتور بيكرر نفس التعريف مرتين — مرة باختيارين ومرة يحط <code>Both are true</code>.
+          خلي بالك: <code>Contact stress</code> لوحدها · <code>Ganglion cyst</code> لوحدها · <code>load capacity Decrease</code> لوحدها (الـ reaction time بيزيد/يبطئ مش بيقل!).
+        </div>
+      </section>
+      <div class="q-list" id="qList"></div>
+      <div class="footer-actions">
+        <button class="btn-ghost" id="resetSaved" type="button">تصفير علامات الحفظ</button>
+        <button class="btn-ghost" id="scrollTop" type="button">↑ فوق</button>
+      </div>
+    </main>
+  </div>
+
+  <script id="payload" type="application/json">{"items": [{"uid": "mc_repetition", "kind": "mcq", "text": "Performing series of motions continually or frequently for an extended period of time called:", "options": ["Movement", "ROM", "Repetition"], "correctIndex": 2, "sources": ["PT8 #10", "PT11", "PT12 Quiz 1 #5", "PT12 Quiz 1 #2"], "freq": 4, "is_new": false, "has_fix": false, "hook": "Prolonged typing / repetitive hand tool usage = Repetition.", "correction": "", "badge_label": "🔥 متكرر 4x", "badge_kind": "hot", "num": 1}, {"uid": "mc_contact", "kind": "mcq", "text": "Resting wrist on edge of desk, or tool handles pressing into the palms cause ergonomic injury due to :", "options": ["Force", "Contact stress", "Awkward postures"], "correctIndex": 1, "sources": ["PT8 #13", "PT11", "PT12 Quiz 1 #1"], "freq": 3, "is_new": false, "has_fix": true, "hook": "تلامس الأنسجة الحساسة مع حرف حاد أو صلب = Contact stress.", "correction": "فخ PT11: جت باختيارات (Contact stress / Contact strain / Both) — الصح Contact stress فقط (مفيش حاجة اسمها Contact strain في المحاضرة).", "badge_label": "🔥 متكرر 3x", "badge_kind": "hot", "num": 2}, {"uid": "mc_cubital", "kind": "mcq", "text": "Pressure ulnar nerve when elbows exposed to hard surfaces diagnosed as :", "options": ["Cubital Tunnel Syndrome", "CTS", "Raynaud's Syndrome"], "correctIndex": 0, "sources": ["PT8 #24", "PT11", "Dr Amr 1 #20"], "freq": 3, "is_new": false, "has_fix": true, "hook": "الـ ulnar nerve بيغذي الـ ring والـ little fingers.", "correction": "تحذير مهم: في ملف Dr Amr 1 سؤال #20 الاختيارات كانت (a) CTS / b) Raynaud's / c) TOS) ومتظلل a) CTS بالغلط! الصح Cubital Tunnel Syndrome زي PT8 #24.", "badge_label": "🔥 متكرر 3x", "badge_kind": "hot", "num": 3}, {"uid": "mc_pinch_pct", "kind": "mcq", "text": "Pinch grip strength is approximately represent % of strength of using the whole hand which equal:", "options": ["25%", "50%", "75%"], "correctIndex": 0, "sources": ["PT7 #18", "PT11", "Dr Amr 1 #24", "Dr Amr 2 #22"], "freq": 4, "is_new": false, "has_fix": false, "hook": "اتكررت في 4 امتحانات بما فيها PT11!", "correction": "", "badge_label": "🔥 متكرر 4x", "badge_kind": "hot", "num": 4}, {"uid": "mc_tos_neck", "kind": "mcq", "text": "Compression of blood vessels between neck and shoulder caused by reaching above shoulder level diagnosed as :", "options": ["CTS", "Thoracic Outlet Syndrome", "Raynaud's Syndrome"], "correctIndex": 1, "sources": ["PT8 #21", "PT11", "Dr Amr 1 #19", "Dr Amr 2 #10"], "freq": 4, "is_new": false, "has_fix": false, "hook": "الـ brachial plexus بيتضغط بين الـ clavicle و first rib → weakened pulse و numbness في الصوابع.", "correction": "", "badge_label": "🔥 متكرر 4x", "badge_kind": "hot", "num": 5}, {"uid": "mc_adm_rot", "kind": "mcq", "text": "Rotating personnel to jobs with dissimilar physical requirements called :", "options": ["Administrative controls", "Engineering controls"], "correctIndex": 0, "sources": ["PT8 #19", "PT11", "PT12 Quiz 1 #7"], "freq": 3, "is_new": false, "has_fix": false, "hook": "تنظيم شغل الناس (rotating personnel / work-rest schedules / training) = Administrative controls.", "correction": "", "badge_label": "🔥 متكرر 3x", "badge_kind": "hot", "num": 6}, {"uid": "mc_awkward", "kind": "mcq", "text": "Positions of body significantly deviate from neutral position while performing job tasks called:", "options": ["Dynamic postures", "Static postures", "Awkward postures"], "correctIndex": 2, "sources": ["PT8 #11", "PT11", "PT12 Quiz 1 #9"], "freq": 3, "is_new": false, "has_fix": false, "hook": "Deviate from neutral (working overhead, twisting, squatting, kneeling) = Awkward postures.", "correction": "", "badge_label": "🔥 متكرر 3x", "badge_kind": "hot", "num": 7}, {"uid": "mc_ctd_def", "kind": "mcq", "text": "Health disorders arise from repeated biomechanical stress to: hands, wrist, elbows, shoulders, neck, back called :", "options": ["(CTDs)", "(MSDs)", "Both a and b"], "correctIndex": 0, "sources": ["PT8 #3", "PT11", "PT12 Quiz 1 #8"], "freq": 3, "is_new": false, "has_fix": false, "hook": "Repeated biomechanical stress = CTDs. خلي بالك من فخ PT11 لما يجيب نفس التعريف مرتين مرة بـ Both ومرة بدون.", "correction": "", "badge_label": "🔥 متكرر 3x", "badge_kind": "hot", "num": 8}, {"uid": "mc_eng_redes", "kind": "mcq", "text": "Redesigning work station, work methods, and tools to reduce demands of job called :", "options": ["Administrative controls", "Engineering controls"], "correctIndex": 1, "sources": ["PT8 #18", "PT11", "PT12 Quiz 1 #3"], "freq": 3, "is_new": false, "has_fix": false, "hook": "تغيير/تصميم الـ workstation أو الأدوات = Engineering controls.", "correction": "", "badge_label": "🔥 متكرر 3x", "badge_kind": "hot", "num": 9}, {"uid": "mc_static", "kind": "mcq", "text": "Holding fixed posture such as gripping tools that can't be set down, standing in one place for prolonged periods called :", "options": ["Dynamic postures", "Static postures", "Awkward postures"], "correctIndex": 1, "sources": ["PT8 #12", "PT11", "PT12 Quiz 1 #4"], "freq": 3, "is_new": false, "has_fix": false, "hook": "Fixed position = Static postures. فخ PT11: جاب التعريف مرتين بين awkward و static مع Both are true — اقرأ الكلمة المفتاحية (deviate = awkward / fixed = static).", "correction": "", "badge_label": "🔥 متكرر 3x", "badge_kind": "hot", "num": 10}, {"uid": "mc_deq_combo", "kind": "mcq", "text": "Combination of tendinitis and tenosynovitis as :", "options": ["Rotator Cuff Syndrome", "DeQuervain's Disease", "Both a and b"], "correctIndex": 1, "sources": ["PT8 #25", "PT11", "Dr Amr 1 #18"], "freq": 3, "is_new": false, "has_fix": false, "hook": "اتكررت مرتين في PT11: Tendonitis + Tenosynovitis = DeQuervain's (ألم عند base of the thumb من twisting و forceful gripping). وفي Dr Amr 1 #18 كانت: Tendosynovitis.", "correction": "", "badge_label": "🔥 متكرر 3x", "badge_kind": "hot", "num": 11}, {"uid": "mc_tos_causes", "kind": "mcq", "text": "Frequent reaching above shoulder level, carrying heavy objects, or poor posture as forward head tilt leads to :", "options": ["Tendinitis", "Tenosynovitis", "Thoracic Outlet Syndrome"], "correctIndex": 2, "sources": ["PT8 #28", "PT11", "May 2018 #7", "Dr Amr 2 #9"], "freq": 4, "is_new": false, "has_fix": false, "hook": "في May 2018 #7 جه: Compression of blood vessels between neck and shoulder caused by: Both a and b (reaching above shoulder + carrying heavy objects).", "correction": "", "badge_label": "🔥 متكرر 4x", "badge_kind": "hot", "num": 12}, {"uid": "mc_ganglion", "kind": "mcq", "text": "Accumulation of fluid within the tendon sheaths called:", "options": ["Tendinitis", "Tenosynovitis", "Ganglion Cyst"], "correctIndex": 2, "sources": ["PT8 #26", "PT11"], "freq": 2, "is_new": false, "has_fix": true, "hook": "Bump تحت الجلد شائع في الـ hand والـ wrist.", "correction": "فخ PT11: جت باختيارات (Ganglion cyst / Edema / Both are true). كلمة edema مش مذكورة في تعريف الكتاب (lec3-notes p4) — الإجابة الدقيقة Ganglion Cyst.", "badge_label": "🔥 متكرر 2x", "badge_kind": "hot", "num": 13}, {"uid": "mc_age_load", "kind": "mcq", "text": "Effect of aging on human performance from ergonomic point of view :", "options": ["Reaction time decreases", "load capacity Decrease", "Both"], "correctIndex": 1, "sources": ["PT8 #14", "PT11"], "freq": 2, "is_new": false, "has_fix": true, "hook": "مع السن: Reaction time LENGTHENS (بيطوّل/بيبطئ مش decreases!) و Workload capacity decreases.", "correction": "احذر من فخ PT11: أحد الطلاب كتب بالغلط \"reaction time decreases\" — الصح من lec2-notes p3: Reaction time lengthens (يزيد)، فالإجابة load capacity Decrease فقط.", "badge_label": "🔥 متكرر 2x", "badge_kind": "hot", "num": 14}, {"uid": "mc_disk_erosion", "kind": "mcq", "text": "Prolonged pressure on spinal disks causes them to become permanently compressed leads to ........................ .", "options": ["Strains and sprains", "Facet joint pain", "Disk erosion"], "correctIndex": 2, "sources": ["Dr Amr 1 #21", "Dr Amr 2 #15", "PT11"], "freq": 3, "is_new": false, "has_fix": false, "hook": "ضغط مطوّل = Disk erosion (الـ PT11 أشاروا إن أسئلة Common occupational injuries of the back ص 57 جت بـ 4–5 أسئلة تقريباً!).", "correction": "", "badge_label": "🔥 متكرر 3x", "badge_kind": "hot", "num": 15}, {"uid": "mc_sciatica", "kind": "mcq", "text": "Swelling in certain muscles in the buttocks put pressure on sciatic nerve, causing pain down the leg this case called :", "options": ["Strains and sprains", "Facet joint pain", "Sciatica"], "correctIndex": 2, "sources": ["May 2018 #1", "Dr Amr 2 #16", "PT11"], "freq": 3, "is_new": false, "has_fix": false, "hook": "بتيجي من القعدة الطويلة (common occupational back injuries).", "correction": "", "badge_label": "🔥 متكرر 3x", "badge_kind": "hot", "num": 16}, {"uid": "mc_raynaud_blanch", "kind": "mcq", "text": "Use of vibrating tools as hair clippers and jack hammers leads to :", "options": ["Tendinitis", "Tenosynovitis", "Blanching of hand finger"], "correctIndex": 2, "sources": ["PT8 #27", "PT11", "Dr Amr 2 #11"], "freq": 3, "is_new": false, "has_fix": false, "hook": "في Dr Amr 2 #11 جه نفس السبب والإجابة: Raynaud's (Vibration White Finger = blanching = ابيضاض طرف الصباع).", "correction": "", "badge_label": "🔥 متكرر 3x", "badge_kind": "hot", "num": 17}, {"uid": "mc_golfer", "kind": "mcq", "text": "Common CTD for elbow occurs when continually stress tendon cables, causing them to become irritable as Medial Epicondylitis which called :", "options": ["Golfer's elbow", "Tennis elbow"], "correctIndex": 0, "sources": ["PT8 #30", "PT11"], "freq": 2, "is_new": false, "has_fix": false, "hook": "Medial = Golfer's elbow (اتكررت كتير جداً في PT11).", "correction": "", "badge_label": "🔥 متكرر 2x", "badge_kind": "hot", "num": 18}, {"uid": "mc_tennis", "kind": "mcq", "text": "Common CTD for elbow occurs when continually stress tendon cables, causing them to become irritable as Lateral Epicondylitis which called :", "options": ["Golfer's elbow", "Tennis elbow"], "correctIndex": 1, "sources": ["PT8 #29", "PT11"], "freq": 2, "is_new": false, "has_fix": false, "hook": "PT11 أكدوا إن Lateral = Tennis و Medial = Golfer اتكرروا بتاع 5–6 مرات في الامتحان! افتكرها: L في Lateral مع التنس (تتحرك لبره).", "correction": "", "badge_label": "🔥 متكرر 2x", "badge_kind": "hot", "num": 19}, {"uid": "mc_back_24", "kind": "mcq", "text": "Workplace back injuries constitute Approximately :", "options": ["42%", "24%", "14%"], "correctIndex": 1, "sources": ["PT8 #6", "PT11"], "freq": 2, "is_new": false, "has_fix": false, "hook": "24% مش 42%! (دايماً بيعكس الرقمين).", "correction": "", "badge_label": "🔥 متكرر 2x", "badge_kind": "hot", "num": 20}, {"uid": "mc_common_ctd", "kind": "mcq", "text": "Most Common Cumulative Trauma Disorders CTD :", "options": ["CTS", "Low Back Pain", "Both"], "correctIndex": 2, "sources": ["PT8 #8", "PT11"], "freq": 2, "is_new": false, "has_fix": false, "hook": "الاتنين: Carpal Tunnel Syndrome + Low Back Pain.", "correction": "", "badge_label": "🔥 متكرر 2x", "badge_kind": "hot", "num": 21}, {"uid": "mc_eng_pref", "kind": "mcq", "text": "The preferred mechanism to control ergonomic hazards called :", "options": ["Administrative controls", "Engineering controls"], "correctIndex": 1, "sources": ["PT8 #17", "PT11"], "freq": 2, "is_new": false, "has_fix": false, "hook": "PT11 جابوا 4–5 أسئلة على الـ engineering والـ administrative controls!", "correction": "", "badge_label": "🔥 متكرر 2x", "badge_kind": "hot", "num": 22}, {"uid": "mc_mil_half", "kind": "mcq", "text": "In USA army force MSDs represent ……………… all military disabilities :", "options": ["Two third", "half", "one third"], "correctIndex": 1, "sources": ["PT8 #16", "PT11"], "freq": 2, "is_new": false, "has_fix": false, "hook": "Military disabilities = HALF (1/2). Civilian injuries within Marine Corps = ONE THIRD (1/3).", "correction": "", "badge_label": "🔥 متكرر 2x", "badge_kind": "hot", "num": 23}, {"uid": "mc_msd_def", "kind": "mcq", "text": "Health disorders affect soft tissue of body including nerves, tendons, cartilage, ligaments, and muscles called :", "options": ["(CTDs)", "(MSDs)", "Both a and b"], "correctIndex": 1, "sources": ["PT8 #4", "PT11"], "freq": 2, "is_new": false, "has_fix": false, "hook": "Soft tissue (nerves, tendons, cartilage, ligaments, muscles) = MSDs.", "correction": "", "badge_label": "🔥 متكرر 2x", "badge_kind": "hot", "num": 24}, {"uid": "mc_scope", "kind": "mcq", "text": "Scope of Ergonomic Injuries :", "options": ["(CTDs)", "(MSDs)", "Both a and b"], "correctIndex": 2, "sources": ["PT8 #2", "PT11"], "freq": 2, "is_new": false, "has_fix": false, "hook": "متكررة كذا مرة في PT11 بفخ Both are true — الإجابة Both a and b (CTDs + MSDs).", "correction": "", "badge_label": "🔥 متكرر 2x", "badge_kind": "hot", "num": 25}, {"uid": "mc_us_36b", "kind": "mcq", "text": "Back injuries cost US Business per year :", "options": ["$15 Billion", "$63 Billion", "$36 Billion"], "correctIndex": 2, "sources": ["PT8 #7", "PT11"], "freq": 2, "is_new": false, "has_fix": false, "hook": "US Business + $36 Billion per year (مش UK ومش $63B).", "correction": "", "badge_label": "🔥 متكرر 2x", "badge_kind": "hot", "num": 26}, {"uid": "mc_adm_rest", "kind": "mcq", "text": "Establishing work/rest schedules called :", "options": ["Administrative controls", "Engineering controls"], "correctIndex": 0, "sources": ["PT8 #20", "PT11"], "freq": 2, "is_new": false, "has_fix": false, "hook": "Work/rest schedules = Administrative controls.", "correction": "", "badge_label": "🔥 متكرر 2x", "badge_kind": "hot", "num": 27}, {"uid": "mc_force", "kind": "mcq", "text": "Amount of effort required to control tools, or to perform a task such as heavy lifting, pushing, pulling called:", "options": ["Ergonomic", "Force", "Load"], "correctIndex": 1, "sources": ["PT8 #9", "PT11"], "freq": 2, "is_new": false, "has_fix": false, "hook": "PT11 جابوا كل Risk factors التعريفات الخمسة حرفياً (Force, Repetition, Awkward, Static, Contact stress).", "correction": "", "badge_label": "🔥 متكرر 2x", "badge_kind": "hot", "num": 28}, {"uid": "mc_goals_ergo", "kind": "mcq", "text": "Goals of Ergonomics in the Work place :", "options": ["Increase safety", "Increase errors", "Both"], "correctIndex": 0, "sources": ["PT8 #5", "PT11"], "freq": 2, "is_new": false, "has_fix": false, "hook": "أهداف الـ Ergonomics الـ 5 (lec2-notes p1): Reduce risk of CTD · Increase safety · Increase productivity · Improve quality of work · Decrease fatigue and errors. في PT11 جاب reduce risk of CTD و increase productivity.", "correction": "", "badge_label": "🔥 متكرر 2x", "badge_kind": "hot", "num": 29}, {"uid": "mc_age_vis", "kind": "mcq", "text": "Effect of aging on human performance from ergonomic point of view :", "options": ["Visual abilities decrease", "Auditory abilities Increase", "Both"], "correctIndex": 0, "sources": ["PT8 #15", "PT11"], "freq": 2, "is_new": false, "has_fix": false, "hook": "Visual capabilities decrease · Temperature-related discomfort increases · Workload capacity decreases · Reaction time lengthens.", "correction": "", "badge_label": "🔥 متكرر 2x", "badge_kind": "hot", "num": 30}, {"uid": "mc_facet_pain", "kind": "mcq", "text": "Irritation of area where ribs meet spinal column leads to :", "options": ["Strains and sprains", "Facet joint pain", "Disk erosion"], "correctIndex": 1, "sources": ["May 2018 #2", "PT11"], "freq": 2, "is_new": false, "has_fix": false, "hook": "ممكن تصعّب التنفس العميق (difficult to breath deeply).", "correction": "", "badge_label": "🔥 متكرر 2x", "badge_kind": "hot", "num": 31}, {"uid": "mc_herniated_disc", "kind": "mcq", "text": "When the inner portion of the spinal disc protrudes, putting pressure on the nerve roots leading from the spine, this leads to :", "options": ["Herniated (Bulging) discs", "Strains and sprains", "Facet joint pain"], "correctIndex": 0, "sources": ["PT11", "Lec 3 p6"], "freq": 2, "is_new": true, "has_fix": false, "hook": "النوع الـ 5 من Common Occupational Injuries of the Back (ألم وتنميل في الرجلين من ضغط الـ nucleus pulposus على الـ nerve roots).", "correction": "", "badge_label": "🆕 جديد PT 11", "badge_kind": "new", "num": 32}, {"uid": "mc_strains", "kind": "mcq", "text": "Damage to tendons and ligaments caused by one time exertions such as lifting or carrying heavy objects leads to ........................ .", "options": ["Strains and sprains", "Facet joint pain", "Disk erosion"], "correctIndex": 0, "sources": ["Dr Amr 2 #14", "PT11"], "freq": 2, "is_new": false, "has_fix": false, "hook": "One time exertion = Strains and sprains (الألم بيهدى في كام يوم).", "correction": "", "badge_label": "🔥 متكرر 2x", "badge_kind": "hot", "num": 33}, {"uid": "mc_pt11_iap_speed", "kind": "mcq", "text": "The intra-abdominal pressure increases by increasing the weight lifted and when the speed of the weight lifted is :", "options": ["slower", "Faster"], "correctIndex": 1, "sources": ["PT11"], "freq": 1, "is_new": true, "has_fix": false, "hook": "lec5-notes p2 نصاً: \"when the speed of the weight lifted is faster\". (صياغة مقاربة من تعليق PT11 mid 5509/5519/5539).", "correction": "", "badge_label": "🆕 جديد PT 11", "badge_kind": "new", "num": 34}, {"uid": "mc_pt11_rad_pulse", "kind": "mcq", "text": "Weakened radial pulse occurs with", "options": ["Thoracic outlet syndrome", "CTS", "Cubital"], "correctIndex": 0, "sources": ["PT11"], "freq": 1, "is_new": true, "has_fix": false, "hook": "نفس فكرة سؤال T/F القديم (Weakened radial pulse occurs with carpel tunnel syndrome → False)، اتقلب في PT11 إلى MCQ!", "correction": "", "badge_label": "🆕 جديد PT 11", "badge_kind": "new", "num": 35}, {"uid": "mc_pt11_retrain", "kind": "mcq", "text": "Retraining should be for", "options": ["New job with different riskis", "new risks", "both of them"], "correctIndex": 2, "sources": ["PT11"], "freq": 1, "is_new": true, "has_fix": false, "hook": "lec2-notes p4: Training annually, and retraining when assigned to a new job with different risks OR new risks are discovered → both of them.", "correction": "", "badge_label": "🆕 جديد PT 11", "badge_kind": "new", "num": 36}, {"uid": "mc_pt11_superv", "kind": "mcq", "text": "Supervisors responsiblities are", "options": ["Receiving ergonomic training", "Ensure personnel training", "Request help to manage risks", "All of the above"], "correctIndex": 3, "sources": ["PT11"], "freq": 1, "is_new": true, "has_fix": false, "hook": "الـ 3 مسؤوليات نصاً في جدول lec2-notes p6 → All of the above.", "correction": "", "badge_label": "🆕 جديد PT 11", "badge_kind": "new", "num": 37}, {"uid": "mc_pt11_tighten", "kind": "mcq", "text": "To support your spine while lifting:", "options": ["tighten your abdomen", "relax your abdomen", "both of them"], "correctIndex": 0, "sources": ["PT11"], "freq": 1, "is_new": true, "has_fix": false, "hook": "lec2-notes p5: \"Tighten abdominal muscles to support spine\" (علشان تزوّد الـ IAP وتقلل الضغط على الـ discs).", "correction": "", "badge_label": "🆕 جديد PT 11", "badge_kind": "new", "num": 38}, {"uid": "mc_pt11_deq_site", "kind": "mcq", "text": "DeQuervain's disease commonly causes swelling and pain at :", "options": ["Base of the thumb", "Ring and little fingers", "Medial elbow"], "correctIndex": 0, "sources": ["PT11"], "freq": 1, "is_new": true, "has_fix": false, "hook": "PT11 (mid 5553): جت مرتين إن الـ DeQuervain's بتحصل في الـ thumb أو الـ thumb base (lec3-notes p5).", "correction": "", "badge_label": "🆕 جديد PT 11", "badge_kind": "new", "num": 39}, {"uid": "mc_pt11_goals_ctd", "kind": "mcq", "text": "Goals of ergonomics in workplace include :", "options": ["Reduce the risk of CTD", "Increase productivity", "Both a and b"], "correctIndex": 2, "sources": ["PT11"], "freq": 1, "is_new": true, "has_fix": false, "hook": "نص تعليق Khaled Waleed (PT11): reduce the risk of CTD and increase productivity (من الأهداف الـ 5 في lec2-notes p1).", "correction": "", "badge_label": "🆕 جديد PT 11", "badge_kind": "new", "num": 40}, {"uid": "mc_pt11_tenosyn", "kind": "mcq", "text": "Swelling of the sheath that covers the tendon from constant rubbing (friction) against the tendon called :", "options": ["Tendinitis", "Tenosynovitis", "Ganglion cyst"], "correctIndex": 1, "sources": ["PT11"], "freq": 1, "is_new": true, "has_fix": false, "hook": "PT11 (mid 5531/5553): اتكررت مرتين — Friction between tendon and sheath = Tenosynovitis. (صياغة الجملة مطابقة لـ lec3-notes p4).", "correction": "", "badge_label": "🆕 جديد PT 11", "badge_kind": "new", "num": 41}], "stats": {"total": 41, "newCount": 9, "repeatCount": 33, "fixCount": 4}}</script>
+  <script>
+    (function () {
+      const DATA = JSON.parse(document.getElementById('payload').textContent);
+      const STORE_KEY = 'pt12_ergo_pt11_v1';
+      let state = { saved: {}, quiz: {}, wrongFirst: {}, mode: 'cram', filter: 'all', q: '' };
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') state.saved = parsed.saved || {};
+        }
+      } catch (e) {}
+      const expandedOpts = {};
+      const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+      function persist() { try { localStorage.setItem(STORE_KEY, JSON.stringify({ saved: state.saved })); } catch (e) {} }
+      function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+      function updateProgress() {
+        let done = 0;
+        for (const it of DATA.items) if (state.saved[it.uid]) done++;
+        document.getElementById('savedCounter').textContent = `حفظت ${done} / ${DATA.stats.total}`;
+        document.getElementById('progFill').style.width = `${Math.round((done / DATA.stats.total) * 100)}%`;
+      }
+      function matchesFilter(it) {
+        const f = state.filter, q = state.q.trim().toLowerCase();
+        if (f === 'repeat' && it.freq < 2) return false;
+        if (f === 'new' && !it.is_new) return false;
+        if (f === 'fixes' && !it.has_fix) return false;
+        if (f === 'unsaved' && state.saved[it.uid]) return false;
+        if (!q) return true;
+        return (`#${it.num} ${it.text} ${it.options.join(' ')} ${it.hook} ${it.correction} ${it.sources.join(' ')}`).toLowerCase().includes(q);
+      }
+      function render() {
+        const list = document.getElementById('qList');
+        const out = [];
+        if (state.mode === 'quiz') {
+          let qAnswered = 0, qRight = 0;
+          for (const it of DATA.items) {
+            const pk = state.quiz[it.uid];
+            if (pk !== undefined) { qAnswered++; if (pk === it.correctIndex) qRight++; }
+          }
+          out.push(`<div class="quiz-bar"><span class="quiz-score">🧪 نتيجتك الحالية: ${qRight} صح من ${qAnswered} مجاوب (إجمالي ${DATA.items.length})</span><button type="button" class="quiz-reset-btn" data-quizreset="1">↻ إعادة الاختبار</button></div>`);
+        }
+        for (const it of DATA.items) {
+          if (!matchesFilter(it)) continue;
+          const isSaved = !!state.saved[it.uid];
+          const rightText = it.options[it.correctIndex];
+          let bodyHtml = '';
+          if (state.mode === 'cram') {
+            const showOpts = !!expandedOpts[it.uid];
+            const optsHtml = showOpts && it.options.length > 2
+              ? `<div class="mini-opts">${it.options.map((o, i) => `<span class="mini-opt${i === it.correctIndex ? ' is-right' : ''}">${LETTERS[i]}. ${esc(o)}</span>`).join('')}</div>`
+              : '';
+            const toggleBtn = it.options.length > 2
+              ? `<button class="show-opts-btn" type="button" data-exp="${it.uid}">${showOpts ? 'إخفاء الاختيارات' : 'عرض باقي الاختيارات'}</button>`
+              : '';
+            bodyHtml = `<div class="cram-ans"><span>✓</span><span>${esc(rightText)}</span></div>${toggleBtn}${optsHtml}`;
+            if (it.hook) bodyHtml += `<div class="hook"><b>💡 الزتونة:</b> ${esc(it.hook)}</div>`;
+            if (it.correction) bodyHtml += `<div class="fix-note">${esc(it.correction)}</div>`;
+          } else {
+            const picked = state.quiz[it.uid];
+            const answered = picked !== undefined;
+            bodyHtml = `<div class="quiz-opts">${it.options.map((o, i) => {
+              const cls = ['quiz-opt'];
+              if (answered) {
+                if (i === it.correctIndex) cls.push('is-correct');
+                else if (i === picked) cls.push('is-wrong');
+              }
+              return `<button type="button" class="${cls.join(' ')}" data-pick="${it.uid}:${i}"><span class="ltr">${LETTERS[i]}</span><span>${esc(o)}</span></button>`;
+            }).join('')}</div>`;
+            if (answered && it.hook) bodyHtml += `<div class="hook"><b>💡 الزتونة:</b> ${esc(it.hook)}</div>`;
+            if (answered && it.correction) bodyHtml += `<div class="fix-note">${esc(it.correction)}</div>`;
+          }
+          const bCls = it.badge_kind === 'new' ? 'pill-new' : (it.badge_kind === 'hot' ? 'pill-hot' : 'pill-amber');
+          out.push(`<article class="q-card${isSaved ? ' is-saved' : ''}"><div class="q-head"><div class="badges"><span class="num-pill">#${it.num}</span><span class="pill ${bCls}">${esc(it.badge_label)}</span>${it.has_fix ? '<span class="pill pill-fix">فخ/تصحيح</span>' : ''}</div><button class="save-btn${isSaved ? ' is-saved' : ''}" type="button" data-save="${it.uid}">${isSaved ? '✓ حفظته' : 'احفظه'}</button></div><div class="src-line">${esc(it.sources.join(' · '))}</div><div class="q-text">${esc(it.text)}</div>${bodyHtml}</article>`);
+        }
+        list.innerHTML = out.length ? out.join('') : '<div class="empty">مفيش أسئلة مطابقة.</div>';
+        updateProgress();
+      }
+      function setDrawer(open) {
+        document.getElementById('filtersStrip').classList.toggle('is-open', open);
+        document.getElementById('drawerScrim').classList.toggle('is-open', open);
+      }
+      document.getElementById('openDrawer').addEventListener('click', () => setDrawer(true));
+      document.getElementById('closeDrawer').addEventListener('click', () => setDrawer(false));
+      document.getElementById('drawerScrim').addEventListener('click', () => setDrawer(false));
+      document.getElementById('modeCram').addEventListener('click', () => { state.mode = 'cram'; document.getElementById('modeCram').classList.add('is-active'); document.getElementById('modeQuiz').classList.remove('is-active'); render(); });
+      document.getElementById('modeQuiz').addEventListener('click', () => { state.mode = 'quiz'; document.getElementById('modeQuiz').classList.add('is-active'); document.getElementById('modeCram').classList.remove('is-active'); render(); });
+      document.getElementById('searchInput').addEventListener('input', (e) => { state.q = e.target.value; render(); });
+      document.getElementById('filtersStrip').addEventListener('click', (e) => {
+        const btn = e.target.closest('.sb-item');
+        if (!btn) return;
+        document.querySelectorAll('.sb-item').forEach(c => c.classList.toggle('is-active', c === btn));
+        state.filter = btn.dataset.filter; setDrawer(false); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      document.getElementById('qList').addEventListener('click', (e) => {
+        const save = e.target.closest('[data-save]');
+        if (save) { const id = save.dataset.save; if (state.saved[id]) delete state.saved[id]; else state.saved[id] = 1; persist(); render(); return; }
+        const exp = e.target.closest('[data-exp]');
+        if (exp) { expandedOpts[exp.dataset.exp] = !expandedOpts[exp.dataset.exp]; render(); return; }
+        const pick = e.target.closest('[data-pick]');
+        if (pick) {
+          const parts = pick.dataset.pick.split(':');
+          const id = parts[0], idx = Number(parts[1]);
+          const item = DATA.items.find(x => x.uid === id);
+          const isFirst = state.quiz[id] === undefined && !state.wrongFirst[id];
+          state.quiz[id] = idx;
+          if (item) {
+            if (idx === item.correctIndex && isFirst) { state.saved[id] = 1; persist(); }
+            else if (idx !== item.correctIndex && isFirst) { state.wrongFirst[id] = 1; }
+          }
+          render(); return;
+        }
+        const qreset = e.target.closest('[data-quizreset]');
+        if (qreset) { state.quiz = {}; state.wrongFirst = {}; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+      });
+      document.getElementById('resetSaved').addEventListener('click', () => {
+        if (!confirm('متأكد تمسح كل علامات الحفظ؟')) return;
+        state.saved = {}; state.quiz = {}; state.wrongFirst = {}; persist(); render();
+      });
+      document.getElementById('scrollTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -594,7 +594,15 @@ export const COURSE_CATALOG: CourseCatalogItem[] = [
         dataId: 'year-3__ergonomics__final',
         type: 'fin',
         label: 'بنك الامتحانات الشامل (مرتّب بالتوقع)',
-        note: '151 سؤال حرفي بدون تكرار (88 MCQ + 63 T/F) + 20 سؤال Ergonomics of Computer + 30 كارت',
+        note: '153 سؤال حرفي بدون تكرار (90 MCQ + 63 T/F) + 20 سؤال Ergonomics of Computer + 30 كارت',
+        standalone: true,
+      },
+      {
+        route: '/year-3/ergonomics/final-pt11',
+        dataId: 'year-3__ergonomics__final-pt11',
+        type: 'fin',
+        label: 'PT 11',
+        note: '41 سؤال MCQ من امتحان PT 11 (المصدر: كومنتات Ultradata PT11) بدون تكرار',
         standalone: true,
       },
       {

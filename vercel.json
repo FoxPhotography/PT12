@@ -180,6 +180,14 @@
       "destination": "/year-3/ergonomics/final.html"
     },
     {
+      "source": "/year-3/ergonomics/final-pt11",
+      "destination": "/year-3/ergonomics/final-pt11.html"
+    },
+    {
+      "source": "/year-3/ergonomics/final-pt11/",
+      "destination": "/year-3/ergonomics/final-pt11.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

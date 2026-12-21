@@ -85,7 +85,7 @@ export function CommandSearchModal({
 
   const openItem = (item: SearchIndexItem) => {
     onClose();
-    if (item.route === '/year-3/ergonomics/final') {
+    if (item.route === '/year-3/ergonomics/final' || item.route === '/year-3/ergonomics/final-pt11') {
       window.location.href = item.route;
       return;
     }

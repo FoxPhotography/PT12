@@ -1134,6 +1134,20 @@ def build_raw_questions():
           hook='الكرسي الـ ergonomic لازم يتعدّل بسهولة وانت قاعد عليه.',
           weight=12),
 
+        q('mc_herniated_disc', 'mcq',
+          'When the inner portion of the spinal disc protrudes, putting pressure on the nerve roots leading from the spine, this leads to :',
+          ['Herniated (Bulging) discs', 'Strains and sprains', 'Facet joint pain'], 0,
+          ['PT11', 'Lec 3 p6'], pt11=True, is_new_pt11=True,
+          hook='النوع الـ 5 من Common Occupational Injuries of the Back (ألم وتنميل في الرجلين من ضغط الـ nucleus pulposus على الـ nerve roots).',
+          weight=15),
+
+        q('mc_pt11_goals_ctd', 'mcq',
+          'Goals of ergonomics in workplace include :',
+          ['Reduce the risk of CTD', 'Increase productivity', 'Both a and b'], 2,
+          ['PT11'], pt11=True, is_new_pt11=True,
+          hook='نص تعليق Khaled Waleed (PT11): reduce the risk of CTD and increase productivity (من الأهداف الـ 5 في lec2-notes p1).',
+          weight=16),
+
         q('mc_bp_waist_strap', 'mcq',
           'When choosing a backpack, which feature helps distribute load across the spine and pelvis?',
           ['Waist/hip strap', 'Single shoulder strap', 'Non-padded straps'], 0,
@@ -1663,6 +1677,7 @@ def render_html(items, true_list, stats):
           <h1>Ergonomics — بنك الامتحانات الشامل ({stats['total']} سؤال)</h1>
         </div>
         <div class="nav-links">
+          <a class="back-pill" href="/year-3/ergonomics/final-pt11">PT 11</a>
           <a class="back-pill" href="/year-3/ergonomics/midterm">ملخصات المحاضرات</a>
           <a class="back-pill" href="/">← الرئيسية</a>
           <span class="counter-pill" id="savedCounter">حفظت 0 / {stats['total']}</span>
@@ -1760,7 +1775,7 @@ def render_html(items, true_list, stats):
     (function () {{
       const DATA = JSON.parse(document.getElementById('payload').textContent);
       const STORE_KEY = 'pt12_ergo_final_bank_v1';
-      let state = {{ saved: {{}}, quiz: {{}}, mode: 'cram', filter: 'all', q: '' }};
+      let state = {{ saved: {{}}, quiz: {{}}, wrongFirst: {{}}, mode: 'cram', filter: 'all', q: '' }};
       try {{
         const raw = localStorage.getItem(STORE_KEY);
         if (raw) {{
@@ -2117,11 +2132,23 @@ def render_html(items, true_list, stats):
         const pick = e.target.closest('[data-pick]');
         if (pick) {{
           const parts = pick.dataset.pick.split(':');
-          state.quiz[parts[0]] = Number(parts[1]);
+          const id = parts[0];
+          const idx = Number(parts[1]);
+          const item = DATA.items.find(x => x.uid === id);
+          const isFirst = state.quiz[id] === undefined && !state.wrongFirst[id];
+          state.quiz[id] = idx;
+          if (item) {{
+            if (idx === item.correctIndex && isFirst) {{
+              state.saved[id] = 1;
+              persist();
+            }} else if (idx !== item.correctIndex && isFirst) {{
+              state.wrongFirst[id] = 1;
+            }}
+          }}
           render(); return;
         }}
         const qreset = e.target.closest('[data-quizreset]');
-        if (qreset) {{ state.quiz = {{}}; render(); window.scrollTo({{ top: 0, behavior: 'smooth' }}); return; }}
+        if (qreset) {{ state.quiz = {{}}; state.wrongFirst = {{}}; render(); window.scrollTo({{ top: 0, behavior: 'smooth' }}); return; }}
         const cview = e.target.closest('[data-cview]');
         if (cview) {{ cardView = cview.dataset.cview; render(); return; }}
         const ccat = e.target.closest('[data-ccat]');
