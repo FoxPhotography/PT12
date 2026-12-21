@@ -594,7 +594,7 @@ export const COURSE_CATALOG: CourseCatalogItem[] = [
         dataId: 'year-3__ergonomics__final',
         type: 'fin',
         label: 'بنك الامتحانات الشامل (مرتّب بالتوقع)',
-        note: '128 سؤال حرفي بدون تكرار (72 MCQ + 56 T/F) + 5 مقالي + توقع PT12 وتصحيحات PDF',
+        note: '128 سؤال حرفي بدون تكرار (72 MCQ + 56 T/F) + شكل الفاينل المؤكد (80 سؤال بدون ريتين)',
         standalone: true,
       },
       {

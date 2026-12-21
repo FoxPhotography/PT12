@@ -1037,76 +1037,6 @@ def build_raw_questions():
     return items
 
 
-ESSAYS = [
-    {
-        'num': 1,
-        'title': 'Tips for injury prevention while using backpack',
-        'source': 'PT11 (2025) — سؤال مقالي #1',
-        'isHot': True,
-        'points': [
-            'Use both straps → Even load distribution (استخدام شيال واحد بيعمل scoliosis و muscle spasm).',
-            'Tighten straps → Keep backpack close to back (يقلل الـ posterior shift للـ COG).',
-            'Organize items → Put heavy items at the bottom/middle and close to the back (↓ spinal load).',
-            'Pack light → Take only needed items; never > 10–15% of body weight (max 25 lb).',
-            'Lift correctly → Bend knees, not back, when picking up the backpack.',
-            'Alternative → Use a cross-body bag or rolling backpack / take a load off when standing long.',
-        ],
-        'note': 'جدول من lec1-slides ومنشور بالنص في ثريد PT11 (mid 5512).',
-    },
-    {
-        'num': 2,
-        'title': 'Factors affecting load on the spine during lifting',
-        'source': 'PT11 (2025) — سؤال مقالي #2',
-        'isHot': True,
-        'points': [
-            '1) Position of object in relation to center of motion of spine: Close to body ↓ bending moment. Away from spine ↑ distance between COG & center of motion → ↑ bending moment & back muscle load.',
-            '2) Degree of flexion and rotation of spine: Spine more flexible in flexion than extension. Up to 60° → back muscles carry load; > 60° → back muscles inactive & ligaments carry load (less elastic, easier injury). Flexion > 60° + sudden/jerky heavy lift → lumbar disc prolapse.',
-            '3) Characteristics of object (size, weight, density, shape): Big or heavy object → ↑ bending moment → ↑ back muscle moment, disc load & intradiscal pressure.',
-            '4) Role of abdominal muscles & IAP (bonus): Strong abs create high IAP (↓ lumbar load by 40% in athletes; ↑ with weight & faster speed). Weak abs → ↑ disc load, risk of hernia, belly abdomen ↑ forward moment.',
-        ],
-        'note': 'من lec5-notes.pdf ص 1–2 حرفياً.',
-    },
-    {
-        'num': 3,
-        'title': 'Steps of proper lifting',
-        'source': 'PT11 (2025) — سؤال مقالي #3',
-        'isHot': True,
-        'points': [
-            'Five steps of proper lifting: 1) Facing correctly · 2) Assume natural lifting position · 3) Lifting the load · 4) Turning properly · 5) Putting load down.',
-            'Lifting from a shelf: Stride stand (wide BOS, one foot forward / one back) → initial weight on forward leg → shift weight to backward leg as object comes down (prevents undue lumbar extension, prevents strain, increases stability).',
-            'Carrying a load: Keep near body (↓ strain & energy) · shoulder level (COG near midline) · overhead (minimum energy & muscle activity, less common).',
-            'Key rules (lec2-notes): Bend knees not waist · tighten abdominals · lift steadily & smoothly without jerking · take a step & turn (no twisting).',
-        ],
-        'note': 'من lec5-notes.pdf ص 3 حرفياً.',
-    },
-    {
-        'num': 4,
-        'title': 'ERGONOMICS OF LIFTING ?',
-        'source': 'May 2018 — Section 3 #1 (5 marks)',
-        'isHot': False,
-        'points': [
-            'Combine 3 pillars: (1) Factors affecting spinal load (object distance, flexion ≤ 60° vs > 60°, size/weight).',
-            '(2) Role of abdominal muscles & IAP (strong abs ↓ disc load up to 40%; weak abs → hernia & advice is strengthening, NOT corset).',
-            '(3) 5 steps of proper lifting + avoid improper lifting (feet closed together, straight knees + trunk flexion, jerky/twisting lift, low friction).',
-        ],
-        'note': 'تجميعة شاملة لـ lec5-notes.pdf في 5 درجات.',
-    },
-    {
-        'num': 5,
-        'title': 'ERGONOMICS OF COMPUTER USERS ?',
-        'source': 'May 2018 — Section 3 #2 (5 marks)',
-        'isHot': False,
-        'points': [
-            'Workstation adjustability: Chair with lumbar support & backrest > 90° (90° flattens lumbar curve, ↑ thoracic kyphosis, ↑ disc load 140–200%).',
-            'Posture: Neutral wrists (avoid resting wrist on desk edge → contact stress / CTS), elbows below shoulder level, neutral head/neck (avoid forward head → TOS), feet flat on floor or footrest.',
-            'Work organization: Regular rest/stretch breaks (shift & stretch) to counter static posture, prolonged typing (repetition), and disc erosion / sciatica from sitting.',
-            'Common disorders (Gerr et al., 2002): > 50% muscle soreness in 1st year; most common hand/arm disorder = De Quervain\'s tendonitis; neck/shoulder = somatic pain syndrome.',
-        ],
-        'note': 'ملاحظة: راجع سلايدات محاضرة Computer لو الدفعة عندكم ليها PDF إضافي، والنقط أعلاه من lec2 + lec3 + امتحان PT7/PT8.',
-    },
-]
-
-
 FLASHCARDS = [
     ('f1', 'أرقام مهمة', 'نسبة إصابات الضهر من إصابات الشغل؟', ['24%'], 'الفخ: 42% غلط!'),
     ('f2', 'أرقام مهمة', 'تكلفة إصابات الضهر سنوياً؟', ['$36 Billion / year (US Business)'], 'الفخ: UK غلط!'),
@@ -1169,7 +1099,6 @@ def compute_stats(items, true_list):
         'pt11new': sum(1 for x in items if x['is_new_pt11']),
         'pt12': sum(1 for x in items if x['pt12']),
         'corrections': sum(1 for x in items if x['correction']),
-        'essays': len(ESSAYS),
         'cards': len(FLASHCARDS),
         'trueRule': len(true_list),
     }
@@ -1179,7 +1108,6 @@ def render_html(items, true_list, stats):
     payload = {
         'items': items,
         'trueList': true_list,
-        'essays': ESSAYS,
         'flashcards': [
             {'uid': f[0], 'cat': f[1], 'q': f[2], 'ans': f[3], 'note': f[4]}
             for f in FLASHCARDS
@@ -1194,9 +1122,9 @@ def render_html(items, true_list, stats):
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ergonomics — بنك الامتحانات الشامل ({stats['total']} سؤال) | pivot · PT12</title>
-  <meta name="description" content="بنك امتحانات Ergonomics الموحّد لـ PT12 — {stats['total']} سؤال حرفي من كل السنين السابقة بدون تكرار، مرتّب حسب الأعلى توقعاً + المقالي + توقع شكل الامتحان." />
+  <meta name="description" content="بنك امتحانات Ergonomics الموحّد لـ PT12 — {stats['total']} سؤال حرفي من كل السنين السابقة بدون تكرار، مرتّب بالأهمية والتوقع (امتحان الفاينل: 80 سؤال MCQ & True/False بدون ريتين)." />
   <meta property="og:title" content="Ergonomics — بنك الامتحانات الشامل ({stats['total']} سؤال) | pivot" />
-  <meta property="og:description" content="كل امتحانات Ergonomics السابقة مفرغة بالحرف وبدون تكرار ومرتّبة بالأهمية والتوقع (PT11 + PT8 + PT7 + 2018 + Dr Amr + PT12)." />
+  <meta property="og:description" content="كل امتحانات Ergonomics السابقة مفرغة بالحرف وبدون تكرار ومرتّبة بالأهمية والتوقع + تحديث د. أنيس الرسمي (80 سؤال بدون ريتين + Ergonomics of Computer)." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1601,8 +1529,7 @@ def render_html(items, true_list, stats):
 
       <div class="sb-group">
         <div class="sb-kicker">الخلاصة والتوقع</div>
-        <button class="sb-item sb-item-blue" data-filter="blueprint" type="button"><span>🧭 توقع شكل امتحان PT12</span><span class="sb-count">مهم</span></button>
-        <button class="sb-item sb-item-mc" data-filter="essays" type="button"><span>✍️ الأسئلة المقالية</span><span class="sb-count">{stats['essays']}</span></button>
+        <button class="sb-item sb-item-blue" data-filter="blueprint" type="button"><span>🧭 شكل امتحان PT12 (80 سؤال)</span><span class="sb-count">مؤكد</span></button>
         <button class="sb-item sb-item-mc" data-filter="cards" type="button"><span>🃏 كاردات الحفظ السريع</span><span class="sb-count">{stats['cards']}</span></button>
         <button class="sb-item sb-item-true" data-filter="trueonly" type="button"><span>✓ جمل TRUE بس</span><span class="sb-count">{stats['trueRule']}</span></button>
       </div>
@@ -1619,14 +1546,18 @@ def render_html(items, true_list, stats):
           <div class="stat-box"><div class="stat-num">{stats['total']}</div><div class="stat-lbl">سؤال بدون تكرار</div></div>
           <div class="stat-box"><div class="stat-num">{stats['mcq']}</div><div class="stat-lbl">MCQ</div></div>
           <div class="stat-box"><div class="stat-num">{stats['tf']}</div><div class="stat-lbl">True / False</div></div>
-          <div class="stat-box"><div class="stat-num">{stats['essays']}</div><div class="stat-lbl">مقالي سابق</div></div>
+          <div class="stat-box"><div class="stat-num">80</div><div class="stat-lbl">امتحان الفاينل (بدون ريتين)</div></div>
+        </div>
+        <div class="fix-note" style="margin-top:10px;border-right-color:var(--amber);background:var(--amber-bg);color:var(--cream);">
+          <b>📢 تحديث رسمي لـ PT12 (د. أنيس عبر محمد هاني):</b> مفيش ريتين في الفاينل — الامتحان <b>80 سؤال MCQ &amp; True/False</b> سهل ومباشر ومن المحاضرات والقديم بيتكرر.<br/>
+          <b>⚠️ تنبيه مهم:</b> ذاكروا محاضرة <b>Ergonomics of Computer</b> كويس من <b>الكتاب</b> (تتذاكر من الداتا عادي بس الكتاب أجمع)، لأن هيجي عليها <b>أسئلة كتير وسهلة ومضمونة</b>!
         </div>
         <div class="teaser-row">
           <button class="teaser-btn t-blue" id="openBlueprint" type="button">
-            <span>🧭 توقع شكل امتحان PT12 وفخ «Both are true»</span><span>افتحه ←</span>
+            <span>🧭 شكل امتحان PT12 الرسمي وفخ «Both are true»</span><span>افتحه ←</span>
           </button>
-          <button class="teaser-btn t-amber" id="openEssays" type="button">
-            <span>✍️ الـ {stats['essays']} أسئلة المقالية (PT11 + 2018) بالإجابات</span><span>افتحهم ←</span>
+          <button class="teaser-btn t-amber" id="openCards" type="button">
+            <span>🃏 كاردات الحفظ السريع ({stats['cards']} كارت) للمقارنات والأرقام</span><span>افتحهم ←</span>
           </button>
           <button class="teaser-btn t-green" id="openTrueRule" type="button">
             <span>✓ قاعدة الصح والغلط: {stats['tfFalse']} False ({stats['tfFalsePct']}%) مقابل {stats['tfTrue']} True ({stats['tfTruePct']}%)</span><span>{stats['trueRule']} جملة ←</span>
@@ -1661,7 +1592,6 @@ def render_html(items, true_list, stats):
       }} catch (e) {{}}
 
       const expandedOpts = {{}};
-      const revealedEssay = {{}};
       const flippedCard = {{}};
       let cardCat = 'all';
       let cardView = 'deck';
@@ -1706,23 +1636,29 @@ def render_html(items, true_list, stats):
 
       function renderBlueprint() {{
         return `
+          <div class="panel-box" style="border-color:rgba(234,184,108,0.48);background:linear-gradient(135deg, rgba(234,184,108,0.14), rgba(34,32,28,0.96));">
+            <h2 class="panel-title" style="color:var(--amber);">📢 القرار الرسمي لامتحان فاينل PT12 (د. أنيس عبر محمد هاني)</h2>
+            <ul class="bp-list">
+              <li><b>مفيش ريتين / مقالي خالص في الفاينل.</b></li>
+              <li><b>شكل الامتحان المؤكد:</b> <b>80 سؤال موضوعي (MCQ + True or False)</b> — سهل جداً ومباشر ومن المحاضرات، والأسئلة القديمة بتتكرر.</li>
+              <li><b>تنبيه ذهبي:</b> ذاكروا محاضرة <b>Ergonomics of Computer</b> كويس من <b>الكتاب</b> (تتذاكر من الداتا عادي بس الكتاب أجمع) — د. أنيس أكد إن هيجي عليها <b>أسئلة كتير وسهلة</b> نضمن بيها الجزء ده مع الباقي!</li>
+              <li><b>الـ 4 تعديلات المعتمدة في البنك (PT7 &amp; PT8):</b> <code>PT7 #25</code> Worn out wheels فقط · <code>PT7 #27</code> Pull load مش push load · <code>PT8 #22</code> back muscles مش ligaments · <code>PT8 #41</code> Increase in thoracic kyphosis مش decrease (وكلهم مصحّحين جوه البنك بشارة <b>تصحيح</b>).</li>
+            </ul>
+          </div>
+
           <div class="panel-box">
-            <h2 class="panel-title">🧭 توقع شكل امتحان PT12 (تحليل نمط د. أنيس غيث)</h2>
-            <p class="panel-sub">
-              دكتور أنيس صالح غيث هو نفس الدكتور في <b>PT7 (2022)</b> و<b>PT8 (2023)</b> و<b>PT11 (2025)</b>.
-              شوف تطور شكل الامتحان عشان تعرف داخل على إيه بالظبط:
-            </p>
+            <h2 class="panel-title">🧭 مقارنة الامتحانات السابقة مع شكل PT12 المؤكد</h2>
             <div class="bp-table-wrap">
               <table class="bp-table">
                 <thead>
-                  <tr><th>الامتحان</th><th>MCQ</th><th>True / False</th><th>المقالي</th><th>ملاحظة</th></tr>
+                  <tr><th>الامتحان</th><th>MCQ</th><th>True / False</th><th>ملاحظة</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td><b>May 2018</b></td><td>10 (10 د)</td><td>10 (10 د)</td><td>2 (10 د)</td><td>ساعة واحدة — Lifting + Computer</td></tr>
-                  <tr><td><b>PT7 (2022)</b></td><td>30 (30 د)</td><td>50 (مسحوب 25–50)</td><td>—</td><td>القسم B كان Library + HMS + IAP (Q1–24 T/F مفقودين من السكان)</td></tr>
-                  <tr><td><b>PT8 (2023)</b></td><td>30 (30 د)</td><td>50 (50 د)</td><td>—</td><td>Model A — كله موضوعي من Lec 1–6</td></tr>
-                  <tr><td><b>PT11 (2025)</b></td><td>الأغلبية الساحقة (3 اختيارات أو 2 + Both)</td><td>تحوّل كله إلى MCQ!</td><td>3 أسئلة</td><td>Backpack tips + Factors affecting load + Steps of proper lifting</td></tr>
-                  <tr style="background:rgba(138,42,31,0.18);"><td><b>توقع PT12 🔥</b></td><td><b>الأرجح 100% (30–60 سؤال MCQ)</b></td><td>محتمل قليل أو صفر</td><td><b>2–3 مقالي</b></td><td>نفس البنك حرفياً + فخ Both are true + 3 أسئلة مقالي من Backpack/Lifting</td></tr>
+                  <tr><td><b>May 2018</b></td><td>10 (10 د)</td><td>10 (10 د)</td><td>ساعة واحدة — أول نسخة قديمة</td></tr>
+                  <tr><td><b>PT7 (2022)</b></td><td>30 (30 د)</td><td>50 (مسحوب 25–50)</td><td>القسم B كان Library + HMS + IAP (Q1–24 T/F مفقودين من السكان)</td></tr>
+                  <tr><td><b>PT8 (2023)</b></td><td>30 (30 د)</td><td>50 (50 د)</td><td>Model A — كله موضوعي 80 سؤال من Lec 1–6</td></tr>
+                  <tr><td><b>PT11 (2025)</b></td><td>الأغلبية الساحقة (3 اختيارات أو 2 + Both)</td><td>تحوّل معظمه لـ MCQ</td><td>فخ Both are true + تكرار مباشر من البنك</td></tr>
+                  <tr style="background:rgba(194,208,159,0.16);"><td><b>PT12 (مؤكد ✅)</b></td><td colspan="2"><b>80 سؤال (MCQ + True or False) — بدون ريتين</b></td><td>مباشر وسهل + أسئلة قديمة متكررة + ركّز على <b>Ergonomics of Computer</b> من الكتاب</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1744,13 +1680,13 @@ def render_html(items, true_list, stats):
           </div>
 
           <div class="panel-box">
-            <h2 class="panel-title">🎯 أكتر مواضيع مضمونة بالترتيب (حسب PT11 + السنين السابقة)</h2>
+            <h2 class="panel-title">🎯 أكتر مواضيع مضمونة بالترتيب</h2>
             <ul class="bp-list">
-              <li><b>1. Upper Extremity Disorders (Lec 3):</b> Lateral = Tennis / Medial = Golfer (اتكررت 5–6 مرات!) · DeQuervain's (thumb base + tendinitis &amp; tenosynovitis) · Tenosynovitis · Ganglion cyst · TOS (weakened radial pulse) · Cubital (ulnar + hard surfaces) · Raynaud's (blanching).</li>
-              <li><b>2. Intro &amp; Risk Factors (Lec 2):</b> تعريفات CTDs و MSDs · الـ 5 Risk factors حرفياً · 24% و $36B (US) و Half (military) و 1/3 (civilian Marine) · Age-related changes (reaction time <b>lengthens</b>!).</li>
-              <li><b>3. Controls &amp; Training (Lec 2):</b> 4–5 أسئلة عن Engineering vs Administrative controls · Retraining · Supervisors' responsibilities.</li>
-              <li><b>4. Back Injuries (Lec 3) + Lifting (Lec 5):</b> الـ 5 back injuries + أثر الـ IAP (tighten abdomen · faster speed · strong vs weak) + سؤالين مقالي من Lifting.</li>
-              <li><b>5. Backpack (Lec 1) + Library (Lec 4) + HMS (Lec 6):</b> سؤال مقالي Backpack + Pinch grip 25% + 17.5/17/11 lb + 4 Strategies + Simple/Complex + 90° backrest.</li>
+              <li><b>1. Ergonomics of Computer (توصية د. أنيس الخاصة لـ PT12):</b> ذاكرها كويس من <b>الكتاب</b> (والداتا عادي) — جاي عليها أسئلة كتير وسهلة!</li>
+              <li><b>2. Upper Extremity Disorders (Lec 3):</b> Lateral = Tennis / Medial = Golfer (اتكررت 5–6 مرات!) · DeQuervain's (thumb base + tendinitis &amp; tenosynovitis) · Tenosynovitis · Ganglion cyst · TOS (weakened radial pulse) · Cubital (ulnar + hard surfaces) · Raynaud's (blanching).</li>
+              <li><b>3. Intro &amp; Risk Factors (Lec 2):</b> تعريفات CTDs و MSDs · الـ 5 Risk factors حرفياً · 24% و $36B (US) و Half (military) و 1/3 (civilian Marine) · Age-related changes (reaction time <b>lengthens</b>!).</li>
+              <li><b>4. Controls &amp; Training (Lec 2):</b> Engineering vs Administrative controls · Retraining · Supervisors' responsibilities.</li>
+              <li><b>5. Back Injuries (Lec 3) + Lifting (Lec 5) + Backpack (Lec 1) + Library (Lec 4) + HMS (Lec 6):</b> الـ 5 back injuries · أثر الـ IAP (tighten abdomen · faster speed · strong vs weak) · Pinch grip 25% · 17.5/17/11 lb · 4 Strategies · Simple/Complex · 90° backrest.</li>
             </ul>
           </div>
         `;
@@ -1762,31 +1698,6 @@ def render_html(items, true_list, stats):
 
         if (state.filter === 'blueprint') {{
           list.innerHTML = renderBlueprint();
-          updateProgress();
-          return;
-        }}
-
-        if (state.filter === 'essays') {{
-          out.push(`<div class="panel-box"><h2 class="panel-title">✍️ كل الأسئلة المقالية السابقة (${{DATA.essays.length}} أسئلة)</h2><p class="panel-sub">أول 3 أسئلة هم مقالي <b>PT11 (2025)</b> بالنص — و4 و5 من <b>May 2018</b>. في وضع «اختبر نفسك» الإجابة بتتخفى عشان تسمّع لنفسك.</p></div>`);
-          for (const es of DATA.essays) {{
-            const rev = state.mode === 'cram' || !!revealedEssay[es.num];
-            out.push(`
-              <article class="q-card">
-                <div class="q-head">
-                  <div class="badges">
-                    <span class="num-pill">E${{es.num}}</span>
-                    <span class="pill ${{es.isHot ? 'pill-hot' : 'pill-muted'}}">${{es.isHot ? '🔥 مقالي PT11' : 'سابق 2018'}}</span>
-                    <span class="pill pill-muted">${{esc(es.source)}}</span>
-                  </div>
-                </div>
-                <div class="q-text">${{esc(es.title)}}</div>
-                ${{rev
-                  ? `<ul class="essay-pts">${{es.points.map(p => `<li>${{esc(p)}}</li>`).join('')}}</ul><div class="hook"><b>📝 المصدر:</b> ${{esc(es.note)}}</div>`
-                  : `<button type="button" class="mc-btn mc-btn-primary" data-esrev="${{es.num}}">إظهار الإجابة النموذجية</button>`}}
-              </article>
-            `);
-          }}
-          list.innerHTML = out.join('');
           updateProgress();
           return;
         }}
@@ -2003,7 +1914,7 @@ def render_html(items, true_list, stats):
         if (btn) selectFilter(btn.dataset.filter);
       }});
       document.getElementById('openBlueprint').addEventListener('click', () => selectFilter('blueprint'));
-      document.getElementById('openEssays').addEventListener('click', () => selectFilter('essays'));
+      document.getElementById('openCards').addEventListener('click', () => selectFilter('cards'));
       document.getElementById('openTrueRule').addEventListener('click', () => selectFilter('trueonly'));
       document.getElementById('openFixes').addEventListener('click', () => selectFilter('fixes'));
       document.getElementById('scrollTop').addEventListener('click', () => window.scrollTo({{ top: 0, behavior: 'smooth' }}));
@@ -2030,8 +1941,6 @@ def render_html(items, true_list, stats):
           state.quiz[parts[0]] = Number(parts[1]);
           render(); return;
         }}
-        const esrev = e.target.closest('[data-esrev]');
-        if (esrev) {{ revealedEssay[esrev.dataset.esrev] = true; render(); return; }}
         const qreset = e.target.closest('[data-quizreset]');
         if (qreset) {{ state.quiz = {{}}; render(); window.scrollTo({{ top: 0, behavior: 'smooth' }}); return; }}
         const cview = e.target.closest('[data-cview]');
