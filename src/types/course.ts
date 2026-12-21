@@ -11,6 +11,8 @@ export interface ExamLinkMeta {
   label: string;
   note: string;
   legacyHtmlPath?: string;
+  /** Served as a standalone static HTML page (full-page navigation, not ExamPage JSON) */
+  standalone?: boolean;
 }
 
 export interface CourseCatalogItem {

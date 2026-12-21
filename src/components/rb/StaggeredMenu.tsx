@@ -263,7 +263,18 @@ export default function StaggeredMenu({
                                     {course.exams.map(ex => {
                                       const b = EXAM_BADGE_MAP[ex.type];
                                       const isCurr = currentRoute === ex.route;
-                                      return (
+                                      return ex.standalone ? (
+                                        <a
+                                          key={ex.route}
+                                          href={ex.route}
+                                          onClick={onClose}
+                                          className={`sm-exam-item${isCurr ? ' is-current' : ''}`}
+                                        >
+                                          <span className={`pill ${b.cls}`}>{b.text}</span>
+                                          <span className="sm-exam-lbl">{ex.label}</span>
+                                          <ArrowLeft size={13} className="sm-arrow" />
+                                        </a>
+                                      ) : (
                                         <Link
                                           key={ex.route}
                                           to={ex.route}

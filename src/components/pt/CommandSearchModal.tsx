@@ -85,6 +85,10 @@ export function CommandSearchModal({
 
   const openItem = (item: SearchIndexItem) => {
     onClose();
+    if (item.route === '/year-3/ergonomics/final') {
+      window.location.href = item.route;
+      return;
+    }
     const targetUrl = item.sectionId ? `${item.route}?sec=${encodeURIComponent(item.sectionId)}` : item.route;
     navigate(targetUrl);
   };

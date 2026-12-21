@@ -15,6 +15,13 @@ function HtmlStripRedirect() {
   return <Navigate to={`${clean}${search}`} replace />;
 }
 
+function StandaloneRedirect({ to }: { to: string }) {
+  useEffect(() => {
+    window.location.replace(to);
+  }, [to]);
+  return null;
+}
+
 export default function App() {
   const { pathname } = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -128,6 +135,10 @@ export default function App() {
             }
           />
           <Route path="/index.html" element={<Navigate to="/" replace />} />
+          <Route
+            path="/year-3/ergonomics/final"
+            element={<StandaloneRedirect to="/year-3/ergonomics/final.html" />}
+          />
           <Route
             path="*"
             element={

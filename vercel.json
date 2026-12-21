@@ -172,6 +172,14 @@
       "destination": "/p/fox-patho-7m3r9q.html"
     },
     {
+      "source": "/year-3/ergonomics/final",
+      "destination": "/year-3/ergonomics/final.html"
+    },
+    {
+      "source": "/year-3/ergonomics/final/",
+      "destination": "/year-3/ergonomics/final.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

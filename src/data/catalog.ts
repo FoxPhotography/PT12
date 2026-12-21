@@ -590,6 +590,14 @@ export const COURSE_CATALOG: CourseCatalogItem[] = [
     shortTag: 'اختياري',
     exams: [
       {
+        route: '/year-3/ergonomics/final',
+        dataId: 'year-3__ergonomics__final',
+        type: 'fin',
+        label: 'بنك الامتحانات الشامل (مرتّب بالتوقع)',
+        note: '128 سؤال حرفي بدون تكرار (72 MCQ + 56 T/F) + 5 مقالي + توقع PT12 وتصحيحات PDF',
+        standalone: true,
+      },
+      {
         route: '/year-3/ergonomics/midterm',
         dataId: 'year-3__ergonomics__midterm',
         type: 'mid',

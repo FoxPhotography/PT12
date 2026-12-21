@@ -542,8 +542,8 @@ export default function HomePage({
                                   <div className="cards-stack" style={{ gap: 7, marginTop: 12 }}>
                                     {course.exams.map(ex => {
                                       const badge = EXAM_BADGE_MAP[ex.type];
-                                      return (
-                                        <Link key={ex.route} to={ex.route} className="exam-link-row pivot-exam-row">
+                                      const inner = (
+                                        <>
                                           <div style={{ minWidth: 0, flex: 1 }}>
                                             <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                                               <span className={`pill ${badge.cls}`}>{badge.text}</span>
@@ -554,6 +554,15 @@ export default function HomePage({
                                             <div className="exam-link-note">{ex.note}</div>
                                           </div>
                                           <ArrowLeft size={15} className="pivot-row-arrow" />
+                                        </>
+                                      );
+                                      return ex.standalone ? (
+                                        <a key={ex.route} href={ex.route} className="exam-link-row pivot-exam-row">
+                                          {inner}
+                                        </a>
+                                      ) : (
+                                        <Link key={ex.route} to={ex.route} className="exam-link-row pivot-exam-row">
+                                          {inner}
                                         </Link>
                                       );
                                     })}
