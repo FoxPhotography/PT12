@@ -594,7 +594,7 @@ export const COURSE_CATALOG: CourseCatalogItem[] = [
         dataId: 'year-3__ergonomics__final',
         type: 'fin',
         label: 'بنك الامتحانات الشامل (مرتّب بالتوقع)',
-        note: '131 سؤال حرفي بدون تكرار (74 MCQ + 57 T/F) + شكل الفاينل المؤكد (80 سؤال بدون ريتين)',
+        note: '151 سؤال حرفي بدون تكرار (88 MCQ + 63 T/F) + 20 سؤال Ergonomics of Computer + 30 كارت',
         standalone: true,
       },
       {

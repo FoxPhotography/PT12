@@ -996,9 +996,150 @@ def build_raw_questions():
         q('mc_comp_eye_dist', 'mcq',
           'Recommended distance between eye and computer screen is :',
           ['18–28 inches (45–70 cm)', '5–10 inches (12–25 cm)', '50–60 inches (125–150 cm)'], 0,
-          ['Lec 7 Note (Computers)'],
-          hook='الرقم ده متداري في داتا محاضرة Ergonomics of Computer (7 A-ERGONOMICS COMPUTERS LONG) وتم التنبيه عليه في جروب الدفعة!',
-          weight=10),
+          ['Lec 7 p73 (Computers)'],
+          hook='من الرسمة في ص 73 من داتا 7 A-ERGONOMICS COMPUTERS LONG (وكمان ≈ one arm\'s length) — رقم متداري في الداتا!',
+          weight=24),
+
+        # HIGH-YIELD LEC 7 (7 A-ERGONOMICS COMPUTERS LONG.pdf — 88 pages, Dr. Anees recommendation!)
+        q('mc_comp_sight_20', 'mcq',
+          'Eyesight naturally falls about …… degrees down from horizontal to the middle of the screen :',
+          ['20 degrees', '10 degrees', '45 degrees'], 0,
+          ['Lec 7 p75 (Computers)'],
+          hook='خط النظر بينزل حوالي 20° تحت الأفقي لمنتصف الشاشة (top of screen at/slightly below eye level).',
+          weight=20),
+
+        q('mc_comp_micro_dur', 'mcq',
+          'Many short breaks called "Micro-Breaks" last from :',
+          ['2 to 95 seconds', '5 to 10 minutes', '15 to 20 minutes'], 0,
+          ['Lec 7 p36 (Computers)'],
+          hook='مكتوبة بالحرف في ص 36: "last from 2 to 95 seconds and should be taken throughout the day".',
+          weight=20),
+
+        q('mc_comp_active_micro', 'mcq',
+          'An example of "active micro break" is taking …… to rest eyes and upper body :',
+          ['5–15 seconds every 5 minutes', '5 minutes every hour', '10 seconds every hour'], 0,
+          ['Lec 7 p38 (Computers)'],
+          hook='Active micro break = 5–15 ثانية كل 5 دقايق لراحة العين والجزء العلوي.',
+          weight=18),
+
+        q('mc_comp_elbow_ang', 'mcq',
+          'In the "preferred" sitting posture for computer work, elbows should be bent between :',
+          ['90 and 100 degrees', '45 and 60 degrees', '120 and 140 degrees'], 0,
+          ['Lec 7 p32 (Computers)'],
+          hook='Elbows: 90–100° · Hips: 90° · Knees: 90° · Wrists: straight!',
+          weight=19),
+
+        q('mc_comp_knee_fist', 'mcq',
+          'In preferred sitting posture, knees are bent 90 degrees with enough space between back of knees and chair to place your :',
+          ['fist', 'forearm', 'foot'], 0,
+          ['Lec 7 p35 (Computers)'],
+          hook='مسافة قبضة الإيد (fist) بين خلف الركبة وحافة الكرسي.',
+          weight=16),
+
+        q('mc_comp_chair_imp', 'mcq',
+          'The most important (and one of the most expensive) part of office workstation is the :',
+          ['chair', 'mouse pad', 'document holder'], 0,
+          ['Lec 7 p40 (Computers)'],
+          hook='الكرسي أهم جزء في مكتب الكمبيوتر — ويكون ergonomic فقط لو تقدر تظبطه وانت قاعد عليه.',
+          weight=15),
+
+        q('mc_comp_head_wt', 'mcq',
+          'When the head is bent forward, the weight of the head is approximately …… of the body\'s weight :',
+          ['9%', '20%', '2%'], 0,
+          ['Lec 7 p85 (Computers)'],
+          hook='وزن الرأس ≈ 9% من وزن الجسم، ونقطة الدوران = الفقرة العنقية الأولى C1.',
+          weight=18),
+
+        q('mc_comp_head_rot', 'mcq',
+          'During forward-head posture, the rotation point of the head is the :',
+          ['first cervical vertebra (C1)', 'seventh cervical vertebra (C7)', 'fourth thoracic vertebra (T4)'], 0,
+          ['Lec 7 p85 (Computers)'],
+          hook='نقطة دوران الرأس = C1.',
+          weight=16),
+
+        q('mc_comp_supra', 'mcq',
+          'Forward-head posture leads to rounded shoulders, which predisposes to impingement of which tendon?',
+          ['supraspinatus tendon', 'biceps tendon', 'Achilles tendon'], 0,
+          ['Lec 7 p87 (Computers)'],
+          hook='Supraspinatus impingement (rotator cuff impingement) عند مدّ اليد للأشياء.',
+          weight=18),
+
+        q('mc_comp_mouse_pos', 'mcq',
+          'To maintain approximately 90-degree elbow angle, the mouse should be positioned :',
+          ['Right beside keyboard at the same height', 'Far away from the body', 'Above keyboard level'], 0,
+          ['Lec 7 p53,59,66 (Computers)'],
+          hook='الماوس جنب الكيبورد مباشرة وعلى نفس الارتفاع عشان الكوع يفضل ≈ 90°.',
+          weight=16),
+
+        q('mc_comp_glare', 'mcq',
+          'Angling the monitor up too high can increase :',
+          ['glare', 'lumbar lordosis', 'elbow flexion'], 0,
+          ['Lec 7 p72,83 (Computers)'],
+          hook='الميل لفوق زيادة بيزوّد الانعكاس (glare) — ونفس المشكلة بتحصل في اللابتوب.',
+          weight=16),
+
+        q('mc_comp_top_eye', 'mcq',
+          'The top of the computer monitor and document holder should be placed :',
+          ['At or just slightly below eye level', 'Far above eye level', 'At waist level'], 0,
+          ['Lec 7 p70,75,77 (Computers)'],
+          hook='أعلى الشاشة وحامل الورق عند مستوى العين أو تحته بشوية بسيطة.',
+          weight=16),
+
+        q('mc_comp_ctd_list', 'mcq',
+          'In computer ergonomics lecture, the most common CTDs include Carpal Tunnel Syndrome, Low Back Pain, and :',
+          ['Cervical Pain', 'Knee osteoarthritis', 'Ankle sprain'], 0,
+          ['Lec 7 p16 (Computers)'],
+          hook='في محاضرة الكمبيوتر ص 16 ضاف Cervical Pain للـ CTS والـ LBP.',
+          weight=14),
+
+        q('tf_comp_many_short', 'tf',
+          'Many short breaks are better for the body than fewer, long breaks.',
+          TF_OPTS, 0,
+          ['Lec 7 p36 (Computers)'],
+          hook='مؤكد في ص 36 (Micro-Breaks: 2–95 seconds).',
+          weight=12),
+
+        q('tf_comp_arching', 'tf',
+          'Arching-wrist position is the correct angle when typing on a keyboard.',
+          TF_OPTS, 1,
+          ['Lec 7 p57,64–65 (Computers)'],
+          hook='الصح neutral/straight line و"floating" wrists فوق الكيبورد!',
+          weight=14),
+
+        q('tf_comp_seat_high', 'tf',
+          'When seat is too high, the front edge of the seat cuts into the back of lower leg.',
+          TF_OPTS, 0,
+          ['Lec 7 p45 (Computers)'],
+          hook='الـ seat pan لازم يكون rounded front edge وعلى ارتفاع مظبوط.',
+          weight=12),
+
+        q('tf_comp_armrest_high', 'tf',
+          'If arm rests too high, they lift the individual out of the chair, or cause pressure at shoulder joints.',
+          TF_OPTS, 0,
+          ['Lec 7 p49 (Computers)'],
+          hook='مؤكد في ص 49 حرفياً.',
+          weight=12),
+
+        q('tf_comp_whole_arm', 'tf',
+          'When using a mouse, you should use your whole arm to move the mouse with forearm supported.',
+          TF_OPTS, 0,
+          ['Lec 7 p62 (Computers)'],
+          hook='مؤكد في ص 62 + straight wrist + mouse pad.',
+          weight=12),
+
+        q('tf_comp_ergo_chair', 'tf',
+          'A chair is only "ergonomic" if you can adjust it to fit you while sitting in it.',
+          TF_OPTS, 0,
+          ['Lec 7 p42 (Computers)'],
+          hook='الكرسي الـ ergonomic لازم يتعدّل بسهولة وانت قاعد عليه.',
+          weight=12),
+
+        q('mc_bp_waist_strap', 'mcq',
+          'When choosing a backpack, which feature helps distribute load across the spine and pelvis?',
+          ['Waist/hip strap', 'Single shoulder strap', 'Non-padded straps'], 0,
+          ['Yara · Backpack Q&A'],
+          hook='من تجميعة الـ Backpack (mid 17089 / lec1-slides): Waist strap يوزع الحمل على الـ spine والـ pelvis.',
+          weight=6),
     ]
 
     # Fix clean label on tf_sel_tool source list
@@ -1025,6 +1166,7 @@ def build_raw_questions():
         return s
 
     for it in items:
+        it['is_comp'] = any('Lec 7' in s for s in it['sources'])
         it['score'] = score_item(it)
         if it['pt11'] and (it['freq'] >= 2 or it['weight'] >= 20):
             it['tier_key'] = 'must'
@@ -1034,6 +1176,11 @@ def build_raw_questions():
             it['tier_key'] = 'pt11new'
             it['badge_kind'] = 'new'
             it['prob_label'] = "🆕 جديد PT11"
+        elif it['is_comp']:
+            it['score'] += 80  # Boost Dr. Anees's explicit PT12 recommendation right behind top repeats!
+            it['tier_key'] = 'comp'
+            it['badge_kind'] = 'new'
+            it['prob_label'] = "💻 متوقع · Lec 7"
         elif it['freq'] >= 2:
             it['tier_key'] = 'repeat'
             it['badge_kind'] = 'amber'
@@ -1042,7 +1189,7 @@ def build_raw_questions():
             it['tier_key'] = 'bank'
             it['badge_kind'] = 'muted'
             src0 = it['sources'][0]
-            lbl = 'PT8' if 'PT8' in src0 else ('PT7' if 'PT7' in src0 else ('Lec 7' if 'Lec 7' in src0 else ('PT10' if 'PT10' in src0 else 'إضافي')))
+            lbl = 'PT8' if 'PT8' in src0 else ('PT7' if 'PT7' in src0 else ('PT10' if 'PT10' in src0 else 'إضافي'))
             it['prob_label'] = f"📌 {lbl}"
 
     items.sort(key=lambda x: (-x['score'], x['kind'] != 'mcq', x['uid']))
@@ -1086,8 +1233,12 @@ FLASHCARDS = [
     ('f22', 'مقارنة الأنظمة', 'Simple vs Complex Ergosystem', ['Simple: 1 human + 1 machine', 'Complex: 1 human + diff machines OR several humans + 1 machine'], ''),
     ('f23', 'مقارنة الأنظمة', 'Physical vs Social Environment', ['Physical: noise, vibration, light, climate, chemicals', 'Social: family, colleagues'], 'PT7/PT8 #44 & #45 بيعكسوهم'),
     ('f24', 'إصابات الضهر', '5 Common Occupational Back Injuries', ['Strains/sprains: 1-time lift', 'Facet joint: ribs meet spine (hard to breathe)', 'Disk erosion: prolonged pressure', 'Sciatica: buttock swelling → leg', 'Herniated disc: nucleus protrudes'], '4–5 أسئلة في PT11!'),
-    ('f25', 'أرقام مهمة', 'المسافة المناسبة بين العين وشاشة الكمبيوتر (Lec 7)؟', ['18–28 inches (45–70 cm)'], 'رقم متداري في داتا 7 A-ERGONOMICS COMPUTERS LONG!'),
+    ('f25', 'أرقام مهمة', 'المسافة المناسبة بين العين وشاشة الكمبيوتر (Lec 7)؟', ['18–28 inches (45–70 cm)'], '≈ one arm\'s length — ص 73!'),
     ('f26', 'أرقام مهمة', 'عدد درجات شدة الـ Spondylolisthesis (Meyerding)؟', ['5 grades (I: 0–25% … V: >100% spondyloptosis)'], 'خارج الداتا — سؤال إضافي مؤكد!'),
+    ('f27', 'الكمبيوتر (Lec 7)', 'زوايا القعدة المثالية على الكمبيوتر؟', ['Elbows: 90–100° · Hips: 90° · Knees: 90°', 'Fist-width space behind knees', 'Wrists: straight / floating'], 'الكرسي = أهم جزء في المكتب!'),
+    ('f28', 'الكمبيوتر (Lec 7)', 'مدة الـ Micro-Breaks vs Active Micro Break؟', ['Micro-Break: 2 to 95 seconds', 'Active micro break: 5–15 sec / 5 min'], 'ص 36 و 38 حرفياً!'),
+    ('f29', 'الكمبيوتر (Lec 7)', 'زاوية النظر الطبيعية للشاشة وخطر الميل لفوق؟', ['20° down from horizontal', 'Top of screen at/slightly below eye level', 'Too high → glare'], 'ص 72–77!'),
+    ('f30', 'الكمبيوتر (Lec 7)', 'أرقام الـ Forward-Head Posture (اللابتوب)؟', ['Head weight ≈ 9% of body weight', 'Rotation point = C1', 'Tendon impingement = supraspinatus'], 'ص 85 و 87!'),
 ]
 
 
@@ -1121,6 +1272,7 @@ def compute_stats(items, true_list):
         'tfTruePct': round(tf_true * 100 / len(tf_all), 1) if tf_all else 0,
         'tfFalsePct': round(tf_false * 100 / len(tf_all), 1) if tf_all else 0,
         'must': sum(1 for x in items if x['tier_key'] == 'must'),
+        'comp': sum(1 for x in items if x['is_comp']),
         'repeat': sum(1 for x in items if x['freq'] >= 2),
         'pt11new': sum(1 for x in items if x['is_new_pt11']),
         'pt12': sum(1 for x in items if x['pt12']),
@@ -1542,6 +1694,7 @@ def render_html(items, true_list, stats):
         <div class="sb-kicker">بنك الأسئلة ({stats['total']})</div>
         <button class="sb-item is-active" data-filter="all" type="button"><span>الكل (مرتّب بالتوقع)</span><span class="sb-count">{stats['total']}</span></button>
         <button class="sb-item" data-filter="must" type="button"><span>🔥 الأعلى توقعاً</span><span class="sb-count">{stats['must']}</span></button>
+        <button class="sb-item sb-item-blue" data-filter="comp" type="button"><span>💻 متوقع · Computers</span><span class="sb-count">{stats['comp']}</span></button>
         <button class="sb-item" data-filter="repeat" type="button"><span>🎯 متكرر (2x+)</span><span class="sb-count">{stats['repeat']}</span></button>
         <button class="sb-item" data-filter="pt11new" type="button"><span>🆕 جديد PT11</span><span class="sb-count">{stats['pt11new']}</span></button>
         <button class="sb-item" data-filter="mcq" type="button"><span>MCQ</span><span class="sb-count">{stats['mcq']}</span></button>
@@ -1647,6 +1800,7 @@ def render_html(items, true_list, stats):
         const f = state.filter;
         const q = state.q.trim().toLowerCase();
         if (f === 'must' && it.tier_key !== 'must') return false;
+        if (f === 'comp' && !it.is_comp) return false;
         if (f === 'repeat' && it.freq < 2) return false;
         if (f === 'pt11new' && !it.is_new_pt11) return false;
         if (f === 'mcq' && it.kind !== 'mcq') return false;
@@ -1681,7 +1835,7 @@ def render_html(items, true_list, stats):
                 <tbody>
                   <tr><td><b>May 2018</b></td><td>10 (10 د)</td><td>10 (10 د)</td><td>ساعة واحدة — أول نسخة قديمة</td></tr>
                   <tr><td><b>PT7 (2022)</b></td><td>30 (30 د)</td><td>50 (مسحوب 25–50)</td><td>القسم B كان Library + HMS + IAP (Q1–24 T/F مفقودين من السكان)</td></tr>
-                  <tr><td><b>PT8 (2023)</b></td><td>30 (30 د)</td><td>50 (50 د)</td><td>Model A — كله موضوعي 80 سؤال من Lec 1–6</td></tr>
+                  <tr><td><b>PT8 (2023) = PT9</b></td><td>30 (30 د)</td><td>50 (50 د)</td><td>Model A — نفس امتحان PT9 (تأكيد ON TIME TEAM)</td></tr>
                   <tr><td><b>PT11 (2025)</b></td><td>الأغلبية الساحقة (3 اختيارات أو 2 + Both)</td><td>تحوّل معظمه لـ MCQ</td><td>فخ Both are true + تكرار مباشر من البنك</td></tr>
                   <tr style="background:rgba(194,208,159,0.16);"><td><b>PT12 (مؤكد ✅)</b></td><td colspan="2"><b>80 سؤال (MCQ + True or False) — بدون ريتين</b></td><td>مباشر وسهل + أسئلة قديمة متكررة + ركّز على <b>Ergonomics of Computer</b> من الكتاب</td></tr>
                 </tbody>
@@ -1729,7 +1883,7 @@ def render_html(items, true_list, stats):
 
         if (state.filter === 'cards') {{
           const q = state.q.trim().toLowerCase();
-          const cats = ['all', 'أرقام مهمة', 'مقارنة الأمراض', 'مقارنة التحكم', 'مقارنة الأنظمة', 'إصابات الضهر'];
+          const cats = ['all', 'أرقام مهمة', 'الكمبيوتر (Lec 7)', 'مقارنة الأمراض', 'مقارنة التحكم', 'مقارنة الأنظمة', 'إصابات الضهر'];
           const ordered = cardOrder.map(i => DATA.flashcards[i]);
           const pool = ordered.filter(c => {{
             if (cardCat !== 'all' && c.cat !== cardCat) return false;
