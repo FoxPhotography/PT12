@@ -490,6 +490,29 @@ export const COURSE_CATALOG: CourseCatalogItem[] = [
     shortTag: 'ثيرا',
     exams: [
       {
+        route: '/year-3/therapeutic-exercise/final',
+        dataId: 'year-3__therapeutic-exercise__final',
+        type: 'fin',
+        label: 'بنك الفاينل الشامل (مرتّب بالتوقع)',
+        note: '190 سؤال بدون تكرار (126 MCQ + 64 T/F) من 8 دفعات + 6 توصيل تفاعلي + 8 ريتن + 32 كارت',
+        standalone: true,
+      },
+      {
+        route: '/year-3/therapeutic-exercise/final-pt11',
+        dataId: 'year-3__therapeutic-exercise__final-pt11',
+        type: 'fin',
+        label: 'PT 11',
+        note: '54 سؤال MCQ + 3 جداول توصيل تفاعلية + سؤالين ريتن (المصدر: Ultradata PT11)',
+        standalone: true,
+      },
+      {
+        route: '/year-3/therapeutic-exercise/lectures',
+        dataId: 'year-3__therapeutic-exercise__lectures',
+        type: 'rev',
+        label: 'شرح المنهج كامل (12 محاضرة)',
+        note: 'كل المحاضرات شاملة Scoliosis و Core و McKenzie و SIJ و Piriformis و Peripheral MWM + 362 سؤال',
+      },
+      {
         route: '/year-3/therapeutic-exercise/oral',
         dataId: 'year-3__therapeutic-exercise__oral',
         type: 'oral',

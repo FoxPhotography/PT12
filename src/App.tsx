@@ -144,6 +144,14 @@ export default function App() {
             element={<StandaloneRedirect to="/year-3/ergonomics/final-pt11.html" />}
           />
           <Route
+            path="/year-3/therapeutic-exercise/final"
+            element={<StandaloneRedirect to="/year-3/therapeutic-exercise/final.html" />}
+          />
+          <Route
+            path="/year-3/therapeutic-exercise/final-pt11"
+            element={<StandaloneRedirect to="/year-3/therapeutic-exercise/final-pt11.html" />}
+          />
+          <Route
             path="*"
             element={
               pathname.endsWith('.html') ? (
