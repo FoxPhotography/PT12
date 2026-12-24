@@ -74,7 +74,7 @@ def build_l7_scoliosis():
                      '<li>Named by <b>location</b> (thoracic, thoracolumbar, lumbar, double major) + <b>side of convexity</b>:</li>'
                      '<li><b>Dextroscoliosis:</b> convexity to the <b>RIGHT</b>. · <b>Levoscoliosis:</b> convexity to the <b>LEFT</b>.</li>'
                      '</ul>'},
-                    {'kind': 'callout', 'html': '<b>⚠️ تصحيح خطأ السلايد (p31 vs p32 — مؤكّد في PT11 مرتين!):</b> نص سلايد p31 كاتب إن بروز الضلوع (rib prominence) على الـ <i>opposite side</i>، وده <b>غلط!</b> رسمة السلايد اللي جنبها مباشرةً (<b>p32</b>) كاتبة بالنص: <i>"rib pushed posteriorly — <b>Convex side</b>"</i>. إذن: <b>Vertebral body</b> rotates toward <b>CONVEX (SAME) side → Rib hump on SAME (convex) side!</b> والـ spinous process deviates toward the <b>concave</b> side.'},
+                    {'kind': 'callout', 'html': '<b>ملحوظة PT12:</b> نص سلايد p31 مكتوب فيه إن الـ rib prominence على الـ <i>opposite side</i> وده غلط. رسمة السلايد اللي جنبها (<b>p32</b>) كاتبة <i>"rib pushed posteriorly — <b>Convex side</b>"</i> وPT11 أكدوا إن الصح <b>same / convex side</b>. والـ spinous process بيروح ناحية الـ concave.'},
                 ],
             },
             {
@@ -182,7 +182,7 @@ def build_l8_core():
             },
             {
                 'id': 'therexlec-l8-c2',
-                'title': '2. Six Functions of the Core (سؤال الريتن التاني في PT11!)',
+                'title': '2. Six Functions of the Core (سؤال ريتن في PT11)',
                 'nodes': [
                     {'kind': 'html', 'html': '<ol>'
                      '<li>Maintains <b>length-tension relationships</b> &amp; force couples.</li>'
@@ -270,7 +270,7 @@ def build_l9_mckenzie():
             },
             {
                 'id': 'therexlec-l9-c2',
-                'title': '2. Postural vs Dysfunction vs Derangement (جدول الامتحانات!)',
+                'title': '2. Postural vs Dysfunction vs Derangement (جدول مهم)',
                 'nodes': [
                     {'kind': 'compare', 'title': '', 'headers': ['Feature', 'Postural', 'Dysfunction', 'Derangement'], 'rows': [
                         ['Cause', 'Prolonged end-range static loading (normal tissue)', 'Adaptive shortening / scarring (<b>&gt;8–12 wks</b>)', 'Internal displacement of nucleus pulposus (most common)'],
@@ -359,7 +359,7 @@ def build_l10_sij():
             },
             {
                 'id': 'therexlec-l10-c3',
-                'title': '3. Special Assessment Tests (10 Tests — أسئلة الامتحان!)',
+                'title': '3. Special Assessment Tests (10 Tests)',
                 'nodes': [
                     {'kind': 'compare', 'title': '', 'headers': ['Test', 'Procedure', 'Positive Indication'], 'rows': [
                         ['Tapping / Percussion', 'Tap over SIJ / ASIS / crest', 'Sharp pain → <b>fracture / fissure (STOP!)</b>'],
@@ -433,7 +433,7 @@ def build_l11_piriformis():
             },
             {
                 'id': 'therexlec-l11-c3',
-                'title': '3. The 5 Special Tests (حاسمة جداً في التوصيل والـ MCQ!)',
+                'title': '3. The 5 Special Tests (مهمين في التوصيل والـ MCQ)',
                 'nodes': [
                     {'kind': 'compare', 'title': '', 'headers': ['Test', 'Position / Maneuver', 'Notes / Erratum'], 'rows': [
                         ['1. Freiberg', 'Supine (hip extended), <b>forceful passive internal rotation</b> of femur', 'Stretches piriformis → buttock pain'],
@@ -573,20 +573,20 @@ def main():
             if cloned['id'] == 'l1':
                 cloned['summaryCards'].append({
                     'id': 'therexlec-l1-pt11-note',
-                    'title': '⭐ تحديث PT11: جملة Pectus Carinatum + Desc. Chain',
-                    'nodes': [{'kind': 'callout', 'html': '<b>من امتحان PT11 (Posture p51):</b> <i>"When the chest wall develops, the cartilage that connects the ribs usually grows flat along the chest"</i> → <b>Pigeon chest (Pectus carinatum / Keel chest)</b>. · تذكّر: <b>Key to good posture</b> = position of the spine. · <b>Flat foot (pronation)</b> ↔ knock knee ↔ femoral anteroversion + ext. tibial torsion.'}],
+                    'title': 'نقطتين من امتحان PT11',
+                    'nodes': [{'kind': 'callout', 'html': 'في سلايد Posture p51: <i>"When the chest wall develops, the cartilage that connects the ribs usually grows flat along the chest"</i> → <b>Pigeon chest (Pectus carinatum / Keel chest)</b>. · <b>Key to good posture</b> = position of the spine. · <b>Flat foot (pronation)</b> ↔ knock knee ↔ femoral anteroversion + ext. tibial torsion.'}],
                 })
             elif cloned['id'] == 'l3':
                 cloned['summaryCards'].append({
                     'id': 'therexlec-l3-pt11-note',
-                    'title': '⭐ تحديث PT11 & PT9: L5 FRS Rt & Rule of Threes',
-                    'nodes': [{'kind': 'callout', 'html': '<b>L5 FRS Rt (PT11):</b> Non-neutral / monolytic lesion (تحت L2 مفيش neutral!) → Fryette 2nd law (rotation قبل side bending، نفس الاتجاه) → 1st line: Manipulation. · <b>Rule of Threes (PT9):</b> TP of T8 = level of SP of <b>T7</b> (full level below).'}],
+                    'title': 'ملحوظة من PT11 وPT9 (L5 FRS Rt & Rule of Threes)',
+                    'nodes': [{'kind': 'callout', 'html': '<b>L5 FRS Rt (PT11):</b> Non-neutral / monolytic lesion (تحت L2 مفيش neutral) → Fryette 2nd law (rotation قبل side bending في نفس الاتجاه) → أول خط علاج Manipulation. · <b>Rule of Threes (PT9):</b> TP of T8 = level of SP of <b>T7</b>.'}],
                 })
             elif cloned['id'] == 'l6':
                 cloned['summaryCards'].append({
                     'id': 'therexlec-l6-pt12-err',
-                    'title': '⚠️ تصحيح أرقام Kyphosis (PT8 vs PT12 Midterm)',
-                    'nodes': [{'kind': 'callout', 'html': 'من نص سلايد p10: <b>"Level of kyphosis increases with age. Often after the age of 40."</b> (لذا PT8 "after 50" = FALSE و PT12 Mid "after 40" = TRUE). أما سن <b>50–59</b> في النساء فهو سن <b>أكبر تغيّر في الزاوية (greatest change in angle)</b>!'}],
+                    'title': 'فرق رقمي مهم في Kyphosis (40 vs 50–59)',
+                    'nodes': [{'kind': 'callout', 'html': 'نص سلايد p10: <b>"Level of kyphosis increases with age. Often after the age of 40."</b> (عشان كده PT8 "after 50" كانت False وميدتيرم PT12 "after 40" كانت True). وسن <b>50–59</b> في الستات هو سن أكبر تغيّر في الزاوية.'}],
                 })
             lec_sections.append(cloned)
 
@@ -611,9 +611,9 @@ def main():
         'year': 3,
         'term': 1,
         'type': 'rev',
-        'title': 'Therapeutic Exercises II — شرح المنهج كامل (12 محاضرة)',
-        'badge': '📚 Therapeutic Exercises II · شرح الـ 12 محاضرة كاملة',
-        'h1': 'Therapeutic Exercises II — شرح المنهج كامل',
+        'title': 'Therapeutic Exercises II — شرح المحاضرات (12 محاضرة)',
+        'badge': 'Therapeutic Exercises II · المحاضرات كاملة',
+        'h1': 'ثيرا 2 — شرح الـ 12 محاضرة',
         'subtitle': 'Posture · Maitland · Thoracic & Ribs · Mulligan · Manipulation · Kyphosis · Scoliosis · Core · McKenzie · SIJ · Piriformis · Peripheral MWM',
         'sections': lec_sections,
     }
@@ -631,7 +631,7 @@ def main():
         '/year-3/therapeutic-exercise/final-pt11',
     }
     idx = [x for x in idx if x.get('route') not in drop_routes]
-    index_exam(idx, payload, f'شرح المنهج كامل ({len(lec_sections)} محاضرة)', 'Therapeutic Exercises II — شرح المنهج كامل (12 محاضرة)')
+    index_exam(idx, payload, 'المحاضرات (12 محاضرة)', 'ثيرا 2 — شرح الـ 12 محاضرة')
 
     # Also add top-level exam entries for /final and /final-pt11 (standalone HTML pages)
     sys.path.insert(0, SCRIPT_DIR)
@@ -642,11 +642,11 @@ def main():
         'id': 'exam:year-3__therapeutic-exercise__final',
         'route': '/year-3/therapeutic-exercise/final',
         'courseName': 'Therapeutic Exercises II',
-        'examLabel': 'بنك الفاينل الشامل (مرتّب بالتوقع)',
+        'examLabel': 'أسئلة الفاينل',
         'year': 3,
         'kind': 'exam',
-        'title': f'Therapeutic Exercises II — بنك الفاينل الشامل ({raw_len} سؤال)',
-        'snippet': 'PT11 · PT10 · PT9 · PT8 · PT7 · PT12 Midterm · 2021 · 2017 + 6 جداول توصيل + 8 أسئلة ريتن + 32 كارت',
+        'title': f'ثيرا 2 — أسئلة الفاينل ({raw_len} سؤال)',
+        'snippet': 'امتحانات 2017 لحد PT11 وميدتيرم PT12 + التوصيل + الريتن + كاردات سريعة',
     })
     idx.append({
         'id': 'exam:year-3__therapeutic-exercise__final-pt11',
@@ -655,8 +655,8 @@ def main():
         'examLabel': 'PT 11',
         'year': 3,
         'kind': 'exam',
-        'title': f'Therapeutic Exercises II — PT 11 ({pt11_len} MCQ + 3 توصيل + 2 ريتن)',
-        'snippet': 'تجميعة امتحان فاينل PT 11 من Ultradata PT11 مع تصحيح أخطاء السلايدات',
+        'title': f'ثيرا 2 — فاينل PT 11 ({pt11_len} MCQ)',
+        'snippet': 'الأسئلة اللي اتذكرت من PT 11 مع الـ 3 توصيل وسؤالين الريتن',
     })
 
     fox_hits = [x for x in idx if 'fox-' in x.get('route', '') or 'fox-' in x.get('id', '')]

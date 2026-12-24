@@ -47,7 +47,7 @@ def build_raw_questions():
           ['Same side (convex side)', 'Opposite side (concave side)', 'Both sides equally', 'Anterior sternum only'],
           0, ['PT11 (x2 Qs)', 'PT9 p72', 'Scoliosis p32'], 'scoliosis', pt11=True, is_new_pt11=True,
           hook='السؤال ده جه مرتين في PT11! الإجابة المعتمدة: SAME / Convex side. جسم الفقرة بيلف ناحية الـ convexity فبيزق الضلوع لورا ويعمل rib hump في نفس ناحية التحدّب.',
-          correction='⚠️ خطأ مشهور في السلايد (06-kyphosis-scoliosis p31): النص مكتوب فيه "opposite side" بالغلط، بينما رسمة السلايد اللي جنبها مباشرةً (p32) كاتبة بالنص: "rib pushed posteriorly — Convex side"! طلاب PT11 نبهوا إن الصح SAME.',
+          correction='خطأ مشهور في السلايد (06-kyphosis-scoliosis p31): النص مكتوب فيه "opposite side" بالغلط، بينما رسمة السلايد اللي جنبها مباشرةً (p32) كاتبة بالنص: "rib pushed posteriorly — Convex side"! طلاب PT11 نبهوا إن الصح SAME.',
           weight=40, src_count_override=3),
 
         q('mc_p11_pigeon_flat', 'mcq',
@@ -161,7 +161,7 @@ def build_raw_questions():
           ['The line of gravity passes posterior to the head', 'The disc of cervical vertebra is bulged anteriorly', 'The head is translated posterior to the line of gravity', 'The cervical vertebrae are compressed anteriorly'],
           0, ['PT11', 'PT10 #6', 'PT9 p22'], 'posture', pt11=True,
           hook='في الـ Forward Head Posture الراس بتترجم قدام الـ line of gravity (anterior translation)، فطبيعي الـ LOG يمر POSTERIOR للراس!',
-          correction='⚠️ تنبيه PT10: ملف PT10 اختار (b) مع علامة "NOT SURE". فعلياً في الـ FHP بيحصل upper cervical extension (قرص الجزء العلوي ممكن ينضغط من ورا وينتفخ لقدام، لكن الـ lower cervical بيبقى flexed!)، بينما (a) صحيحة تماماً لأن الراس قدام الـ LOG فـ LOG ورا الراس.',
+          correction='تنبيه PT10: ملف PT10 اختار (b) مع علامة "NOT SURE". فعلياً في الـ FHP بيحصل upper cervical extension (قرص الجزء العلوي ممكن ينضغط من ورا وينتفخ لقدام، لكن الـ lower cervical بيبقى flexed!)، بينما (a) صحيحة تماماً لأن الراس قدام الـ LOG فـ LOG ورا الراس.',
           weight=25),
 
         q('mc_p10_scheuer', 'mcq',
@@ -239,7 +239,7 @@ def build_raw_questions():
           ['Postural', 'Dysfunction', 'Radiculopathy', 'Derangement'],
           3, ['PT11', 'PT10 #18'], 'mckenzie', pt11=True,
           hook='ملحوظة من تعليق PT11: الـ kyphosis ممكن تكون Derangement أو Postural أو Dysfunction حسب الأعراض (لو بتتحسن بالـ directional preference = Derangement / لو بس مع قعدة طويلة وتروح بالحركة = Postural / لو في end-range restriction >8–12 أسبوع = Dysfunction).',
-          correction='⚠️ تنبيه مهم: ملف PT10 اختار (d. Derangement) مع علامة NOT SURE، وطالبة PT11 أكدت إن الإجابة بتعتمد على وصف الحالة (derangement or postural or dysfunction).',
+          correction='تنبيه مهم: ملف PT10 اختار (d. Derangement) مع علامة NOT SURE، وطالبة PT11 أكدت إن الإجابة بتعتمد على وصف الحالة (derangement or postural or dysfunction).',
           weight=22),
 
         q('mc_p10_manip_mech_exc', 'mcq',
@@ -368,7 +368,7 @@ def build_raw_questions():
           ['Barrel chest', 'Kyphosis (Hunch back or slouched posture)', 'Scoliosis', 'Pectus excavatum'],
           0, ['PT11', 'PT10 #38', 'PT9 p13/p38'], 'ribs', pt11=True,
           hook='الـ Kyphosis و Scoliosis و Pectus excavatum تشوهات هيكلية بتضيق القفص الصدري وتعمل difficulty of breathing.',
-          correction='⚠️ تنبيه من PT10 و PT9: ملف PT10 حط Barrel chest كـ EXCEPT (لأنه ناتج عن emphysema مش سبب هيكلي ضاغط)، مع علامة NOT SURE! لكن طبياً الـ barrel chest / emphysema مرتبط بصعوبة التنفس (في PT9 p38 جه سؤال: Difficulty in breathing is a result of: Barrel or hunch back!). ركّز على سياق السؤال لو جه في الامتحان.',
+          correction='تنبيه من PT10 و PT9: ملف PT10 حط Barrel chest كـ EXCEPT (لأنه ناتج عن emphysema مش سبب هيكلي ضاغط)، مع علامة NOT SURE! لكن طبياً الـ barrel chest / emphysema مرتبط بصعوبة التنفس (في PT9 p38 جه سؤال: Difficulty in breathing is a result of: Barrel or hunch back!). ركّز على سياق السؤال لو جه في الامتحان.',
           weight=22),
 
         q('mc_p10_acute_disc', 'mcq',
@@ -541,7 +541,7 @@ def build_raw_questions():
           ['Sacral nutation', 'Sacral counternutation', 'Anterior pelvic tilt', 'Out-flare of ilium'],
           1, ['PT9 p4/p17/p40/p72'], 'sij',
           hook='الـ Pelvic floor بيمسك في طرف الـ sacrum/coccyx من تحت ورا — لما يقصر يسحب الـ apex لقدام والـ base لورا = COUNTERNUTATION!',
-          correction='⚠️ ملاحظة مهمة من PT9: صفحة 72 كاتبة "Pelvic floor do nutation" وصفحة 17 و 4 بتسأل عنها. ميكانيكياً (الـ base vs apex): الـ pelvic floor (levator ani/coccygeus) بيسحب الـ apex anteriorly → فيعمل COUNTERNUTATION للـ sacral base (posteriorly/superiorly)!',
+          correction='ملاحظة مهمة من PT9: صفحة 72 كاتبة "Pelvic floor do nutation" وصفحة 17 و 4 بتسأل عنها. ميكانيكياً (الـ base vs apex): الـ pelvic floor (levator ani/coccygeus) بيسحب الـ apex anteriorly → فيعمل COUNTERNUTATION للـ sacral base (posteriorly/superiorly)!',
           weight=20),
 
         q('mc_p9_sft_sit', 'mcq',
@@ -691,7 +691,7 @@ def build_raw_questions():
           ['A (1st true only)', 'B (2nd true only)', 'C (Both true)', 'D (Both false)'],
           2, ['PT8 #36', 'PT9 p7/p19', 'Kyphosis p13', 'Scoliosis p5'], 'scoliosis',
           hook='الاتنين صح! Scoliosis = Cobb > 10° (AP/PA view). Hyperkyphosis = > 40° (Lateral view). (أما PT9 p7 فكان فخ "on scoliometer measurement" = FALSE لأن ده على X-ray!).',
-          correction='⚠️ ملاحظة من ورقة PT8 #36: الهايلايت الأزرق محطوط على (b) فقط بالغلط، بينما (a) صحيحة أيضاً (Cobb > 10° = scoliotic) — فالإجابة الدقيقة C (Both)!',
+          correction='ملاحظة من ورقة PT8 #36: الهايلايت الأزرق محطوط على (b) فقط بالغلط، بينما (a) صحيحة أيضاً (Cobb > 10° = scoliotic) — فالإجابة الدقيقة C (Both)!',
           weight=28),
 
         q('mc_p8_manip_rel', 'mcq',
@@ -727,7 +727,7 @@ def build_raw_questions():
           ['A. Upward', 'B. Backward', 'C. Both upward & backward (and medially)', 'D. Anteriorly & downward'],
           2, ['PT7 #2', '2021 #22', '2017 #14', 'Maitland p12'], 'maitland',
           hook='احفظ قاعدة الـ BUL-BM-LM للـ Superior facets! Cervical = BUM (Backward, Upward, Medial) | Thoracic = BUL (Backward, Upward, Lateral) | Lumbar = BM (Backward, Medial)! (في PT7 #2 مفتاح الورقة اختار A فقط كخطأ مطبعي، بس الصحيح تشريحياً الاتنين!).',
-          correction='⚠️ ملاحظة من ورقة PT7 #2: العلامة على (a) فقط مع إن (b) backward صحيحة أيضاً حسب سلايد Maitland p12 (superior articular process faces posterior & up = upward, backward & medial)!',
+          correction='ملاحظة من ورقة PT7 #2: العلامة على (a) فقط مع إن (b) backward صحيحة أيضاً حسب سلايد Maitland p12 (superior articular process faces posterior & up = upward, backward & medial)!',
           weight=22),
 
         q('mc_p7_mck_method', 'mcq',
@@ -749,7 +749,7 @@ def build_raw_questions():
           ['A (1st true only)', 'B (2nd true only)', 'C (Both true)', 'D (Both false)'],
           1, ['PT7 #6', 'Manipulation p18-19'], 'manip',
           hook='VBI = ABSOLUTE contraindication! Arterial calcification = RELATIVE contraindication (p19)!',
-          correction='⚠️ ملاحظة من ورقة PT7 #6: طالب الورقة كتب C فوق السؤال بالغلط مع إن سلايد Manipulation p19 بتحط Arterial calcification تحت Relative و VBI فقط تحت Absolute (p18)! الإجابة الدقيقة علمياً B.',
+          correction='ملاحظة من ورقة PT7 #6: طالب الورقة كتب C فوق السؤال بالغلط مع إن سلايد Manipulation p19 بتحط Arterial calcification تحت Relative و VBI فقط تحت Absolute (p18)! الإجابة الدقيقة علمياً B.',
           weight=24),
 
         q('mc_p7_met_focus', 'mcq',
@@ -878,7 +878,7 @@ def build_raw_questions():
           ['A (1st true only)', 'B (2nd true only)', 'C (Both true)', 'D (Both false)'],
           0, ['PT7 #37', 'sij_piriformis p48'], 'piriformis',
           hook='(a) صح: Piriformis syndrome = "FALSE SCIATICA" (p48)! (b) غلط: بيتشخّص بـ FAIR (مش FABER)!',
-          correction='⚠️ ملاحظة من ورقة PT7 #37: الطالب كاتب C بالغلط، بينما FABER للـ Hip/SIJ و FAIR للـ Piriformis! الإجابة الدقيقة A.',
+          correction='ملاحظة من ورقة PT7 #37: الطالب كاتب C بالغلط، بينما FABER للـ Hip/SIJ و FAIR للـ Piriformis! الإجابة الدقيقة A.',
           weight=26),
 
         q('mc_p7_faulty_sit', 'mcq',
@@ -1043,31 +1043,31 @@ def build_raw_questions():
         it['num'] = idx
         if it['pt11'] and it['freq'] >= 2:
             it['tier_key'] = 'must'
-            it['prob_label'] = f"🔥 متوقع جداً · PT11 ({it['freq']}x)"
+            it['prob_label'] = f"PT11 · اتكرر {it['freq']}×"
             it['badge_kind'] = 'hot'
         elif it['is_new_pt11']:
             it['tier_key'] = 'must'
-            it['prob_label'] = '🆕 جديد PT11'
+            it['prob_label'] = 'جديد PT11'
             it['badge_kind'] = 'new'
         elif it['pt11']:
             it['tier_key'] = 'must'
-            it['prob_label'] = '🔥 PT11'
+            it['prob_label'] = 'PT11'
             it['badge_kind'] = 'hot'
         elif it['pt12']:
             it['tier_key'] = 'must'
-            it['prob_label'] = '★ ميد PT12'
+            it['prob_label'] = 'ميدتيرم PT12'
             it['badge_kind'] = 'amber'
         elif it['freq'] >= 3:
             it['tier_key'] = 'must'
-            it['prob_label'] = f"متكرر {it['freq']}x"
+            it['prob_label'] = f"اتكرر {it['freq']}×"
             it['badge_kind'] = 'hot'
         elif it['freq'] == 2:
             it['tier_key'] = 'high'
-            it['prob_label'] = 'متكرر 2x'
+            it['prob_label'] = 'اتكرر مرتين'
             it['badge_kind'] = 'amber'
         else:
             it['tier_key'] = 'norm'
-            it['prob_label'] = 'بنك السنين السابقة'
+            it['prob_label'] = 'سنة سابقة'
             it['badge_kind'] = 'muted'
 
     return items
@@ -1159,7 +1159,7 @@ WRITTEN_QUESTIONS = [
     {
         'id': 'w_manip_princ',
         'title': '1. Enumerate Principles of application of manipulation and discuss 3 of them',
-        'tag': '🔥 PT11 & PT10 (مكرر سنتين)',
+        'tag': 'PT11 و PT10',
         'pt11': True,
         'html': '''<table><thead><tr><th>Principle</th><th>Short Description</th></tr></thead><tbody>
 <tr><td><b>1. Joint Gapping</b></td><td>Separation of joint surfaces (in plane, right angles, or distraction); must know joint anatomy &amp; possible motion. Pop is NOT the goal.</td></tr>
@@ -1175,7 +1175,7 @@ WRITTEN_QUESTIONS = [
     {
         'id': 'w_core_func',
         'title': '2. Enumerate Functions of Core Muscles',
-        'tag': '🔥 PT11 (سؤال الريتن التاني)',
+        'tag': 'PT11',
         'pt11': True,
         'html': '''<ol>
 <li>Maintains <b>length-tension relationships</b> and force couples.</li>
@@ -1189,7 +1189,7 @@ WRITTEN_QUESTIONS = [
     {
         'id': 'w_cpr_lumbar',
         'title': '3. Enumerate Clinical Prediction Rules (CPR) for Lumbar Manipulation (5 Factors)',
-        'tag': '🔥 PT10 (سؤال الريتن التاني)',
+        'tag': 'PT10',
         'pt11': False,
         'html': '''<ol>
 <li>Pain duration <b>&lt; 16 days</b>.</li>
@@ -1202,7 +1202,7 @@ WRITTEN_QUESTIONS = [
     {
         'id': 'w_cpr_cervical',
         'title': '4. Enumerate Clinical Prediction Rules (CPR) for Cervical Manipulation (7 Factors)',
-        'tag': 'متوقع جداً PT12',
+        'tag': 'متوقع',
         'pt11': False,
         'html': '''<ol>
 <li>Initial Neck Disability Index (<b>NDI</b>) <b>&lt; 11.50</b>.</li>
@@ -1217,7 +1217,7 @@ WRITTEN_QUESTIONS = [
     {
         'id': 'w_manip_ci',
         'title': '5. Complications & Absolute Contraindications of Spinal Manipulation',
-        'tag': 'متوقع جداً PT12',
+        'tag': 'متوقع',
         'pt11': False,
         'html': '''<table><thead><tr><th>Category</th><th>Key Items</th></tr></thead><tbody>
 <tr><td><b>Serious non-reversible</b></td><td>Death · CVA · Spinal cord compression · Cauda equina syndrome.</td></tr>
@@ -1255,7 +1255,7 @@ WRITTEN_QUESTIONS = [
     {
         'id': 'w_core_steps_sij',
         'title': '8. Steps of Core Stabilization Rehab & Assessment Tests (6 Tests)',
-        'tag': 'متوقع جداً PT12',
+        'tag': 'متوقع',
         'pt11': False,
         'html': '''<p><b>3 Rehab Steps:</b> (1) <b>Motor skill learning</b> (isolate TVA, Multifidus, Pelvic floor) → (2) <b>Strength &amp; endurance</b> → (3) <b>Functional integration</b> ("Brace before you move").</p>
 <p><b>6 Assessment Tests:</b> Prone instability test (general stability) · Biering-Sorenson (erector spinae) · Side bridge (QL/obliques) · Leg lowering (lower abs) · Curl-up (rectus abdominis) · Modified Trendelenburg (gluteus medius).</p>'''
@@ -1267,12 +1267,12 @@ WRITTEN_QUESTIONS = [
 # 3D FLIP FLASHCARDS (32 HIGH-YIELD CARDS: ERRATA, NUMBERS, COMPARISONS, TESTS)
 # =====================================================================
 FLASHCARDS = [
-    ('fc_err1', '⚠️ أخطاء السلايدات', 'في Thoracic Scoliosis: الـ rib prominence بيكون على نفس ناحية التحدّب ولا عكسه؟',
-     ['SAME / Convex side!', 'Vertebral body rotates → convexity', 'Spinous process → concavity'], 'غلط السلايد p31 كاتبة opposite — رسمة p32 و PT11 أكدوا SAME!'),
-    ('fc_err2', '⚠️ أخطاء السلايدات', 'الفرق بين سن 40 وسن 50–59 في محاضرة Kyphosis؟',
-     ['Increases often after age 40', 'Greatest change in angle: women 50–59 yrs', 'Prevalence 20–40% at ≥60 yrs (~9°/decade)'], 'عشان كده PT8 "after 50" كانت FALSE و PT12 Mid "after 40" كانت TRUE!'),
-    ('fc_err3', '⚠️ أخطاء السلايدات', 'اختبار FAIR للـ Piriformis معناه إيه بالحرف؟',
-     ['F = Flexion', 'A = ADDUCTION (مش Abduction!)', 'IR = Internal Rotation'], 'تصحيح تفريغ د. ياسمين PT12!'),
+    ('fc_err1', 'تعديلات الداتا', 'في Thoracic Scoliosis: الـ rib prominence بيكون على نفس ناحية التحدّب ولا عكسه؟',
+     ['SAME / Convex side', 'Vertebral body rotates → convexity', 'Spinous process → concavity'], 'نص سلايد p31 مكتوب فيه opposite بالغلط، رسمة p32 وPT11 أكدوا same.'),
+    ('fc_err2', 'تعديلات الداتا', 'الفرق بين سن 40 وسن 50–59 في محاضرة Kyphosis؟',
+     ['Increases often after age 40', 'Greatest change in angle: women 50–59 yrs', 'Prevalence 20–40% at ≥60 yrs (~9°/decade)'], 'عشان كده PT8 after 50 كانت False وميدتيرم PT12 after 40 كانت True.'),
+    ('fc_err3', 'تعديلات الداتا', 'اختبار FAIR للـ Piriformis معناه إيه بالحرف؟',
+     ['F = Flexion', 'A = ADDUCTION (مش Abduction)', 'IR = Internal Rotation'], 'تصحيح تفريغ PT12.'),
     ('fc_num1', 'أرقام وزوايا', 'زاوية الـ Facet joints في Cervical / Thoracic / Lumbar؟',
      ['Cervical: 45° (frontal)', 'Thoracic: 60° (20° frontal)', 'Lumbar: 90° (sagittal)'], 'PT12 Midterm T/F #8!'),
     ('fc_num2', 'أرقام وزوايا', '50% من Flexion/Extension و 50% من Rotation في الرقبة عند أنهي مستوى؟',

@@ -183,17 +183,17 @@ def render_html(items, matching, written):
           <h1>PT 11 — Therapeutic Exercises II</h1>
         </div>
         <div class="nav-links">
-          <a class="back-pill" href="/year-3/therapeutic-exercise/final">البنك الشامل</a>
-          <a class="back-pill" href="/year-3/therapeutic-exercise/lectures">شرح الـ 12 محاضرة</a>
-          <a class="back-pill" href="/">← الرئيسية</a>
+          <a class="back-pill" href="/year-3/therapeutic-exercise/final">كل الأسئلة</a>
+          <a class="back-pill" href="/year-3/therapeutic-exercise/lectures">المحاضرات (12)</a>
+          <a class="back-pill" href="/">الرئيسية</a>
           <span class="counter-pill" id="savedCounter">حفظت 0 / {stats['total']}</span>
         </div>
       </div>
       <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
       <div class="controls-row">
         <div class="mode-switch" role="tablist">
-          <button class="mode-btn is-active" id="modeCram" type="button">👀 وضع البصمجة</button>
-          <button class="mode-btn" id="modeQuiz" type="button">🧪 اختبر نفسك</button>
+          <button class="mode-btn is-active" id="modeCram" type="button">حفظ سريع</button>
+          <button class="mode-btn" id="modeQuiz" type="button">اختبر نفسك</button>
         </div>
         <div class="search-box">
           <input id="searchInput" type="search" placeholder="ابحث بكلمة أو رقم سؤال..." autocomplete="off" />
@@ -211,19 +211,19 @@ def render_html(items, matching, written):
         <button class="sb-close-btn" id="closeDrawer" type="button">✕</button>
       </div>
       <div class="sb-kicker">امتحان PT 11</div>
-      <button class="sb-item is-active" data-filter="all" type="button"><span>كل MCQs PT 11</span><span class="sb-count">{stats['total']}</span></button>
-      <button class="sb-item" data-filter="new" type="button"><span>🆕 جديد / نوتس PT 11</span><span class="sb-count">{stats['newCount']}</span></button>
-      <button class="sb-item" data-filter="fixes" type="button"><span>⚠️ تصحيحات</span><span class="sb-count">{stats['fixCount']}</span></button>
+      <button class="sb-item is-active" data-filter="all" type="button"><span>كل أسئلة PT 11</span><span class="sb-count">{stats['total']}</span></button>
+      <button class="sb-item" data-filter="new" type="button"><span>جديد في PT 11</span><span class="sb-count">{stats['newCount']}</span></button>
+      <button class="sb-item" data-filter="fixes" type="button"><span>فيها تعديل</span><span class="sb-count">{stats['fixCount']}</span></button>
       <button class="sb-item" data-filter="unsaved" type="button"><span>لسه ما اتحفظش</span><span class="sb-count">•••</span></button>
       <div class="sb-kicker" style="margin-top:6px;">التوصيل والريتن</div>
-      <button class="sb-item" data-filter="matching" type="button"><span>🔗 3 جداول توصيل</span><span class="sb-count">{stats['matching']}</span></button>
-      <button class="sb-item" data-filter="written" type="button"><span>✍️ سؤالين ريتن</span><span class="sb-count">{stats['written']}</span></button>
+      <button class="sb-item" data-filter="matching" type="button"><span>التوصيل</span><span class="sb-count">{stats['matching']}</span></button>
+      <button class="sb-item" data-filter="written" type="button"><span>الريتن</span><span class="sb-count">{stats['written']}</span></button>
     </aside>
 
     <main class="main-col">
       <section class="intro-card">
-        <div class="intro-title">امتحان فاينل PT 11 — Therapeutic Exercises II (ديسمبر 2025)</div>
-        <p class="intro-sub">المصدر: <b>Ultradata PT11</b> (كومنتات وصور الامتحان). يشمل كل أسئلة الـ MCQ اللي اتذكرت + الـ <b>3 جداول توصيل</b> اللي جت بالنص + الـ <b>سؤالين الريتن</b> النموذجيين + تنبيه خطأ السلايد <code>same</code> في الـ Thoracic Scoliosis.</p>
+        <div class="intro-title">فاينل PT 11 — ثيرا 2</div>
+        <p class="intro-sub">الأسئلة اللي زمايلنا من PT 11 افتكروها بعد الامتحان (المصدر: Ultradata PT11)، ومعاهم الـ 3 جداول توصيل وسؤالين الريتن، وتعديل غلطة <code>same</code> في الـ Thoracic Scoliosis.</p>
         <div class="stat-grid">
           <div class="stat-box"><div class="stat-num">{stats['total']}</div><div class="stat-lbl">MCQ مجمّع</div></div>
           <div class="stat-box"><div class="stat-num">{stats['matching']}</div><div class="stat-lbl">Matching tables</div></div>
@@ -290,7 +290,7 @@ def render_html(items, matching, written):
               const mc = Object.keys(st.matched).length;
               const lHtml = t.pairs.map((p,i) => {{ const dn = st.matched[i]!==undefined; return `<button type="button" class="match-btn${{dn?' is-matched':(st.selectedLeft===i?' is-selected':'')}}" data-mleft="${{t.id}}:${{i}}" ${{dn?'disabled':''}}><span class="m-badge">${{dn?'✓':(i+1)}}</span><span>${{esc(p[0])}}</span></button>`; }}).join('');
               const rHtml = st.defs.map((d,di) => {{ const dn = Object.values(st.matched).includes(d.origIdx); return `<button type="button" class="match-btn${{dn?' is-matched':(st.wrongFlash===d.origIdx?' is-wrong':'')}}" data-mright="${{t.id}}:${{d.origIdx}}" ${{dn?'disabled':''}}><span class="m-badge">${{dn?'✓':LETTERS[di]}}</span><span>${{esc(d.text)}}</span></button>`; }}).join('');
-              out.push(`<div class="match-card"><div class="q-head"><b style="direction:ltr;font-family:'Inter',sans-serif;font-size:13.5px;color:var(--cream);">${{esc(t.title)}}</b><span class="pill pill-amber">${{mc}} / ${{t.pairs.length}}</span></div><div class="match-grid"><div class="match-col">${{lHtml}}</div><div class="match-col">${{rHtml}}</div></div><button type="button" class="m-act-btn" data-mreset="${{t.id}}">↻ إعادة</button><button type="button" class="m-act-btn" data-mreveal="${{t.id}}">👀 الحل</button></div>`);
+              out.push(`<div class="match-card"><div class="q-head"><b style="direction:ltr;font-family:'Inter',sans-serif;font-size:13.5px;color:var(--cream);">${{esc(t.title)}}</b><span class="pill pill-amber">${{mc}} / ${{t.pairs.length}}</span></div><div class="match-grid"><div class="match-col">${{lHtml}}</div><div class="match-col">${{rHtml}}</div></div><button type="button" class="m-act-btn" data-mreset="${{t.id}}">↻ إعادة</button><button type="button" class="m-act-btn" data-mreveal="${{t.id}}">الحل</button></div>`);
             }}
           }}
           list.innerHTML = out.join(''); updateProgress(); return;
@@ -304,7 +304,7 @@ def render_html(items, matching, written):
         if (state.mode === 'quiz') {{
           let qa = 0, qr = 0;
           for (const it of DATA.items) {{ const pk = state.quiz[it.uid]; if (pk !== undefined) {{ qa++; if (pk === it.correctIndex) qr++; }} }}
-          out.push(`<div class="quiz-bar"><span class="quiz-score">🧪 نتيجتك: ${{qr}} صح من ${{qa}} مجاوب (${{DATA.items.length}})</span><button type="button" class="quiz-reset-btn" data-quizreset="1">↻ إعادة الاختبار</button></div>`);
+          out.push(`<div class="quiz-bar"><span class="quiz-score">نتيجتك: ${{qr}} صح من ${{qa}} مجاوب (${{DATA.items.length}})</span><button type="button" class="quiz-reset-btn" data-quizreset="1">↻ إعادة الاختبار</button></div>`);
         }}
         const q = state.q.trim().toLowerCase();
         for (const it of DATA.items) {{
@@ -319,15 +319,15 @@ def render_html(items, matching, written):
             const showOpts = !!expandedOpts[it.uid];
             const optsHtml = showOpts ? `<div class="mini-opts">${{it.options.map((o,i) => `<span class="mini-opt${{i===it.correctIndex?' is-right':''}}">${{LETTERS[i]}}. ${{esc(o)}}</span>`).join('')}}</div>` : '';
             bodyHtml = `<div class="cram-ans"><span>✓</span><span>${{esc(rightText)}}</span></div><button class="show-opts-btn" type="button" data-exp="${{it.uid}}">${{showOpts?'إخفاء الاختيارات':'عرض باقي الاختيارات'}}</button>${{optsHtml}}`;
-            if (it.hook) bodyHtml += `<div class="hook"><b>💡 الزتونة:</b> ${{esc(it.hook)}}</div>`;
+            if (it.hook) bodyHtml += `<div class="hook"><b>ملحوظة:</b> ${{esc(it.hook)}}</div>`;
             if (it.correction) bodyHtml += `<div class="fix-note">${{esc(it.correction)}}</div>`;
           }} else {{
             const picked = state.quiz[it.uid]; const answered = picked !== undefined;
             bodyHtml = `<div class="quiz-opts">${{it.options.map((o,i) => {{ const cls=['quiz-opt']; if(answered){{ if(i===it.correctIndex) cls.push('is-correct'); else if(i===picked) cls.push('is-wrong'); }} return `<button type="button" class="${{cls.join(' ')}}" data-pick="${{it.uid}}:${{i}}"><span class="ltr">${{LETTERS[i]}}</span><span>${{esc(o)}}</span></button>`; }}).join('')}}</div>`;
-            if (answered && it.hook) bodyHtml += `<div class="hook"><b>💡 الزتونة:</b> ${{esc(it.hook)}}</div>`;
+            if (answered && it.hook) bodyHtml += `<div class="hook"><b>ملحوظة:</b> ${{esc(it.hook)}}</div>`;
             if (answered && it.correction) bodyHtml += `<div class="fix-note">${{esc(it.correction)}}</div>`;
           }}
-          out.push(`<article class="q-card${{isSaved?' is-saved':''}}"><div class="q-head"><div class="badges"><span class="num-pill">#${{it.pt11_num}}</span><span class="pill ${{it.is_new_pt11?'pill-new':'pill-hot'}}">${{it.is_new_pt11?'🆕 جديد PT 11':`🔥 متكرر ${{it.freq}}x`}}</span>${{it.correction?'<span class="pill pill-fix">تصحيح</span>':''}}</div><button class="save-btn${{isSaved?' is-saved':''}}" type="button" data-save="${{it.uid}}">${{isSaved?'✓ حفظته':'احفظه'}}</button></div><div class="src-line">${{esc(it.sources.join(' · '))}}</div><div class="q-text">${{esc(it.text)}}</div>${{bodyHtml}}</article>`);
+          out.push(`<article class="q-card${{isSaved?' is-saved':''}}"><div class="q-head"><div class="badges"><span class="num-pill">#${{it.pt11_num}}</span><span class="pill ${{it.freq>=2?'pill-hot':'pill-new'}}">${{it.freq>=2?`اتكرر ${{it.freq}}×`:'جديد PT11'}}</span>${{it.correction?'<span class="pill pill-fix">تعديل</span>':''}}</div><button class="save-btn${{isSaved?' is-saved':''}}" type="button" data-save="${{it.uid}}">${{isSaved?'✓ حفظته':'احفظه'}}</button></div><div class="src-line">${{esc(it.sources.join(' · '))}}</div><div class="q-text">${{esc(it.text)}}</div>${{bodyHtml}}</article>`);
         }}
         list.innerHTML = out.length ? out.join('') : '<div class="empty">مفيش أسئلة مطابقة.</div>';
         updateProgress();

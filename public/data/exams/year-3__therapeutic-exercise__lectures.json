@@ -6,9 +6,9 @@
   "year": 3,
   "term": 1,
   "type": "rev",
-  "title": "Therapeutic Exercises II — شرح المنهج كامل (12 محاضرة)",
-  "badge": "📚 Therapeutic Exercises II · شرح الـ 12 محاضرة كاملة",
-  "h1": "Therapeutic Exercises II — شرح المنهج كامل",
+  "title": "Therapeutic Exercises II — شرح المحاضرات (12 محاضرة)",
+  "badge": "Therapeutic Exercises II · المحاضرات كاملة",
+  "h1": "ثيرا 2 — شرح الـ 12 محاضرة",
   "subtitle": "Posture · Maitland · Thoracic & Ribs · Mulligan · Manipulation · Kyphosis · Scoliosis · Core · McKenzie · SIJ · Piriformis · Peripheral MWM",
   "sections": [
     {
@@ -259,11 +259,11 @@
         },
         {
           "id": "therexlec-l1-pt11-note",
-          "title": "⭐ تحديث PT11: جملة Pectus Carinatum + Desc. Chain",
+          "title": "نقطتين من امتحان PT11",
           "nodes": [
             {
               "kind": "callout",
-              "html": "<b>من امتحان PT11 (Posture p51):</b> <i>\"When the chest wall develops, the cartilage that connects the ribs usually grows flat along the chest\"</i> → <b>Pigeon chest (Pectus carinatum / Keel chest)</b>. · تذكّر: <b>Key to good posture</b> = position of the spine. · <b>Flat foot (pronation)</b> ↔ knock knee ↔ femoral anteroversion + ext. tibial torsion."
+              "html": "في سلايد Posture p51: <i>\"When the chest wall develops, the cartilage that connects the ribs usually grows flat along the chest\"</i> → <b>Pigeon chest (Pectus carinatum / Keel chest)</b>. · <b>Key to good posture</b> = position of the spine. · <b>Flat foot (pronation)</b> ↔ knock knee ↔ femoral anteroversion + ext. tibial torsion."
             }
           ]
         }
@@ -2444,11 +2444,11 @@
         },
         {
           "id": "therexlec-l3-pt11-note",
-          "title": "⭐ تحديث PT11 & PT9: L5 FRS Rt & Rule of Threes",
+          "title": "ملحوظة من PT11 وPT9 (L5 FRS Rt & Rule of Threes)",
           "nodes": [
             {
               "kind": "callout",
-              "html": "<b>L5 FRS Rt (PT11):</b> Non-neutral / monolytic lesion (تحت L2 مفيش neutral!) → Fryette 2nd law (rotation قبل side bending، نفس الاتجاه) → 1st line: Manipulation. · <b>Rule of Threes (PT9):</b> TP of T8 = level of SP of <b>T7</b> (full level below)."
+              "html": "<b>L5 FRS Rt (PT11):</b> Non-neutral / monolytic lesion (تحت L2 مفيش neutral) → Fryette 2nd law (rotation قبل side bending في نفس الاتجاه) → أول خط علاج Manipulation. · <b>Rule of Threes (PT9):</b> TP of T8 = level of SP of <b>T7</b>."
             }
           ]
         }
@@ -4960,11 +4960,11 @@
         },
         {
           "id": "therexlec-l6-pt12-err",
-          "title": "⚠️ تصحيح أرقام Kyphosis (PT8 vs PT12 Midterm)",
+          "title": "فرق رقمي مهم في Kyphosis (40 vs 50–59)",
           "nodes": [
             {
               "kind": "callout",
-              "html": "من نص سلايد p10: <b>\"Level of kyphosis increases with age. Often after the age of 40.\"</b> (لذا PT8 \"after 50\" = FALSE و PT12 Mid \"after 40\" = TRUE). أما سن <b>50–59</b> في النساء فهو سن <b>أكبر تغيّر في الزاوية (greatest change in angle)</b>!"
+              "html": "نص سلايد p10: <b>\"Level of kyphosis increases with age. Often after the age of 40.\"</b> (عشان كده PT8 \"after 50\" كانت False وميدتيرم PT12 \"after 40\" كانت True). وسن <b>50–59</b> في الستات هو سن أكبر تغيّر في الزاوية."
             }
           ]
         }
@@ -5669,7 +5669,7 @@
             },
             {
               "kind": "callout",
-              "html": "<b>⚠️ تصحيح خطأ السلايد (p31 vs p32 — مؤكّد في PT11 مرتين!):</b> نص سلايد p31 كاتب إن بروز الضلوع (rib prominence) على الـ <i>opposite side</i>، وده <b>غلط!</b> رسمة السلايد اللي جنبها مباشرةً (<b>p32</b>) كاتبة بالنص: <i>\"rib pushed posteriorly — <b>Convex side</b>\"</i>. إذن: <b>Vertebral body</b> rotates toward <b>CONVEX (SAME) side → Rib hump on SAME (convex) side!</b> والـ spinous process deviates toward the <b>concave</b> side."
+              "html": "<b>ملحوظة PT12:</b> نص سلايد p31 مكتوب فيه إن الـ rib prominence على الـ <i>opposite side</i> وده غلط. رسمة السلايد اللي جنبها (<b>p32</b>) كاتبة <i>\"rib pushed posteriorly — <b>Convex side</b>\"</i> وPT11 أكدوا إن الصح <b>same / convex side</b>. والـ spinous process بيروح ناحية الـ concave."
             }
           ]
         },
@@ -6013,7 +6013,7 @@
         },
         {
           "id": "therexlec-l8-c2",
-          "title": "2. Six Functions of the Core (سؤال الريتن التاني في PT11!)",
+          "title": "2. Six Functions of the Core (سؤال ريتن في PT11)",
           "nodes": [
             {
               "kind": "html",
@@ -6245,7 +6245,7 @@
         },
         {
           "id": "therexlec-l9-c2",
-          "title": "2. Postural vs Dysfunction vs Derangement (جدول الامتحانات!)",
+          "title": "2. Postural vs Dysfunction vs Derangement (جدول مهم)",
           "nodes": [
             {
               "kind": "compare",
@@ -6521,7 +6521,7 @@
         },
         {
           "id": "therexlec-l10-c3",
-          "title": "3. Special Assessment Tests (10 Tests — أسئلة الامتحان!)",
+          "title": "3. Special Assessment Tests (10 Tests)",
           "nodes": [
             {
               "kind": "compare",
@@ -6767,7 +6767,7 @@
         },
         {
           "id": "therexlec-l11-c3",
-          "title": "3. The 5 Special Tests (حاسمة جداً في التوصيل والـ MCQ!)",
+          "title": "3. The 5 Special Tests (مهمين في التوصيل والـ MCQ)",
           "nodes": [
             {
               "kind": "compare",

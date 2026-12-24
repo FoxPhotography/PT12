@@ -92,10 +92,10 @@ def render_html(items, true_list, stats):
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Therapeutic Exercises II — بنك الامتحانات الشامل ({stats['total']} سؤال) | pivot · PT12</title>
-  <meta name="description" content="بنك امتحانات Therapeutic Exercises II الموحّد لـ PT12 — {stats['total']} سؤال حرفي بدون تكرار (PT11 · PT10 · PT9 · PT8 · PT7 · PT12 Mid · 2021 · 2017) + {stats['matching']} جداول توصيل تفاعلية + {stats['written']} أسئلة ريتن نموذجية + {stats['cards']} كارت." />
-  <meta property="og:title" content="Therapeutic Exercises II — بنك الفاينل الشامل ({stats['total']} سؤال) | pivot" />
-  <meta property="og:description" content="تحليل دماغ د. ياسمين رشدي + تصحيحات أخطاء السلايدات + {stats['total']} سؤال MCQ و True/False + توصيل تفاعلي + ريتن." />
+  <title>Therapeutic Exercises II — أسئلة الفاينل ({stats['total']} سؤال) | pivot</title>
+  <meta name="description" content="أسئلة امتحانات Therapeutic Exercises II من 2017 لحد PT11 وميدتيرم PT12 بدون تكرار، ومعاها التوصيل والريتن وكاردات سريعة." />
+  <meta property="og:title" content="Therapeutic Exercises II — أسئلة الفاينل | pivot" />
+  <meta property="og:description" content="{stats['total']} سؤال من السنين اللي فاتت مترتبين بالأكتر تكراراً + التوصيل والريتن." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -404,23 +404,23 @@ def render_html(items, true_list, stats):
         <div class="brand">
           <button class="menu-btn" id="openDrawer" type="button" aria-label="فتح القائمة">☰ الأقسام</button>
           <span class="brand-dot"></span>
-          <h1>Therapeutic Exercises II — بنك الفاينل الشامل ({stats['total']} سؤال)</h1>
+          <h1>ثيرا 2 — أسئلة الفاينل ({stats['total']})</h1>
         </div>
         <div class="nav-links">
           <a class="back-pill" href="/year-3/therapeutic-exercise/final-pt11">PT 11</a>
-          <a class="back-pill" href="/year-3/therapeutic-exercise/lectures">شرح الـ 12 محاضرة</a>
-          <a class="back-pill" href="/">← الرئيسية</a>
+          <a class="back-pill" href="/year-3/therapeutic-exercise/lectures">المحاضرات (12)</a>
+          <a class="back-pill" href="/">الرئيسية</a>
           <span class="counter-pill" id="savedCounter">حفظت 0 / {stats['total']}</span>
         </div>
       </div>
       <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
       <div class="controls-row">
         <div class="mode-switch" role="tablist">
-          <button class="mode-btn is-active" id="modeCram" type="button">👀 وضع البصمجة</button>
-          <button class="mode-btn" id="modeQuiz" type="button">🧪 اختبر نفسك</button>
+          <button class="mode-btn is-active" id="modeCram" type="button">حفظ سريع</button>
+          <button class="mode-btn" id="modeQuiz" type="button">اختبر نفسك</button>
         </div>
         <div class="search-box">
-          <input id="searchInput" type="search" placeholder="ابحث بكلمة أو رقم سؤال أو مصدر (PT11, PT10, PT8, SIJ...)" autocomplete="off" />
+          <input id="searchInput" type="search" placeholder="ابحث بكلمة أو رقم سؤال أو دفعة (PT11, PT10, SIJ...)" autocomplete="off" />
         </div>
       </div>
     </div>
@@ -431,67 +431,64 @@ def render_html(items, true_list, stats):
   <div class="shell">
     <aside class="sidebar" id="filtersStrip" aria-label="الأقسام والفلاتر">
       <div class="sb-close-row">
-        <span class="sb-title">الأقسام والفلاتر</span>
+        <span class="sb-title">الأقسام</span>
         <button class="sb-close-btn" id="closeDrawer" type="button" aria-label="إغلاق القائمة">✕</button>
       </div>
 
       <div class="sb-group">
-        <div class="sb-kicker">بنك الأسئلة ({stats['total']})</div>
-        <button class="sb-item is-active" data-filter="all" type="button"><span>الكل (مرتّب بالتوقع)</span><span class="sb-count">{stats['total']}</span></button>
-        <button class="sb-item" data-filter="must" type="button"><span>🔥 الأعلى توقعاً</span><span class="sb-count">{stats['must']}</span></button>
-        <button class="sb-item sb-item-blue" data-filter="pt11" type="button"><span>⭐ أسئلة PT11</span><span class="sb-count">{stats['pt11']}</span></button>
-        <button class="sb-item" data-filter="postmid" type="button"><span>ما بعد الميد (Scol/Core/McK/SIJ/Piri)</span><span class="sb-count">{stats['postMid']}</span></button>
-        <button class="sb-item" data-filter="repeat" type="button"><span>🎯 متكرر (2x+)</span><span class="sb-count">{stats['repeat']}</span></button>
+        <div class="sb-kicker">الأسئلة ({stats['total']})</div>
+        <button class="sb-item is-active" data-filter="all" type="button"><span>الكل</span><span class="sb-count">{stats['total']}</span></button>
+        <button class="sb-item" data-filter="must" type="button"><span>أهم أسئلة</span><span class="sb-count">{stats['must']}</span></button>
+        <button class="sb-item sb-item-blue" data-filter="pt11" type="button"><span>PT11</span><span class="sb-count">{stats['pt11']}</span></button>
+        <button class="sb-item" data-filter="postmid" type="button"><span>بعد الميد</span><span class="sb-count">{stats['postMid']}</span></button>
+        <button class="sb-item" data-filter="repeat" type="button"><span>اتكررت قبل كده</span><span class="sb-count">{stats['repeat']}</span></button>
         <button class="sb-item" data-filter="mcq" type="button"><span>MCQ</span><span class="sb-count">{stats['mcq']}</span></button>
         <button class="sb-item" data-filter="tf" type="button"><span>True / False</span><span class="sb-count">{stats['tf']}</span></button>
         <button class="sb-item" data-filter="pt12" type="button"><span>ميدتيرم PT12</span><span class="sb-count">{stats['pt12']}</span></button>
-        <button class="sb-item" data-filter="fixes" type="button"><span>⚠️ تصحيحات وأخطاء السلايدات</span><span class="sb-count">{stats['corrections']}</span></button>
+        <button class="sb-item" data-filter="fixes" type="button"><span>فيها تعديل</span><span class="sb-count">{stats['corrections']}</span></button>
         <button class="sb-item" data-filter="unsaved" type="button"><span>لسه ما اتحفظش</span><span class="sb-count">•••</span></button>
       </div>
 
       <div class="sb-divider"></div>
 
       <div class="sb-group">
-        <div class="sb-kicker">التوصيل والريتن والخلاصة</div>
-        <button class="sb-item sb-item-blue" data-filter="matching" type="button"><span>🔗 جداول التوصيل (تفاعلي)</span><span class="sb-count">{stats['matching']}</span></button>
-        <button class="sb-item sb-item-mc" data-filter="written" type="button"><span>✍️ أسئلة الريتن (Model Answer)</span><span class="sb-count">{stats['written']}</span></button>
-        <button class="sb-item sb-item-blue" data-filter="blueprint" type="button"><span>🧭 دماغ د. ياسمين وشكل الفاينل</span><span class="sb-count">مهم</span></button>
-        <button class="sb-item sb-item-mc" data-filter="cards" type="button"><span>🃏 كاردات الحفظ السريع</span><span class="sb-count">{stats['cards']}</span></button>
-        <button class="sb-item sb-item-true" data-filter="trueonly" type="button"><span>✓ جمل TRUE بس</span><span class="sb-count">{stats['trueRule']}</span></button>
+        <div class="sb-kicker">باقي المراجعة</div>
+        <button class="sb-item sb-item-blue" data-filter="matching" type="button"><span>التوصيل</span><span class="sb-count">{stats['matching']}</span></button>
+        <button class="sb-item sb-item-mc" data-filter="written" type="button"><span>الريتن</span><span class="sb-count">{stats['written']}</span></button>
+        <button class="sb-item sb-item-blue" data-filter="blueprint" type="button"><span>شكل الامتحان</span><span class="sb-count">ملخص</span></button>
+        <button class="sb-item sb-item-mc" data-filter="cards" type="button"><span>كاردات سريعة</span><span class="sb-count">{stats['cards']}</span></button>
+        <button class="sb-item sb-item-true" data-filter="trueonly" type="button"><span>جمل True بس</span><span class="sb-count">{stats['trueRule']}</span></button>
       </div>
     </aside>
 
     <main class="main-col">
       <section class="intro-card">
-        <div class="intro-title">المرجع الموحّد لـ PT12: كل امتحانات Therapeutic Exercises II (8 دفعات) بدون تكرار</div>
+        <div class="intro-title">أسئلة فاينل الثيرا كلها في مكان واحد</div>
         <p class="intro-sub">
-          مجمّع بالحرف من: <b>PT11 (2025 · 54 كومنت وصور) · PT10 (22 صفحة) · PT9 (73 صفحة) · PT8 (2023) · PT7 (2022) · PT12 Midterm (9/11/2026) · 2021 · 2017</b>.
-          مع فحص كل إجابة متعارضة على سلايدات د. ياسمين والكتاب (وتنبيهات أخطاء السلايدات الـ 3!).
+          مجمّع هنا امتحانات السنين اللي فاتت من 2017 لحد <b>PT11</b> ومعاهم <b>ميدتيرم PT12</b>. شلنا المتكرر ورتبنا الأسئلة من الأكتر تكراراً، وأي إجابة كان فيها لخبطة في الفايلات القديمة اتراجعت على السلايدات والكتاب.
         </p>
         <div class="stat-grid">
-          <div class="stat-box"><div class="stat-num">{stats['total']}</div><div class="stat-lbl">سؤال بدون تكرار</div></div>
+          <div class="stat-box"><div class="stat-num">{stats['total']}</div><div class="stat-lbl">سؤال</div></div>
           <div class="stat-box"><div class="stat-num">{stats['mcq']}</div><div class="stat-lbl">MCQ</div></div>
           <div class="stat-box"><div class="stat-num">{stats['tf']}</div><div class="stat-lbl">True / False</div></div>
           <div class="stat-box"><div class="stat-num">{stats['matching']} + {stats['written']}</div><div class="stat-lbl">توصيل + ريتن</div></div>
         </div>
         <div class="fix-note" style="margin-top:10px;border-right-color:var(--amber);background:var(--amber-bg);color:var(--cream);">
-          <b>⚠️ أهم 3 تصحيحات في السلايدات (اتأكدنا منها من الورق):</b>
-          (1) <b>Thoracic Scoliosis rib hump</b> = <b>SAME / Convex side</b> (غلط نص سلايد p31؛ رسمة p32 و PT11 أكدوا SAME).
-          (2) <b>Kyphosis age</b> = بتزيد غالباً بعد سن <b>40</b> (PT12 Mid)، وأكبر تغيّر في الزاوية عند النساء <b>50–59</b>.
-          (3) <b>FAIR test</b> = Flexion, <b>ADduction</b>, Internal Rotation (مش Abduction!).
+          <b>خلي بالك من 3 نقط كان فيهم لخبطة في الداتا:</b>
+          في <b>Thoracic Scoliosis</b> بروز الضلوع على نفس ناحية التحدّب (<code>same / convex</code>) مش العكس زي ما اتكتبت غلط في السلايد، وزيادة الـ <b>Kyphosis</b> بتبدأ غالباً بعد سن <b>40</b> (وأكبر تغيّر في الستات <b>50–59</b>)، و<b>FAIR test</b> يعني <code>Flexion, ADduction, IR</code> مش Abduction.
         </div>
         <div class="teaser-row">
           <button class="teaser-btn t-blue" id="openBlueprint" type="button">
-            <span>🧭 تحليل دماغ د. ياسمين وشكل الفاينل المتوقع</span><span>افتحه ←</span>
+            <span>شكل الامتحان المتوقع</span><span>افتحه ←</span>
           </button>
           <button class="teaser-btn t-amber" id="openMatching" type="button">
-            <span>🔗 الـ {stats['matching']} جداول توصيل تفاعلية (3 منهم جم في PT10 &amp; PT11!)</span><span>افتحهم ←</span>
+            <span>أسئلة التوصيل ({stats['matching']} جداول)</span><span>افتحهم ←</span>
           </button>
           <button class="teaser-btn t-amber" id="openWritten" type="button">
-            <span>✍️ الـ {stats['written']} أسئلة ريتن نموذجية (بتحط 2 في الفاينل!)</span><span>افتحهم ←</span>
+            <span>أسئلة الريتن ({stats['written']} أسئلة)</span><span>افتحهم ←</span>
           </button>
           <button class="teaser-btn t-green" id="openTrueRule" type="button">
-            <span>✓ الصح والغلط: {stats['tfFalse']} False ({stats['tfFalsePct']}%) vs {stats['tfTrue']} True ({stats['tfTruePct']}%)</span><span>{stats['trueRule']} جملة ←</span>
+            <span>جمل True بس في الصح والغلط</span><span>{stats['trueRule']} جملة ←</span>
           </button>
         </div>
       </section>
@@ -583,57 +580,54 @@ def render_html(items, true_list, stats):
       function renderBlueprint() {{
         return `
           <div class="panel-box" style="border-color:rgba(234,184,108,0.48);background:linear-gradient(135deg, rgba(234,184,108,0.14), rgba(34,32,28,0.96));">
-            <h2 class="panel-title" style="color:var(--amber);">🧠 دماغ د. ياسمين رشدي في فاينل Therapeutic Exercises II</h2>
+            <h2 class="panel-title" style="color:var(--amber);">نظام الفاينل على حسب الامتحانات اللي فاتت</h2>
             <ul class="bp-list">
-              <li><b>ملاحظة رسمية من جروب الدفعة (Therapeutic2 PT12):</b> لسه ما نزلش إعلان رسمي لشكل الفاينل لـ PT12 (الميدتيرم كان case + 20 MCQ + 10 T/F يوم 9/11/2026). لكن بعد تحليل <b>PT11 + PT10 + PT9 + PT8 + PT7</b>، نظام الدكتورة ثابت جداً!</li>
-              <li><b>شكل الامتحان المتوقع بناءً على PT10 &amp; PT11:</b>
-                <b>(1) MCQs</b> (الغالبية الساحقة — معظمها بصيغة <code>Which is TRUE</code> / <code>All of the following EXCEPT</code> / <code>A or B or Both or Neither</code>)،
-                <b>(2) 3 جداول توصيل (Matching)</b> من الجداول المباشرة في السلايدات،
-                <b>(3) سؤالين ريتن / Enumerate قصيرين</b> (زي PT10 و PT11 بالظبط!).</li>
-              <li><b>مصدر الأسئلة الحرفي:</b> PT11 أكدت إن <b>معظم فاينل PT11 جه بالحرف من ملف PT10 + تجميعات وهينتات السلايدات</b>!</li>
-              <li><b>الجديد/الزيادة في PT12 عن PT11:</b> إحنا أخدنا <b>SIJ + Piriformis + Mulligan for Peripheral joints</b> (عكس PT11 اللي مخدوش محاضرة SIJ كاملة). والملغي رسمياً من العملي: <b>سكشن TMJ</b>.</li>
+              <li>لسه ما نزلش إعلان رسمي لشكل فاينل PT12، بس الميدتيرم كان case عليها 20 MCQ ومعاهم 10 T/F.</li>
+              <li>في <b>PT10 و PT11</b> الامتحان كان ماشي على نفس الشكل تقريباً: معظمه <b>MCQ</b> (وكتير منه <code>Which is true</code> أو <code>Except</code> أو <code>Both / Neither</code>)، ومعاهم <b>3 أسئلة توصيل</b> من جداول السلايدات، و<b>سؤالين ريتن</b> قصيرين.</li>
+              <li>أغلب فاينل PT11 جه قريب جداً من أسئلة PT10 والسلايدات، فدول أول حاجة تتذاكر كويس.</li>
+              <li>الفرق عندنا السنة دي إننا أخدنا <b>SIJ و Piriformis و Mulligan للـ Peripheral</b> (PT11 مخدوش محاضرة SIJ كاملة). وسكشن <b>TMJ</b> اتلغى.</li>
             </ul>
           </div>
 
           <div class="panel-box">
-            <h2 class="panel-title">🧭 تطور شكل الامتحان عبر الدفعات (2017 ← PT12)</h2>
+            <h2 class="panel-title">الامتحانات اللي فاتت كانت عاملة إزاي</h2>
             <div class="bp-table-wrap">
               <table class="bp-table">
                 <thead>
-                  <tr><th>الدفعة</th><th>النظام</th><th>أهم ملامحه</th></tr>
+                  <tr><th>الدفعة</th><th>الشكل</th><th>ملحوظة</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td><b>2017 / 2021</b></td><td>50 د (T/F + Dual MCQ + Match)</td><td>أسئلة Posture &amp; Maitland &amp; OKC/CKC &amp; Nerves</td></tr>
-                  <tr><td><b>PT7 (2022)</b></td><td>38 T/F + 38 Dual + 12 Match</td><td>Piriformis tests · Balance strategies · McKenzie</td></tr>
-                  <tr><td><b>PT8 (2023)</b></td><td>30 T/F + 38 Dual + 4 Match</td><td>نفس روح PT7 مع زيادة Mulligan/Manipulation/Kyphosis</td></tr>
-                  <tr><td><b>PT9 (2024)</b></td><td>MCQ + T/F (ركزت ع السلايدات)</td><td>SIJ controversial · Rule of Threes · 50–59 vs 40</td></tr>
-                  <tr><td><b>PT10 (2025)</b></td><td>43+ MCQ + 3 Match + 2 Written</td><td>الريتن: Principles of manip + CPR Lumbar</td></tr>
-                  <tr style="background:rgba(194,208,159,0.14);"><td><b>PT11 (Dec 2025)</b></td><td>MCQ (verbatim PT10!) + 3 Match + 2 Written</td><td>الريتن: Core functions + Principles of manip · نفس الـ 3 Matching</td></tr>
-                  <tr style="background:rgba(142,197,252,0.12);"><td><b>PT12 Midterm</b></td><td>10 MCQ (case) + 10 T/F</td><td>Kyphosis AP trap · FSR Rt · Death · PILL transient · Facet 60°</td></tr>
+                  <tr><td><b>2017 / 2021</b></td><td dir="ltr" style="text-align:right;">T/F + Dual MCQ + Match</td><td>Posture · Maitland · OKC/CKC · Nerves</td></tr>
+                  <tr><td><b>PT7</b></td><td dir="ltr" style="text-align:right;">38 T/F + 38 Dual + 12 Match</td><td>Piriformis · Balance · McKenzie</td></tr>
+                  <tr><td><b>PT8</b></td><td dir="ltr" style="text-align:right;">30 T/F + 38 Dual + 4 Match</td><td>زيادة في Mulligan · Manipulation · Kyphosis</td></tr>
+                  <tr><td><b>PT9</b></td><td dir="ltr" style="text-align:right;">MCQ + T/F</td><td>تركيز على تفاصيل السلايدات · SIJ</td></tr>
+                  <tr><td><b>PT10</b></td><td dir="ltr" style="text-align:right;">MCQ + 3 Match + 2 Written</td><td>الريتن: Principles of manipulation + Lumbar CPR</td></tr>
+                  <tr style="background:rgba(194,208,159,0.14);"><td><b>PT11</b></td><td dir="ltr" style="text-align:right;">MCQ + 3 Match + 2 Written</td><td>نفس الـ 3 توصيل + Core functions + Principles of manipulation</td></tr>
+                  <tr style="background:rgba(142,197,252,0.12);"><td><b>ميدتيرم PT12</b></td><td dir="ltr" style="text-align:right;">10 MCQ + 10 T/F</td><td>Kyphosis · FSR Rt · PILL · Facet 60°</td></tr>
                 </tbody>
               </table>
             </div>
           </div>
 
           <div class="panel-box">
-            <h2 class="panel-title">⚠️ الـ 3 أخطاء القاتلة في السلايدات / الأوراق (احفظ الصح!)</h2>
+            <h2 class="panel-title">3 نقط خلي بالك منهم في الداتا</h2>
             <ul class="bp-list">
-              <li><b>1. Thoracic Scoliosis rib prominence (Scoliosis p31 vs p32):</b> نص p31 كاتب <code>opposite side</code> بالغلط — لكن رسمة p32 و<b>سؤالين في PT11</b> أكدوا إن الصح <b><code>SAME / Convex side</code></b>!</li>
-              <li><b>2. Kyphosis age (Kyphosis p10):</b> بتزيد غالباً بعد سن <b><code>40</code></b> (عشان كده PT8 "after 50" كانت False و PT12 Midterm "after 40" كانت True!). بينما أكبر تغيّر في الزاوية عند النساء في عمر <b><code>50–59</code></b>.</li>
-              <li><b>3. FAIR test (تفريغ د. ياسمين PT12):</b> <b>F</b>lexion, <b>ADduction</b> (مش Abduction!), <b>I</b>nternal <b>R</b>otation.</li>
+              <li><b>Thoracic Scoliosis rib hump:</b> في نص سلايد p31 مكتوب <code>opposite side</code> بالغلط، لكن رسمة p32 وPT11 أكدوا إن الصح <b><code>same / convex side</code></b>.</li>
+              <li><b>سن الـ Kyphosis (سلايد p10):</b> بتزيد غالباً بعد سن <b>40</b> (ودي اللي جت في ميدتيرم PT12 True). أما سن <b>50–59</b> في الستات فهو أكبر تغيّر في الزاوية.</li>
+              <li><b>FAIR test:</b> الاختصار <b>F</b>lexion, <b>ADduction</b> (مش Abduction), <b>I</b>nternal <b>R</b>otation.</li>
             </ul>
           </div>
 
           <div class="panel-box">
-            <h2 class="panel-title">🎯 أكتر 7 مواضيع بتتكرر (رتّب مذاكرتك كده)</h2>
+            <h2 class="panel-title">أكتر حاجات بتتكرر</h2>
             <ul class="bp-list">
-              <li><b>1. Manipulation &amp; CPR:</b> الـ 8 Principles (سؤال ريتن متكرر سنتين!) + Lumbar CPR (&lt;16d, FABQ &lt;19, IR &gt;35°) vs Cervical CPR (&lt;38d, NDI &lt;11.50, not sedentary &gt;5h) + Complications 3 مستويات + Absolute/Relative CI.</li>
-              <li><b>2. Chest Deformities &amp; Ribs:</b> Pigeon/Keel (grows flat along chest) · Funnel/Sunken · Barrel (emphysema + arthritis) · Pump (AP) vs Bucket (Transverse) · Kyphosis vs Barrel chest.</li>
-              <li><b>3. Posture &amp; Gait:</b> Heel strike الـ 3 أسئلة · Runners (heel=knee / forefoot=ankle) · Midline gait (slow/guarded) vs Mild (toward) vs Severe disc/SIJ (away) · UCS (rhomboids WEAK!) &amp; LCS (hyperlordosis) · Shortened = LEFT · Descending chain.</li>
-              <li><b>4. Core Stabilization:</b> 6 Functions (سؤال ريتن PT11!) · Inner (Diaphragm TOP) vs Outer (Global dynamic) · 3 Rehab steps بالترتيب · TVA isolation errors.</li>
-              <li><b>5. McKenzie (MDT):</b> مقارنة Postural vs Dysfunction (&gt;8–12w, same dir) vs Derangement (DP, centralize, acute disc) + Irreducible.</li>
-              <li><b>6. Scoliosis &amp; Kyphosis:</b> Cobb &gt;10° / &gt;40° · Scoliometer 7°≈20° · Postural vs Structural · Scheuermann's · Congenital (fusion) · Schroth/SEAS/Klapp · Rib hump = SAME side!</li>
-              <li><b>7. SIJ &amp; Piriformis (مضافين لـ PT12!):</b> Sacrotuberous/sacrospinous = counternutation · Standing (side/ilium) vs Seated (sacrum) vs Rucklauf (direction) · LCS = single unit · Visceral inhibition · Freiberg / FAIR / Pace / Beatty / Mirkin!</li>
+              <li><b>Manipulation &amp; CPR:</b> الـ 8 principles (اتكررت ريتن سنتين) + فرق Lumbar CPR (&lt;16d, FABQ &lt;19, IR &gt;35°) عن Cervical CPR (&lt;38d, NDI &lt;11.50, مش sedentary &gt;5h) + الـ complications والـ contraindications.</li>
+              <li><b>Chest deformities &amp; Ribs:</b> Pigeon/Keel وFunnel/Sunken وBarrel، وPump (AP) مقابل Bucket (Transverse)، ومقارنة Kyphosis مع Barrel chest.</li>
+              <li><b>Posture &amp; Gait:</b> الـ 3 أسئلة بتوع heel strike، والـ runners، ومشية الـ midline/unilateral، وUCS/LCS (خلي بالك rhomboids ضعيفة مش tight)، والـ descending chain.</li>
+              <li><b>Core Stabilization:</b> الـ 6 functions، والفرق بين inner وouter، والـ 3 خطوات بالترتيب، وممنوعات تمرين الـ TVA.</li>
+              <li><b>McKenzie:</b> مقارنة Postural وDysfunction وDerangement (وIrreducible).</li>
+              <li><b>Scoliosis &amp; Kyphosis:</b> زوايا Cobb وScoliometer، أنواعهم، وطرق العلاج (Schroth / SEAS / Klapp).</li>
+              <li><b>SIJ &amp; Piriformis:</b> أربطة الـ counternutation، Standing vs Seated vs Rucklauf، واختبارات Freiberg / FAIR / Pace / Beatty / Mirkin.</li>
             </ul>
           </div>
         `;
@@ -642,8 +636,8 @@ def render_html(items, true_list, stats):
       function renderMatching() {{
         const out = [
           `<div class="panel-box" style="border-color:rgba(142,197,252,0.38);background:var(--blue-bg);">
-            <div class="panel-title" style="color:var(--blue);">🔗 جداول التوصيل التفاعلية (${{DATA.matching.length}} جداول)</div>
-            <p class="panel-sub" style="margin:0;">أول <b>3 جداول</b> جم <b>بالنص</b> في فاينل PT10 و PT11! في وضع <b>اختبر نفسك</b> اضغط المصطلح على الشمال وبعدين اضغط تعريفه الصحيح على اليمين (بدون قوائم منسدلة مزعجة!).</p>
+            <div class="panel-title" style="color:var(--blue);">أسئلة التوصيل (${{DATA.matching.length}} جداول)</div>
+            <p class="panel-sub" style="margin:0;">أول 3 جداول جم في PT10 وPT11. في وضع <b>اختبر نفسك</b> دوس على المصطلح شمال وبعدين تعريفه يمين.</p>
           </div>`
         ];
         for (const t of DATA.matching) {{
@@ -694,7 +688,7 @@ def render_html(items, true_list, stats):
                 </div>
                 <div class="match-actions">
                   <button type="button" class="m-act-btn" data-mreset="${{t.id}}">↻ إعادة الجدول</button>
-                  <button type="button" class="m-act-btn" data-mreveal="${{t.id}}">👀 إظهار الحل</button>
+                  <button type="button" class="m-act-btn" data-mreveal="${{t.id}}">إظهار الحل</button>
                 </div>
               </div>
             `);
@@ -706,8 +700,8 @@ def render_html(items, true_list, stats):
       function renderWritten() {{
         const out = [
           `<div class="panel-box" style="border-color:rgba(234,184,108,0.42);background:var(--amber-bg);">
-            <div class="panel-title" style="color:var(--amber);">✍️ أسئلة الريتن النموذجية (${{DATA.written.length}} أسئلة)</div>
-            <p class="panel-sub" style="margin:0;">بعكس Ergonomics، د. ياسمين حطّت <b>سؤالين ريتن / Enumerate في فاينل PT10 وفي فاينل PT11!</b> دول أهم 8 أسئلة مع إجاباتهم المختصرة الجاهزة للكتابة بالنص.</p>
+            <div class="panel-title" style="color:var(--amber);">أسئلة الريتن المتوقعة (${{DATA.written.length}} أسئلة)</div>
+            <p class="panel-sub" style="margin:0;">في PT10 وPT11 جه سؤالين ريتن في كل امتحان. دول أهم 8 أسئلة بإجابات مختصرة جاهزة للكتابة.</p>
           </div>`
         ];
         for (const w of DATA.written) {{
@@ -739,7 +733,7 @@ def render_html(items, true_list, stats):
         }}
         if (state.filter === 'cards') {{
           const q = state.q.trim().toLowerCase();
-          const cats = ['all', '⚠️ أخطاء السلايدات', 'أرقام وزوايا', 'تشوهات القفص', 'مقارنات حاسمة', 'اختبارات SIJ/Piriformis', 'Core & Flags'];
+          const cats = ['all', 'تعديلات الداتا', 'أرقام وزوايا', 'تشوهات القفص', 'مقارنات حاسمة', 'اختبارات SIJ/Piriformis', 'Core & Flags'];
           const ordered = cardOrder.map(i => DATA.flashcards[i]);
           const pool = ordered.filter(c => {{
             if (cardCat !== 'all' && c.cat !== cardCat) return false;
@@ -750,11 +744,11 @@ def render_html(items, true_list, stats):
           const headHtml = `
             <div class="mc-toolbar">
               <div class="mc-head-row">
-                <span class="mc-title">🃏 كاردات الحفظ السريع (${{pool.length}} كارت)</span>
+                <span class="mc-title">كاردات سريعة (${{pool.length}})</span>
                 <div class="mc-view-btns">
-                  <button type="button" class="mc-sub${{cardView === 'deck' ? ' is-active' : ''}}" data-cview="deck">🃏 كارت واحد</button>
-                  <button type="button" class="mc-sub${{cardView === 'grid' ? ' is-active' : ''}}" data-cview="grid">🗂️ عرض الكل</button>
-                  <button type="button" class="mc-sub" data-cshuffle="1">🔀 خلط</button>
+                  <button type="button" class="mc-sub${{cardView === 'deck' ? ' is-active' : ''}}" data-cview="deck">كارت واحد</button>
+                  <button type="button" class="mc-sub${{cardView === 'grid' ? ' is-active' : ''}}" data-cview="grid">عرض الكل</button>
+                  <button type="button" class="mc-sub" data-cshuffle="1">خلط</button>
                 </div>
               </div>
               <div class="mc-subpills">
@@ -773,7 +767,7 @@ def render_html(items, true_list, stats):
                     <div class="mc-hint">اضغط عشان الكارت يلف ↻</div>
                   </div>
                   <div class="mc-face mc-back">
-                    <div class="mc-face-top"><span class="num-pill">${{iLabel}}</span><span class="true-pill">الزتونة ✓</span></div>
+                    <div class="mc-face-top"><span class="num-pill">${{iLabel}}</span><span class="true-pill">الإجابة</span></div>
                     <div class="mc-face-a">${{c.ans.map(a => `<div class="mc-ans-bullet">${{esc(a)}}</div>`).join('')}}${{c.note ? `<div class="mc-note">${{esc(c.note)}}</div>` : ''}}</div>
                     <div class="mc-hint">اضغط تاني عشان ترجع ↺</div>
                   </div>
@@ -805,11 +799,10 @@ def render_html(items, true_list, stats):
           const q = state.q.trim().toLowerCase();
           out.push(`
             <div class="true-rule-box">
-              <div style="font-size:14px;font-weight:800;color:var(--green);margin-bottom:4px;">✓ إحصائية الصح والغلط الفعلية في بنك Therapeutic Exercises II</div>
+              <div style="font-size:14px;font-weight:800;color:var(--green);margin-bottom:4px;">جمل True بس في الصح والغلط</div>
               <p style="font-size:12.2px;color:#e2d9cb;margin:0;line-height:1.6;">
-                من إجمالي <b>${{DATA.stats.tf}}</b> سؤال صح وغلط فريد (PT7 + PT8 + PT12 Midterm):
-                <b>False = ${{DATA.stats.tfFalse}} (${{DATA.stats.tfFalsePct}}%)</b> مقابل <b>True = ${{DATA.stats.tfTrue}} (${{DATA.stats.tfTruePct}}%)</b>.
-                احفظ الـ <b>${{DATA.trueList.length}}</b> جملة TRUE اللي تحت بس — وأي جملة T/F غيرهم (خصوصاً لو مبدلة رقم زي <i>38 vs 16 · 50 vs 40 · FABQ vs NDI · external vs internal · opposite vs same</i>) كفة <b>False</b> هي الأرجح!
+                من <b>${{DATA.stats.tf}}</b> سؤال صح وغلط في الامتحانات القديمة، <b>${{DATA.stats.tfFalse}}</b> منهم False (${{DATA.stats.tfFalsePct}}%) و<b>${{DATA.stats.tfTrue}}</b> True (${{DATA.stats.tfTruePct}}%).
+                دي جمل الـ True اللي تحفظها، وأي جملة غيرها فيها تغيير رقم أو كلمة زي <i>38 vs 16</i> أو <i>50 vs 40</i> أو <i>external vs internal</i> بتبقى غالباً False.
               </p>
             </div>
           `);
@@ -839,7 +832,7 @@ def render_html(items, true_list, stats):
           }}
           out.push(`
             <div class="quiz-bar">
-              <span class="quiz-score">🧪 نتيجتك الحالية: ${{qRight}} صح من ${{qAnswered}} مجاوب (إجمالي ${{DATA.items.length}})</span>
+              <span class="quiz-score">نتيجتك: ${{qRight}} صح من ${{qAnswered}} (إجمالي ${{DATA.items.length}})</span>
               <button type="button" class="quiz-reset-btn" data-quizreset="1">↻ إعادة الاختبار</button>
             </div>
           `);
@@ -861,7 +854,7 @@ def render_html(items, true_list, stats):
               ? `<button class="show-opts-btn" type="button" data-exp="${{it.uid}}">${{showOpts ? 'إخفاء الاختيارات' : 'عرض باقي الاختيارات'}}</button>`
               : '';
             bodyHtml = `<div class="cram-ans"><span>✓</span><span>${{esc(rightText)}}</span></div>${{toggleBtn}}${{optsHtml}}`;
-            if (it.hook) bodyHtml += `<div class="hook"><b>💡 الزتونة:</b> ${{esc(it.hook)}}</div>`;
+            if (it.hook) bodyHtml += `<div class="hook"><b>ملحوظة:</b> ${{esc(it.hook)}}</div>`;
             if (it.correction) bodyHtml += `<div class="fix-note">${{esc(it.correction)}}</div>`;
           }} else {{
             const picked = state.quiz[it.uid];
@@ -874,7 +867,7 @@ def render_html(items, true_list, stats):
               }}
               return `<button type="button" class="${{cls.join(' ')}}" data-pick="${{it.uid}}:${{i}}"><span class="ltr">${{LETTERS[i]}}</span><span>${{esc(o)}}</span></button>`;
             }}).join('')}}</div>`;
-            if (answered && it.hook) bodyHtml += `<div class="hook"><b>💡 الزتونة:</b> ${{esc(it.hook)}}</div>`;
+            if (answered && it.hook) bodyHtml += `<div class="hook"><b>ملحوظة:</b> ${{esc(it.hook)}}</div>`;
             if (answered && it.correction) bodyHtml += `<div class="fix-note">${{esc(it.correction)}}</div>`;
           }}
 
@@ -885,7 +878,7 @@ def render_html(items, true_list, stats):
                   <span class="num-pill">#${{it.num}}</span>
                   <span class="pill ${{badgeClass(it.badge_kind)}}">${{esc(it.prob_label)}}</span>
                   <span class="pill pill-muted">${{kindLabel}}</span>
-                  ${{it.correction ? '<span class="pill pill-fix">تصحيح</span>' : ''}}
+                  ${{it.correction ? '<span class="pill pill-fix">تعديل</span>' : ''}}
                 </div>
                 <button class="save-btn${{isSaved ? ' is-saved' : ''}}" type="button" data-save="${{it.uid}}">${{isSaved ? '✓ حفظته' : 'احفظه'}}</button>
               </div>
