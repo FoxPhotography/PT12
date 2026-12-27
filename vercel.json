@@ -221,6 +221,14 @@
       "destination": "/year-3/therapeutic-exercise/final-pt11.html"
     },
     {
+      "source": "/year-3/rehabilitation/final",
+      "destination": "/year-3/rehabilitation/final.html"
+    },
+    {
+      "source": "/year-3/rehabilitation/final/",
+      "destination": "/year-3/rehabilitation/final.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

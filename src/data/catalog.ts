@@ -546,6 +546,21 @@ export const COURSE_CATALOG: CourseCatalogItem[] = [
     shortTag: 'ريهاب',
     exams: [
       {
+        route: '/year-3/rehabilitation/final',
+        dataId: 'year-3__rehabilitation__final',
+        type: 'fin',
+        label: 'أسئلة الفاينل',
+        note: '214 سؤال من الامتحانات والبنوك (أسابيع 1–8 فقط) + 6 توصيل + 34 كارت + ورقة الأرقام',
+        standalone: true,
+      },
+      {
+        route: '/year-3/rehabilitation/lectures',
+        dataId: 'year-3__rehabilitation__lectures',
+        type: 'rev',
+        label: 'شرح المحاضرات (8 أسابيع)',
+        note: 'المنهج كله لحد Wheelchair وAccessibility (بعد إلغاء آخر محاضرتين) + 284 سؤال',
+      },
+      {
         route: '/year-3/rehabilitation/mid-compilation',
         dataId: 'year-3__rehabilitation__mid-compilation',
         type: 'mid',
