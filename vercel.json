@@ -145,6 +145,15 @@
       ]
     },
     {
+      "source": "/p/fox-thera-4p8w2n(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
       "source": "/assets/p/(.*)",
       "headers": [
         {
@@ -170,6 +179,14 @@
     {
       "source": "/p/fox-patho-7m3r9q/",
       "destination": "/p/fox-patho-7m3r9q.html"
+    },
+    {
+      "source": "/p/fox-thera-4p8w2n",
+      "destination": "/p/fox-thera-4p8w2n.html"
+    },
+    {
+      "source": "/p/fox-thera-4p8w2n/",
+      "destination": "/p/fox-thera-4p8w2n.html"
     },
     {
       "source": "/year-3/ergonomics/final",

@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الـ 3 أسئلة المقالي — ثيرا 2</title>
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #191815;
+      --surface: #22201c;
+      --surface-2: #2c2924;
+      --border: rgba(251, 230, 206, 0.14);
+      --border-soft: rgba(251, 230, 206, 0.08);
+      --cream: #fbe6ce;
+      --text: #f3eadc;
+      --muted: #b6b1a3;
+      --burgundy: #8a2a1f;
+      --burgundy-soft: rgba(138, 42, 31, 0.24);
+      --green: #c2d09f;
+      --green-bg: rgba(194, 208, 159, 0.13);
+      --green-border: rgba(194, 208, 159, 0.4);
+      --amber: #eab86c;
+      --amber-bg: rgba(234, 184, 108, 0.13);
+      --amber-border: rgba(234, 184, 108, 0.4);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(880px 420px at 85% -12%, rgba(138, 42, 31, 0.22), transparent 60%),
+        radial-gradient(640px 340px at 10% 0%, rgba(194, 208, 159, 0.09), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(25, 24, 21, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+    .topbar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--burgundy);
+      box-shadow: 0 0 0 3px var(--burgundy-soft);
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--cream);
+      white-space: nowrap;
+    }
+    .local-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--amber);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      padding: 2px 8px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+    }
+    .mode-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .mode-btn.is-active {
+      background: var(--cream);
+      color: #191815;
+    }
+    .toggle-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 99px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .toggle-pill.is-on {
+      border-color: var(--green-border);
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 16px 14px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .lead-note {
+      background: rgba(34, 32, 28, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: #ddd2c0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .progress-pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--green);
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      padding: 2px 10px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 0.16s ease;
+    }
+    .q-card.is-done {
+      border-color: var(--green-border);
+    }
+
+    .q-header {
+      padding: 15px 16px 13px;
+      background: linear-gradient(135deg, rgba(138, 42, 31, 0.2), rgba(34, 32, 28, 0.96));
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .q-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .badge-num {
+      background: var(--cream);
+      color: #191815;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 99px;
+    }
+    .badge-src {
+      background: var(--burgundy-soft);
+      border: 1px solid rgba(217, 83, 79, 0.42);
+      color: #ffd4cc;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 99px;
+    }
+    .badge-count {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-soft);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 99px;
+    }
+    .save-btn {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 99px;
+      cursor: pointer;
+    }
+    .save-btn.is-saved {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green);
+    }
+
+    .q-en {
+      direction: ltr;
+      text-align: left;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--cream);
+      line-height: 1.38;
+      margin: 0;
+    }
+    .q-why {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .q-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .mnemonic-box {
+      background: linear-gradient(135deg, rgba(234, 184, 108, 0.14), rgba(44, 41, 36, 0.92));
+      border: 1px solid var(--amber-border);
+      border-radius: 13px;
+      padding: 13px 15px;
+      position: relative;
+    }
+    .mnemonic-box.is-hidden .mnemonic-content {
+      filter: blur(8px);
+      user-select: none;
+      opacity: 0.35;
+    }
+    .mnemonic-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .mnemonic-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--amber);
+    }
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: rgba(25, 24, 21, 0.65);
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+      cursor: pointer;
+    }
+    .mnemonic-phrase {
+      font-size: 18px;
+      font-weight: 900;
+      color: #fff3da;
+      line-height: 1.5;
+      margin: 0 0 6px;
+    }
+    .mnemonic-sub {
+      font-size: 12.5px;
+      color: #e5d8c2;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .item-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    @media (min-width: 680px) {
+      .item-grid.cols-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .pt-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .pt-item:hover {
+      border-color: rgba(251, 230, 206, 0.28);
+    }
+    .pt-item.is-checked {
+      border-color: var(--green-border);
+      background: rgba(194, 208, 159, 0.08);
+    }
+    .pt-key {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(251, 230, 206, 0.08);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--amber);
+      flex-shrink: 0;
+    }
+    .pt-item.is-checked .pt-key {
+      background: var(--green);
+      color: #191815;
+      border-color: var(--green);
+    }
+    .pt-content {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .pt-en {
+      direction: ltr;
+      text-align: left;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--cream);
+      line-height: 1.38;
+    }
+    .pt-en .hl {
+      color: var(--amber);
+      text-decoration: underline;
+      text-decoration-color: rgba(234, 184, 108, 0.45);
+      text-underline-offset: 2px;
+    }
+    .pt-clue {
+      direction: ltr;
+      text-align: left;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 11.8px;
+      color: var(--green);
+      line-height: 1.4;
+      display: none;
+    }
+    body.show-clues .pt-clue {
+      display: block;
+    }
+    .pt-ar {
+      font-size: 12.2px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .pt-ar b {
+      color: #f0dfbe;
+      font-weight: 800;
+    }
+
+    /* Hidden state in quiz mode */
+    .pt-item.is-masked .pt-en,
+    .pt-item.is-masked .pt-clue,
+    .pt-item.is-masked .pt-ar {
+      visibility: hidden;
+    }
+    .pt-item.is-masked {
+      position: relative;
+      border-style: dashed;
+      border-color: rgba(251, 230, 206, 0.22);
+    }
+    .pt-item.is-masked::after {
+      content: 'اضغط عشان تكشف النقطة';
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding-right: 44px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 2px;
+    }
+    .btn-row {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .act-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 11.8px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 99px;
+      cursor: pointer;
+    }
+    .act-btn:hover {
+      border-color: rgba(251, 230, 206, 0.42);
+    }
+    .act-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .groups-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .g-chip {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #e6dac6;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 4px 9px;
+    }
+    .g-chip b {
+      color: var(--amber);
+      font-family: 'Inter', system-ui, sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    details.backup {
+      background: var(--surface);
+      border: 1px dashed rgba(251, 230, 206, 0.22);
+      border-radius: var(--radius);
+      padding: 12px 15px;
+    }
+    details.backup summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    details.backup summary::-webkit-details-marker { display: none; }
+    details.backup summary::after {
+      content: 'افتح +';
+      font-size: 11.5px;
+      color: var(--amber);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    details.backup[open] summary::after {
+      content: 'اقفل −';
+    }
+    .backup-inner {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .backup-card {
+      background: rgba(25, 24, 21, 0.55);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .backup-title {
+      direction: ltr;
+      text-align: left;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--cream);
+      margin: 0;
+    }
+    .backup-mnemonic {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--amber);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: 10px;
+      padding: 8px 11px;
+    }
+    .backup-list {
+      margin: 0;
+      padding-left: 20px;
+      direction: ltr;
+      text-align: left;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .backup-list li { margin-bottom: 3px; }
+
+    @media (max-width: 560px) {
+      .brand h1 { font-size: 14px; }
+      .q-en { font-size: 15px; }
+      .mnemonic-phrase { font-size: 15.8px; }
+      .q-header, .q-body { padding: 12px; }
+    }
+
+    @media print {
+      body { background: #fff !important; color: #111 !important; }
+      .topbar, .card-actions, .save-btn, details.backup:not([open]) { display: none !important; }
+      .q-card, .mnemonic-box, .pt-item, .lead-note {
+        background: #fff !important;
+        border-color: #bbb !important;
+        color: #111 !important;
+        break-inside: avoid;
+      }
+      .q-en, .mnemonic-phrase, .pt-en, .pt-ar, .pt-ar b, .pt-key { color: #111 !important; }
+      .pt-item.is-masked .pt-en, .pt-item.is-masked .pt-ar { visibility: visible !important; }
+      .pt-item.is-masked::after { display: none !important; }
+      .mnemonic-box.is-hidden .mnemonic-content { filter: none !important; opacity: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="dot"></span>
+        <h1>الـ 3 أسئلة المقالي — ثيرا 2</h1>
+        <span class="local-tag">لينك خاص</span>
+      </div>
+      <div class="controls">
+        <div class="mode-switch" role="tablist" aria-label="وضع المذاكرة">
+          <button type="button" class="mode-btn is-active" id="modeStudy">ذاكر بالتحشيشة</button>
+          <button type="button" class="mode-btn" id="modeQuiz">اختبر نفسك</button>
+        </div>
+        <button type="button" class="toggle-pill" id="toggleClues" title="لو السؤال طلب سطر شرح قصير">+ سطر شرح قصير</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="lead-note">
+      <span>الـ 3 أسئلة دول جم فعلاً عند الدكتورة في <b>PT10 و PT11</b>، وعلى نظام <b>Enumerate / Short Essay</b> من غير رغي — تحشيشة تفكّرك بالترتيب والكلمات الإنجليزي اللي تكتبها في الورقة.</span>
+      <span class="progress-pill" id="progPill">حفظت 0 / 3</span>
+    </div>
+
+    <div id="cardsRoot" style="display:flex;flex-direction:column;gap:16px;"></div>
+
+    <details class="backup">
+      <summary>خطة بديلة احتياطي (Cervical CPR &amp; Core Tests)</summary>
+      <div class="backup-inner">
+        <div class="backup-card">
+          <h3 class="backup-title">Backup 1: Enumerate Cervical Manipulation CPR (7 Factors)</h3>
+          <div class="backup-mnemonic">تحشيشة: «ندي 11.5 من الجنبين، 38 يوم وفرق لفّ 10° — مش قاعدة 5 ساعات، بترتاح بالحركة ومفيش تنميل!»</div>
+          <ol class="backup-list">
+            <li>Initial <b>NDI &lt; 11.50</b></li>
+            <li><b>Bilateral</b> involvement pattern</li>
+            <li>Symptom duration <b>&lt; 38 days</b></li>
+            <li>Side-to-side cervical <b>rotation difference &gt; 10°</b></li>
+            <li><b>NOT</b> sedentary work <b>&gt; 5 hours/day</b></li>
+            <li>Feels <b>better moving neck</b>, not worse with extension</li>
+            <li><b>Spondylosis without radiculopathy</b></li>
+          </ol>
+        </div>
+        <div class="backup-card">
+          <h3 class="backup-title">Backup 2: Core Stabilization — 3 Rehab Steps &amp; 6 Assessment Tests</h3>
+          <div class="backup-mnemonic">تحشيشة الخطوات: «تعلّم (Skill) ← اقوى (Strength) ← عيش (Functional)» · الاختبارات: «برون، سورينسون، سايد، رجل، كيرل، تريندل»</div>
+          <ol class="backup-list">
+            <li><b>3 Rehab Steps:</b> Motor skill learning (isolate TVA, Multifidus, Pelvic floor) → Strength &amp; endurance → Functional integration ("Brace before you move").</li>
+            <li><b>6 Tests:</b> Prone instability · Biering-Sorenson · Side bridge · Leg lowering · Curl-up · Modified Trendelenburg.</li>
+          </ol>
+        </div>
+      </div>
+    </details>
+  </main>
+
+  <script>
+    const QUESTIONS = [
+      {
+        id: 'q1_manip',
+        num: 'سؤال 1',
+        src: 'اتكرر PT10 و PT11',
+        title: 'Enumerate Principles of Application of Manipulation (8 Principles)',
+        why: 'ده أكتر سؤال ريتن اتكرر عند الدكتورة — جه في PT10 وجه تاني في PT11 بالحرف.',
+        phrase: '«جعفر لَقط فِكرة في ثانية: فاست (V)، أقل (A)، بالانس (B)، مكمّل (M)»',
+        story: 'تخيل نفسك قدام السرير: بتفتح المفصل (G) وتعزل الفقرة (L)، تحدد هتزق فين (F) وتسنّد إيدك فين (F)، وبعدين خطفة سريعة (V) ومسافة قد عقلة الصباع (A)، وإنت والعيان هاديين ومتزنين (B)، وتكمّل باقي الفقرات اللي زيها (M).',
+        groups: [
+          '<b dir="ltr">G · L</b> جهّز المفصل',
+          '<b dir="ltr">F · F</b> الاتجاه والسنادة',
+          '<b dir="ltr">V · A</b> طريقة الخبطة',
+          '<b dir="ltr">B · M</b> قفلة الشغل'
+        ],
+        cols: 2,
+        items: [
+          { key: 'G', en: 'Joint <span class="hl">G</span>apping', ar: '<b>جعفر</b> → وسّع/افتح المفصل (والطرقعة مش الهدف)', clue: 'Separate joint surfaces; pop is NOT the goal' },
+          { key: 'L', en: '<span class="hl">L</span>ocalization', ar: '<b>لَقط</b> → اعزل الفقرة المستهدفة لوحدها', clue: 'Isolate target vertebra as apex of 2 curves' },
+          { key: 'F', en: '<span class="hl">F</span>orce Direction', ar: '<b>فِكرة</b> → وجّه القوة صح حسب المفصل', clue: 'Calculated & specific to joint anatomy' },
+          { key: 'F', en: '<span class="hl">F</span>ulcrum', ar: '<b>في</b> (ثانية) → نقطة الارتكاز اللي بتحدد الحركة', clue: 'Point of leverage to localize motion' },
+          { key: 'V', en: '<span class="hl">V</span>elocity', ar: '<b>فاست (V)</b> → سرعة عالية وزمن قصير (خطفة)', clue: 'High-speed, short-duration thrust' },
+          { key: 'A', en: '<span class="hl">A</span>mplitude', ar: '<b>أقل (A)</b> → مسافة صغيرة جداً (≈ 1/8 إنش)', clue: 'Small movement (≈ 1/8 inch at joint)' },
+          { key: 'B', en: '<span class="hl">B</span>alance & Control', ar: '<b>بالانس (B)</b> → إنت والمريض ريلاكس وارتفاع السرير مظبوط', clue: 'Patient & therapist relaxed; proper table height' },
+          { key: 'M', en: '<span class="hl">M</span>aintenance', ar: '<b>مكمّل (M)</b> → شوف باقي الفقرات اللي بنفس الـ dominance', clue: 'Treat other segments with same dominance' }
+        ]
+      },
+      {
+        id: 'q2_core',
+        num: 'سؤال 2',
+        src: 'جه في PT11',
+        title: 'Enumerate Functions of Core Muscles (6 Functions)',
+        why: 'ده السؤال التاني في فاينل PT11 — مباشر Enumerate من سلايد Core وبيتكتب في دقيقة.',
+        phrase: '«لا، اسكت فِـ ثانية، ركّـز!»',
+        story: 'اعتبر الـ Core مساعدين عربية شايلين جسمك: بيظبط شدّ العضلات (L) وميكانيك المفاصل (A)، يمتص الصدمات زي السوستة (S)، ينقل القوة (F)، يثبّت صدرك وحوضك (S)، وركّز دي بتفكّرك بـ 3 حاجات بزقّة النفس (Valsalva): تتنفس · تمسك نفسك · تولّد.',
+        groups: [
+          '<b dir="ltr">L · A</b> العضلة والمفصل',
+          '<b dir="ltr">S · F</b> صدمات وقوة',
+          '<b>S</b> تثبيت',
+          '<b dir="ltr">R · C · C</b> Valsalva'
+        ],
+        cols: 2,
+        items: [
+          { key: 'L', en: 'Maintains <span class="hl">L</span>ength-tension relationships & force couples', ar: '<b>لا (L)</b> → يحافظ على طول وشد العضلات الصح', clue: 'Optimal force production by aligned muscles' },
+          { key: 'A', en: 'Optimizes <span class="hl">A</span>rthrokinematics', ar: '<b>ا (A)</b> → يخلي حركة المفصل من جوه ناعمة', clue: 'Proper joint surface mechanics' },
+          { key: 'S', en: 'Provides <span class="hl">S</span>hock absorption', ar: '<b>اسـكت (S)</b> → سوستة تمتص الصدمات', clue: 'Absorbs impact forces during loading' },
+          { key: 'F', en: 'Enables efficient <span class="hl">F</span>orce transfer', ar: '<b>فِـ (F)</b> → ينقل القوة صح (تسريع وتهدئة)', clue: 'Acceleration & deceleration across segments' },
+          { key: 'S', en: '<span class="hl">S</span>tabilizes thorax & pelvis', ar: '<b>ثانية (S)</b> → يثبّت الصدر والحوض وقت الحركة', clue: 'Control during dynamic extremity motion' },
+          { key: 'R', en: 'Assists in <span class="hl">R</span>espiration, continence & childbirth (Valsalva)', ar: '<b>ركّز (R)</b> → 3 حاجات بزقّة النفس: تتنفس · تمسك نفسك · تولّد', clue: 'Diaphragm + pelvic floor IAP / Valsalva' }
+        ]
+      },
+      {
+        id: 'q3_cpr_lumb',
+        num: 'سؤال 3',
+        src: 'جه في PT10',
+        title: 'Enumerate Clinical Prediction Rules (CPR) for Lumbar Manipulation (5 Factors)',
+        why: 'ده السؤال التاني في فاينل PT10 — ومكرر في الـ MCQ في PT7 و PT8 و PT10. كده الـ 3 أسئلة كلهم جم فعلاً ريتن عند الدكتورة.',
+        phrase: '«16 يوم من غير رُكبة، فابكو 19، وركي لفّ 35، وفقرة قافشة!»',
+        story: 'تخيّل عيان ضهر جايلك جاهز للمانيبوليشن: وجعه أقل من 16 يوم، مش نازل تحت الركبة، مش خايف من الحركة (FABQ أقل من 19)، وركه بيلف لجوه كويس (أكتر من 35°)، وعنده فقرة واحدة في القطنية قافشة (Hypomobility).',
+        groups: [
+          '<b dir="ltr">&lt;16d · No Knee · FABQ &lt;19</b> تلاتة أقل / مفيش',
+          '<b dir="ltr">IR &gt;35° · Hypomobility</b> اتنين زيادة / قافشة'
+        ],
+        cols: 2,
+        items: [
+          { key: '16', en: 'Pain duration <span class="hl">&lt; 16 days</span>', ar: '<b>16 يوم</b> → أقل من 16 يوم (حالة لسه حديثة)', clue: 'Recent onset (acute/subacute)' },
+          { key: 'No', en: '<span class="hl">No symptoms distal</span> to the knee', ar: '<b>من غير رُكبة</b> → الوجع مش نازل تحت الركبة', clue: 'No radiating pain past the knee' },
+          { key: '19', en: '<span class="hl">FABQ</span> score <span class="hl">&lt; 19</span>', ar: '<b>فابكو 19</b> → خوف المريض من الحركة قليل (أقل من 19)', clue: 'Fear-Avoidance Beliefs Questionnaire' },
+          { key: '35', en: 'Hip <span class="hl">internal rotation &gt; 35°</span>', ar: '<b>وركي لفّ 35</b> → لفّ داخلي للورك أكتر من 35° (في رجل واحدة على الأقل)', clue: 'In at least one hip' },
+          { key: 'H', en: '<span class="hl">Hypomobility</span> in ≥ 1 lumbar segment', ar: '<b>فقرة قافشة</b> → تيبّس في فقرة قطنية واحدة على الأقل', clue: 'Restricted segmental mobility on exam' }
+        ]
+      }
+    ];
+
+    const STORE_KEY = 'thera2_written_local_v1';
+    let state = { mode: 'study', showClues: false, saved: {}, checked: {}, revealed: {}, hideMnemonic: {} };
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+      if (raw && typeof raw === 'object') {
+        state.saved = raw.saved || {};
+        state.checked = raw.checked || {};
+      }
+    } catch (_) {}
+
+    function persist() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({ saved: state.saved, checked: state.checked }));
+      } catch (_) {}
+    }
+
+    function updateProgress() {
+      const done = QUESTIONS.filter(q => state.saved[q.id]).length;
+      document.getElementById('progPill').textContent = `حفظت ${done} / ${QUESTIONS.length}`;
+    }
+
+    function render() {
+      const root = document.getElementById('cardsRoot');
+      document.body.classList.toggle('show-clues', state.showClues);
+      document.getElementById('modeStudy').classList.toggle('is-active', state.mode === 'study');
+      document.getElementById('modeQuiz').classList.toggle('is-active', state.mode === 'quiz');
+      document.getElementById('toggleClues').classList.toggle('is-on', state.showClues);
+
+      root.innerHTML = QUESTIONS.map(q => {
+        const isSaved = !!state.saved[q.id];
+        const mHidden = state.mode === 'quiz' && !state.hideMnemonic[q.id + '_show'];
+        const itemsHtml = q.items.map((it, idx) => {
+          const ik = `${q.id}:${idx}`;
+          const masked = state.mode === 'quiz' && !state.revealed[ik];
+          const checked = !!state.checked[ik];
+          return `
+            <div class="pt-item${masked ? ' is-masked' : ''}${checked && !masked ? ' is-checked' : ''}" data-item="${ik}" role="button" tabindex="0">
+              <div class="pt-key">${checked && !masked ? '✓' : it.key}</div>
+              <div class="pt-content">
+                <div class="pt-en">${idx + 1}. ${it.en}</div>
+                <div class="pt-clue">${it.clue}</div>
+                <div class="pt-ar">${it.ar}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <article class="q-card${isSaved ? ' is-done' : ''}">
+            <div class="q-header">
+              <div class="q-meta">
+                <div class="q-badges">
+                  <span class="badge-num">${q.num}</span>
+                  <span class="badge-src">${q.src}</span>
+                  <span class="badge-count">${q.items.length} نقط</span>
+                </div>
+                <button type="button" class="save-btn${isSaved ? ' is-saved' : ''}" data-save="${q.id}">${isSaved ? '✓ حفظته' : 'حفظته'}</button>
+              </div>
+              <h2 class="q-en">${q.title}</h2>
+              <p class="q-why">${q.why}</p>
+            </div>
+
+            <div class="q-body">
+              <div class="mnemonic-box${mHidden ? ' is-hidden' : ''}">
+                <div class="mnemonic-top">
+                  <span class="mnemonic-label">التحشيشة بالمصري</span>
+                  ${state.mode === 'quiz'
+                    ? `<button type="button" class="mini-btn" data-tmn="${q.id}">${mHidden ? 'اكشف التحشيشة' : 'اخفي التحشيشة'}</button>`
+                    : ''}
+                </div>
+                <div class="mnemonic-content">
+                  <p class="mnemonic-phrase">${q.phrase}</p>
+                  <p class="mnemonic-sub">${q.story}</p>
+                </div>
+              </div>
+
+              <div class="groups-strip">
+                ${q.groups.map(g => `<span class="g-chip">${g}</span>`).join('')}
+              </div>
+
+              <div class="item-grid${q.cols === 2 ? ' cols-2' : ''}">
+                ${itemsHtml}
+              </div>
+
+              <div class="card-actions">
+                <div class="btn-row">
+                  ${state.mode === 'quiz'
+                    ? `<button type="button" class="act-btn" data-revall="${q.id}">اكشف الكل</button>
+                       <button type="button" class="act-btn" data-hideall="${q.id}">اخفي الكل</button>`
+                    : `<button type="button" class="act-btn" data-resetcheck="${q.id}">مسح علامات الصح</button>`}
+                  <button type="button" class="act-btn" data-copy="${q.id}">نسخ الإجابة إنجليزي</button>
+                </div>
+                <span class="act-hint">${state.mode === 'quiz' ? 'اضغط على أي مربع فاضي عشان تكشفه وتختبر حفظك' : 'اضغط على أي نقطة تعلم عليها صح لما تحفظها'}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      updateProgress();
+    }
+
+    document.getElementById('modeStudy').addEventListener('click', () => { state.mode = 'study'; render(); });
+    document.getElementById('modeQuiz').addEventListener('click', () => {
+      state.mode = 'quiz';
+      state.revealed = {};
+      state.hideMnemonic = {};
+      render();
+    });
+    document.getElementById('toggleClues').addEventListener('click', () => {
+      state.showClues = !state.showClues;
+      render();
+    });
+
+    document.getElementById('cardsRoot').addEventListener('click', (e) => {
+      const saveBtn = e.target.closest('[data-save]');
+      if (saveBtn) {
+        const id = saveBtn.dataset.save;
+        state.saved[id] = !state.saved[id];
+        persist();
+        render();
+        return;
+      }
+      const tmnBtn = e.target.closest('[data-tmn]');
+      if (tmnBtn) {
+        const k = tmnBtn.dataset.tmn + '_show';
+        state.hideMnemonic[k] = !state.hideMnemonic[k];
+        render();
+        return;
+      }
+      const revAll = e.target.closest('[data-revall]');
+      if (revAll) {
+        const q = QUESTIONS.find(x => x.id === revAll.dataset.revall);
+        q.items.forEach((_, i) => state.revealed[`${q.id}:${i}`] = true);
+        render();
+        return;
+      }
+      const hideAll = e.target.closest('[data-hideall]');
+      if (hideAll) {
+        const q = QUESTIONS.find(x => x.id === hideAll.dataset.hideall);
+        q.items.forEach((_, i) => delete state.revealed[`${q.id}:${i}`]);
+        render();
+        return;
+      }
+      const resetChk = e.target.closest('[data-resetcheck]');
+      if (resetChk) {
+        const q = QUESTIONS.find(x => x.id === resetChk.dataset.resetcheck);
+        q.items.forEach((_, i) => delete state.checked[`${q.id}:${i}`]);
+        persist();
+        render();
+        return;
+      }
+      const copyBtn = e.target.closest('[data-copy]');
+      if (copyBtn) {
+        const q = QUESTIONS.find(x => x.id === copyBtn.dataset.copy);
+        const strip = s => s.replace(/<[^>]+>/g, '');
+        const txt = q.title + '\n' + q.items.map((it, i) => `${i + 1}. ${strip(it.en)}${state.showClues ? ' — ' + it.clue : ''}`).join('\n');
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(txt).then(() => {
+            copyBtn.textContent = '✓ اتنسخت';
+            setTimeout(() => { copyBtn.textContent = 'نسخ الإجابة إنجليزي'; }, 1400);
+          }).catch(() => {});
+        }
+        return;
+      }
+      const itemEl = e.target.closest('[data-item]');
+      if (itemEl) {
+        const ik = itemEl.dataset.item;
+        if (state.mode === 'quiz' && !state.revealed[ik]) {
+          state.revealed[ik] = true;
+        } else {
+          state.checked[ik] = !state.checked[ik];
+          persist();
+        }
+        render();
+      }
+    });
+
+    document.getElementById('cardsRoot').addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-item]')) {
+        e.preventDefault();
+        e.target.click();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
