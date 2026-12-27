@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ثيرا 2 — خلاصة الفاينل MCQ (83 سؤال · PT9–PT12) | pivot</title>
+  <meta name="description" content="83 سؤال MCQ من دفعات د. ياسمين (PT9 · PT10 · PT11 · PT12) بدون صح وغلط وبدون أسئلة PT7 · PT8 المنفردة، ومعاهم 3 جداول توصيل و8 ريتن." />
+  <meta property="og:title" content="ثيرا 2 — خلاصة الفاينل MCQ (PT9–PT12) | pivot" />
+  <meta property="og:description" content="83 سؤال MCQ مترتبين بالأقرب للامتحان + 3 توصيل + 8 ريتن + كاردات سريعة." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #191815;
+      --surface: #22201c;
+      --surface-2: #2c2924;
+      --border: rgba(251, 230, 206, 0.14);
+      --border-soft: rgba(251, 230, 206, 0.08);
+      --cream: #fbe6ce;
+      --text: #f3eadc;
+      --muted: #b6b1a3;
+      --burgundy: #8a2a1f;
+      --burgundy-soft: rgba(138, 42, 31, 0.24);
+      --green: #c2d09f;
+      --green-bg: rgba(194, 208, 159, 0.14);
+      --green-border: rgba(194, 208, 159, 0.42);
+      --amber: #eab86c;
+      --amber-bg: rgba(234, 184, 108, 0.14);
+      --red: #f28b82;
+      --red-bg: rgba(242, 139, 130, 0.15);
+      --blue: #8ec5fc;
+      --blue-bg: rgba(142, 197, 252, 0.13);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background:
+        radial-gradient(900px 420px at 85% -10%, rgba(138, 42, 31, 0.22), transparent 60%),
+        radial-gradient(700px 360px at 10% 0%, rgba(194, 208, 159, 0.10), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', system-ui, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(25, 24, 21, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+    .topbar-inner { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+    .title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--burgundy); box-shadow: 0 0 0 3px var(--burgundy-soft); flex-shrink: 0; }
+    .brand h1 { margin: 0; font-size: 15.5px; font-weight: 800; color: var(--cream); }
+    .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .back-pill, .counter-pill {
+      text-decoration: none; font-size: 11.5px; font-weight: 700; color: var(--cream);
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 3px 10px; border-radius: 99px; white-space: nowrap;
+    }
+    .back-pill:hover { border-color: rgba(251,230,206,0.42); }
+    .prog-track { height: 4px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; }
+    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--burgundy), var(--amber), var(--green)); transition: width .25s ease; }
+    .controls-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .mode-switch {
+      display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 3px; flex-shrink: 0;
+    }
+    .mode-btn {
+      border: 0; background: transparent; color: var(--muted); font-family: inherit;
+      font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 8px; cursor: pointer; white-space: nowrap;
+    }
+    .mode-btn.is-active { background: var(--cream); color: #191815; }
+    .search-box { flex: 1; min-width: 170px; }
+    .search-box input {
+      width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      color: var(--cream); font-family: inherit; font-size: 13px; padding: 7px 11px; outline: none;
+    }
+    .search-box input:focus { border-color: rgba(251,230,206,0.42); }
+
+    .menu-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--cream);
+      font-family: inherit; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 99px;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .drawer-scrim { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(10, 9, 8, 0.65); backdrop-filter: blur(3px); }
+    .drawer-scrim.is-open { display: block; }
+
+    .shell {
+      max-width: 1240px; margin: 0 auto; padding: 14px 14px 56px;
+      display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start;
+    }
+    .main-col { min-width: 0; }
+    .sidebar {
+      position: fixed; top: 0; right: 0; bottom: 0; width: 276px; max-width: 86vw; z-index: 70;
+      background: #1e1c18; border-left: 1px solid var(--border);
+      padding: 14px 12px 28px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 12px;
+      transform: translateX(105%); transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: -12px 0 36px rgba(0,0,0,0.45);
+    }
+    .sidebar.is-open { transform: translateX(0); }
+    .sb-close-row { display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--border-soft); }
+    .sb-title { font-size: 13px; font-weight: 800; color: var(--cream); }
+    .sb-close-btn { border: 1px solid var(--border); background: var(--surface-2); color: var(--cream); border-radius: 8px; width: 28px; height: 28px; cursor: pointer; font-size: 14px; line-height: 1; }
+    .sb-group { display: flex; flex-direction: column; gap: 5px; }
+    .sb-kicker { font-size: 10.5px; font-weight: 800; color: var(--muted); padding: 0 8px 2px; letter-spacing: 0.2px; }
+    .sb-divider { height: 1px; background: var(--border-soft); margin: 2px 6px; }
+    .sb-item {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      border: 1px solid transparent; background: transparent; color: var(--muted);
+      font-family: inherit; font-size: 12.5px; font-weight: 700; text-align: right;
+      padding: 7px 10px; border-radius: 10px; cursor: pointer; transition: background .14s ease, color .14s ease;
+    }
+    .sb-item:hover { background: rgba(255,255,255,0.05); color: var(--cream); }
+    .sb-item.is-active { background: var(--burgundy); border-color: #a93b2d; color: #fff; }
+    .sb-count {
+      font-family: 'Inter', system-ui, sans-serif; font-size: 11px; font-weight: 700;
+      padding: 1px 7px; border-radius: 99px; background: rgba(255,255,255,0.08); color: var(--cream); flex-shrink: 0;
+    }
+    .sb-item.is-active .sb-count { background: rgba(0,0,0,0.28); color: #fff; }
+    .sb-item-true { color: var(--green); border-color: rgba(194,208,159,0.22); background: rgba(194,208,159,0.06); }
+    .sb-item-true.is-active { background: #4a5d32; border-color: var(--green); color: #fff; }
+    .sb-item-mc { color: var(--amber); border-color: rgba(234,184,108,0.22); background: rgba(234,184,108,0.06); }
+    .sb-item-mc.is-active { background: #8a5a19; border-color: var(--amber); color: #fff; }
+    .sb-item-blue { color: var(--blue); border-color: rgba(142,197,252,0.24); background: rgba(142,197,252,0.06); }
+    .sb-item-blue.is-active { background: #26598a; border-color: var(--blue); color: #fff; }
+
+    @media (min-width: 960px) {
+      .menu-btn, .sb-close-row, .drawer-scrim { display: none !important; }
+      .shell { grid-template-columns: 270px minmax(0, 1fr); gap: 18px; }
+      .sidebar {
+        position: sticky; top: 108px; right: auto; bottom: auto; width: auto; max-width: none;
+        transform: none !important; z-index: 10;
+        background: var(--surface); border: 1px solid var(--border); border-left: 1px solid var(--border);
+        border-radius: 16px; box-shadow: none; max-height: calc(100vh - 124px);
+      }
+    }
+
+    .intro-card {
+      background: linear-gradient(135deg, rgba(138, 42, 31, 0.24), rgba(34, 32, 28, 0.96));
+      border: 1px solid rgba(251, 230, 206, 0.2); border-radius: var(--radius);
+      padding: 13px 15px; margin-bottom: 12px;
+    }
+    .intro-title { font-size: 14.5px; font-weight: 800; color: var(--cream); margin-bottom: 4px; }
+    .intro-sub { font-size: 12.2px; color: #ddd2c0; margin: 0 0 10px; line-height: 1.55; }
+    .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    @media (max-width: 540px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+    .stat-box { background: rgba(23,22,19,0.55); border: 1px solid var(--border-soft); border-radius: 10px; padding: 7px 9px; text-align: center; }
+    .stat-num { font-size: 16px; font-weight: 800; color: var(--cream); line-height: 1.2; }
+    .stat-lbl { font-size: 10.5px; color: var(--muted); }
+    .teaser-row { display: grid; grid-template-columns: 1fr; gap: 7px; margin-top: 10px; }
+    @media (min-width: 680px) { .teaser-row { grid-template-columns: 1fr 1fr; } }
+    .teaser-btn {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      width: 100%; border-radius: 10px; padding: 8px 11px; font-family: inherit;
+      font-size: 11.8px; font-weight: 700; cursor: pointer; text-align: right;
+    }
+    .teaser-btn > span:last-child { white-space: nowrap; flex-shrink: 0; }
+    .t-green { border: 1px solid var(--green-border); background: var(--green-bg); color: var(--green); }
+    .t-amber { border: 1px solid rgba(234,184,108,0.45); background: var(--amber-bg); color: var(--amber); }
+    .t-blue { border: 1px solid rgba(142,197,252,0.42); background: var(--blue-bg); color: var(--blue); }
+    .t-red { border: 1px solid rgba(242,139,130,0.45); background: var(--red-bg); color: #ffd4cc; }
+
+    @media (max-width: 540px) {
+      .topbar { padding: 8px 10px; }
+      .topbar-inner { gap: 6px; }
+      .brand h1 { font-size: 13.5px; line-height: 1.3; }
+      .back-pill, .counter-pill { font-size: 10.5px; padding: 2px 8px; }
+      .mode-btn { font-size: 11.5px; padding: 4px 10px; }
+      .search-box input { padding: 6px 10px; font-size: 12.5px; }
+    }
+
+    .q-list { display: flex; flex-direction: column; gap: 10px; }
+    .q-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 13px;
+      transition: border-color .15s ease;
+    }
+    .q-card.is-saved { border-color: var(--green-border); background: linear-gradient(180deg, rgba(194,208,159,0.06), var(--surface)); }
+    .q-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .num-pill { font-family: 'Inter', system-ui, sans-serif; font-weight: 700; font-size: 11.5px; background: var(--cream); color: #191815; padding: 2px 8px; border-radius: 99px; }
+    .pill { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 99px; border: 1px solid transparent; }
+    .pill-hot { background: var(--burgundy-soft); border-color: rgba(217,83,79,0.45); color: #ffcac2; }
+    .pill-amber { background: var(--amber-bg); border-color: rgba(234,184,108,0.4); color: var(--amber); }
+    .pill-new { background: var(--blue-bg); border-color: rgba(142,197,252,0.4); color: var(--blue); }
+    .pill-muted { background: rgba(255,255,255,0.06); border-color: var(--border-soft); color: var(--muted); }
+    .pill-fix { background: var(--red-bg); border-color: rgba(242,139,130,0.48); color: #ffd4cc; }
+    .src-line { font-size: 10.8px; color: var(--muted); margin-bottom: 6px; direction: ltr; text-align: left; font-family: 'Inter', system-ui, sans-serif; }
+    .save-btn { border: 1px solid var(--border); background: rgba(255,255,255,0.04); color: var(--muted); font-family: inherit; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px; cursor: pointer; }
+    .save-btn.is-saved { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
+    .q-text { direction: ltr; text-align: left; font-family: 'Inter', system-ui, sans-serif; font-size: 14px; font-weight: 600; color: var(--cream); line-height: 1.48; margin-bottom: 8px; }
+    .cram-ans {
+      direction: ltr; text-align: left; font-family: 'Inter', system-ui, sans-serif;
+      display: flex; align-items: center; gap: 8px;
+      background: var(--green-bg); border: 1px solid var(--green-border); color: var(--green);
+      border-radius: 10px; padding: 8px 11px; font-size: 13.5px; font-weight: 700;
+    }
+    .show-opts-btn { margin-top: 6px; border: 0; background: none; color: var(--muted); font-family: inherit; font-size: 11px; cursor: pointer; padding: 2px 0; text-decoration: underline; }
+    .mini-opts { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 5px; direction: ltr; }
+    .mini-opt { font-family: 'Inter', system-ui, sans-serif; font-size: 11.5px; padding: 3px 8px; border-radius: 8px; border: 1px solid var(--border-soft); color: var(--muted); background: rgba(255,255,255,0.03); }
+    .mini-opt.is-right { color: var(--green); border-color: var(--green-border); background: var(--green-bg); font-weight: 600; }
+    .quiz-opts { display: grid; grid-template-columns: 1fr; gap: 6px; direction: ltr; }
+    @media (min-width: 640px) { .quiz-opts { grid-template-columns: 1fr 1fr; } }
+    .quiz-opt {
+      display: flex; align-items: center; gap: 8px; text-align: left; font-family: 'Inter', system-ui, sans-serif;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 10px; border-radius: 10px; font-size: 13px; cursor: pointer;
+    }
+    .quiz-opt .ltr { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; font-weight: 700; font-size: 11px; background: rgba(255,255,255,0.08); flex-shrink: 0; }
+    .quiz-opt.is-correct { background: var(--green-bg); border-color: var(--green-border); color: var(--green); font-weight: 700; }
+    .quiz-opt.is-wrong { background: var(--red-bg); border-color: rgba(242,139,130,0.55); color: var(--red); }
+    .hook { margin-top: 7px; font-size: 12px; color: #ddd2c0; background: rgba(255,255,255,0.04); border-right: 3px solid var(--green); border-radius: 6px; padding: 5px 9px; }
+    .fix-note { margin-top: 6px; font-size: 12px; color: #ffd4cc; background: var(--red-bg); border-right: 3px solid var(--red); border-radius: 6px; padding: 6px 9px; }
+    .quiz-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; }
+    .quiz-score { font-size: 12.5px; font-weight: 700; color: var(--cream); }
+    .quiz-reset-btn { border: 1px solid rgba(217,83,79,0.5); background: var(--burgundy-soft); color: #ffd4cc; font-family: inherit; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 99px; cursor: pointer; }
+
+    /* Panels, Blueprint, Written */
+    .panel-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 15px; }
+    .panel-title { font-size: 15px; font-weight: 800; color: var(--cream); margin: 0 0 6px; }
+    .panel-sub { font-size: 12.5px; color: #ddd2c0; margin: 0 0 10px; line-height: 1.6; }
+    .bp-table-wrap { overflow-x: auto; border: 1px solid var(--border-soft); border-radius: 10px; margin-top: 8px; }
+    .bp-table { width: 100%; border-collapse: collapse; min-width: 520px; font-size: 12.2px; }
+    .bp-table th, .bp-table td { padding: 8px 10px; border-bottom: 1px solid var(--border-soft); text-align: right; vertical-align: top; }
+    .bp-table th { background: rgba(255,255,255,0.05); color: var(--cream); font-weight: 800; }
+    .bp-list { margin: 6px 0 0; padding-right: 18px; font-size: 12.5px; color: #e2d9cb; line-height: 1.65; }
+    .bp-list li { margin-bottom: 5px; }
+    .written-body { direction: ltr; text-align: left; font-family: 'Inter', system-ui, sans-serif; font-size: 13px; color: var(--text); line-height: 1.55; margin-top: 8px; }
+    .written-body table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 12.5px; }
+    .written-body th, .written-body td { border: 1px solid var(--border-soft); padding: 7px 9px; text-align: left; vertical-align: top; }
+    .written-body th { background: rgba(255,255,255,0.06); color: var(--cream); }
+    .written-body ol { margin: 6px 0; padding-left: 20px; }
+    .written-body li { margin-bottom: 5px; }
+    .true-rule-box { background: linear-gradient(135deg, rgba(194,208,159,0.16), rgba(34,32,28,0.96)); border: 1px solid var(--green-border); border-radius: var(--radius); padding: 12px 14px; }
+    .true-pill { font-family: 'Inter', system-ui, sans-serif; font-weight: 800; font-size: 11px; background: var(--green); color: #191815; padding: 2px 9px; border-radius: 99px; }
+
+    /* Real Interactive Matching Tables (Click-to-Match, NO ugly native select) */
+    .match-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 13px 14px; }
+    .match-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .match-title { direction: ltr; text-align: left; font-family: 'Inter', system-ui, sans-serif; font-size: 13.5px; font-weight: 700; color: var(--cream); }
+    .match-grid { display: grid; grid-template-columns: 1fr; gap: 10px; direction: ltr; margin-top: 8px; }
+    @media (min-width: 720px) { .match-grid { grid-template-columns: 1fr 1.4fr; } }
+    .match-col { display: flex; flex-direction: column; gap: 7px; }
+    .match-btn {
+      text-align: left; font-family: 'Inter', system-ui, sans-serif; font-size: 12.6px; line-height: 1.42;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 10px; border-radius: 10px; cursor: pointer; display: flex; gap: 8px; align-items: flex-start;
+    }
+    .match-btn .m-badge {
+      width: 22px; height: 22px; border-radius: 6px; flex-shrink: 0;
+      display: grid; place-items: center; font-size: 11px; font-weight: 800;
+      background: rgba(255,255,255,0.08); color: var(--cream);
+    }
+    .match-btn.is-selected { border-color: var(--amber); background: var(--amber-bg); color: var(--cream); }
+    .match-btn.is-matched { border-color: var(--green-border); background: var(--green-bg); color: var(--green); font-weight: 600; }
+    .match-btn.is-matched .m-badge { background: var(--green); color: #191815; }
+    .match-btn.is-wrong { border-color: var(--red); background: var(--red-bg); color: var(--red); }
+    .match-cram-table { width: 100%; border-collapse: collapse; direction: ltr; font-family: 'Inter', system-ui, sans-serif; font-size: 12.6px; margin-top: 6px; }
+    .match-cram-table td { border: 1px solid var(--border-soft); padding: 8px 10px; vertical-align: top; }
+    .match-cram-table td:first-child { width: 34%; font-weight: 700; color: var(--cream); background: rgba(255,255,255,0.03); }
+    .match-cram-table td:last-child { color: var(--green); }
+    .match-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+    .m-act-btn { border: 1px solid var(--border); background: var(--surface-2); color: var(--cream); font-family: inherit; font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 99px; cursor: pointer; }
+
+    /* 3D Flip Flashcards */
+    .mc-toolbar { display: flex; flex-direction: column; gap: 8px; background: linear-gradient(135deg, rgba(234,184,108,0.14), rgba(34,32,28,0.96)); border: 1px solid rgba(234,184,108,0.38); border-radius: var(--radius); padding: 12px; }
+    .mc-head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .mc-title { font-size: 14px; font-weight: 800; color: var(--amber); }
+    .mc-subpills { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+    .mc-subpills::-webkit-scrollbar { display: none; }
+    .mc-sub { flex-shrink: 0; border: 1px solid var(--border); background: rgba(23,22,19,0.55); color: var(--muted); font-family: inherit; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 99px; cursor: pointer; }
+    .mc-sub.is-active { background: var(--amber); border-color: var(--amber); color: #191815; }
+    .mc-view-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    .mc-deck-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .mc-scene { width: 100%; max-width: 640px; min-height: 225px; perspective: 1100px; cursor: pointer; }
+    .mc-card-3d { position: relative; width: 100%; min-height: 225px; transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+    .mc-card-3d.is-flipped { transform: rotateY(180deg); }
+    .mc-face { position: absolute; inset: 0; width: 100%; min-height: 225px; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--border); }
+    .mc-front { background: linear-gradient(160deg, #2a2620, #1f1d19); box-shadow: 0 12px 30px rgba(0,0,0,0.35); }
+    .mc-back { background: linear-gradient(160deg, #25301f, #1d2419); border-color: var(--green-border); transform: rotateY(180deg); }
+    .mc-face-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .mc-face-q { text-align: center; font-size: 16px; font-weight: 800; color: var(--cream); line-height: 1.45; margin: 12px 0; flex: 1; display: flex; align-items: center; justify-content: center; }
+    .mc-face-a { direction: ltr; text-align: center; font-family: 'Inter', system-ui, sans-serif; font-size: 14px; font-weight: 700; color: var(--green); line-height: 1.45; margin: 8px 0; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+    .mc-ans-bullet { background: rgba(194,208,159,0.12); border: 1px solid var(--green-border); border-radius: 10px; padding: 5px 11px; width: fit-content; max-width: 100%; }
+    .mc-note { font-size: 11.5px; color: var(--amber); text-align: center; direction: rtl; }
+    .mc-hint { text-align: center; font-size: 11.5px; color: var(--muted); font-weight: 700; }
+    .mc-nav-row { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .mc-btn { border: 1px solid var(--border); background: var(--surface); color: var(--cream); font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 8px 14px; border-radius: 10px; cursor: pointer; }
+    .mc-btn-primary { background: var(--burgundy); border-color: #a93b2d; color: #fff; }
+    .mc-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 680px) { .mc-grid { grid-template-columns: 1fr 1fr; } }
+    .mc-grid .mc-scene, .mc-grid .mc-card-3d, .mc-grid .mc-face { min-height: 185px; }
+    .mc-grid .mc-face { padding: 12px 13px; border-radius: 14px; }
+    .mc-grid .mc-face-q { font-size: 13.5px; margin: 6px 0; }
+    .mc-grid .mc-face-a { font-size: 12.2px; margin: 6px 0; }
+
+    .footer-actions { margin-top: 16px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .btn-ghost { border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 700; padding: 7px 14px; border-radius: 10px; cursor: pointer; }
+    .empty { text-align: center; color: var(--muted); padding: 36px 12px; font-size: 13.5px; }
+  
+    @media (min-width: 680px) { .teaser-row-3 { grid-template-columns: repeat(3, 1fr); } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="title-row">
+        <div class="brand">
+          <button class="menu-btn" id="openDrawer" type="button" aria-label="فتح القائمة">☰ الأقسام</button>
+          <span class="brand-dot"></span>
+          <h1>ثيرا 2 — خلاصة MCQ (83)</h1>
+        </div>
+        <div class="nav-links">
+          <a class="back-pill" href="/year-3/therapeutic-exercise/final">البنك الكامل</a>
+          <a class="back-pill" href="/year-3/therapeutic-exercise/final-pt11">PT 11</a>
+          <a class="back-pill" href="/year-3/therapeutic-exercise/lectures">المحاضرات</a>
+          <a class="back-pill" href="/">الرئيسية</a>
+          <span class="counter-pill" id="savedCounter">حفظت 0 / 83</span>
+        </div>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+      <div class="controls-row">
+        <div class="mode-switch" role="tablist">
+          <button class="mode-btn is-active" id="modeCram" type="button">حفظ سريع</button>
+          <button class="mode-btn" id="modeQuiz" type="button">اختبر نفسك</button>
+        </div>
+        <div class="search-box">
+          <input id="searchInput" type="search" placeholder="ابحث بكلمة أو رقم سؤال أو دفعة (PT11, PT10, PT9, SIJ...)" autocomplete="off" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-scrim" id="drawerScrim"></div>
+
+  <div class="shell">
+    <aside class="sidebar" id="filtersStrip" aria-label="الأقسام والفلاتر">
+      <div class="sb-close-row">
+        <span class="sb-title">الأقسام</span>
+        <button class="sb-close-btn" id="closeDrawer" type="button" aria-label="إغلاق القائمة">✕</button>
+      </div>
+
+      <div class="sb-group">
+        <div class="sb-kicker">الأسئلة (83)</div>
+        <button class="sb-item is-active" data-filter="all" type="button"><span>الكل</span><span class="sb-count">83</span></button>
+        <button class="sb-item sb-item-blue" data-filter="pt10_12" type="button"><span>PT10–PT12 بس</span><span class="sb-count">66</span></button>
+        <button class="sb-item" data-filter="multi" type="button"><span>اتكررت في أكتر من دفعة</span><span class="sb-count">66</span></button>
+        <button class="sb-item" data-filter="pt11" type="button"><span>PT11</span><span class="sb-count">55</span></button>
+        <button class="sb-item" data-filter="pt10" type="button"><span>PT10</span><span class="sb-count">48</span></button>
+        <button class="sb-item" data-filter="postmid" type="button"><span>بعد الميد</span><span class="sb-count">31</span></button>
+        <button class="sb-item" data-filter="pt12" type="button"><span>ميدتيرم PT12</span><span class="sb-count">15</span></button>
+        <button class="sb-item" data-filter="pt9_only" type="button"><span>PT9 إضافي</span><span class="sb-count">17</span></button>
+        <button class="sb-item" data-filter="fixes" type="button"><span>فيها تعديل</span><span class="sb-count">15</span></button>
+        <button class="sb-item" data-filter="unsaved" type="button"><span>لسه ما اتحفظش</span><span class="sb-count">•••</span></button>
+      </div>
+
+      <div class="sb-divider"></div>
+
+      <div class="sb-group">
+        <div class="sb-kicker">باقي المراجعة</div>
+        <button class="sb-item sb-item-blue" data-filter="matching" type="button"><span>التوصيل</span><span class="sb-count">3</span></button>
+        <button class="sb-item sb-item-mc" data-filter="written" type="button"><span>الريتن</span><span class="sb-count">8</span></button>
+        <button class="sb-item sb-item-blue" data-filter="blueprint" type="button"><span>شكل الامتحان</span><span class="sb-count">ملخص</span></button>
+        <button class="sb-item sb-item-mc" data-filter="cards" type="button"><span>كاردات سريعة</span><span class="sb-count">34</span></button>
+      </div>
+    </aside>
+
+    <main class="main-col">
+      <section class="intro-card">
+        <div class="intro-title">خلاصة أسئلة MCQ — دفعات د. ياسمين بس (<span dir="ltr">PT9 · PT10 · PT11 · PT12</span>)</div>
+        <p class="intro-sub">
+          دي النسخة المصفّاة من بنك الثيرا: فيها <b>83</b> سؤال <b>MCQ فقط</b> بدون صح وغلط وبدون الأسئلة اللي جت في <span dir="ltr">PT7 · PT8</span> بس (لو سؤال من <span dir="ltr">PT7 · PT8</span> اتكرر في <span dir="ltr">PT9–PT12</span> موجود عادي).
+          الترتيب بيبدأ بـ <b>#1 لـ #66</b> (<span dir="ltr">PT10 · PT11 · PT12</span>) وبعدها <b>#67 لـ #83</b> (إضافات <span dir="ltr">PT9</span>).
+        </p>
+        <div class="stat-grid">
+          <div class="stat-box"><div class="stat-num">83</div><div class="stat-lbl">MCQ</div></div>
+          <div class="stat-box"><div class="stat-num">66</div><div class="stat-lbl">PT10–PT12</div></div>
+          <div class="stat-box"><div class="stat-num">3</div><div class="stat-lbl">توصيل</div></div>
+          <div class="stat-box"><div class="stat-num">8</div><div class="stat-lbl">ريتن</div></div>
+        </div>
+        <div class="fix-note" style="margin-top:10px;border-right-color:var(--amber);background:var(--amber-bg);color:var(--cream);line-height:1.75;">
+          <b>تأكيدات د. ياسمين اللي لازم تفضل في بالك:</b><br/>
+          • <b>#53:</b> <span dir="ltr">Kyphosis &amp; Lordosis</span> في McKenzie = <code>Postural</code> (<b>A</b>) · <b>#49 (FHP):</b> الـ LOG ثابت والديسك بينتفخ لقدام (<b>B</b>) · <b>#30 (Mulligan Yellow):</b> <code>Osteopenia</code> (<b>A</b>) · <b>#9 (Rib hump):</b> <code>Same / Convex side</code> (<b>A</b>).<br/>
+          • <b>Pillars:</b> <span dir="ltr">Cervical &amp; Thoracic</span> ← Superior: <code>cranial, post, lat</code> · Inferior: <code>caudal, ant, med</code> (<span dir="ltr">Lumbar</span> العكس) · <b>Kyphosis age:</b> بعد سن <b>40</b> · <b>FAIR:</b> <code>ADduction</code>.
+        </div>
+        <div class="teaser-row teaser-row-3">
+          <button class="teaser-btn t-blue" id="openBlueprint" type="button">
+            <span>شكل الامتحان وتأكيدات الدكتورة</span><span>افتحه ←</span>
+          </button>
+          <button class="teaser-btn t-amber" id="openMatching" type="button">
+            <span>أسئلة التوصيل (3 جداول <span dir="ltr">PT10 · PT11</span>)</span><span>افتحهم ←</span>
+          </button>
+          <button class="teaser-btn t-amber" id="openWritten" type="button">
+            <span>أسئلة الريتن (8 أسئلة)</span><span>افتحهم ←</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="q-list" id="qList"></div>
+
+      <div class="footer-actions">
+        <button class="btn-ghost" id="resetSaved" type="button">تصفير علامات الحفظ</button>
+        <button class="btn-ghost" id="scrollTop" type="button">↑ فوق</button>
+      </div>
+    </main>
+  </div>
+
+  <script id="payload" type="application/json">{"items": [{"uid": "mc_p11_heel_ext", "kind": "mcq", "text": "Failure of the knee to fully extend during heel strike is a sign of:", "options": ["Weak hamstrings", "Weak quadriceps or knee flexion fusion", "Heel spur or blister", "Tight gastrocnemius"], "correctIndex": 1, "sources": ["PT11", "PT10 Notes p12", "PT8 T/F #14", "PT7 #3", "PT9 p4", "PT12 Mid T/F #10"], "topic": "posture", "freq": 5, "pt11": true, "pt12": false, "is_new_pt11": true, "hook": "الـ 3 أسئلة بتوع Heel Strike اللي اتكرروا في كل الدفعات (PT7/8/9/10/11/12): 1) Inability to heel strike = heel spur / bursitis / blister | 2) Failure of full knee ext = weak quads OR knee flexion fusion | 3) Painful heel strike + knee hyperextension = weak hamstrings!", "correction": "", "weight": 34, "num": 1, "tier_key": "must", "prob_label": "PT11 · اتكرر 5×", "badge_kind": "hot", "cohorts": ["PT12", "PT11", "PT10", "PT9", "PT8", "PT7"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": true, "multi_cohort": true}, {"uid": "mc_p10_sunken", "kind": "mcq", "text": "Sunken chest is:", "options": ["Pectus carinatum", "Pectus excavatum", "Sternum is pushed outward instead of being flush against the chest", "An increase in the anteroposterior diameter of the chest"], "correctIndex": 1, "sources": ["PT11", "PT10 #7", "PT9 p6/p30", "PT8 #31", "PT7 #12", "2017 #31"], "topic": "posture", "freq": 6, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "Sunken = Funnel = Pectus excavatum (concave / caved-in anterior chest).", "correction": "", "weight": 28, "num": 2, "tier_key": "must", "prob_label": "PT11 · اتكرر 6×", "badge_kind": "hot", "cohorts": ["PT11", "PT10", "PT9", "PT8", "PT7", "2017"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p10_malposture_true", "kind": "mcq", "text": "According to effect of mal-posture on muscle function, which is true:", "options": ["Posture maintaining muscles contain more red muscle fibers which are fast contracting and not easily fatigued.", "In pronounced intervertebral disc or sacroiliac lesions, the lean is usually towards the site of irritation.", "Muscles that are chronically shortened lose sarcomeres over time, their length decreases, and their curve shifts to the right.", "The closer a person's postural alignment lies to the center of all joint axes, the less gravitational stress on the supporting system."], "correctIndex": 3, "sources": ["PT11", "PT10 #27", "PT9 p5/p61/p62", "PT8 #8/#10/#17", "PT7 #32"], "topic": "posture", "freq": 5, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "كل الاختيارات التلاتة الغلط فخاخ قديمة مشهورة: red fibers = SLOW contracting (مش fast) | severe IVD/SIJ lean = AWAY from irritation (مش toward) | shortened muscle curve shifts LEFT (مش right)!", "correction": "", "weight": 34, "num": 3, "tier_key": "must", "prob_label": "PT11 · اتكرر 5×", "badge_kind": "hot", "cohorts": ["PT11", "PT10", "PT9", "PT8", "PT7"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p11_heel_hyper", "kind": "mcq", "text": "A painful heel strike, usually associated with knee hyperextension, is a frequent sign of:", "options": ["Weak quadriceps", "Weak hamstrings", "Heel spur or blister", "Plantar fasciitis"], "correctIndex": 1, "sources": ["PT11", "PT10 Notes p12", "PT7 T/F #3", "PT9 p4", "2021 #11"], "topic": "posture", "freq": 4, "pt11": true, "pt12": false, "is_new_pt11": true, "hook": "افتكرها بالـ mechanics: الـ hamstrings هي اللي بتفرمل الـ knee extension قبل الـ heel strike — لو ضعيفة الركبة تعمل hyperextension (genu recurvatum) وتوجع!", "correction": "", "weight": 30, "num": 4, "tier_key": "must", "prob_label": "PT11 · اتكرر 4×", "badge_kind": "hot", "cohorts": ["PT11", "PT10", "PT9", "PT7", "2021"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p11_heel_runner", "kind": "mcq", "text": "Runners who run with a heel strike pattern get:", "options": ["More strain at the knee and less at the ankle", "More strain at the ankle and less at the knee", "Equal strain on hip and ankle", "Zero shock absorption"], "correctIndex": 0, "sources": ["PT11", "PT10 Notes p12", "PT8 T/F #5", "PT9 p4/p35", "2021 #12"], "topic": "posture", "freq": 4, "pt11": true, "pt12": false, "is_new_pt11": true, "hook": "Heel strike = ↑ Knee strain, ↓ Ankle strain. Mid-foot / Forefoot strike = ↑ Ankle/calf/arch strain, ↓ Knee strain!", "correction": "", "weight": 30, "num": 5, "tier_key": "must", "prob_label": "PT11 · اتكرر 4×", "badge_kind": "hot", "cohorts": ["PT11", "PT10", "PT9", "PT8", "2021"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p10_curves_exc", "kind": "mcq", "text": "According to spine curves, all the following are true EXCEPT:", "options": ["Passive bracing without addition of physical therapy has no effect on thoracic spine", "Postural faults can be used as guidelines for alterations in muscle and ligament length", "If a patient with scoliosis is approaching skeletal maturity and deformity is less than 30°, exercise alone can be useful", "The spine has two primary curves: cervical and lumbar, which are convex anteriorly"], "correctIndex": 3, "sources": ["PT11", "PT10 #9", "PT8 T/F #29", "PT7 T/F #1/#35", "PT9 p6"], "topic": "posture", "freq": 5, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "الـ Primary curves (convex posteriorly) = Thoracic (dorsal) & Sacral! الـ Secondary curves (convex anteriorly) = Cervical & Lumbar! السؤال ده مجمّع 4 جمل امتحانات قديمة في سؤال واحد!", "correction": "", "weight": 32, "num": 6, "tier_key": "must", "prob_label": "PT11 · اتكرر 5×", "badge_kind": "hot", "cohorts": ["PT11", "PT10", "PT9", "PT8", "PT7"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p10_midline_gait", "kind": "mcq", "text": "When pain is in the midline of the spine, the following is true EXCEPT:", "options": ["Gait pattern is fast and symmetrical.", "The gait pattern is short stride.", "The gait pattern is guarded.", "There is restricted trunk rotation."], "correctIndex": 0, "sources": ["PT11", "PT10 #32", "PT8 #13", "PT9 p18", "2021 #13"], "topic": "posture", "freq": 5, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "Midline / bilateral spinal pain gait = guarded, symmetrical, SLOW (مش fast!), short stride, restricted trunk rotation & pelvic tilt!", "correction": "ملاحظة من PT11 (`step_163_shot_4`): نفس السؤال جه، وواحدة من زميلاتنا ذكرت إن الدكتورة بدلت الهايلايت بنقطة: \"trunk lean toward affected side in sacroiliac lesion\" (الصح: severe disc/SIJ lean AWAY from affected side، أما mild/moderate lumbar = toward!).", "weight": 32, "num": 7, "tier_key": "must", "prob_label": "PT11 · اتكرر 5×", "badge_kind": "hot", "cohorts": ["PT11", "PT10", "PT9", "PT8", "2021"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p10_sacrotub", "kind": "mcq", "text": "Tightness in sacrotuberous and sacrospinous ligaments will cause:", "options": ["Sacral nutation", "Posterior innominate", "Sacral counternutation lesion", "Lower cross syndrome"], "correctIndex": 2, "sources": ["PT11", "PT10 #16", "PT7 #10/#23", "PT9 p40/p72", "DOC-1207 p3"], "topic": "sij", "freq": 5, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "متأكد 100% من PT7 Q23 وتفريغ آخر محاضرة: الأربطة الخلفية (Sacrotuberous, Sacrospinous, Long Posterior SI) بتسحب الـ sacrum لورا = COUNTERNUTATION (+ lumbar flattening)! أول خط علاج: release للأربطة دي قبل ما تحرك الـ sacrum.", "correction": "", "weight": 32, "num": 8, "tier_key": "must", "prob_label": "PT11 · اتكرر 5×", "badge_kind": "hot", "cohorts": ["PT11", "PT10", "PT9", "PT7"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p11_rib_same", "kind": "mcq", "text": "In thoracic scoliosis, rotation of the thoracic vertebrae results in rib prominence (rib hump) on which side of the curve?", "options": ["Same side (convex side)", "Opposite side (concave side)", "Both sides equally", "Anterior sternum only"], "correctIndex": 0, "sources": ["PT11 (x2 Qs)", "PT9 p72", "Scoliosis p32"], "topic": "scoliosis", "freq": 3, "pt11": true, "pt12": false, "is_new_pt11": true, "hook": "السؤال ده جه مرتين في PT11! الإجابة المعتمدة: SAME / Convex side. جسم الفقرة بيلف ناحية الـ convexity فبيزق الضلوع لورا ويعمل rib hump في نفس ناحية التحدّب.", "correction": "خطأ مشهور في السلايد (06-kyphosis-scoliosis p31): النص مكتوب فيه \"opposite side\" بالغلط، بينما رسمة السلايد اللي جنبها مباشرةً (p32) كاتبة بالنص: \"rib pushed posteriorly — Convex side\"! طلاب PT11 نبهوا إن الصح SAME.", "weight": 40, "num": 9, "tier_key": "must", "prob_label": "PT11 · اتكرر 3×", "badge_kind": "hot", "cohorts": ["PT11", "PT9"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": false, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p11_frs_l5", "kind": "mcq", "text": "A patient has FRS Rt lesion at L5. Which of the following is TRUE?", "options": ["It is a neutral group lesion treated first by visceral release", "It is a non-neutral monolytic lesion following Fryette's 2nd law (rotation occurs before side bending)", "Side bending occurs opposite to the direction of rotation", "Flexion, left rotation, and left side bending occur"], "correctIndex": 1, "sources": ["PT11 (x2)", "PT12 Mid #6", "Fryette p1"], "topic": "ribs", "freq": 3, "pt11": true, "pt12": false, "is_new_pt11": true, "hook": "تحت L2 مفيش neutral lesion أصلاً لأن الـ sympathetic chain بيخلص عند L2! الـ FRS Rt = Flexion + Right Rotation + Right Side Bending → Non-neutral / monolytic → قانون Fryette التاني (rotation ثم side bending في نفس الاتجاه) → أول خط علاج Manipulation.", "correction": "", "weight": 36, "num": 10, "tier_key": "must", "prob_label": "PT11 · اتكرر 3×", "badge_kind": "hot", "cohorts": ["PT12", "PT11"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": false, "in_pt12": true, "multi_cohort": true}, {"uid": "mc_p11_ucs_exc", "kind": "mcq", "text": "Upper crossed syndrome includes all of the following EXCEPT:", "options": ["Forward head posture", "Rounded shoulders", "Tightness of rhomboids major and minor", "Weakness of middle and lower trapezius"], "correctIndex": 2, "sources": ["PT11", "PT9 p22", "Posture"], "topic": "posture", "freq": 3, "pt11": true, "pt12": false, "is_new_pt11": true, "hook": "في Upper Crossed Syndrome الـ rhomboids والـ middle/lower trapezius والـ serratus anterior والـ deep neck flexors كلهم WEAK (overstretched)! اللي tight هما: Upper trap, Levator scapulae, Pectorals, Suboccipitals.", "correction": "", "weight": 34, "num": 11, "tier_key": "must", "prob_label": "PT11 · اتكرر 3×", "badge_kind": "hot", "cohorts": ["PT11", "PT9"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": false, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p11_cerv_rot", "kind": "mcq", "text": "Approximately 50% of rotation motion in the cervical spine occurs at:", "options": ["Occiput–C1 (atlas) level", "C1–C2 (atlas–axis) level", "C4–C5 level", "C7–T1 level"], "correctIndex": 1, "sources": ["PT11", "PT10 Notes p20", "Maitland p13"], "topic": "maitland", "freq": 3, "pt11": true, "pt12": false, "is_new_pt11": true, "hook": "افتكرها بحركة الراس: \"Yes\" (flex/ext) عند C0–C1 | \"No\" (rotation) عند C1–C2.", "correction": "", "weight": 30, "num": 12, "tier_key": "must", "prob_label": "PT11 · اتكرر 3×", "badge_kind": "hot", "cohorts": ["PT11", "PT10"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p11_desc_chain", "kind": "mcq", "text": "In the descending postural chain, femoral anteroversion and flat foot (pronation) are typically associated with:", "options": ["Femoral retroversion and bow leg", "External tibial torsion and knock knee (genu valgum)", "Internal tibial torsion only", "Supinated foot and high arch"], "correctIndex": 1, "sources": ["PT11", "PT9 p29/p41", "PT7 T/F #36"], "topic": "posture", "freq": 3, "pt11": true, "pt12": false, "is_new_pt11": true, "hook": "احفظ المعادلة (اتعكست في PT11!): Flat foot (pronation) ↔ Knock knee (genu valgum) ↔ Femoral anteroversion + External tibial torsion. العكس: Pes cavus ↔ Bow leg (genu varum) ↔ Retroversion.", "correction": "", "weight": 30, "num": 13, "tier_key": "must", "prob_label": "PT11 · اتكرر 3×", "badge_kind": "hot", "cohorts": ["PT11", "PT9", "PT7"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": false, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p10_cerv_fe", "kind": "mcq", "text": "Approximately 50% of flexion–extension motion in the cervical spine occurs at:", "options": ["C1–C2 (atlas–axis) level", "C6–C7 level", "Occiput–C1 (atlas) level", "C3–C4 level"], "correctIndex": 2, "sources": ["PT11", "PT10 #25", "PT9 p4", "Maitland p13"], "topic": "maitland", "freq": 4, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "Occiput–C1 (Atlanto-occipital = \"Yes\" joint) = 50% Flexion/Extension! C1–C2 (Atlanto-axial = \"No\" joint) = 50% Rotation!", "correction": "", "weight": 32, "num": 14, "tier_key": "must", "prob_label": "PT11 · اتكرر 4×", "badge_kind": "hot", "cohorts": ["PT11", "PT10", "PT9"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p10_fe_dom", "kind": "mcq", "text": "Flexion–extension dominance lesion which needs manipulation is common in:", "options": ["Flare lesions in the pelvis", "Lower thoracic region", "Occiput", "Atlas"], "correctIndex": 2, "sources": ["PT11", "PT10 #12", "PT8 #9", "Manipulation p10"], "topic": "manip", "freq": 4, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "متأكد 100% من سلايد Manipulation p10: Flexion–Extension dominance = Occiput, C7, mid-thoracic, sacrum/pelvis, spinal junctions! (Atlas = Rotation | Pelvic flare = Side bending!).", "correction": "", "weight": 30, "num": 15, "tier_key": "must", "prob_label": "PT11 · اتكرر 4×", "badge_kind": "hot", "cohorts": ["PT11", "PT10", "PT8"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p10_keel", "kind": "mcq", "text": "Keel chest is:", "options": ["Pectus excavatum", "Pectus carinatum", "Caved-in appearance of the anterior chest", "Often associated with emphysema"], "correctIndex": 1, "sources": ["PT11", "PT10 #5", "PT9 p6/p30", "PT8 #26"], "topic": "posture", "freq": 4, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "Keel = Pigeon = Pectus carinatum (القص طالع لبرا). أما Funnel = Sunken = Pectus excavatum (داخل لجوه).", "correction": "", "weight": 30, "num": 16, "tier_key": "must", "prob_label": "PT11 · اتكرر 4×", "badge_kind": "hot", "cohorts": ["PT11", "PT10", "PT9", "PT8"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p10_mwm_neuro", "kind": "mcq", "text": "The neuro-physiological effects of MWM include:", "options": ["Shift IVD fragments", "Unlocking locked joints", "Modulation of peripheral nociceptors", "Increase proprioceptive feedback"], "correctIndex": 2, "sources": ["PT11", "PT10 #13", "PT8 #22/#37", "PT9 p67"], "topic": "mulligan", "freq": 4, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "فرق بين Mechanical (shift IVD, unlock locked joints, stretch adhesions, increase proprioceptive feedback) وبين Neuro-physiological (modulate peripheral nociceptors, gating mechanisms, stretch contracted muscles → relaxation, correct abnormal reflexes).", "correction": "", "weight": 30, "num": 17, "tier_key": "must", "prob_label": "PT11 · اتكرر 4×", "badge_kind": "hot", "cohorts": ["PT11", "PT10", "PT9", "PT8"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p10_ribs_not", "kind": "mcq", "text": "According to rib movements, which is NOT true:", "options": ["The combination of rib movements during forced inspiration increases both anteroposterior and transverse diameters.", "When the upper ribs are elevated, the anteroposterior dimension of the thorax increases with greater excursion.", "The vertical dimension (height) of the central part of the thoracic cavity increases during inspiration.", "In bucket-handle motion, the middle part of the lower ribs moves laterally, increasing the vertical dimension."], "correctIndex": 3, "sources": ["PT11", "PT10 #34", "PT8 T/F #4/#21/#27", "PT12 Mid T/F #3"], "topic": "ribs", "freq": 4, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "Pump-handle (upper ribs) → ↑ AP diameter | Bucket-handle (lower ribs) → ↑ TRANSVERSE diameter (مش vertical!) | Diaphragm → ↑ Vertical dimension.", "correction": "", "weight": 30, "num": 18, "tier_key": "must", "prob_label": "PT11 · اتكرر 4×", "badge_kind": "hot", "cohorts": ["PT12", "PT11", "PT10", "PT8"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": true, "multi_cohort": true}, {"uid": "mc_p10_substantive", "kind": "mcq", "text": "Substantive reversible impairment of manipulation includes:", "options": ["Cauda equina syndrome", "Fainting", "Paraesthesia", "Fracture"], "correctIndex": 3, "sources": ["PT11", "PT10 #35", "PT8 #14", "Manipulation p17"], "topic": "manip", "freq": 4, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "الـ 3 مستويات في Manipulation p17: Serious non-reversible (Death, CVA, cord compression, cauda equina) | Substantive reversible (Disc herniation/prolapse, nerve root compression, FRACTURE) | Transient (Fainting, headache, dizziness, paraesthesia).", "correction": "", "weight": 30, "num": 19, "tier_key": "must", "prob_label": "PT11 · اتكرر 4×", "badge_kind": "hot", "cohorts": ["PT11", "PT10", "PT8"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p10_core_not", "kind": "mcq", "text": "In core muscle stabilization, which is NOT true:", "options": ["Proper activation of the diaphragm draws breath deep into the belly", "TVA is a thin, wide muscle that runs horizontally around the abdominal cavity", "The first step of core training is functional progression", "Inner core muscles are often neglected as they are not visible and have no aesthetic appearance"], "correctIndex": 2, "sources": ["PT11", "PT10 #26", "PT9 p4", "Core"], "topic": "core", "freq": 4, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "Functional progression هي الخطوة الأخيرة (التالتة)، مش الأولى! والجملة التالتة (inner core neglected لأنها غير مرئية) جات T/F في PT9 بالنص!", "correction": "", "weight": 28, "num": 20, "tier_key": "must", "prob_label": "PT11 · اتكرر 4×", "badge_kind": "hot", "cohorts": ["PT11", "PT10", "PT9"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p10_dir_pref", "kind": "mcq", "text": "Specific repeated movement or sustained position that causes a relevant improvement in symptoms is:", "options": ["Dysfunction syndrome of McKenzie", "Direction of preference", "Peripheralization", "Centralization"], "correctIndex": 1, "sources": ["PT11", "PT10 #31", "PT8 T/F #26", "McKenzie p1"], "topic": "mckenzie", "freq": 4, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "Direction of preference = الحركة اللي بتحسّن الأعراض (centralize/decrease/abolish). ده hallmark للـ Derangement!", "correction": "", "weight": 28, "num": 21, "tier_key": "must", "prob_label": "PT11 · اتكرر 4×", "badge_kind": "hot", "cohorts": ["PT11", "PT10", "PT8"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p10_hip_diff", "kind": "mcq", "text": "To differentiate pain due to hip pathology, we should use:", "options": ["Straight leg raise (Lasègue sign)", "FAIR test", "FABER test", "Milgram sign"], "correctIndex": 2, "sources": ["PT11", "PT10 #22", "PT9 p16/p40", "DOC-1207 p4"], "topic": "sij", "freq": 4, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "فرق بين الـ 4: FABER (Patrick) = Hip أو SIJ (لو بدون تثبيت الحوض = Hip؛ مع تثبيت ASIS المعاكسة = SIJ) | SLR = Lumbar disc (<90°/70°) | FAIR = Piriformis | Mennel = SIJ.", "correction": "", "weight": 28, "num": 22, "tier_key": "must", "prob_label": "PT11 · اتكرر 4×", "badge_kind": "hot", "cohorts": ["PT11", "PT10", "PT9"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p10_lcs_exc", "kind": "mcq", "text": "In lower cross syndrome, all the following are present EXCEPT:", "options": ["Weak hamstring muscles", "Flattening of lumbar vertebrae", "Tight erector spinae muscles", "Tight posterior longitudinal ligament"], "correctIndex": 1, "sources": ["PT11", "PT10 #20", "PT9 p39", "PT8 #1/#6"], "topic": "posture", "freq": 4, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "في LCS بيحصل HYPERLORDOSIS (مش flattening!) — و anterior pelvic tilt، tight iliopsoas/rectus femoris/erector spinae، weak abdominals/gluteals (+ stretch weakness في الـ hamstrings!).", "correction": "ملاحظة من نقاش PT12: في الـ classic LCS بيحصل hyperlordosis (فـ b هي الـ EXCEPT زي PT10)، لكن لو السؤال قصد السيناريو التاني اللي فيه lumbar flattening تبقى d (tight PLL) هي المستبعدة لأن الـ PLL مش بيتشد في الـ hyperlordosis.", "weight": 28, "num": 23, "tier_key": "must", "prob_label": "PT11 · اتكرر 4×", "badge_kind": "hot", "cohorts": ["PT11", "PT10", "PT9", "PT8"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p10_lcs_unit", "kind": "mcq", "text": "Lumbar spine, sacrum, and ilium move as a unit all anterior or all posterior in:", "options": ["Tight sacrotuberous ligament", "Sacrum counternutation lesion", "Lower cross syndrome", "Tightness in long posterior SIJ ligament"], "correctIndex": 2, "sources": ["PT11", "PT10 #10", "PT9 p1", "DOC-1207 p4"], "topic": "sij", "freq": 4, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "متأكد 100% من تفريغ آخر محاضرة (DOC-20261207-WA0027 p4): العظام بتتحرك كوحدة واحدة في حالتين فقط: 1) Direct Trauma و 2) Muscle imbalance / Lower Crossed Syndrome (hyperlordosis أو flat back).", "correction": "", "weight": 28, "num": 24, "tier_key": "must", "prob_label": "PT11 · اتكرر 4×", "badge_kind": "hot", "cohorts": ["PT11", "PT10", "PT9"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p10_mck_dys_pain", "kind": "mcq", "text": "In dysfunction syndrome of McKenzie:", "options": ["The onset can be sudden, with no known cause, or gradual over time.", "There is no pain with performing movement or activity.", "The pain disappears when the patient is moved out of the static position.", "The pain is always intermittent and arises at the end range of a restricted movement."], "correctIndex": 3, "sources": ["PT11", "PT10 #29", "PT7 Match #47", "McKenzie p2"], "topic": "mckenzie", "freq": 4, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "Dysfunction = adaptive shortening/scarring (>8–12 أسبوع) → intermittent pain ONLY at end-range of restricted movement!", "correction": "", "weight": 28, "num": 25, "tier_key": "must", "prob_label": "PT11 · اتكرر 4×", "badge_kind": "hot", "cohorts": ["PT11", "PT10", "PT7"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p10_mck_dys_tx", "kind": "mcq", "text": "In dysfunction syndrome of McKenzie (treatment):", "options": ["The onset can be sudden, with no known cause, or gradual over time.", "Treatment includes repeated movements in the direction of the dysfunction or in the direction that causes pain.", "Treatments involve specific movements that cause the pain to decrease, centralize and/or abolish.", "The treatment includes patient education and correction of posture by improving posture."], "correctIndex": 1, "sources": ["PT11", "PT10 #30", "PT7 #15", "McKenzie p2"], "topic": "mckenzie", "freq": 4, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "في الـ Dysfunction بنحرك المريض في نفس اتجاه الـ dysfunction (toward the restriction/pain) عشان نعمل remodeling للنسيج! (فخ PT7 #15: opposite direction = FALSE).", "correction": "", "weight": 28, "num": 26, "tier_key": "must", "prob_label": "PT11 · اتكرر 4×", "badge_kind": "hot", "cohorts": ["PT11", "PT10", "PT7"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p10_pill", "kind": "mcq", "text": "The PILL response in Mulligan means:", "options": ["Temporal result", "Long lasting result", "Functional movement", "Pain overlapping"], "correctIndex": 1, "sources": ["PT11", "PT10 #3", "PT8 #23", "PT12 Mid T/F #2"], "topic": "mulligan", "freq": 4, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "PILL = Pain-free, Instant result, Long Lasting! عكس فخ PT12 Midterm T/F #2 (transient response = False).", "correction": "", "weight": 28, "num": 27, "tier_key": "must", "prob_label": "PT11 · اتكرر 4×", "badge_kind": "hot", "cohorts": ["PT12", "PT11", "PT10", "PT8"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": true, "multi_cohort": true}, {"uid": "mc_p10_scheuer", "kind": "mcq", "text": "Scheuermann's kyphosis:", "options": ["Occurs due to fusion of many vertebrae together", "Is a result of structural deformity", "Progressively gets worse with time", "Is the most common type of kyphosis"], "correctIndex": 1, "sources": ["PT11", "PT10 #8", "PT8 T/F #24", "Kyphosis"], "topic": "kyphosis", "freq": 4, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "الـ 3 أنواع: Postural = الأكثر شيوعاً (flexible) | Scheuermann's = STRUCTURAL (vertebral wedging، في المراهقة، مع scoliosis) | Congenital = fusion of vertebrae (الأقل شيوعاً).", "correction": "", "weight": 28, "num": 28, "tier_key": "must", "prob_label": "PT11 · اتكرر 4×", "badge_kind": "hot", "cohorts": ["PT11", "PT10", "PT8"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p10_scol_nm_exc", "kind": "mcq", "text": "Neuromuscular causes of scoliosis include the following EXCEPT:", "options": ["Hemivertebra", "Apparent leg length discrepancy", "Osteoma", "Neurofibromatosis"], "correctIndex": 0, "sources": ["PT11", "PT10 #33", "PT8 #29", "Scoliosis p37"], "topic": "scoliosis", "freq": 4, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "Hemivertebra و wedge vertebra دول CONGENITAL vertebral defects (مش neuromuscular)! حسب خريطة السلايد p37 الـ neuromuscular تحته: neuropathy, myopathy, tumors (osteoma/neurofibroma), LLD.", "correction": "", "weight": 28, "num": 29, "tier_key": "must", "prob_label": "PT11 · اتكرر 4×", "badge_kind": "hot", "cohorts": ["PT11", "PT10", "PT8"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p10_yellow", "kind": "mcq", "text": "Yellow flags of Mulligan include:", "options": ["Osteopenia", "Myelopathy", "Sacroiliitis", "Osteoporosis"], "correctIndex": 0, "sources": ["PT11", "PT10 #24", "PT8 #35/#38", "PT9 p65"], "topic": "mulligan", "freq": 4, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "حسب جدول سلايدات Mulligan: الـ Yellow flags (relative CI) هي Joint hypermobility و Pregnancy و Osteopenia. أما Osteoporosis و Cervical myelopathy فدول Red flags (absolute CI) في Mulligan (بينما Osteoporosis بتبقى Relative في Manipulation).", "correction": "تعديل مهم: ملف PT10 كان مختار d. Osteoporosis خلطاً مع محاضرة Manipulation، لكن جدول سلايدات Mulligan حاطط Osteopenia في الـ Yellow flags (زي PT8 #38) وOsteoporosis في الـ Red flags.", "weight": 28, "num": 30, "tier_key": "must", "prob_label": "PT11 · اتكرر 4×", "badge_kind": "hot", "cohorts": ["PT11", "PT10", "PT9", "PT8"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p10_green_exc", "kind": "mcq", "text": "Green flags of Mulligan include the following EXCEPT:", "options": ["Post-surgical conditions", "TMJ pain", "Pregnancy", "Acute pain from injury"], "correctIndex": 2, "sources": ["PT11", "PT10 #23", "PT9 p28", "Mulligan"], "topic": "mulligan", "freq": 4, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "Pregnancy = Yellow Flag (عشان relaxin / ligamentous laxity)! باقي الاختيارات Green flags (تتشتغل بحذر عادي).", "correction": "", "weight": 26, "num": 31, "tier_key": "must", "prob_label": "PT11 · اتكرر 4×", "badge_kind": "hot", "cohorts": ["PT11", "PT10", "PT9"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p10_most_kyph", "kind": "mcq", "text": "The most common type of kyphosis is:", "options": ["Postural kyphosis", "Scheuermann's kyphosis", "Congenital kyphosis", "Traumatic kyphosis"], "correctIndex": 0, "sources": ["PT11", "PT10 #42", "PT12 Mid #7", "Kyphosis"], "topic": "kyphosis", "freq": 4, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "Postural kyphosis = Most common (adolescence, girls > boys, flexible/reversible)!", "correction": "", "weight": 26, "num": 32, "tier_key": "must", "prob_label": "PT11 · اتكرر 4×", "badge_kind": "hot", "cohorts": ["PT12", "PT11", "PT10"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": true, "multi_cohort": true}, {"uid": "mc_p11_pigeon_flat", "kind": "mcq", "text": "When the chest wall develops, the cartilage that connects the ribs usually grows flat along the chest. This describes:", "options": ["Pigeon chest (Pectus carinatum)", "Barrel chest", "Funnel chest (Pectus excavatum)"], "correctIndex": 0, "sources": ["PT11", "Posture p51"], "topic": "posture", "freq": 2, "pt11": true, "pt12": false, "is_new_pt11": true, "hook": "دي آخر سطرين حرفياً في تعريف Pectus carinatum (Pigeon / Keel chest) في سلايد Posture p51 — جت بالنص في PT11!", "correction": "", "weight": 35, "num": 33, "tier_key": "must", "prob_label": "PT11 · اتكرر 2×", "badge_kind": "hot", "cohorts": ["PT11"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": false, "in_pt12": false, "multi_cohort": false}, {"uid": "mc_p11_key_posture", "kind": "mcq", "text": "The key to good posture is:", "options": ["Line of gravity", "Position of the spine", "Pelvic floor tone", "Foot arch height"], "correctIndex": 1, "sources": ["PT11", "Posture p6"], "topic": "posture", "freq": 2, "pt11": true, "pt12": false, "is_new_pt11": true, "hook": "أول جملة حرفياً في سلايد Posture Assessment (p6): \"The key to good posture is the position of the spine.\"", "correction": "", "weight": 32, "num": 34, "tier_key": "must", "prob_label": "PT11 · اتكرر 2×", "badge_kind": "hot", "cohorts": ["PT11"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": false, "in_pt12": false, "multi_cohort": false}, {"uid": "mc_p11_transient", "kind": "mcq", "text": "Which of the following is classified as a transient complication of spinal manipulation?", "options": ["Cauda equina syndrome", "Fracture", "Fainting", "Disc prolapse"], "correctIndex": 2, "sources": ["PT11", "PT7 #13", "Manipulation p17"], "topic": "manip", "freq": 3, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "الـ Transient complications (ترجع بسرعة): Local pain, headache, tiredness, radiating pain, paresthesia, dizziness, nausea, hot skin, FAINTING.", "correction": "", "weight": 32, "num": 35, "tier_key": "must", "prob_label": "PT11 · اتكرر 3×", "badge_kind": "hot", "cohorts": ["PT11", "PT7"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": false, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p11_outer_core", "kind": "mcq", "text": "The outer core muscles function primarily as:", "options": ["Local postural stabilizers", "Global dynamic stabilizers (torque & movement)", "Segmental shear preventers only", "Breathing regulators only"], "correctIndex": 1, "sources": ["PT11", "Core p1"], "topic": "core", "freq": 2, "pt11": true, "pt12": false, "is_new_pt11": true, "hook": "Inner core = Local postural (TVA, Multifidus, Pelvic floor, Diaphragm). Outer core = Global dynamic (Obliques, Rectus abdominis, Erector spinae, Gluteals, Lat dorsi).", "correction": "", "weight": 28, "num": 36, "tier_key": "must", "prob_label": "PT11 · اتكرر 2×", "badge_kind": "hot", "cohorts": ["PT11"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": false, "in_pt12": false, "multi_cohort": false}, {"uid": "mc_p10_core_steps_exc", "kind": "mcq", "text": "In rehabilitation steps of the core, which is NOT true:", "options": ["The final step is functional progression", "The second step is strength and endurance of the core", "The first step is learning how to isolate the core", "The second step is motor skill learning"], "correctIndex": 3, "sources": ["PT11", "PT10 #15", "Core p3"], "topic": "core", "freq": 3, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "ترتيب الـ 3 خطوات (Core p3): 1) Motor skill learning (isolation & activation) → 2) Strength & endurance → 3) Functional progression / integration.", "correction": "", "weight": 30, "num": 37, "tier_key": "must", "prob_label": "PT11 · اتكرر 3×", "badge_kind": "hot", "cohorts": ["PT11", "PT10"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p10_core_top", "kind": "mcq", "text": "The top of the cylinder of core muscles is:", "options": ["Multifidus", "Pelvic floor muscles", "Diaphragm", "Transversus abdominis"], "correctIndex": 2, "sources": ["PT11", "PT10 #17", "Core p1"], "topic": "core", "freq": 3, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "أسطوانة الـ Inner Core: فوق = Diaphragm | تحت = Pelvic floor | قدام وجنب = TVA | ورا = Multifidus.", "correction": "", "weight": 28, "num": 38, "tier_key": "must", "prob_label": "PT11 · اتكرر 3×", "badge_kind": "hot", "cohorts": ["PT11", "PT10"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p10_crocks", "kind": "mcq", "text": "The CROCKS principles include:", "options": ["Overpressure", "Repetitions", "Contraindications (NO PILL)", "All choices are true"], "correctIndex": 3, "sources": ["PT11", "PT10 #21", "PT8 #32"], "topic": "mulligan", "freq": 3, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "CROCKS = Contraindications, Repetitions, Overpressure, Communication, Knowledge, Sustain/Skill/Sense.", "correction": "", "weight": 28, "num": 39, "tier_key": "must", "prob_label": "PT11 · اتكرر 3×", "badge_kind": "hot", "cohorts": ["PT11", "PT10", "PT8"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p10_fail_mull", "kind": "mcq", "text": "Failure to improve the comparable sign by Mulligan means:", "options": ["The therapist has not found the correct spinal segment", "The technique is not indicated", "All choices are true", "The therapist has not found the correct treatment plane"], "correctIndex": 2, "sources": ["PT11", "PT10 #14", "PT8 #21"], "topic": "mulligan", "freq": 3, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "لو الـ comparable sign متحسنش فوراً مع Mulligan = يا إما مستوى غلط، يا إما treatment plane غلط، يا إما grade/force غلط، يا إما التقنية أصلاً not indicated!", "correction": "", "weight": 28, "num": 40, "tier_key": "must", "prob_label": "PT11 · اتكرر 3×", "badge_kind": "hot", "cohorts": ["PT11", "PT10", "PT8"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p10_mck_post_no_move", "kind": "mcq", "text": "In postural syndrome of McKenzie there is:", "options": ["The symptoms must be present for 8–12 weeks, allowing time for tissues to deform", "There is no pain with performing movement or activity", "The pain is always intermittent and arises at the end range of a restricted movement", "Pain results from mechanical deformation of structurally impaired tissues such as scar tissue"], "correctIndex": 1, "sources": ["PT11", "PT10 #37", "McKenzie p2"], "topic": "mckenzie", "freq": 3, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "مفيش ألم أثناء الحركة (normal soft tissue)، الألم بس من sustained end-range static posture وبيختفي أول ما يتحرك! (8–12 أسبوع = Dysfunction).", "correction": "", "weight": 28, "num": 41, "tier_key": "must", "prob_label": "PT11 · اتكرر 3×", "badge_kind": "hot", "cohorts": ["PT11", "PT10"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p10_mck_postural_tx", "kind": "mcq", "text": "In postural syndrome of McKenzie:", "options": ["The onset can be sudden, with no known cause, or gradual over time.", "Treatments involve specific movements that cause the pain to decrease, centralize and/or abolish.", "The treatment includes patient education and correction of posture by improving posture.", "Treatment includes repeated movements in the direction of the dysfunction or in the direction that causes pain."], "correctIndex": 2, "sources": ["PT11", "PT10 #28", "McKenzie p2"], "topic": "mckenzie", "freq": 3, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "Postural syndrome = ألم من وضع ثابت فقط (مافيش ألم بالحركة) → العلاج: education + posture correction + restore lumbar lordosis.", "correction": "", "weight": 28, "num": 42, "tier_key": "must", "prob_label": "PT11 · اتكرر 3×", "badge_kind": "hot", "cohorts": ["PT11", "PT10"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p10_piri_ir", "kind": "mcq", "text": "Passive internal rotation of thigh if painful gives positive sign for:", "options": ["Sacroiliitis", "Piriformis syndrome", "Hip fusion", "Lumbar disc bulge"], "correctIndex": 1, "sources": ["PT11", "PT10 #1", "Book Ch 4 p85"], "topic": "piriformis", "freq": 3, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "اختبار Freiberg = Passive forceful internal rotation بيعمل stretch للـ piriformis فيوجع في نص الـ buttock. (والـ resisted ER برضه بيوجع!).", "correction": "", "weight": 28, "num": 43, "tier_key": "must", "prob_label": "PT11 · اتكرر 3×", "badge_kind": "hot", "cohorts": ["PT11", "PT10"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p10_struct_scol_exc", "kind": "mcq", "text": "Characteristics of structural scoliosis include the following EXCEPT:", "options": ["Always accompanied by fixed vertebral rotation", "The deformity is secondary to some condition outside the spine", "Its types may include osteopathic, neuropathic, and myopathic", "Deformity is fixed and does not disappear with change in posture"], "correctIndex": 1, "sources": ["PT11", "PT10 #36", "Scoliosis p38/p40"], "topic": "scoliosis", "freq": 3, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "\"Secondary to some condition outside the spine\" (و بتختفي لما يقعد) ده تعريف Postural / Functional scoliosis، مش Structural!", "correction": "", "weight": 28, "num": 44, "tier_key": "must", "prob_label": "PT11 · اتكرر 3×", "badge_kind": "hot", "cohorts": ["PT11", "PT10"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p10_tva_exc", "kind": "mcq", "text": "During training of Transverse Abdominis muscle, try to avoid the following EXCEPT:", "options": ["Anterior pelvic tilting", "Depression of the rib cage", "Posterior tilting of the pelvis", "Try to isolate and activate the muscle first"], "correctIndex": 3, "sources": ["PT11", "PT10 #11", "Core p3"], "topic": "core", "freq": 3, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "في تمرين TVA بنمنع: bulging, rib depression, anterior/posterior pelvic tilt, breath holding. والصح إننا نعمل isolate & activate للعضلة الأول!", "correction": "", "weight": 28, "num": 45, "tier_key": "must", "prob_label": "PT11 · اتكرر 3×", "badge_kind": "hot", "cohorts": ["PT11", "PT10"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p10_cong_kyph", "kind": "mcq", "text": "Kyphosis due to fusion of vertebrae is:", "options": ["Postural kyphosis", "Scheuermann's kyphosis", "Congenital kyphosis", "Senile kyphosis"], "correctIndex": 2, "sources": ["PT11", "PT10 #41", "Kyphosis"], "topic": "kyphosis", "freq": 3, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "Fusion of vertebrae (malformation من الولادة) = Congenital kyphosis (الأقل شيوعاً!).", "correction": "", "weight": 26, "num": 46, "tier_key": "must", "prob_label": "PT11 · اتكرر 3×", "badge_kind": "hot", "cohorts": ["PT11", "PT10"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p10_manip_mech_exc", "kind": "mcq", "text": "Manipulation includes all the following mechanical effects EXCEPT:", "options": ["Manipulation of degenerated disc with tight ligaments", "Gapping and stretching of adhesions", "Slow gradual correction of posture", "Small amplitude oscillation sudden thrust that decreases pain"], "correctIndex": 3, "sources": ["PT11", "PT10 #19", "Manipulation"], "topic": "manip", "freq": 3, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "الـ Manipulation عبارة عن HVLA thrust (مش oscillation — الـ oscillation ده Maitland!).", "correction": "", "weight": 26, "num": 47, "tier_key": "must", "prob_label": "PT11 · اتكرر 3×", "badge_kind": "hot", "cohorts": ["PT11", "PT10"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p10_rib_prom_cause", "kind": "mcq", "text": "Rib prominence (rib hump) in scoliosis occurs due to:", "options": ["Thoracic vertebral rotation", "Lumbar flexion only", "Weak abdominals", "Tight hamstrings"], "correctIndex": 0, "sources": ["PT11", "PT10 #43", "Scoliosis p31/p32"], "topic": "scoliosis", "freq": 3, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "Thoracic vertebral rotation بتدفع الضلوع الخلفية على نفس ناحية التحدّب (Convex / Same side)!", "correction": "", "weight": 26, "num": 48, "tier_key": "must", "prob_label": "PT11 · اتكرر 3×", "badge_kind": "hot", "cohorts": ["PT11", "PT10"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p10_fhp", "kind": "mcq", "text": "In forward head posture which of the following is true:", "options": ["The line of gravity passes posterior to the head", "The disc of cervical vertebra is bulged anteriorly", "The head is translated posterior to the line of gravity", "The cervical vertebrae are compressed anteriorly"], "correctIndex": 1, "sources": ["PT11", "PT10 #6", "PT9 p22"], "topic": "posture", "freq": 3, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "الدكتورة أكدت إن الـ Line of Gravity ثابت (فـ A غلط لأن الـ LOG مش بيتحرك ورا الراس — الراس هي اللي بتعمل anterior translation). لو في الاختيارات \"head is translated anterior to LOG\" تبقى هي الصح، وهنا الإجابة B لأن الفقرات بتتضغط من ورا فالديسك بينتفخ لقدام.", "correction": "تعديل مهم حسب شرح الدكتورة وكويز المادة: اختيار A (LOG passes posterior) كان غلط في الكويز لأن الـ LOG ثابت والراس هي اللي بتتقدم قدامه. الصح هنا B (disc bulged anteriorly).", "weight": 25, "num": 49, "tier_key": "must", "prob_label": "PT11 · اتكرر 3×", "badge_kind": "hot", "cohorts": ["PT11", "PT10", "PT9"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p10_breathing_exc", "kind": "mcq", "text": "All of the following cause difficulty of breathing EXCEPT:", "options": ["Barrel chest", "Kyphosis (Hunch back or slouched posture)", "Scoliosis", "Pectus excavatum"], "correctIndex": 0, "sources": ["PT11", "PT10 #38", "PT9 p13/p38"], "topic": "ribs", "freq": 3, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "الـ Kyphosis و Scoliosis و Pectus excavatum تشوهات هيكلية بتضيق القفص الصدري وتعمل difficulty of breathing.", "correction": "تنبيه من PT10 و PT9: ملف PT10 حط Barrel chest كـ EXCEPT (لأنه ناتج عن emphysema مش سبب هيكلي ضاغط)، مع علامة NOT SURE! لكن طبياً الـ barrel chest / emphysema مرتبط بصعوبة التنفس (في PT9 p38 جه سؤال: Difficulty in breathing is a result of: Barrel or hunch back!). ركّز على سياق السؤال لو جه في الامتحان.", "weight": 22, "num": 50, "tier_key": "must", "prob_label": "PT11 · اتكرر 3×", "badge_kind": "hot", "cohorts": ["PT11", "PT10", "PT9"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p10_acute_disc", "kind": "mcq", "text": "Best treatment for acute disc bulge:", "options": ["McKenzie", "Mulligan", "Maitland"], "correctIndex": 0, "sources": ["PT11", "PT10 #39"], "topic": "mckenzie", "freq": 2, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "في الـ Acute disc bulge (Derangement syndrome): McKenzie هو الاختيار الأفضل (centralization بـ repeated extension حسب الـ directional preference). الـ Manipulation والـ Maitland القوي contraindicated في الـ acute disc!", "correction": "", "weight": 24, "num": 51, "tier_key": "must", "prob_label": "PT11 · اتكرر 2×", "badge_kind": "hot", "cohorts": ["PT11", "PT10"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p10_cent_exc", "kind": "mcq", "text": "Centralization in lumbar radiculopathy occurs in all EXCEPT:", "options": ["FABER Test Positive", "Lasègue sign Positive", "Derangement McKenzie"], "correctIndex": 0, "sources": ["PT11", "PT10 #40"], "topic": "mckenzie", "freq": 2, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "FABER test = Hip / SIJ pathology (ملوش علاقة بالـ lumbar radiculopathy)!", "correction": "ملاحظة من تعليق PT11 (`step_163_shot_6`): جنب Lasègue مكتوب في الامتحان \"below 90° flexion\" عشان كده الطالب لخبط بينها وبين >90° (SIJ)! افتكر: SLR < 70°–90° = Lumbar disc radiculopathy | SLR > 90° = SIJ | FABER = Hip / SIJ.", "weight": 24, "num": 52, "tier_key": "must", "prob_label": "PT11 · اتكرر 2×", "badge_kind": "hot", "cohorts": ["PT11", "PT10"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p10_kyph_mck", "kind": "mcq", "text": "A case with thoracic kyphosis, which McKenzie classification is this case:", "options": ["Postural", "Dysfunction", "Radiculopathy", "Derangement"], "correctIndex": 0, "sources": ["PT11", "PT10 #18"], "topic": "mckenzie", "freq": 2, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "تأكيد د. ياسمين لـ PT12: الـ kyphosis والـ lordosis بيتصنّفوا تحت Postural syndrome في McKenzie.", "correction": "تعديل من د. ياسمين (PT12): ملف PT10 كان مختار d. Derangement بعلامة NOT SURE، والدكتورة أكدت إن الصح A. Postural.", "weight": 22, "num": 53, "tier_key": "must", "prob_label": "PT11 · اتكرر 2×", "badge_kind": "hot", "cohorts": ["PT11", "PT10"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p10_lld", "kind": "mcq", "text": "Leg length discrepancy can be the cause of the following EXCEPT:", "options": ["Levo-scoliosis", "Positive Rucklauf test", "Apparent leg length", "Pes cavus foot"], "correctIndex": 1, "sources": ["PT11", "PT10 #4"], "topic": "scoliosis", "freq": 2, "pt11": true, "pt12": false, "is_new_pt11": false, "hook": "الـ LLD بتعمل postural scoliosis و apparent leg length. الـ Rucklauf test بيقيس حركة/تثبيت الـ SIJ (direction & quality of dysfunction).", "correction": "ملاحظة من ملف PT10: الإجابة b محطوط عليها NOT SURE — راجع إن السياق في السؤال بيستبعد Rucklauf لأنه اختبار حركة SIJ وليس نتيجة LLD.", "weight": 22, "num": 54, "tier_key": "must", "prob_label": "PT11 · اتكرر 2×", "badge_kind": "hot", "cohorts": ["PT11", "PT10"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p12_kyph_xray_exc", "kind": "mcq", "text": "In kyphosis, all is true EXCEPT:", "options": ["It is diagnosed with AP view X-ray", "Postural kyphosis is the most common type", "When the angle exceeds 40° it is supposed that it is a deformity", "It is more common in women than men and increases with adolescence"], "correctIndex": 0, "sources": ["PT12 Mid #7", "Kyphosis p13"], "topic": "kyphosis", "freq": 2, "pt11": false, "pt12": true, "is_new_pt11": false, "hook": "Kyphosis & Lordosis بيتشافوا في الـ LATERAL (sagittal) view! أما Scoliosis بيتشاف في الـ PA / AP (coronal) view!", "correction": "", "weight": 28, "num": 55, "tier_key": "must", "prob_label": "ميدتيرم PT12", "badge_kind": "amber", "cohorts": ["PT12"], "in_10_12": true, "pt9_only": false, "in_pt11": false, "in_pt10": false, "in_pt12": true, "multi_cohort": false}, {"uid": "mc_p12_pain_mem", "kind": "mcq", "text": "Pain memory is one of the ______ Mulligan theories:", "options": ["Neurological", "Mechanical", "Habituation", "Nutritional"], "correctIndex": 2, "sources": ["PT12 Mid #10", "PT11 Match #3"], "topic": "mulligan", "freq": 2, "pt11": false, "pt12": true, "is_new_pt11": false, "hook": "Theory of Extinction and Habituation: الألم يُعتبر \"aversive memory\" والتعرض للحركة المؤلمة بدون خطر بيمسح الذاكرة السيئة دي!", "correction": "", "weight": 26, "num": 56, "tier_key": "must", "prob_label": "ميدتيرم PT12", "badge_kind": "amber", "cohorts": ["PT12", "PT11"], "in_10_12": true, "pt9_only": false, "in_pt11": true, "in_pt10": false, "in_pt12": true, "multi_cohort": true}, {"uid": "mc_p12_pars_tx", "kind": "mcq", "text": "First line of treatment of pars interarticularis fracture (after 1 month bracing) is:", "options": ["Mulligan SNAGs for L4", "Maitland PAIVM over L4", "Core muscle stabilization of lumbar spine", "Posture correction exercises for lumbar region"], "correctIndex": 2, "sources": ["PT12 Mid #2", "PT7 T/F #38"], "topic": "core", "freq": 2, "pt11": false, "pt12": true, "is_new_pt11": false, "hook": "Pars interarticularis fracture (spondylolysis / instability) = contraindication للـ manipulation والـ segmental mobilization! العلاج الأساسي: Core stabilization.", "correction": "", "weight": 26, "num": 57, "tier_key": "must", "prob_label": "ميدتيرم PT12", "badge_kind": "amber", "cohorts": ["PT12", "PT7"], "in_10_12": true, "pt9_only": false, "in_pt11": false, "in_pt10": false, "in_pt12": true, "multi_cohort": true}, {"uid": "mc_p10_sij_not", "kind": "mcq", "text": "According to SIJ assessment which of the following is NOT true:", "options": ["Positive SIJ compression test indicates there is sacroiliitis", "Sacroiliac joint syndrome is a controversial diagnosis, therefore pain and injury to the sacroiliac joint is commonly overlooked", "If visceral inhibition test is positive, that indicates SIJ is the primary line of treatment", "Rucklauf test determines the direction of SIJ dysfunction"], "correctIndex": 2, "sources": ["PT10 #2", "PT9 p40/p59", "SIJ.pdf p1"], "topic": "sij", "freq": 3, "pt11": false, "pt12": false, "is_new_pt11": false, "hook": "لو الـ visceral inhibition test إيجابي يبقى المشكلة الأساسية في الـ VISCERA (الأحشاء)، مش الـ SIJ! بينما: Compression test = sacroiliitis (a)، Controversial diagnosis = نص السلايد p14 (b)، Rucklauf = direction & quality of dysfunction نص SIJ.pdf p1 (d).", "correction": "", "weight": 28, "num": 58, "tier_key": "must", "prob_label": "اتكرر 3×", "badge_kind": "hot", "cohorts": ["PT10", "PT9"], "in_10_12": true, "pt9_only": false, "in_pt11": false, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p12_trans_exc", "kind": "mcq", "text": "Transient reversible effect of manipulation includes the following EXCEPT:", "options": ["Death", "Disc bulge", "Headache", "Vomiting"], "correctIndex": 0, "sources": ["PT12 Mid #8", "Manipulation p17"], "topic": "manip", "freq": 2, "pt11": false, "pt12": true, "is_new_pt11": false, "hook": "Death = Serious NON-reversible impairment! (ولاحظ إن Disc bulge = Substantive reversible — لكن ورقة PT12 اختارت Death لأنه الأوضح والأخطر كـ non-reversible).", "correction": "ملاحظة دقة علمية: في سلايد Manipulation p17، الـ Death تحت Serious non-reversible، والـ Disc bulge تحت Substantive reversible — يعني الاتنين مش transient، لكن في سؤال PT12 Midterm الإجابة المظلّلة هي (a. Death).", "weight": 20, "num": 59, "tier_key": "must", "prob_label": "ميدتيرم PT12", "badge_kind": "amber", "cohorts": ["PT12"], "in_10_12": true, "pt9_only": false, "in_pt11": false, "in_pt10": false, "in_pt12": true, "multi_cohort": false}, {"uid": "mc_p8_power_lord", "kind": "mcq", "text": "In power athletes: (a) Lordosis is common. (b) Kyphosis is common.", "options": ["A (1st true only)", "B (2nd true only)", "C (Both true)", "D (Both false)"], "correctIndex": 0, "sources": ["PT8 #18", "PT9 p11/p42/p50", "PT10 Notes p13"], "topic": "posture", "freq": 3, "pt11": false, "pt12": false, "is_new_pt11": false, "hook": "Power athletes = Lordosis (بسبب قوة الـ quads → anterior pelvic tilt)! Cyclists / Swimmers = Thoracic kyphosis! Volleyball = Spinal asymmetry!", "correction": "", "weight": 26, "num": 60, "tier_key": "must", "prob_label": "اتكرر 3×", "badge_kind": "hot", "cohorts": ["PT10", "PT9", "PT8"], "in_10_12": true, "pt9_only": false, "in_pt11": false, "in_pt10": true, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p12_kyph_exc", "kind": "mcq", "text": "In kyphosis there is the following EXCEPT:", "options": ["Flexion lesion in thoracic vertebra", "Stretch weakness in middle trapezius", "Compression in costochondral joints of sternum", "Weakness in diaphragm"], "correctIndex": 3, "sources": ["PT12 Mid #4"], "topic": "kyphosis", "freq": 1, "pt11": false, "pt12": true, "is_new_pt11": false, "hook": "في الـ Kyphosis (expiration lesion): الـ diaphragm بيكون ASCENDING و SHORTENED (يحتاج release) — مش weak! الـ weak diaphragm ده في الـ Barrel chest (inhalation lesion)!", "correction": "", "weight": 28, "num": 61, "tier_key": "must", "prob_label": "ميدتيرم PT12", "badge_kind": "amber", "cohorts": ["PT12"], "in_10_12": true, "pt9_only": false, "in_pt11": false, "in_pt10": false, "in_pt12": true, "multi_cohort": false}, {"uid": "mc_p12_breath_case", "kind": "mcq", "text": "In a kyphosis patient (with no rib fracture or barrel chest), difficulty in breathing is due to:", "options": ["Rib fracture", "Tight interscapular muscles", "Barrel chest", "Weakness in thoracic extensor muscles"], "correctIndex": 3, "sources": ["PT12 Mid #5"], "topic": "kyphosis", "freq": 1, "pt11": false, "pt12": true, "is_new_pt11": false, "hook": "الـ Thoracic extensors ضعيفة والـ spine مائل للـ flexion → القفص الصدري بينضغط وما بيتمددش كويس.", "correction": "", "weight": 20, "num": 62, "tier_key": "must", "prob_label": "ميدتيرم PT12", "badge_kind": "amber", "cohorts": ["PT12"], "in_10_12": true, "pt9_only": false, "in_pt11": false, "in_pt10": false, "in_pt12": true, "multi_cohort": false}, {"uid": "mc_p12_flat_foot", "kind": "mcq", "text": "Flat foot deformity includes:", "options": ["Adducted calcaneus", "Tight foot invertor", "Tight dorsiflexor", "Exaggerated foot arch"], "correctIndex": 2, "sources": ["PT12 Mid #1"], "topic": "posture", "freq": 1, "pt11": false, "pt12": true, "is_new_pt11": false, "hook": "حسب ورقة إجابة PT12 Midterm: c. Tight dorsiflexor (وفي الـ flat foot برضه بيحصل pronation + everted/abducted calcaneus + dropped arch).", "correction": "", "weight": 20, "num": 63, "tier_key": "must", "prob_label": "ميدتيرم PT12", "badge_kind": "amber", "cohorts": ["PT12"], "in_10_12": true, "pt9_only": false, "in_pt11": false, "in_pt10": false, "in_pt12": true, "multi_cohort": false}, {"uid": "mc_p7_instab_core", "kind": "mcq", "text": "Lumbar spine instability is treated with:", "options": ["A. Manipulation", "B. Core muscle stabilization", "C. Passive stretching only", "D. Bed rest"], "correctIndex": 1, "sources": ["PT7 #38", "PT12 Mid #2"], "topic": "core", "freq": 2, "pt11": false, "pt12": false, "is_new_pt11": false, "hook": "Instability / Spondylolysis = CONTRAINDICATION للـ manipulation! العلاج: Core muscle stabilization!", "correction": "", "weight": 26, "num": 64, "tier_key": "high", "prob_label": "اتكرر مرتين", "badge_kind": "amber", "cohorts": ["PT12", "PT7"], "in_10_12": true, "pt9_only": false, "in_pt11": false, "in_pt10": false, "in_pt12": true, "multi_cohort": true}, {"uid": "mc_p12_iliacus_exc", "kind": "mcq", "text": "Tightness in both iliacus will cause the following EXCEPT:", "options": ["Hyperlordosis in lumbar spine", "Stretch weakness in hamstring", "Stretch weakness in abdominal muscles", "Psoas major muscle tightness"], "correctIndex": 3, "sources": ["PT12 Mid #3"], "topic": "posture", "freq": 1, "pt11": false, "pt12": true, "is_new_pt11": false, "hook": "حسب نموذج حل PT12 Midterm: د. ياسمين اعتمدت إن شد الـ iliacus يسبّب ميكانيكياً hyperlordosis + stretch weakness للـ hamstrings والـ abdominals (مش سبب لـ tightness الـ psoas major وإن كانتا تشدّان معاً).", "correction": "ملاحظة مراجعة: تشريحياً الـ iliacus والـ psoas major بيشتغلوا معاً كـ iliopsoas وبيكونوا tight معاً في Lower Crossed Syndrome، لذا الحل d هنا على أساس أنها ليست نتيجة ميكانيكية لشد الـ iliacus.", "weight": 18, "num": 65, "tier_key": "must", "prob_label": "ميدتيرم PT12", "badge_kind": "amber", "cohorts": ["PT12"], "in_10_12": true, "pt9_only": false, "in_pt11": false, "in_pt10": false, "in_pt12": true, "multi_cohort": false}, {"uid": "mc_p12_volleyball_exc", "kind": "mcq", "text": "Common injuries that occur during volleyball playing include the following EXCEPT:", "options": ["Compressed ankle sprain lesion", "Rotator cuff inflammation", "Lumbar spine disc bulge", "Hip joint labrum tear"], "correctIndex": 3, "sources": ["PT12 Mid #9"], "topic": "posture", "freq": 1, "pt11": false, "pt12": true, "is_new_pt11": false, "hook": "من ورقة PT12 Midterm: إصابات الـ volleyball الأساسية: ankle sprain, rotator cuff inflammation, lumbar disc bulge (و spinal asymmetry).", "correction": "", "weight": 16, "num": 66, "tier_key": "must", "prob_label": "ميدتيرم PT12", "badge_kind": "amber", "cohorts": ["PT12"], "in_10_12": true, "pt9_only": false, "in_pt11": false, "in_pt10": false, "in_pt12": true, "multi_cohort": false}, {"uid": "mc_p8_cobb_kyph", "kind": "mcq", "text": "Cobb's angle above: (a) 10° indicates patient is scoliotic. (b) 40° indicates patient is kyphotic.", "options": ["A (1st true only)", "B (2nd true only)", "C (Both true)", "D (Both false)"], "correctIndex": 2, "sources": ["PT8 #36", "PT9 p7/p19", "Kyphosis p13", "Scoliosis p5"], "topic": "scoliosis", "freq": 4, "pt11": false, "pt12": false, "is_new_pt11": false, "hook": "الاتنين صح! Scoliosis = Cobb > 10° (AP/PA view). Hyperkyphosis = > 40° (Lateral view). (أما PT9 p7 فكان فخ \"on scoliometer measurement\" = FALSE لأن ده على X-ray!).", "correction": "ملاحظة من ورقة PT8 #36: الهايلايت الأزرق محطوط على (b) فقط بالغلط، بينما (a) صحيحة أيضاً (Cobb > 10° = scoliotic) — فالإجابة الدقيقة C (Both)!", "weight": 28, "num": 67, "tier_key": "must", "prob_label": "اتكرر 4×", "badge_kind": "hot", "cohorts": ["PT9", "PT8"], "in_10_12": false, "pt9_only": true, "in_pt11": false, "in_pt10": false, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p7_cpr_lumb_a", "kind": "mcq", "text": "Clinical prediction rules for lumbar manipulation include: (a) Pain lasting less than 16 days. (b) Diagnosis of spondylosis without radiculopathy.", "options": ["A (1st true only)", "B (2nd true only)", "C (Both true)", "D (Both false)"], "correctIndex": 0, "sources": ["PT7 #16", "PT9 p8", "Manipulation p21"], "topic": "manip", "freq": 3, "pt11": false, "pt12": false, "is_new_pt11": false, "hook": "< 16 days = LUMBAR CPR! Spondylosis without radiculopathy = CERVICAL CPR!", "correction": "", "weight": 28, "num": 68, "tier_key": "must", "prob_label": "اتكرر 3×", "badge_kind": "hot", "cohorts": ["PT9", "PT7"], "in_10_12": false, "pt9_only": true, "in_pt11": false, "in_pt10": false, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p9_sft_sit", "kind": "mcq", "text": "If the flexion test is more positive during sitting (Seated Flexion Test) than standing, this indicates:", "options": ["Iliosacral (iliac) dysfunction", "Sacroiliac (sacral) dysfunction", "Hamstring tightness only", "Hip joint osteoarthritis"], "correctIndex": 1, "sources": ["PT9 p1/p51", "PT7 #5", "DOC-1207 p4"], "topic": "sij", "freq": 3, "pt11": false, "pt12": false, "is_new_pt11": false, "hook": "Standing Flexion Test أكثر إيجابية = Iliac (Iliosacral) origin. Seated Flexion Test أكثر إيجابية = Sacral (Sacroiliac) origin! ولو +ve واقف و -ve قاعد = Hamstring tightness (false positive).", "correction": "", "weight": 26, "num": 69, "tier_key": "must", "prob_label": "اتكرر 3×", "badge_kind": "hot", "cohorts": ["PT9", "PT7"], "in_10_12": false, "pt9_only": true, "in_pt11": false, "in_pt10": false, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p8_dextro", "kind": "mcq", "text": "Convexity to the right side indicates:", "options": ["A. Dextroscoliosis", "B. Levoscoliosis", "C. Kyphoscoliosis", "D. Postural lordosis"], "correctIndex": 0, "sources": ["PT8 #24", "PT9 p10/p31", "Scoliosis p29"], "topic": "scoliosis", "freq": 3, "pt11": false, "pt12": false, "is_new_pt11": false, "hook": "Dextro = RIGHT convexity! Levo = LEFT convexity! (بتتسمى بالـ convexity/apex).", "correction": "", "weight": 24, "num": 70, "tier_key": "must", "prob_label": "اتكرر 3×", "badge_kind": "hot", "cohorts": ["PT9", "PT8"], "in_10_12": false, "pt9_only": true, "in_pt11": false, "in_pt10": false, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p9_kyph_age_peak", "kind": "mcq", "text": "The greatest change in the angle of kyphosis occurs among:", "options": ["Men aged 30 to 39 years", "Women aged 50 to 59 years", "Girls aged 10 to 15 years", "Men aged 70 to 79 years"], "correctIndex": 1, "sources": ["PT9 p71", "Kyphosis p10"], "topic": "kyphosis", "freq": 2, "pt11": false, "pt12": false, "is_new_pt11": false, "hook": "فرّق بدقة من سلايد Kyphosis p10: \"Level of kyphosis increases with age, often after the age of 40\" | \"GREATEST change in angle = women age 50 to 59 years\" | \"Prevalence 20–40% in ≥60 yrs\" | \"Increases ~9° per decade\"!", "correction": "", "weight": 28, "num": 71, "tier_key": "high", "prob_label": "اتكرر مرتين", "badge_kind": "amber", "cohorts": ["PT9"], "in_10_12": false, "pt9_only": true, "in_pt11": false, "in_pt10": false, "in_pt12": false, "multi_cohort": false}, {"uid": "mc_p9_barrel_cause", "kind": "mcq", "text": "Barrel chest may be caused by:", "options": ["Emphysema", "Arthritis stiffening the ribs in expanded position", "Both a and b", "Neither a nor b"], "correctIndex": 2, "sources": ["PT9 p6/p24/p37/p58", "Posture p52"], "topic": "ribs", "freq": 2, "pt11": false, "pt12": false, "is_new_pt11": false, "hook": "مذكورة بالنص في Posture p52: BOTH emphysema AND arthritis (ribs fixed in their most expanded position)!", "correction": "", "weight": 26, "num": 72, "tier_key": "high", "prob_label": "اتكرر مرتين", "badge_kind": "amber", "cohorts": ["PT9"], "in_10_12": false, "pt9_only": true, "in_pt11": false, "in_pt10": false, "in_pt12": false, "multi_cohort": false}, {"uid": "mc_p7_exp_lesion", "kind": "mcq", "text": "In expiration lesion (e.g., kyphosis): (a) Thoracic extension mobilization is the first line of treatment. (b) Phrenic nerve is compressed.", "options": ["A (1st true only)", "B (2nd true only)", "C (Both true)", "D (Both false)"], "correctIndex": 0, "sources": ["PT7 #9", "PT9 p44"], "topic": "ribs", "freq": 2, "pt11": false, "pt12": false, "is_new_pt11": false, "hook": "في الـ Kyphosis (expiration + flexion lesion) الفقرات هي السبب الأساسي → Thoracic extension mobilization هو الـ first line! (Phrenic = C3–C5).", "correction": "", "weight": 24, "num": 73, "tier_key": "high", "prob_label": "اتكرر مرتين", "badge_kind": "amber", "cohorts": ["PT9", "PT7"], "in_10_12": false, "pt9_only": true, "in_pt11": false, "in_pt10": false, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p8_c2_mck_rad", "kind": "mcq", "text": "According to McKenzie approach, radiation in the right thigh can be classified as:", "options": ["A. Structural syndrome", "B. Derangement syndrome", "C. Both choices true", "D. Both choices false"], "correctIndex": 1, "sources": ["PT8 #5", "PT9 p10/p16/p25"], "topic": "mckenzie", "freq": 2, "pt11": false, "pt12": false, "is_new_pt11": false, "hook": "مفيش حاجة اسمها \"Structural syndrome\" في McKenzie (الـ 3 هما: Postural, Dysfunction, Derangement)! والإشعاع/الـ disc radiculopathy = Derangement syndrome.", "correction": "", "weight": 24, "num": 74, "tier_key": "high", "prob_label": "اتكرر مرتين", "badge_kind": "amber", "cohorts": ["PT9", "PT8"], "in_10_12": false, "pt9_only": true, "in_pt11": false, "in_pt10": false, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p9_kyph_apex", "kind": "mcq", "text": "Which statement is correct regarding spinal curve apexes?", "options": ["Kyphosis apex is anterior; lordosis apex is posterior", "Kyphosis apex is posterior; lordosis apex is anterior", "Both apexes are posterior", "Both apexes are lateral"], "correctIndex": 1, "sources": ["PT9 p31/p61", "Kyphosis p2"], "topic": "kyphosis", "freq": 2, "pt11": false, "pt12": false, "is_new_pt11": false, "hook": "Kyphosis = Apex POSTERIOR (convex posteriorly). Lordosis = Apex ANTERIOR (convex anteriorly).", "correction": "", "weight": 24, "num": 75, "tier_key": "high", "prob_label": "اتكرر مرتين", "badge_kind": "amber", "cohorts": ["PT9"], "in_10_12": false, "pt9_only": true, "in_pt11": false, "in_pt10": false, "in_pt12": false, "multi_cohort": false}, {"uid": "mc_p8_c2_lcs", "kind": "mcq", "text": "In Lower Crossed Syndrome: (a) There is compression of the lumbar vertebra posterior. (b) There is inhibited iliacus muscle.", "options": ["A (1st choice true only)", "B (2nd choice true only)", "C (Both choices true)", "D (Both choices false)"], "correctIndex": 0, "sources": ["PT8 #1", "PT9 p39"], "topic": "posture", "freq": 2, "pt11": false, "pt12": false, "is_new_pt11": false, "hook": "(a) صح: في hyperlordosis الفقرات القطنية بتتضغط من ورا (facets!). (b) غلط: الـ iliacus TIGHT (مش inhibited)!", "correction": "", "weight": 22, "num": 76, "tier_key": "high", "prob_label": "اتكرر مرتين", "badge_kind": "amber", "cohorts": ["PT9", "PT8"], "in_10_12": false, "pt9_only": true, "in_pt11": false, "in_pt10": false, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p9_elderly_fall", "kind": "mcq", "text": "Common risk factors for falls in the elderly include:", "options": ["Cognitive impairment (or arthritis)", "Heart diseases (or depression)", "Both are true", "Both are false"], "correctIndex": 2, "sources": ["PT9 p7/p32", "PT8 #8"], "topic": "balance", "freq": 2, "pt11": false, "pt12": false, "is_new_pt11": false, "hook": "في PT8 #8 (Arthritis + Depression = BOTH) وفي PT9 p7 (Cognitive impairment + Heart diseases = BOTH)!", "correction": "", "weight": 22, "num": 77, "tier_key": "high", "prob_label": "اتكرر مرتين", "badge_kind": "amber", "cohorts": ["PT9", "PT8"], "in_10_12": false, "pt9_only": true, "in_pt11": false, "in_pt10": false, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p9_t8_rule3", "kind": "mcq", "text": "According to the thoracic Rule of Threes, the transverse process of T8 lies at the level of:", "options": ["Same level as the spinous process of T7 (one level above SP of T8)", "Half level above the spinous process of T7", "Same level as the spinous process of T8", "One level below the spinous process of T9"], "correctIndex": 0, "sources": ["PT9 p34", "Thoracic Rule of Threes"], "topic": "ribs", "freq": 2, "pt11": false, "pt12": false, "is_new_pt11": false, "hook": "Rule of Threes للـ Thoracic: T1–3 (same SP) | T4–6 (½ level below) | T7–9 (FULL level below — يعني TP بتاع T8 قصاد SP بتاع T7!) | T10 (full level below) | T11 (½) | T12 (same).", "correction": "تصحيح صياغة الاختيار A: حسب Rule of Threes لـ T7–T9 (full level below)، الـ TP بتاع T8 بيكون قصاد SP بتاع T7 (يعني أعلى بفقرة من SP بتاع T8).", "weight": 22, "num": 78, "tier_key": "high", "prob_label": "اتكرر مرتين", "badge_kind": "amber", "cohorts": ["PT9"], "in_10_12": false, "pt9_only": true, "in_pt11": false, "in_pt10": false, "in_pt12": false, "multi_cohort": false}, {"uid": "mc_p7_vestib", "kind": "mcq", "text": "Vestibular system: (a) Helps determine position of head in relation to vertical. (b) Gravity and motion receptors.", "options": ["A (1st true only)", "B (2nd true only)", "C (Both true)", "D (Both false)"], "correctIndex": 2, "sources": ["PT7 #30", "PT9 p67"], "topic": "balance", "freq": 2, "pt11": false, "pt12": false, "is_new_pt11": false, "hook": "الاتنين صح! Vestibular = head position relative to vertical + gravity & motion receptors (semicircular canals & otoliths).", "correction": "", "weight": 20, "num": 79, "tier_key": "high", "prob_label": "اتكرر مرتين", "badge_kind": "amber", "cohorts": ["PT9", "PT7"], "in_10_12": false, "pt9_only": true, "in_pt11": false, "in_pt10": false, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p8_scol_unlevel", "kind": "mcq", "text": "Scoliosis with unlevel pelvis occurs due to: (a) True leg length discrepancy. (b) Apparent leg length discrepancy.", "options": ["A (1st true only)", "B (2nd true only)", "C (Both true)", "D (Both false)"], "correctIndex": 1, "sources": ["PT8 #34", "PT9 p49"], "topic": "scoliosis", "freq": 2, "pt11": false, "pt12": false, "is_new_pt11": false, "hook": "في PT8 #34 و PT9 p49: المعتمد Apparent leg length discrepancy! (بسبب pelvic obliquity / postural tilt).", "correction": "ملاحظة مراجعة: سريرياً كلٌّ من True و Apparent LLD يسببان unlevel pelvis (postural scoliosis) — لكن مفتاح PT8 #34 و PT9 p49 اعتمد b. Apparent leg length discrepancy.", "weight": 20, "num": 80, "tier_key": "high", "prob_label": "اتكرر مرتين", "badge_kind": "amber", "cohorts": ["PT9", "PT8"], "in_10_12": false, "pt9_only": true, "in_pt11": false, "in_pt10": false, "in_pt12": false, "multi_cohort": true}, {"uid": "mc_p9_uc_tx", "kind": "mcq", "text": "In treatment of Upper Crossed Syndrome, we should:", "options": ["Release suboccipital muscles", "Apply MET to middle and lower trapezius (weak muscles)", "Both are true", "Only a is true"], "correctIndex": 3, "sources": ["PT9 p6/p48/p63"], "topic": "posture", "freq": 1, "pt11": false, "pt12": false, "is_new_pt11": false, "hook": "الـ Suboccipitals TIGHT → نعملهم release/stretch! أما الـ Middle & Lower trapezius WEAK → نعملهم strengthening (مش MET lengthening/PIR اللي بيتعمل للـ tight muscles)!", "correction": "", "weight": 24, "num": 81, "tier_key": "norm", "prob_label": "سنة سابقة", "badge_kind": "muted", "cohorts": ["PT9"], "in_10_12": false, "pt9_only": true, "in_pt11": false, "in_pt10": false, "in_pt12": false, "multi_cohort": false}, {"uid": "mc_p9_pain_active_pass", "kind": "mcq", "text": "Pain with active muscle contraction and passive stretch indicates:", "options": ["Nerve entrapment", "CNS interruption", "Both are true", "Both are false"], "correctIndex": 3, "sources": ["PT9 p12"], "topic": "maitland", "freq": 1, "pt11": false, "pt12": false, "is_new_pt11": false, "hook": "ألم مع active contraction + passive stretch = Muscle strain / lesion (contractile tissue)! لا nerve entrapment ولا CNS interruption.", "correction": "", "weight": 22, "num": 82, "tier_key": "norm", "prob_label": "سنة سابقة", "badge_kind": "muted", "cohorts": ["PT9"], "in_10_12": false, "pt9_only": true, "in_pt11": false, "in_pt10": false, "in_pt12": false, "multi_cohort": false}, {"uid": "mc_p9_pelvic_floor_nut", "kind": "mcq", "text": "Tightness in the pelvic floor muscles tends to cause:", "options": ["Sacral nutation", "Sacral counternutation", "Anterior pelvic tilt", "Out-flare of ilium"], "correctIndex": 1, "sources": ["PT9 p4/p17/p40/p72"], "topic": "sij", "freq": 1, "pt11": false, "pt12": false, "is_new_pt11": false, "hook": "الـ Pelvic floor بيمسك في طرف الـ sacrum/coccyx من تحت ورا — لما يقصر يسحب الـ apex لقدام والـ base لورا = COUNTERNUTATION!", "correction": "ملاحظة مهمة من PT9: صفحة 72 كاتبة \"Pelvic floor do nutation\" وصفحة 17 و 4 بتسأل عنها. ميكانيكياً (الـ base vs apex): الـ pelvic floor (levator ani/coccygeus) بيسحب الـ apex anteriorly → فيعمل COUNTERNUTATION للـ sacral base (posteriorly/superiorly)!", "weight": 20, "num": 83, "tier_key": "norm", "prob_label": "سنة سابقة", "badge_kind": "muted", "cohorts": ["PT9"], "in_10_12": false, "pt9_only": true, "in_pt11": false, "in_pt10": false, "in_pt12": false, "multi_cohort": false}], "matching": [{"id": "m_pt11_maitland_terms", "title": "1. Maitland Key Terms", "tag": "PT11 · PT10", "pt11": true, "pairs": [["Physiological Movement", "Performed actively by the person and can be analyzed for quality & symptom response"], ["Injuring Movement", "Making the pain / symptoms 'come on' during clinical assessment"], ["Overpressure Movement", "A passive stretch applied at the end of normal passive movement (usually slight discomfort)"], ["Accessory Movement", "Joint play (roll, spin, slide) examined passively in the open-pack position"]]}, {"id": "m_pt11_maitland_princ", "title": "2. Maitland Principles of Technique Application", "tag": "PT11 · PT10", "pt11": true, "pairs": [["The Direction", "Not all directions will be effective for any dysfunction; must be clinically reasoned"], ["The Expected Response", "Should the patient be pain-free, have increased range, or reduced soreness?"], ["The Desired Effect", "What effect is the therapist wanting: relieve pain or stretch stiffness?"], ["The Starting Position", "Thinking about how forces from therapist's hands will be placed for a localized effect"]]}, {"id": "m_pt11_mull_theories", "title": "3. Mulligan / Manipulation Effects & Theories", "tag": "PT11 · PT10", "pt11": true, "pairs": [["Biomechanical Effects", "Straightens spine, unlocks locked joints, shifts IVD fragments, stretches adhesions, removes vascular/CSF blockages"], ["Positional Faults Hypothesis", "Minor positional faults from injury cause restriction & tracking problems; therapist realigns joints"], ["Neuro-physiological Effects", "Stretches contracted muscles → relaxation, modulates peripheral nociceptors, activates pain gating"], ["Theory of Extinction & Habituation", "Pain is an aversive memory; exposure to painful movement without danger extinguishes the memory"]]}], "written": [{"id": "w_manip_princ", "title": "1. Enumerate Principles of application of manipulation and discuss 3 of them", "tag": "PT11 و PT10", "pt11": true, "html": "<table><thead><tr><th>Principle<\/th><th>Short Description<\/th><\/tr><\/thead><tbody>\n<tr><td><b>1. Joint Gapping<\/b><\/td><td>Separation of joint surfaces (in plane, right angles, or distraction); must know joint anatomy &amp; possible motion. Pop is NOT the goal.<\/td><\/tr>\n<tr><td><b>2. Localization<\/b><\/td><td>Isolates target vertebra as the <b>apex of two intersecting curves<\/b>.<\/td><\/tr>\n<tr><td><b>3. Force Direction<\/b><\/td><td>Calculated &amp; specific to joint anatomy and dysfunction.<\/td><\/tr>\n<tr><td><b>4. Fulcrum<\/b><\/td><td>Point of leverage that determines where motion occurs and enhances localization.<\/td><\/tr>\n<tr><td><b>5. Velocity<\/b><\/td><td>High-speed, short-duration manual thrust.<\/td><\/tr>\n<tr><td><b>6. Amplitude<\/b><\/td><td>Small movement (<b>≈ 1/8 inch<\/b> at the joint).<\/td><\/tr>\n<tr><td><b>7. Balance &amp; Control<\/b><\/td><td>Patient &amp; therapist relaxed and balanced; appropriate table height.<\/td><\/tr>\n<tr><td><b>8. Maintenance<\/b><\/td><td>Address other segments sharing the <b>same direction of dominance<\/b>.<\/td><\/tr>\n<\/tbody><\/table>"}, {"id": "w_core_func", "title": "2. Enumerate Functions of Core Muscles", "tag": "PT11", "pt11": true, "html": "<ol>\n<li>Maintains <b>length-tension relationships<\/b> and force couples.<\/li>\n<li>Optimizes <b>arthrokinematics<\/b> (joint mechanics).<\/li>\n<li>Provides <b>shock absorption<\/b>.<\/li>\n<li>Enables efficient <b>force transfer<\/b> (acceleration / deceleration).<\/li>\n<li>Stabilizes <b>thorax &amp; pelvis<\/b> during dynamic movement.<\/li>\n<li>Assists in <b>respiration, continence, and childbirth (Valsalva maneuver)<\/b>.<\/li>\n<\/ol>"}, {"id": "w_cpr_lumbar", "title": "3. Enumerate Clinical Prediction Rules (CPR) for Lumbar Manipulation (5 Factors)", "tag": "PT10", "pt11": false, "html": "<ol>\n<li>Pain duration <b>&lt; 16 days<\/b>.<\/li>\n<li><b>No symptoms distal to the knee<\/b>.<\/li>\n<li><b>FABQ score &lt; 19<\/b> (Fear-Avoidance Beliefs Questionnaire).<\/li>\n<li>Hip <b>internal rotation &gt; 35°<\/b> in at least one hip.<\/li>\n<li><b>Hypomobility<\/b> in at least one lumbar segment.<\/li>\n<\/ol>"}, {"id": "w_cpr_cervical", "title": "4. Enumerate Clinical Prediction Rules (CPR) for Cervical Manipulation (7 Factors)", "tag": "متوقع", "pt11": false, "html": "<ol>\n<li>Initial Neck Disability Index (<b>NDI<\/b>) <b>&lt; 11.50<\/b>.<\/li>\n<li><b>Bilateral<\/b> involvement pattern.<\/li>\n<li>Symptom duration <b>&lt; 38 days<\/b>.<\/li>\n<li>Side-to-side cervical rotation difference <b>&gt; 10°<\/b>.<\/li>\n<li><b>NOT<\/b> performing sedentary work <b>&gt; 5 hours/day<\/b>.<\/li>\n<li>Feels better moving neck, <b>not worse with extension<\/b>.<\/li>\n<li>Diagnosis of <b>spondylosis without radiculopathy<\/b>.<\/li>\n<\/ol>"}, {"id": "w_manip_ci", "title": "5. Complications & Absolute Contraindications of Spinal Manipulation", "tag": "متوقع", "pt11": false, "html": "<table><thead><tr><th>Category<\/th><th>Key Items<\/th><\/tr><\/thead><tbody>\n<tr><td><b>Serious non-reversible<\/b><\/td><td>Death · CVA · Spinal cord compression · Cauda equina syndrome.<\/td><\/tr>\n<tr><td><b>Substantive reversible<\/b><\/td><td>Disc herniation · Disc prolapse · Nerve root compression · Fracture.<\/td><\/tr>\n<tr><td><b>Transient<\/b><\/td><td>Local pain/discomfort · Headache · Tiredness · Radiating pain · Paresthesia · Dizziness · Nausea · Hot skin · Fainting.<\/td><\/tr>\n<tr><td><b>Absolute CI (Bone)<\/b><\/td><td>Tumor · Infection (TB) · Metabolic (osteomalacia) · Congenital dysplasia · Long-term steroids · Severe RA · Fracture.<\/td><\/tr>\n<tr><td><b>Absolute CI (Neuro/Vasc)<\/b><\/td><td>Cervical myelopathy · Cord / cauda equina compression · Increasing neuro deficit · VBI · Aortic aneurysm · Bleeding diathesis · No diagnosis / consent.<\/td><\/tr>\n<\/tbody><\/table>"}, {"id": "w_mait_vs_mull", "title": "6. Compare between Maitland and Mulligan Concepts", "tag": "مقارنة كلاسيكية", "pt11": false, "html": "<table><thead><tr><th>Feature<\/th><th>Maitland<\/th><th>Mulligan<\/th><\/tr><\/thead><tbody>\n<tr><td>Purpose<\/td><td>Assessment + treatment<\/td><td>Treatment only<\/td><\/tr>\n<tr><td>Stage<\/td><td>Chronic mainly<\/td><td>Acute &amp; chronic<\/td><\/tr>\n<tr><td>Pain<\/td><td>Slight discomfort allowed (III–IV)<\/td><td>Strictly <b>pain-free (PILL)<\/b><\/td><\/tr>\n<tr><td>Mode<\/td><td>Static, passive oscillations<\/td><td>Dynamic, active participation (MWM/SNAGs)<\/td><\/tr>\n<tr><td>Position<\/td><td>Neutral / NWB<\/td><td>Functional, WB &amp; NWB<\/td><\/tr>\n<tr><td>Effect<\/td><td>Gradual effect<\/td><td><b>Immediate &amp; long-lasting<\/b><\/td><\/tr>\n<\/tbody><\/table>"}, {"id": "w_fryette", "title": "7. State Fryette's 3 Laws & First Line of Treatment", "tag": "مقارنة كلاسيكية", "pt11": false, "html": "<ol>\n<li><b>1st Law (Neutral):<\/b> Side bending → rotation to the <b>OPPOSITE<\/b> side (<b>Group lesion<\/b>) → 1st line: <b>Visceral release<\/b> (sympathetic chain; <i>none below L2!<\/i>).<\/li>\n<li><b>2nd Law (Non-neutral, flexed/extended):<\/b> Rotation first → side bending to the <b>SAME<\/b> side (<b>Monolytic lesion<\/b>) → 1st line: <b>Manipulation<\/b>.<\/li>\n<li><b>3rd Law:<\/b> Increasing motion in one plane decreases motion in the other two planes.<\/li>\n<\/ol>"}, {"id": "w_core_steps_sij", "title": "8. Steps of Core Stabilization Rehab & Assessment Tests (6 Tests)", "tag": "متوقع", "pt11": false, "html": "<p><b>3 Rehab Steps:<\/b> (1) <b>Motor skill learning<\/b> (isolate TVA, Multifidus, Pelvic floor) → (2) <b>Strength &amp; endurance<\/b> → (3) <b>Functional integration<\/b> (\"Brace before you move\").<\/p>\n<p><b>6 Assessment Tests:<\/b> Prone instability test (general stability) · Biering-Sorenson (erector spinae) · Side bridge (QL/obliques) · Leg lowering (lower abs) · Curl-up (rectus abdominis) · Modified Trendelenburg (gluteus medius).<\/p>"}], "flashcards": [{"uid": "fc_err1", "cat": "تعديلات الداتا", "q": "في Thoracic Scoliosis: الـ rib prominence بيكون على نفس ناحية التحدّب ولا عكسه؟", "ans": ["SAME / Convex side", "Vertebral body rotates → convexity", "Spinous process → concavity"], "note": "نص سلايد p31 مكتوب فيه opposite بالغلط، رسمة p32 وPT11 أكدوا same."}, {"uid": "fc_err2", "cat": "تعديلات الداتا", "q": "الفرق بين سن 40 وسن 50–59 في محاضرة Kyphosis؟", "ans": ["Increases often after age 40", "Greatest change in angle: women 50–59 yrs", "Prevalence 20–40% at ≥60 yrs (~9°/decade)"], "note": "عشان كده PT8 after 50 كانت False وميدتيرم PT12 after 40 كانت True."}, {"uid": "fc_err3", "cat": "تعديلات الداتا", "q": "اختبار FAIR للـ Piriformis معناه إيه بالحرف؟", "ans": ["F = Flexion", "A = ADDUCTION (مش Abduction)", "IR = Internal Rotation"], "note": "تصحيح تفريغ PT12."}, {"uid": "fc_err4", "cat": "تعديلات الداتا", "q": "اتجاه الـ Facet Pillars في Cervical و Thoracic و Lumbar (تأكيد د. ياسمين)؟", "ans": ["Cervical & Thoracic: Superior = cranial, posterior, LATERAL", "Cervical & Thoracic: Inferior = caudal, anterior, MEDIAL", "Lumbar: Superior = MEDIAL · Inferior = LATERAL"], "note": "الدكتورة أكدت إن الـ Thoracic زي الـ Cervical مش زي الـ Lumbar."}, {"uid": "fc_err5", "cat": "تعديلات الداتا", "q": "تعديلات د. ياسمين على #53 و #49 و #30 و #130؟", "ans": ["#53 Kyphosis/Lordosis (McKenzie) = Postural (A)", "#49 FHP = Disc bulged anteriorly (B) — LOG ثابت", "#30 Mulligan Yellow = Osteopenia (A) — Osteoporosis Red", "#130 Faulty sitting = COG post. to ischium (A) — Lumbar kyphosis"], "note": "اتعدلت بعد تأكيد د. ياسمين وسلايدات المادة."}, {"uid": "fc_num1", "cat": "أرقام وزوايا", "q": "زاوية الـ Facet joints في Cervical / Thoracic / Lumbar؟", "ans": ["Cervical: 45° (frontal)", "Thoracic: 60° (20° frontal)", "Lumbar: 90° (sagittal)"], "note": "PT12 Midterm T/F #8!"}, {"uid": "fc_num2", "cat": "أرقام وزوايا", "q": "50% من Flexion/Extension و 50% من Rotation في الرقبة عند أنهي مستوى؟", "ans": ["Flex/Ext 50% → Occiput–C1 (\"Yes\")", "Rotation 50% → C1–C2 (\"No\")"], "note": "جت في PT10 و PT11!"}, {"uid": "fc_num3", "cat": "أرقام وزوايا", "q": "Normal vs Hyperkyphosis vs Scoliosis vs Scoliometer؟", "ans": ["Normal kyphosis: 20°–40° (Hyper >40°)", "Scoliosis: Cobb > 10° (AP/PA view)", "Scoliometer 7° ≈ 20° Cobb (>10° severe)"], "note": "جداول PT7 / PT8 / PT9!"}, {"uid": "fc_num4", "cat": "أرقام وزوايا", "q": "مقدار الـ Amplitude في الـ HVLA Manipulation؟", "ans": ["≈ 1/8 inch at the joint", "High velocity + Low amplitude", "Pop (cavitation) is NOT the goal"], "note": "PT8 #9 & PT10 Written!"}, {"uid": "fc_num5", "cat": "أرقام وزوايا", "q": "الـ Hypermobility Test للـ OAA (Atlas/Axis) إيجابي إمتى؟", "ans": ["Displacement > 3 mm", "De Kleyn (VBI) ≥ 45 seconds", "Safety test before cervical handling!"], "note": ""}, {"uid": "fc_num6", "cat": "أرقام وزوايا", "q": "تطابق CPR Lumbar vs CPR Cervical؟", "ans": ["Lumbar (5): <16d, no sx below knee, FABQ <19, hip IR >35°, hypomobility", "Cervical (7): <38d, NDI <11.50, bilateral, rot diff >10°, not sedentary >5h, ext ok, spondylosis w/o radic."], "note": "مكرر في PT7 & PT8 & PT10!"}, {"uid": "fc_num7", "cat": "أرقام وزوايا", "q": "مسافة الشوكة (Rule of Threes) في الـ Thoracic؟", "ans": ["T1–3: Same SP", "T4–6 & T11: ½ level below", "T7–10: Full level below (TP T8 = SP T7)"], "note": "PT9 p34!"}, {"uid": "fc_num8", "cat": "أرقام وزوايا", "q": "مدى حركة الـ SIJ ونسبة مشاركته في الـ LBP؟", "ans": ["ROM: 4°–6° only (3D)", "1–2 mm joint width", "15%–30% of mechanical LBP"], "note": "تفريغ آخر محاضرة + سلايدات SIJ!"}, {"uid": "fc_cmp1", "cat": "تشوهات القفص", "q": "الفرق بين الأسماء التلاتة لتشوهات الصدر؟", "ans": ["Pectus carinatum = Pigeon = Keel (\"grows flat along chest\")", "Pectus excavatum = Funnel = Sunken (caved-in)", "Barrel chest = ↑ AP diameter (Emphysema + Arthritis)"], "note": "كلهم جم في PT10 & PT11!"}, {"uid": "fc_cmp2", "cat": "مقارنات حاسمة", "q": "Kyphosis vs Barrel Chest (الـ primary cause و الـ diaphragm)؟", "ans": ["Kyphosis: Flexion + Expiration | Vertebrae primary | Diaphragm short → RELEASE", "Barrel chest: Inhalation | Ribs primary | Diaphragm weak → STRENGTHEN"], "note": ""}, {"uid": "fc_cmp3", "cat": "مقارنات حاسمة", "q": "Neutral vs Non-neutral Fryette Lesion؟", "ans": ["Neutral (1st): SB & Rot OPPOSITE | Group | Visceral release (above L2 only!)", "Non-neutral (2nd): Rot first, SB SAME | Monolytic | Manipulation"], "note": "PT11 L5 FRS Rt!"}, {"uid": "fc_cmp4", "cat": "مقارنات حاسمة", "q": "Upper vs Lower Crossed Syndrome؟", "ans": ["UCS Tight: UT, LS, Pecs, Suboccipitals | Weak: DNF, Rhomboids, Mid/Low Trap, Serratus", "LCS Tight: Iliopsoas, RF, Erector Spinae | Weak: Abs, Glutes"], "note": "ممنوع تغلط في rhomboids = WEAK!"}, {"uid": "fc_cmp5", "cat": "مقارنات حاسمة", "q": "Muscle Shortened vs Elongated Length-Tension Curve؟", "ans": ["Shortened: loses sarcomeres → shifts LEFT", "Elongated: gains sarcomeres → shifts RIGHT (stretch weakness)"], "note": "PT8 #10/#25 + PT10 #27!"}, {"uid": "fc_cmp6", "cat": "مقارنات حاسمة", "q": "Descending Chain: Flat Foot vs Pes Cavus؟", "ans": ["Flat foot (pronation) ↔ Knock knee (valgum) ↔ Anteroversion + Ext tibial torsion", "Pes cavus (supination) ↔ Bow leg (varum) ↔ Retroversion"], "note": "PT11 & PT7 #36!"}, {"uid": "fc_cmp7", "cat": "مقارنات حاسمة", "q": "Heel Strike (3 أسئلة ثابتة) & Runners؟", "ans": ["No heel strike → heel spur / blister", "No knee ext → weak quads / flexion fusion", "Pain + hyperext → weak hamstrings", "Heel strike runner → ↑ Knee strain | Mid/forefoot → ↑ Ankle strain"], "note": "مكرر PT7-8-9-10-11-12!"}, {"uid": "fc_cmp8", "cat": "مقارنات حاسمة", "q": "Spinal Pain Gait: Midline vs Mild-Mod vs Severe؟", "ans": ["Midline: guarded, SLOW, symmetrical, short stride", "Mild–Mod unilateral: lean TOWARD affected side", "Severe disc / SIJ: lean AWAY from affected side"], "note": "PT10 #32 & PT11!"}, {"uid": "fc_cmp9", "cat": "مقارنات حاسمة", "q": "Kyphosis Types (3)؟", "ans": ["Postural: most common, girls, flexible", "Scheuermann's: structural wedging, adolescence, + scoliosis", "Congenital: vertebral fusion, least common"], "note": "PT10 #8/#41/#42!"}, {"uid": "fc_cmp10", "cat": "مقارنات حاسمة", "q": "Scoliosis Types: Infantile vs Adolescent vs Lumbar؟", "ans": ["Infantile (<3y): 60% Male, 90% LEFT", "Adolescent (>10y): 90% Female, 90% RIGHT (50% >70°)", "Lumbar: Female, 80% LEFT (late dx)"], "note": "Scoliosis p43-44!"}, {"uid": "fc_cmp11", "cat": "مقارنات حاسمة", "q": "Scoliosis Conservative Methods (3)؟", "ans": ["Schroth: 3D de-rotate, elongate, stabilize + breathe into CONCAVE side", "SEAS (ISICO): Active Self-Correction (ASC) + proprioception", "Klapp: stretch & strengthen back muscles"], "note": "Scoliosis p61-63!"}, {"uid": "fc_cmp12", "cat": "مقارنات حاسمة", "q": "McKenzie 3 Syndromes؟", "ans": ["Postural: static only, no pain w/ movement → posture correction", "Dysfunction: >8–12w, end-range restriction → move INTO restriction", "Derangement: variable, DP hallmark, centralizes → preferred direction"], "note": "PT10 & PT11!"}, {"uid": "fc_tst1", "cat": "اختبارات SIJ/Piriformis", "q": "Standing Flexion vs Seated Flexion vs Rucklauf؟", "ans": ["Standing FT → SIDE (more +ve = Iliac)", "Seated FT → more +ve = Sacral", "Rucklauf (Gillet) → DIRECTION & quality (hip flex >90°)"], "note": "PT7 #5 & PT10 #2 & SIJ.pdf!"}, {"uid": "fc_tst2", "cat": "اختبارات SIJ/Piriformis", "q": "اختبارات Piriformis الخمسة (5 Tests)؟", "ans": ["Freiberg: passive IR (extension/supine)", "FAIR: Flex + ADD + IR (side-lying)", "Pace: resisted ABD seated 90°", "Beatty: lift top knee side-lying", "Mirkin: forward bend + buttock pressure"], "note": "PT7 Match & Book Ch 4!"}, {"uid": "fc_tst3", "cat": "اختبارات SIJ/Piriformis", "q": "SLR (Lasègue) vs FABER vs Compression vs Distraction؟", "ans": ["SLR <70–90° → Lumbar disc | >90° → SIJ", "FABER (Patrick) → Hip (no stab) / SIJ (with ASIS stab)", "Compression (ASIS in) → Sacroiliitis / ant capsule", "Distraction (gapping) → Post capsule/ligs"], "note": "DOC-1207 p4!"}, {"uid": "fc_tst4", "cat": "اختبارات SIJ/Piriformis", "q": "SIJ Anterior vs Posterior Innominate؟", "ans": ["Anterior innominate: stuck ant, DOWN-slip pubic, FALSE LONG leg", "Posterior innominate: stuck post, UP-slip pubic, FALSE SHORT leg, deep sulcus"], "note": "DOC-1207 p1!"}, {"uid": "fc_tst5", "cat": "اختبارات SIJ/Piriformis", "q": "Nutation vs Counternutation & الأربطة؟", "ans": ["Nutation (base ant/inf): hyperlordosis, ant SI lig", "Counternutation (base post/sup): flat back, Sacrotuberous + Sacrospinous + Long Post SI lig"], "note": "PT10 #16 & PT7 #23!"}, {"uid": "fc_flg1", "cat": "Core & Flags", "q": "Inner Core vs Outer Core؟", "ans": ["Inner (local/postural): Diaphragm (TOP), Pelvic floor (BOT), TVA, Multifidus", "Outer (global/dynamic): Obliques, Rectus, Erector spinae, Glutes, Lat dorsi"], "note": "PT10 #17 & PT11!"}, {"uid": "fc_flg2", "cat": "Core & Flags", "q": "Mulligan Flags (Green / Yellow / Red) & Acronyms؟", "ans": ["Green: safe (post-surg, TMJ, acute injury)", "Yellow (Relative): hypermobility, pregnancy, OSTEOPENIA", "Red (Absolute): OSTEOPOROSIS, myelopathy, malignancy, infection, VBI", "PILL + CROCKS"], "note": "خلي بالك: Osteoporosis بتكون Red flag في Mulligan، لكن Relative CI في Manipulation."}, {"uid": "fc_flg3", "cat": "Core & Flags", "q": "Manipulation 3 Complications Tiers؟", "ans": ["Serious non-rev: Death, CVA, cord/cauda equina", "Substantive rev: Disc herniation/prolapse, nerve root, FRACTURE", "Transient: Pain, headache, dizziness, nausea, paresthesia, FAINTING"], "note": "PT10 #35 & PT11!"}, {"uid": "fc_flg4", "cat": "Core & Flags", "q": "Malposture of Sports (5 Sports)؟", "ans": ["Power athletes → Lumbar lordosis", "Cyclists / Swimmers → Thoracic kyphosis", "Volleyball → Spinal asymmetry", "Soccer → Pelvic asymmetry"], "note": "PT10 Notes p13!"}], "stats": {"total": 83, "pt10_12": 66, "pt9_only": 17, "multi": 66, "pt11": 55, "pt10": 48, "pt12": 15, "postMid": 31, "corrections": 15, "matching": 3, "written": 8, "cards": 34}}</script>
+  <script>
+    (function () {
+      const DATA = JSON.parse(document.getElementById('payload').textContent);
+      const STORE_KEY = 'pt12_thera2_final_mcq_v1';
+      let state = { saved: {}, quiz: {}, wrongFirst: {}, mode: 'cram', filter: 'all', q: '' };
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') state.saved = parsed.saved || {};
+        }
+      } catch (e) {}
+
+      const expandedOpts = {};
+      const flippedCard = {};
+      let cardCat = 'all';
+      let cardView = 'deck';
+      let cardIdx = 0;
+      let cardOrder = DATA.flashcards.map((_, i) => i);
+      const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+      const matchState = {};
+      function initMatchTable(t) {
+        if (matchState[t.id]) return matchState[t.id];
+        const defs = t.pairs.map((p, i) => ({ origIdx: i, text: p[1] }));
+        let seed = 0;
+        for (let i = 0; i < t.id.length; i++) seed = (seed * 31 + t.id.charCodeAt(i)) | 0;
+        for (let i = defs.length - 1; i > 0; i--) {
+          seed = (seed * 1664525 + 1013904223) | 0;
+          const j = Math.abs(seed) % (i + 1);
+          const tmp = defs[i]; defs[i] = defs[j]; defs[j] = tmp;
+        }
+        matchState[t.id] = { defs, selectedLeft: null, matched: {}, wrongFlash: null, reveal: false };
+        return matchState[t.id];
+      }
+
+      function persist() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify({ saved: state.saved })); } catch (e) {}
+      }
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function updateProgress() {
+        let done = 0;
+        for (const it of DATA.items) if (state.saved[it.uid]) done++;
+        const total = DATA.stats.total;
+        document.getElementById('savedCounter').textContent = `حفظت ${done} / ${total}`;
+        document.getElementById('progFill').style.width = `${Math.round((done / total) * 100)}%`;
+      }
+      function badgeClass(k) {
+        if (k === 'hot') return 'pill-hot';
+        if (k === 'amber') return 'pill-amber';
+        if (k === 'new') return 'pill-new';
+        return 'pill-muted';
+      }
+      function matchesFilter(it) {
+        const f = state.filter;
+        const q = state.q.trim().toLowerCase();
+        if (f === 'pt10_12' && !it.in_10_12) return false;
+        if (f === 'pt9_only' && !it.pt9_only) return false;
+        if (f === 'multi' && !it.multi_cohort) return false;
+        if (f === 'pt11' && !it.in_pt11) return false;
+        if (f === 'pt10' && !it.in_pt10) return false;
+        if (f === 'pt12' && !it.in_pt12) return false;
+        if (f === 'postmid' && !['scoliosis','core','mckenzie','sij','piriformis'].includes(it.topic)) return false;
+        if (f === 'fixes' && !it.correction) return false;
+        if (f === 'unsaved' && state.saved[it.uid]) return false;
+        if (!q) return true;
+        const hay = (`#${it.num} ${it.num} ${it.topic} ${it.text} ${it.options.join(' ')} ${it.hook} ${it.correction} ${it.sources.join(' ')} ${it.cohorts.join(' ')}`).toLowerCase();
+        return hay.includes(q);
+      }
+
+      function renderBlueprint() {
+        return `
+          <div class="panel-box" style="border-color:rgba(234,184,108,0.48);background:linear-gradient(135deg, rgba(234,184,108,0.14), rgba(34,32,28,0.96));">
+            <h2 class="panel-title" style="color:var(--amber);">ليه الصفحة دي هي الأقرب للامتحان؟</h2>
+            <ul class="bp-list">
+              <li><b>إعلان د. ياسمين لفاينل PT12:</b> الامتحان <b>MCQ + Matching + سؤالين أو تلاتة Short Essay</b>.</li>
+              <li><b>مفيش صح وغلط هنا:</b> في <span dir="ltr">PT10 · PT11</span> الفاينل مكانش فيه صح وغلط أصلاً، عشان كده شيلنا الـ 64 سؤال T/F بالكامل.</li>
+              <li><b>شيلنا أسئلة <span dir="ltr">PT7 · PT8</span> المنفردة:</b> لأن الدكتور كان مختلف، فسيبنا بس أسئلة <span dir="ltr">PT9 · PT10 · PT11 · PT12</span> (ولو سؤال قديم اتكرر معاهم موجود هنا عادي).</li>
+              <li><b>حدود المنهج لـ PT12:</b> جزء <code>Visceral implications</code> في محاضرة Posture ملغي · في Core ملف <code>core muscle stabilization.pptx</code> واحد بس معانا · في SIJ نذاكر اللي اتشرح بس (من غير Neural mobilization)، وسكشن <b>TMJ</b> اتلغى.</li>
+            </ul>
+          </div>
+
+          <div class="panel-box">
+            <h2 class="panel-title">توزيع الـ ${DATA.stats.total} سؤال في الصفحة دي</h2>
+            <div class="bp-table-wrap">
+              <table class="bp-table">
+                <thead>
+                  <tr><th>النطاق</th><th>العدد</th><th>المحتوى</th></tr>
+                </thead>
+                <tbody>
+                  <tr style="background:rgba(194,208,159,0.14);"><td><b>#1 – #${DATA.stats.pt10_12}</b></td><td dir="ltr" style="text-align:right;">${DATA.stats.pt10_12} MCQ</td><td>كل أسئلة <span dir="ltr">PT10 · PT11 · PT12</span> (لو مستعجل استخدم فلتر <b>PT10–PT12 بس</b>)</td></tr>
+                  <tr><td><b>#${DATA.stats.pt10_12 + 1} – #${DATA.stats.total}</b></td><td dir="ltr" style="text-align:right;">${DATA.stats.pt9_only} MCQ</td><td>إضافات <span dir="ltr">PT9</span> (منهم 10 اتكرروا مع <span dir="ltr">PT7 · PT8</span> و7 من سلايدات <span dir="ltr">PT9</span>)</td></tr>
+                  <tr><td><b>التوصيل</b></td><td dir="ltr" style="text-align:right;">${DATA.stats.matching} جداول</td><td>نفس الـ 3 جداول اللي جم في <span dir="ltr">PT10 · PT11</span> (شيلنا 3 بتوع <span dir="ltr">PT7</span>)</td></tr>
+                  <tr><td><b>الريتن</b></td><td dir="ltr" style="text-align:right;">${DATA.stats.written} أسئلة</td><td>أهم أسئلة الـ Enumerate (أبرزهم اللي جم فعلاً في <span dir="ltr">PT10 · PT11</span>)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel-box">
+            <h2 class="panel-title">تعديلات وتأكيدات الدكتورة (مهم قبل الامتحان)</h2>
+            <ul class="bp-list">
+              <li><b>McKenzie Kyphosis / Lordosis (#53 = A):</b> الدكتورة أكدت إنها <code>Postural</code>.</li>
+              <li><b>Thoracic &amp; Cervical Pillars:</b> Superior = <code>cranial, posterior, lateral</code> · Inferior = <code>caudal, anterior, medial</code> | أما <b>Lumbar:</b> Superior = <code>medial</code> · Inferior = <code>lateral</code>.</li>
+              <li><b>Forward Head Posture (#49 = B):</b> الـ LOG ثابت والراس هي اللي بتعمل anterior translation، والديسك بينتفخ لقدام (<code>bulged anteriorly</code>).</li>
+              <li><b>Mulligan Yellow vs Red (#30 = A):</b> في سلايد Mulligan الـ <code>Osteopenia</code> Yellow flag والـ <code>Osteoporosis</code> Red flag (أما في Manipulation فالـ Osteoporosis Relative CI).</li>
+              <li><b>Thoracic Scoliosis rib hump (#9 = A):</b> في نص سلايد p31 مكتوب <code>opposite side</code> بالغلط، لكن رسمة p32 وPT11 أكدوا إن الصح <b><code>same / convex side</code></b>.</li>
+              <li><b>سن الـ Kyphosis (سلايد p10):</b> بتزيد غالباً بعد سن <b>40</b>. أما سن <b>50–59</b> في الستات فهو أكبر تغيّر في الزاوية.</li>
+              <li><b>FAIR test:</b> الاختصار <b>F</b>lexion, <b>ADduction</b> (مش Abduction), <b>I</b>nternal <b>R</b>otation.</li>
+            </ul>
+          </div>
+        `;
+      }
+
+      function renderMatching() {
+        const out = [
+          `<div class="panel-box" style="border-color:rgba(142,197,252,0.38);background:var(--blue-bg);">
+            <div class="panel-title" style="color:var(--blue);">أسئلة التوصيل (${DATA.matching.length} جداول <span dir="ltr">PT10 · PT11</span>)</div>
+            <p class="panel-sub" style="margin:0;">دول الـ 3 جداول اللي جم فعلاً في <span dir="ltr">PT10 · PT11</span> (شيلنا الـ 3 بتوع <span dir="ltr">PT7</span>). في وضع <b>اختبر نفسك</b> دوس على المصطلح شمال وبعدين تعريفه يمين.</p>
+          </div>`
+        ];
+        for (const t of DATA.matching) {
+          const st = initMatchTable(t);
+          if (state.mode === 'cram' || st.reveal) {
+            out.push(`
+              <div class="match-card">
+                <div class="match-head">
+                  <div class="match-title">${esc(t.title)}</div>
+                  <span class="pill ${t.pt11 ? 'pill-hot' : 'pill-muted'}">${esc(t.tag)}</span>
+                </div>
+                <table class="match-cram-table">
+                  ${t.pairs.map(p => `<tr><td>${esc(p[0])}</td><td>✓ ${esc(p[1])}</td></tr>`).join('')}
+                </table>
+                ${state.mode === 'quiz' ? `<div class="match-actions"><button type="button" class="m-act-btn" data-mreset="${t.id}">↻ إعادة الجدول</button></div>` : ''}
+              </div>
+            `);
+          } else {
+            const matchedCount = Object.keys(st.matched).length;
+            const leftHtml = t.pairs.map((p, i) => {
+              const isDone = st.matched[i] !== undefined;
+              const isSel = st.selectedLeft === i;
+              const cls = ['match-btn'];
+              if (isDone) cls.push('is-matched');
+              else if (isSel) cls.push('is-selected');
+              return `<button type="button" class="${cls.join(' ')}" data-mleft="${t.id}:${i}" ${isDone ? 'disabled' : ''}><span class="m-badge">${isDone ? '✓' : (i + 1)}</span><span>${esc(p[0])}</span></button>`;
+            }).join('');
+            const rightHtml = st.defs.map((d, di) => {
+              const isDone = Object.values(st.matched).includes(d.origIdx);
+              const isWrong = st.wrongFlash === d.origIdx;
+              const cls = ['match-btn'];
+              if (isDone) cls.push('is-matched');
+              else if (isWrong) cls.push('is-wrong');
+              return `<button type="button" class="${cls.join(' ')}" data-mright="${t.id}:${d.origIdx}" ${isDone ? 'disabled' : ''}><span class="m-badge">${isDone ? '✓' : LETTERS[di]}</span><span>${esc(d.text)}</span></button>`;
+            }).join('');
+            out.push(`
+              <div class="match-card">
+                <div class="match-head">
+                  <div class="match-title">${esc(t.title)}</div>
+                  <div class="badges">
+                    <span class="pill ${matchedCount === t.pairs.length ? 'pill-new' : 'pill-amber'}" dir="ltr">${matchedCount} / ${t.pairs.length}</span>
+                    <span class="pill ${t.pt11 ? 'pill-hot' : 'pill-muted'}">${esc(t.tag)}</span>
+                  </div>
+                </div>
+                <div class="match-grid">
+                  <div class="match-col">${leftHtml}</div>
+                  <div class="match-col">${rightHtml}</div>
+                </div>
+                <div class="match-actions">
+                  <button type="button" class="m-act-btn" data-mreset="${t.id}">↻ إعادة الجدول</button>
+                  <button type="button" class="m-act-btn" data-mreveal="${t.id}">إظهار الحل</button>
+                </div>
+              </div>
+            `);
+          }
+        }
+        return out.join('');
+      }
+
+      function renderWritten() {
+        const out = [
+          `<div class="panel-box" style="border-color:rgba(234,184,108,0.42);background:var(--amber-bg);">
+            <div class="panel-title" style="color:var(--amber);">أسئلة الريتن المتوقعة (${DATA.written.length} أسئلة)</div>
+            <p class="panel-sub" style="margin:0;">في <span dir="ltr">PT10 · PT11</span> جه سؤالين ريتن في كل امتحان. دول أهم ${DATA.written.length} أسئلة بإجابات مختصرة جاهزة للكتابة.</p>
+          </div>`
+        ];
+        for (const w of DATA.written) {
+          out.push(`
+            <div class="panel-box">
+              <div class="q-head">
+                <h3 class="panel-title" style="margin:0;direction:ltr;text-align:left;font-family:'Inter',sans-serif;font-size:14px;">${esc(w.title)}</h3>
+                <span class="pill ${w.pt11 ? 'pill-hot' : 'pill-amber'}">${esc(w.tag)}</span>
+              </div>
+              <div class="written-body">${w.html}</div>
+            </div>
+          `);
+        }
+        return out.join('');
+      }
+
+      function render() {
+        const list = document.getElementById('qList');
+        const out = [];
+
+        if (state.filter === 'blueprint') {
+          list.innerHTML = renderBlueprint(); updateProgress(); return;
+        }
+        if (state.filter === 'matching') {
+          list.innerHTML = renderMatching(); updateProgress(); return;
+        }
+        if (state.filter === 'written') {
+          list.innerHTML = renderWritten(); updateProgress(); return;
+        }
+        if (state.filter === 'cards') {
+          const q = state.q.trim().toLowerCase();
+          const cats = ['all', 'تعديلات الداتا', 'أرقام وزوايا', 'تشوهات القفص', 'مقارنات حاسمة', 'اختبارات SIJ/Piriformis', 'Core & Flags'];
+          const ordered = cardOrder.map(i => DATA.flashcards[i]);
+          const pool = ordered.filter(c => {
+            if (cardCat !== 'all' && c.cat !== cardCat) return false;
+            if (q && !(`${c.cat} ${c.q} ${c.ans.join(' ')} ${c.note}`).toLowerCase().includes(q)) return false;
+            return true;
+          });
+          if (cardIdx >= pool.length) cardIdx = 0;
+          const headHtml = `
+            <div class="mc-toolbar">
+              <div class="mc-head-row">
+                <span class="mc-title">كاردات سريعة (${pool.length})</span>
+                <div class="mc-view-btns">
+                  <button type="button" class="mc-sub${cardView === 'deck' ? ' is-active' : ''}" data-cview="deck">كارت واحد</button>
+                  <button type="button" class="mc-sub${cardView === 'grid' ? ' is-active' : ''}" data-cview="grid">عرض الكل</button>
+                  <button type="button" class="mc-sub" data-cshuffle="1">خلط</button>
+                </div>
+              </div>
+              <div class="mc-subpills">
+                ${cats.map(cat => `<button type="button" class="mc-sub${cardCat === cat ? ' is-active' : ''}" data-ccat="${esc(cat)}">${cat === 'all' ? 'الكل' : esc(cat)}</button>`).join('')}
+              </div>
+            </div>
+          `;
+          function cardHtml(c, iLabel) {
+            const isFlip = !!flippedCard[c.uid];
+            return `
+              <div class="mc-scene" data-cflip="${c.uid}" role="button" tabindex="0">
+                <div class="mc-card-3d${isFlip ? ' is-flipped' : ''}">
+                  <div class="mc-face mc-front">
+                    <div class="mc-face-top"><span class="num-pill">${iLabel}</span><span class="pill pill-amber">${esc(c.cat)}</span></div>
+                    <div class="mc-face-q">${esc(c.q)}</div>
+                    <div class="mc-hint">اضغط عشان الكارت يلف ↻</div>
+                  </div>
+                  <div class="mc-face mc-back">
+                    <div class="mc-face-top"><span class="num-pill">${iLabel}</span><span class="pill pill-new">الإجابة</span></div>
+                    <div class="mc-face-a">${c.ans.map(a => `<div class="mc-ans-bullet">${esc(a)}</div>`).join('')}${c.note ? `<div class="mc-note">${esc(c.note)}</div>` : ''}</div>
+                    <div class="mc-hint">اضغط تاني عشان ترجع ↺</div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+          if (!pool.length) {
+            list.innerHTML = headHtml + '<div class="empty">مفيش كاردات مطابقة.</div>';
+          } else if (cardView === 'deck') {
+            const cur = pool[cardIdx];
+            list.innerHTML = headHtml + `
+              <div class="mc-deck-wrap">
+                <div style="font-size:12px;color:var(--muted);font-weight:700;">كارت ${cardIdx + 1} من ${pool.length}</div>
+                ${cardHtml(cur, `C${cardIdx + 1}`)}
+                <div class="mc-nav-row">
+                  <button type="button" class="mc-btn" data-cnav="-1">→ السابق</button>
+                  <button type="button" class="mc-btn mc-btn-primary" data-cflip="${cur.uid}">↻ اقلب الكارت</button>
+                  <button type="button" class="mc-btn" data-cnav="1">التالي ←</button>
+                </div>
+              </div>
+            `;
+          } else {
+            list.innerHTML = headHtml + `<div class="mc-grid">${pool.map((c, idx) => cardHtml(c, `C${idx + 1}`)).join('')}</div>`;
+          }
+          updateProgress(); return;
+        }
+
+        if (state.mode === 'quiz') {
+          let qAnswered = 0, qRight = 0;
+          for (const it of DATA.items) {
+            const pk = state.quiz[it.uid];
+            if (pk !== undefined) { qAnswered++; if (pk === it.correctIndex) qRight++; }
+          }
+          out.push(`
+            <div class="quiz-bar">
+              <span class="quiz-score">نتيجتك: ${qRight} صح من ${qAnswered} (إجمالي ${DATA.items.length})</span>
+              <button type="button" class="quiz-reset-btn" data-quizreset="1">↻ إعادة الاختبار</button>
+            </div>
+          `);
+        }
+
+        for (const it of DATA.items) {
+          if (!matchesFilter(it)) continue;
+          const isSaved = !!state.saved[it.uid];
+          const rightText = it.options[it.correctIndex];
+
+          let bodyHtml = '';
+          if (state.mode === 'cram') {
+            const showOpts = !!expandedOpts[it.uid];
+            const optsHtml = showOpts && it.options.length > 2
+              ? `<div class="mini-opts">${it.options.map((o, i) => `<span class="mini-opt${i === it.correctIndex ? ' is-right' : ''}">${LETTERS[i]}. ${esc(o)}</span>`).join('')}</div>`
+              : '';
+            const toggleBtn = it.options.length > 2
+              ? `<button class="show-opts-btn" type="button" data-exp="${it.uid}">${showOpts ? 'إخفاء الاختيارات' : 'عرض باقي الاختيارات'}</button>`
+              : '';
+            bodyHtml = `<div class="cram-ans"><span>✓</span><span>${esc(rightText)}</span></div>${toggleBtn}${optsHtml}`;
+            if (it.hook) bodyHtml += `<div class="hook"><b>ملحوظة:</b> ${esc(it.hook)}</div>`;
+            if (it.correction) bodyHtml += `<div class="fix-note">${esc(it.correction)}</div>`;
+          } else {
+            const picked = state.quiz[it.uid];
+            const answered = picked !== undefined;
+            bodyHtml = `<div class="quiz-opts">${it.options.map((o, i) => {
+              const cls = ['quiz-opt'];
+              if (answered) {
+                if (i === it.correctIndex) cls.push('is-correct');
+                else if (i === picked) cls.push('is-wrong');
+              }
+              return `<button type="button" class="${cls.join(' ')}" data-pick="${it.uid}:${i}"><span class="ltr">${LETTERS[i]}</span><span>${esc(o)}</span></button>`;
+            }).join('')}</div>`;
+            if (answered && it.hook) bodyHtml += `<div class="hook"><b>ملحوظة:</b> ${esc(it.hook)}</div>`;
+            if (answered && it.correction) bodyHtml += `<div class="fix-note">${esc(it.correction)}</div>`;
+          }
+
+          out.push(`
+            <article class="q-card${isSaved ? ' is-saved' : ''}">
+              <div class="q-head">
+                <div class="badges">
+                  <span class="num-pill">#${it.num}</span>
+                  <span class="pill ${badgeClass(it.badge_kind)}">${esc(it.prob_label)}</span>
+                  <span class="pill pill-muted">MCQ</span>
+                  ${it.pt9_only ? '<span class="pill pill-new">PT9 إضافي</span>' : ''}
+                  ${it.correction ? '<span class="pill pill-fix">تعديل</span>' : ''}
+                </div>
+                <button class="save-btn${isSaved ? ' is-saved' : ''}" type="button" data-save="${it.uid}">${isSaved ? '✓ حفظته' : 'احفظه'}</button>
+              </div>
+              <div class="src-line">${esc(it.sources.join(' · '))}</div>
+              <div class="q-text">${esc(it.text)}</div>
+              ${bodyHtml}
+            </article>
+          `);
+        }
+
+        list.innerHTML = out.length ? out.join('') : '<div class="empty">مفيش أسئلة مطابقة للفلتر أو البحث ده.</div>';
+        updateProgress();
+      }
+
+      function setDrawer(open) {
+        document.getElementById('filtersStrip').classList.toggle('is-open', open);
+        document.getElementById('drawerScrim').classList.toggle('is-open', open);
+      }
+      function selectFilter(f) {
+        document.querySelectorAll('.sb-item').forEach(c => c.classList.toggle('is-active', c.dataset.filter === f));
+        state.filter = f;
+        setDrawer(false);
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.getElementById('modeCram').addEventListener('click', () => {
+        state.mode = 'cram';
+        document.getElementById('modeCram').classList.add('is-active');
+        document.getElementById('modeQuiz').classList.remove('is-active');
+        render();
+      });
+      document.getElementById('modeQuiz').addEventListener('click', () => {
+        state.mode = 'quiz';
+        document.getElementById('modeQuiz').classList.add('is-active');
+        document.getElementById('modeCram').classList.remove('is-active');
+        render();
+      });
+      document.getElementById('searchInput').addEventListener('input', (e) => { state.q = e.target.value; render(); });
+      document.getElementById('openDrawer').addEventListener('click', () => setDrawer(true));
+      document.getElementById('closeDrawer').addEventListener('click', () => setDrawer(false));
+      document.getElementById('drawerScrim').addEventListener('click', () => setDrawer(false));
+      document.getElementById('filtersStrip').addEventListener('click', (e) => {
+        const btn = e.target.closest('.sb-item');
+        if (btn) selectFilter(btn.dataset.filter);
+      });
+      document.getElementById('openBlueprint').addEventListener('click', () => selectFilter('blueprint'));
+      document.getElementById('openMatching').addEventListener('click', () => selectFilter('matching'));
+      document.getElementById('openWritten').addEventListener('click', () => selectFilter('written'));
+      document.getElementById('scrollTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      document.getElementById('resetSaved').addEventListener('click', () => {
+        if (!confirm('متأكد تمسح كل علامات الحفظ؟')) return;
+        state.saved = {}; state.quiz = {}; state.wrongFirst = {}; persist(); render();
+      });
+
+      document.getElementById('qList').addEventListener('click', (e) => {
+        const save = e.target.closest('[data-save]');
+        if (save) {
+          const id = save.dataset.save;
+          if (state.saved[id]) delete state.saved[id]; else state.saved[id] = 1;
+          persist(); render(); return;
+        }
+        const exp = e.target.closest('[data-exp]');
+        if (exp) { expandedOpts[exp.dataset.exp] = !expandedOpts[exp.dataset.exp]; render(); return; }
+        const pick = e.target.closest('[data-pick]');
+        if (pick) {
+          const parts = pick.dataset.pick.split(':');
+          const id = parts[0]; const idx = Number(parts[1]);
+          const item = DATA.items.find(x => x.uid === id);
+          const isFirst = state.quiz[id] === undefined && !state.wrongFirst[id];
+          state.quiz[id] = idx;
+          if (item) {
+            if (idx === item.correctIndex && isFirst) {
+              state.saved[id] = 1; persist();
+            } else if (idx !== item.correctIndex && isFirst) {
+              state.wrongFirst[id] = 1;
+            }
+          }
+          render(); return;
+        }
+        const qreset = e.target.closest('[data-quizreset]');
+        if (qreset) { state.quiz = {}; state.wrongFirst = {}; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+
+        const ml = e.target.closest('[data-mleft]');
+        if (ml) {
+          const [tid, iStr] = ml.dataset.mleft.split(':');
+          const st = matchState[tid];
+          if (st) { st.selectedLeft = Number(iStr); st.wrongFlash = null; render(); }
+          return;
+        }
+        const mr = e.target.closest('[data-mright]');
+        if (mr) {
+          const [tid, oStr] = mr.dataset.mright.split(':');
+          const st = matchState[tid];
+          const origIdx = Number(oStr);
+          if (st && st.selectedLeft !== null) {
+            if (st.selectedLeft === origIdx) {
+              st.matched[st.selectedLeft] = origIdx;
+              st.selectedLeft = null;
+              st.wrongFlash = null;
+            } else {
+              st.wrongFlash = origIdx;
+              setTimeout(() => { if (matchState[tid]) { matchState[tid].wrongFlash = null; render(); } }, 600);
+            }
+            render();
+          }
+          return;
+        }
+        const mreset = e.target.closest('[data-mreset]');
+        if (mreset) { delete matchState[mreset.dataset.mreset]; render(); return; }
+        const mrev = e.target.closest('[data-mreveal]');
+        if (mrev) {
+          const st = matchState[mrev.dataset.mreveal];
+          if (st) { st.reveal = true; render(); }
+          return;
+        }
+
+        const cview = e.target.closest('[data-cview]');
+        if (cview) { cardView = cview.dataset.cview; render(); return; }
+        const ccat = e.target.closest('[data-ccat]');
+        if (ccat) { cardCat = ccat.dataset.ccat; cardIdx = 0; render(); return; }
+        const cshuf = e.target.closest('[data-cshuffle]');
+        if (cshuf) {
+          for (let i = cardOrder.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = cardOrder[i]; cardOrder[i] = cardOrder[j]; cardOrder[j] = tmp;
+          }
+          cardIdx = 0; render(); return;
+        }
+        const cnav = e.target.closest('[data-cnav]');
+        if (cnav) {
+          const q = state.q.trim().toLowerCase();
+          const poolLen = DATA.flashcards.filter(c => {
+            if (cardCat !== 'all' && c.cat !== cardCat) return false;
+            if (q && !(`${c.cat} ${c.q} ${c.ans.join(' ')} ${c.note}`).toLowerCase().includes(q)) return false;
+            return true;
+          }).length || 1;
+          cardIdx = (cardIdx + Number(cnav.dataset.cnav) + poolLen) % poolLen;
+          render(); return;
+        }
+        const cflip = e.target.closest('[data-cflip]');
+        if (cflip) {
+          const id = cflip.dataset.cflip;
+          flippedCard[id] = !flippedCard[id];
+          render();
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

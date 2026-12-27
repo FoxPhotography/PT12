@@ -490,6 +490,14 @@ export const COURSE_CATALOG: CourseCatalogItem[] = [
     shortTag: 'ثيرا',
     exams: [
       {
+        route: '/year-3/therapeutic-exercise/final-mcq',
+        dataId: 'year-3__therapeutic-exercise__final-mcq',
+        type: 'fin',
+        label: 'خلاصة الفاينل MCQ (PT9–PT12)',
+        note: '83 سؤال MCQ بدون صح وغلط وبدون PT7/PT8 المنفردة + 3 توصيل + 8 ريتن',
+        standalone: true,
+      },
+      {
         route: '/year-3/therapeutic-exercise/final',
         dataId: 'year-3__therapeutic-exercise__final',
         type: 'fin',
