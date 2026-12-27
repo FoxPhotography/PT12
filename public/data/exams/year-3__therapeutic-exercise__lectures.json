@@ -259,11 +259,11 @@
         },
         {
           "id": "therexlec-l1-pt11-note",
-          "title": "نقطتين من امتحان PT11",
+          "title": "نقط مهمة من الامتحانات وتأكيدات PT12",
           "nodes": [
             {
               "kind": "callout",
-              "html": "في سلايد Posture p51: <i>\"When the chest wall develops, the cartilage that connects the ribs usually grows flat along the chest\"</i> → <b>Pigeon chest (Pectus carinatum / Keel chest)</b>. · <b>Key to good posture</b> = position of the spine. · <b>Flat foot (pronation)</b> ↔ knock knee ↔ femoral anteroversion + ext. tibial torsion."
+              "html": "في سلايد Posture p51: <i>\"When the chest wall develops, the cartilage that connects the ribs usually grows flat along the chest\"</i> → <b>Pigeon chest (Pectus carinatum / Keel chest)</b>. · <b>Key to good posture</b> = position of the spine. · <b>Flat foot (pronation)</b> ↔ knock knee ↔ femoral anteroversion + ext. tibial torsion. · <b>جزء Visceral implications ملغي لـ PT12.</b> · <b>في FHP (#49 = B):</b> الـ LOG ثابت والراس بتعمل anterior translation والديسك بينتفخ لقدام."
             }
           ]
         }
@@ -2444,11 +2444,11 @@
         },
         {
           "id": "therexlec-l3-pt11-note",
-          "title": "ملحوظة من PT11 وPT9 (L5 FRS Rt & Rule of Threes)",
+          "title": "ملحوظة من PT11 وPT9 (L5 FRS Rt & Rule of Threes & Pillars)",
           "nodes": [
             {
               "kind": "callout",
-              "html": "<b>L5 FRS Rt (PT11):</b> Non-neutral / monolytic lesion (تحت L2 مفيش neutral) → Fryette 2nd law (rotation قبل side bending في نفس الاتجاه) → أول خط علاج Manipulation. · <b>Rule of Threes (PT9):</b> TP of T8 = level of SP of <b>T7</b>."
+              "html": "<b>L5 FRS Rt (PT11):</b> Non-neutral / monolytic lesion (تحت L2 مفيش neutral) → Fryette 2nd law (rotation قبل side bending في نفس الاتجاه) → أول خط علاج Manipulation. · <b>Rule of Threes (PT9):</b> TP of T8 = level of SP of <b>T7</b>. · <b>تأكيد د. ياسمين للـ Pillars:</b> Cervical &amp; Thoracic زي بعض (Superior: cranial, posterior, lateral · Inferior: caudal, anterior, medial) | Lumbar العكس (Superior: medial · Inferior: lateral)."
             }
           ]
         }
@@ -5978,7 +5978,7 @@
       "label": "Lec 8 — Core Stabilization (Inner vs Outer · Tests · 3 Steps)",
       "shortLabel": "Core Stability",
       "icon": "🛡️",
-      "source": "المصدر: Core Stabilization Summary + sacroiliac and Piriformis PDF (p23–28) + PT11 Written",
+      "source": "المصدر: Core Stabilization Summary + sacroiliac and Piriformis PDF (p23–28) + PT11 Written · ملاحظة PT12: ملف core muscle stabilization.pptx واحد بس هو اللي معانا في الفاينل",
       "summaryCards": [
         {
           "id": "therexlec-l8-c1",
@@ -6285,7 +6285,7 @@
             },
             {
               "kind": "html",
-              "html": "<p><b>Derangement subtypes:</b> <b>Reducible</b> (shows DP → centralizes) vs <b>Irreducible</b> (NO permanent change with any strategy). · <b>D1</b> = central L4/L5 no deformity · <b>D2</b> = central L4/L5 ± buttock/thigh + <b>lumbar kyphosis</b>.</p>"
+              "html": "<p><b>Derangement subtypes:</b> <b>Reducible</b> (shows DP → centralizes) vs <b>Irreducible</b> (NO permanent change with any strategy). · <b>D1</b> = central L4/L5 no deformity · <b>D2</b> = central L4/L5 ± buttock/thigh + <b>lumbar kyphosis</b>.</p><p><b>تأكيد د. ياسمين (PT12):</b> الـ Thoracic kyphosis والـ Lordosis تحت <b>Postural syndrome</b> (#53 = A).</p>"
             }
           ]
         },

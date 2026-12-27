@@ -473,9 +473,10 @@ def render_html(items, true_list, stats):
           <div class="stat-box"><div class="stat-num">{stats['tf']}</div><div class="stat-lbl">True / False</div></div>
           <div class="stat-box"><div class="stat-num">{stats['matching']} + {stats['written']}</div><div class="stat-lbl">توصيل + ريتن</div></div>
         </div>
-        <div class="fix-note" style="margin-top:10px;border-right-color:var(--amber);background:var(--amber-bg);color:var(--cream);">
-          <b>خلي بالك من 3 نقط كان فيهم لخبطة في الداتا:</b>
-          في <b>Thoracic Scoliosis</b> بروز الضلوع على نفس ناحية التحدّب (<code>same / convex</code>) مش العكس زي ما اتكتبت غلط في السلايد، وزيادة الـ <b>Kyphosis</b> بتبدأ غالباً بعد سن <b>40</b> (وأكبر تغيّر في الستات <b>50–59</b>)، و<b>FAIR test</b> يعني <code>Flexion, ADduction, IR</code> مش Abduction.
+        <div class="fix-note" style="margin-top:10px;border-right-color:var(--amber);background:var(--amber-bg);color:var(--cream);line-height:1.75;">
+          <b>أهم التعديلات وتأكيدات الدكتورة:</b><br/>
+          • <b>#53:</b> <span dir="ltr">Kyphosis &amp; Lordosis</span> في McKenzie = <code>Postural</code> (<b>A</b>) · <b>#49 (FHP):</b> الـ LOG ثابت والديسك بينتفخ لقدام (<b>B</b>) · <b>#30 (Mulligan Yellow):</b> <code>Osteopenia</code> (<b>A</b>) · <b>#130 (Faulty sitting):</b> بيزوّد <code>lumbar kyphosis</code> (<b>A</b>).<br/>
+          • <b>Pillars:</b> <span dir="ltr">Cervical &amp; Thoracic</span> ← Superior: <code>cranial, post, lat</code> · Inferior: <code>caudal, ant, med</code> (<span dir="ltr">Lumbar</span> العكس) · <b>Scoliosis rib hump:</b> <code>same / convex</code> · <b>Kyphosis:</b> بعد سن <b>40</b> · <b>FAIR:</b> <code>ADduction</code>.
         </div>
         <div class="teaser-row">
           <button class="teaser-btn t-blue" id="openBlueprint" type="button">
@@ -582,10 +583,10 @@ def render_html(items, true_list, stats):
           <div class="panel-box" style="border-color:rgba(234,184,108,0.48);background:linear-gradient(135deg, rgba(234,184,108,0.14), rgba(34,32,28,0.96));">
             <h2 class="panel-title" style="color:var(--amber);">نظام الفاينل على حسب الامتحانات اللي فاتت</h2>
             <ul class="bp-list">
-              <li>لسه ما نزلش إعلان رسمي لشكل فاينل PT12، بس الميدتيرم كان case عليها 20 MCQ ومعاهم 10 T/F.</li>
+              <li><b>إعلان د. ياسمين لفاينل PT12:</b> الامتحان <b>MCQ + Matching + سؤالين أو تلاتة Short Essay</b>.</li>
+              <li><b>حدود المنهج لـ PT12:</b> جزء <code>Visceral implications</code> في محاضرة Posture ملغي · في Core ملف <code>core muscle stabilization.pptx</code> واحد بس هو اللي معانا · في SIJ نذاكر اللي الدكتورة شرحته بس (من غير Neural mobilization)، وسكشن <b>TMJ</b> اتلغى.</li>
               <li>في <b>PT10 و PT11</b> الامتحان كان ماشي على نفس الشكل تقريباً: معظمه <b>MCQ</b> (وكتير منه <code>Which is true</code> أو <code>Except</code> أو <code>Both / Neither</code>)، ومعاهم <b>3 أسئلة توصيل</b> من جداول السلايدات، و<b>سؤالين ريتن</b> قصيرين.</li>
               <li>أغلب فاينل PT11 جه قريب جداً من أسئلة PT10 والسلايدات، فدول أول حاجة تتذاكر كويس.</li>
-              <li>الفرق عندنا السنة دي إننا أخدنا <b>SIJ و Piriformis و Mulligan للـ Peripheral</b> (PT11 مخدوش محاضرة SIJ كاملة). وسكشن <b>TMJ</b> اتلغى.</li>
             </ul>
           </div>
 
@@ -610,8 +611,13 @@ def render_html(items, true_list, stats):
           </div>
 
           <div class="panel-box">
-            <h2 class="panel-title">3 نقط خلي بالك منهم في الداتا</h2>
+            <h2 class="panel-title">تعديلات وتأكيدات الدكتورة (مهم قبل الامتحان)</h2>
             <ul class="bp-list">
+              <li><b>McKenzie Kyphosis / Lordosis (#53 = A):</b> الدكتورة أكدت إنها <code>Postural</code>.</li>
+              <li><b>Thoracic &amp; Cervical Pillars:</b> Superior = <code>cranial, posterior, lateral</code> · Inferior = <code>caudal, anterior, medial</code> | أما <b>Lumbar:</b> Superior = <code>medial</code> · Inferior = <code>lateral</code>.</li>
+              <li><b>Forward Head Posture (#49 = B):</b> الـ LOG ثابت والراس هي اللي بتعمل anterior translation، والديسك بينتفخ لقدام (<code>bulged anteriorly</code>).</li>
+              <li><b>Mulligan Yellow vs Red (#30 = A):</b> في سلايد Mulligan الـ <code>Osteopenia</code> Yellow flag والـ <code>Osteoporosis</code> Red flag (أما في Manipulation فالـ Osteoporosis Relative CI).</li>
+              <li><b>Faulty sitting (#130 = A):</b> الـ COG بيروح posterior للـ ischium وبيزيد <code>lumbar kyphosis</code> (مش thoracic).</li>
               <li><b>Thoracic Scoliosis rib hump:</b> في نص سلايد p31 مكتوب <code>opposite side</code> بالغلط، لكن رسمة p32 وPT11 أكدوا إن الصح <b><code>same / convex side</code></b>.</li>
               <li><b>سن الـ Kyphosis (سلايد p10):</b> بتزيد غالباً بعد سن <b>40</b> (ودي اللي جت في ميدتيرم PT12 True). أما سن <b>50–59</b> في الستات فهو أكبر تغيّر في الزاوية.</li>
               <li><b>FAIR test:</b> الاختصار <b>F</b>lexion, <b>ADduction</b> (مش Abduction), <b>I</b>nternal <b>R</b>otation.</li>
