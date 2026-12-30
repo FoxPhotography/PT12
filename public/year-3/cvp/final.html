@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>باطنة علاج طبيعي — الفاينل المتوقع وبنك د. لبيب | pivot</title>
+  <meta name="description" content="تحليل دقيق لامتحانات د. محمود لبيب (PT9 · PT10 · PT11 · PT12)، نموذج امتحان متوقع 50 درجة (30 MCQ + 5 ريتن)، 28 سؤال ريتن مرتب بالأولوية، بنك 90 سؤال MCQ، وتحديدات الـ 61 نقطة." />
+  <meta property="og:title" content="باطنة علاج طبيعي — الفاينل المتوقع وبنك د. لبيب | pivot" />
+  <meta property="og:description" content="نموذج متوقع 50 درجة + 28 سؤال ريتن بالتحشيشة + 90 MCQ من PT10 وPT11 وكتاب PT12." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #191815;
+      --surface: #22201c;
+      --surface-2: #2c2924;
+      --border: rgba(251, 230, 206, 0.14);
+      --border-soft: rgba(251, 230, 206, 0.08);
+      --cream: #fbe6ce;
+      --text: #f3eadc;
+      --muted: #b6b1a3;
+      --burgundy: #8a2a1f;
+      --burgundy-soft: rgba(138, 42, 31, 0.24);
+      --green: #c2d09f;
+      --green-bg: rgba(194, 208, 159, 0.14);
+      --green-border: rgba(194, 208, 159, 0.42);
+      --amber: #eab86c;
+      --amber-bg: rgba(234, 184, 108, 0.14);
+      --red: #f28b82;
+      --red-bg: rgba(242, 139, 130, 0.15);
+      --blue: #8ec5fc;
+      --blue-bg: rgba(142, 197, 252, 0.13);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background:
+        radial-gradient(900px 420px at 85% -10%, rgba(138, 42, 31, 0.22), transparent 60%),
+        radial-gradient(700px 360px at 10% 0%, rgba(194, 208, 159, 0.10), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', system-ui, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(25, 24, 21, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+    .topbar-inner { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+    .title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--burgundy); box-shadow: 0 0 0 3px var(--burgundy-soft); flex-shrink: 0; }
+    .brand h1 { margin: 0; font-size: 15.5px; font-weight: 800; color: var(--cream); }
+    .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .back-pill, .counter-pill {
+      text-decoration: none; font-size: 11.5px; font-weight: 700; color: var(--cream);
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 3px 10px; border-radius: 99px; white-space: nowrap;
+    }
+    .back-pill:hover { border-color: rgba(251,230,206,0.42); }
+    .prog-track { height: 4px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; }
+    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--burgundy), var(--amber), var(--green)); transition: width .25s ease; }
+    .controls-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .mode-switch {
+      display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 3px; flex-shrink: 0;
+    }
+    .mode-btn {
+      border: 0; background: transparent; color: var(--muted); font-family: inherit;
+      font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 8px; cursor: pointer; white-space: nowrap;
+    }
+    .mode-btn.is-active { background: var(--cream); color: #191815; }
+    .search-box { flex: 1; min-width: 170px; }
+    .search-box input {
+      width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      color: var(--cream); font-family: inherit; font-size: 13px; padding: 7px 11px; outline: none;
+    }
+    .search-box input:focus { border-color: rgba(251,230,206,0.42); }
+
+    .menu-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--cream);
+      font-family: inherit; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 99px;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .drawer-scrim { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(10, 9, 8, 0.65); backdrop-filter: blur(3px); }
+    .drawer-scrim.is-open { display: block; }
+
+    .shell {
+      max-width: 1240px; margin: 0 auto; padding: 14px 14px 56px;
+      display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start;
+    }
+    .main-col { min-width: 0; }
+    .sidebar {
+      position: fixed; top: 0; right: 0; bottom: 0; width: 276px; max-width: 86vw; z-index: 70;
+      background: #1e1c18; border-left: 1px solid var(--border);
+      padding: 14px 12px 28px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 12px;
+      transform: translateX(105%); transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: -12px 0 36px rgba(0,0,0,0.45);
+    }
+    .sidebar.is-open { transform: translateX(0); }
+    .sb-close-row { display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--border-soft); }
+    .sb-title { font-size: 13px; font-weight: 800; color: var(--cream); }
+    .sb-close-btn { border: 1px solid var(--border); background: var(--surface-2); color: var(--cream); border-radius: 8px; width: 28px; height: 28px; cursor: pointer; font-size: 14px; line-height: 1; }
+    .sb-group { display: flex; flex-direction: column; gap: 5px; }
+    .sb-kicker { font-size: 10.5px; font-weight: 800; color: var(--muted); padding: 0 8px 2px; letter-spacing: 0.2px; }
+    .sb-divider { height: 1px; background: var(--border-soft); margin: 2px 6px; }
+    .sb-item {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      border: 1px solid transparent; background: transparent; color: var(--muted);
+      font-family: inherit; font-size: 12.5px; font-weight: 700; text-align: right;
+      padding: 7px 10px; border-radius: 10px; cursor: pointer; transition: background .14s ease, color .14s ease;
+    }
+    .sb-item:hover { background: rgba(255,255,255,0.05); color: var(--cream); }
+    .sb-item.is-active { background: var(--burgundy); border-color: #a93b2d; color: #fff; }
+    .sb-count {
+      font-family: 'Inter', system-ui, sans-serif; font-size: 11px; font-weight: 700;
+      padding: 1px 7px; border-radius: 99px; background: rgba(255,255,255,0.08); color: var(--cream); flex-shrink: 0;
+    }
+    .sb-item.is-active .sb-count { background: rgba(0,0,0,0.28); color: #fff; }
+    .sb-item-true { color: var(--green); border-color: rgba(194,208,159,0.22); background: rgba(194,208,159,0.06); }
+    .sb-item-true.is-active { background: #4a5d32; border-color: var(--green); color: #fff; }
+    .sb-item-mc { color: var(--amber); border-color: rgba(234,184,108,0.22); background: rgba(234,184,108,0.06); }
+    .sb-item-mc.is-active { background: #8a5a19; border-color: var(--amber); color: #fff; }
+    .sb-item-blue { color: var(--blue); border-color: rgba(142,197,252,0.24); background: rgba(142,197,252,0.06); }
+    .sb-item-blue.is-active { background: #26598a; border-color: var(--blue); color: #fff; }
+
+    @media (min-width: 960px) {
+      .menu-btn, .sb-close-row, .drawer-scrim { display: none !important; }
+      .shell { grid-template-columns: 270px minmax(0, 1fr); gap: 18px; }
+      .sidebar {
+        position: sticky; top: 108px; right: auto; bottom: auto; width: auto; max-width: none;
+        transform: none !important; z-index: 10;
+        background: var(--surface); border: 1px solid var(--border); border-left: 1px solid var(--border);
+        border-radius: 16px; box-shadow: none; max-height: calc(100vh - 124px);
+      }
+    }
+
+    .intro-card {
+      background: linear-gradient(135deg, rgba(138, 42, 31, 0.24), rgba(34, 32, 28, 0.96));
+      border: 1px solid rgba(251, 230, 206, 0.2); border-radius: var(--radius);
+      padding: 13px 15px; margin-bottom: 12px;
+    }
+    .intro-title { font-size: 14.5px; font-weight: 800; color: var(--cream); margin-bottom: 4px; }
+    .intro-sub { font-size: 12.2px; color: #ddd2c0; margin: 0 0 10px; line-height: 1.55; }
+    .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    @media (max-width: 540px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+    .stat-box { background: rgba(23,22,19,0.55); border: 1px solid var(--border-soft); border-radius: 10px; padding: 7px 9px; text-align: center; }
+    .stat-num { font-size: 16px; font-weight: 800; color: var(--cream); line-height: 1.2; }
+    .stat-lbl { font-size: 10.5px; color: var(--muted); }
+    .teaser-row { display: grid; grid-template-columns: 1fr; gap: 7px; margin-top: 10px; }
+    @media (min-width: 680px) { .teaser-row { grid-template-columns: 1fr 1fr; } }
+    .teaser-btn {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      width: 100%; border-radius: 10px; padding: 8px 11px; font-family: inherit;
+      font-size: 11.8px; font-weight: 700; cursor: pointer; text-align: right;
+    }
+    .teaser-btn > span:last-child { white-space: nowrap; flex-shrink: 0; }
+    .t-green { border: 1px solid var(--green-border); background: var(--green-bg); color: var(--green); }
+    .t-amber { border: 1px solid rgba(234,184,108,0.45); background: var(--amber-bg); color: var(--amber); }
+    .t-blue { border: 1px solid rgba(142,197,252,0.42); background: var(--blue-bg); color: var(--blue); }
+    .t-red { border: 1px solid rgba(242,139,130,0.45); background: var(--red-bg); color: #ffd4cc; }
+
+    @media (max-width: 540px) {
+      .topbar { padding: 8px 10px; }
+      .topbar-inner { gap: 6px; }
+      .brand h1 { font-size: 13.5px; line-height: 1.3; }
+      .back-pill, .counter-pill { font-size: 10.5px; padding: 2px 8px; }
+      .mode-btn { font-size: 11.5px; padding: 4px 10px; }
+      .search-box input { padding: 6px 10px; font-size: 12.5px; }
+    }
+
+    .q-list { display: flex; flex-direction: column; gap: 10px; }
+    .q-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 13px;
+      transition: border-color .15s ease;
+    }
+    .q-card.is-saved { border-color: var(--green-border); background: linear-gradient(180deg, rgba(194,208,159,0.06), var(--surface)); }
+    .q-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .num-pill { font-family: 'Inter', system-ui, sans-serif; font-weight: 700; font-size: 11.5px; background: var(--cream); color: #191815; padding: 2px 8px; border-radius: 99px; }
+    .pill { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 99px; border: 1px solid transparent; }
+    .pill-hot { background: var(--burgundy-soft); border-color: rgba(217,83,79,0.45); color: #ffcac2; }
+    .pill-amber { background: var(--amber-bg); border-color: rgba(234,184,108,0.4); color: var(--amber); }
+    .pill-new { background: var(--blue-bg); border-color: rgba(142,197,252,0.4); color: var(--blue); }
+    .pill-muted { background: rgba(255,255,255,0.06); border-color: var(--border-soft); color: var(--muted); }
+    .pill-fix { background: var(--red-bg); border-color: rgba(242,139,130,0.48); color: #ffd4cc; }
+    .src-line { font-size: 10.8px; color: var(--muted); margin-bottom: 6px; direction: ltr; text-align: left; font-family: 'Inter', system-ui, sans-serif; }
+    .save-btn { border: 1px solid var(--border); background: rgba(255,255,255,0.04); color: var(--muted); font-family: inherit; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px; cursor: pointer; }
+    .save-btn.is-saved { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
+    .q-text { direction: ltr; text-align: left; font-family: 'Inter', system-ui, sans-serif; font-size: 14px; font-weight: 600; color: var(--cream); line-height: 1.48; margin-bottom: 8px; }
+    .cram-ans {
+      direction: ltr; text-align: left; font-family: 'Inter', system-ui, sans-serif;
+      display: flex; align-items: center; gap: 8px;
+      background: var(--green-bg); border: 1px solid var(--green-border); color: var(--green);
+      border-radius: 10px; padding: 8px 11px; font-size: 13.5px; font-weight: 700;
+    }
+    .show-opts-btn { margin-top: 6px; border: 0; background: none; color: var(--muted); font-family: inherit; font-size: 11px; cursor: pointer; padding: 2px 0; text-decoration: underline; }
+    .mini-opts { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 5px; direction: ltr; }
+    .mini-opt { font-family: 'Inter', system-ui, sans-serif; font-size: 11.5px; padding: 3px 8px; border-radius: 8px; border: 1px solid var(--border-soft); color: var(--muted); background: rgba(255,255,255,0.03); }
+    .mini-opt.is-right { color: var(--green); border-color: var(--green-border); background: var(--green-bg); font-weight: 600; }
+    .quiz-opts { display: grid; grid-template-columns: 1fr; gap: 6px; direction: ltr; }
+    @media (min-width: 640px) { .quiz-opts { grid-template-columns: 1fr 1fr; } }
+    .quiz-opt {
+      display: flex; align-items: center; gap: 8px; text-align: left; font-family: 'Inter', system-ui, sans-serif;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 10px; border-radius: 10px; font-size: 13px; cursor: pointer;
+    }
+    .quiz-opt .ltr { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; font-weight: 700; font-size: 11px; background: rgba(255,255,255,0.08); flex-shrink: 0; }
+    .quiz-opt.is-correct { background: var(--green-bg); border-color: var(--green-border); color: var(--green); font-weight: 700; }
+    .quiz-opt.is-wrong { background: var(--red-bg); border-color: rgba(242,139,130,0.55); color: var(--red); }
+    .hook { margin-top: 7px; font-size: 12px; color: #ddd2c0; background: rgba(255,255,255,0.04); border-right: 3px solid var(--green); border-radius: 6px; padding: 5px 9px; }
+    .fix-note { margin-top: 6px; font-size: 12px; color: #ffd4cc; background: var(--red-bg); border-right: 3px solid var(--red); border-radius: 6px; padding: 6px 9px; }
+    .quiz-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; }
+    .quiz-score { font-size: 12.5px; font-weight: 700; color: var(--cream); }
+    .quiz-reset-btn { border: 1px solid rgba(217,83,79,0.5); background: var(--burgundy-soft); color: #ffd4cc; font-family: inherit; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 99px; cursor: pointer; }
+
+    /* Panels, Blueprint, Written */
+    .panel-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 15px; }
+    .panel-title { font-size: 15px; font-weight: 800; color: var(--cream); margin: 0 0 6px; }
+    .panel-sub { font-size: 12.5px; color: #ddd2c0; margin: 0 0 10px; line-height: 1.6; }
+    .bp-table-wrap { overflow-x: auto; border: 1px solid var(--border-soft); border-radius: 10px; margin-top: 8px; }
+    .bp-table { width: 100%; border-collapse: collapse; min-width: 520px; font-size: 12.2px; }
+    .bp-table th, .bp-table td { padding: 8px 10px; border-bottom: 1px solid var(--border-soft); text-align: right; vertical-align: top; }
+    .bp-table th { background: rgba(255,255,255,0.05); color: var(--cream); font-weight: 800; }
+    .bp-list { margin: 6px 0 0; padding-right: 18px; font-size: 12.5px; color: #e2d9cb; line-height: 1.65; }
+    .bp-list li { margin-bottom: 5px; }
+    .written-body { direction: ltr; text-align: left; font-family: 'Inter', system-ui, sans-serif; font-size: 13px; color: var(--text); line-height: 1.55; margin-top: 8px; }
+    .written-body table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 12.5px; }
+    .written-body th, .written-body td { border: 1px solid var(--border-soft); padding: 7px 9px; text-align: left; vertical-align: top; }
+    .written-body th { background: rgba(255,255,255,0.06); color: var(--cream); }
+    .written-body ol { margin: 6px 0; padding-left: 20px; }
+    .written-body li { margin-bottom: 5px; }
+    .true-rule-box { background: linear-gradient(135deg, rgba(194,208,159,0.16), rgba(34,32,28,0.96)); border: 1px solid var(--green-border); border-radius: var(--radius); padding: 12px 14px; }
+    .true-pill { font-family: 'Inter', system-ui, sans-serif; font-weight: 800; font-size: 11px; background: var(--green); color: #191815; padding: 2px 9px; border-radius: 99px; }
+
+    /* Real Interactive Matching Tables (Click-to-Match, NO ugly native select) */
+    .match-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 13px 14px; }
+    .match-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .match-title { direction: ltr; text-align: left; font-family: 'Inter', system-ui, sans-serif; font-size: 13.5px; font-weight: 700; color: var(--cream); }
+    .match-grid { display: grid; grid-template-columns: 1fr; gap: 10px; direction: ltr; margin-top: 8px; }
+    @media (min-width: 720px) { .match-grid { grid-template-columns: 1fr 1.4fr; } }
+    .match-col { display: flex; flex-direction: column; gap: 7px; }
+    .match-btn {
+      text-align: left; font-family: 'Inter', system-ui, sans-serif; font-size: 12.6px; line-height: 1.42;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 10px; border-radius: 10px; cursor: pointer; display: flex; gap: 8px; align-items: flex-start;
+    }
+    .match-btn .m-badge {
+      width: 22px; height: 22px; border-radius: 6px; flex-shrink: 0;
+      display: grid; place-items: center; font-size: 11px; font-weight: 800;
+      background: rgba(255,255,255,0.08); color: var(--cream);
+    }
+    .match-btn.is-selected { border-color: var(--amber); background: var(--amber-bg); color: var(--cream); }
+    .match-btn.is-matched { border-color: var(--green-border); background: var(--green-bg); color: var(--green); font-weight: 600; }
+    .match-btn.is-matched .m-badge { background: var(--green); color: #191815; }
+    .match-btn.is-wrong { border-color: var(--red); background: var(--red-bg); color: var(--red); }
+    .match-cram-table { width: 100%; border-collapse: collapse; direction: ltr; font-family: 'Inter', system-ui, sans-serif; font-size: 12.6px; margin-top: 6px; }
+    .match-cram-table td { border: 1px solid var(--border-soft); padding: 8px 10px; vertical-align: top; }
+    .match-cram-table td:first-child { width: 34%; font-weight: 700; color: var(--cream); background: rgba(255,255,255,0.03); }
+    .match-cram-table td:last-child { color: var(--green); }
+    .match-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+    .m-act-btn { border: 1px solid var(--border); background: var(--surface-2); color: var(--cream); font-family: inherit; font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 99px; cursor: pointer; }
+
+    /* 3D Flip Flashcards */
+    .mc-toolbar { display: flex; flex-direction: column; gap: 8px; background: linear-gradient(135deg, rgba(234,184,108,0.14), rgba(34,32,28,0.96)); border: 1px solid rgba(234,184,108,0.38); border-radius: var(--radius); padding: 12px; }
+    .mc-head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .mc-title { font-size: 14px; font-weight: 800; color: var(--amber); }
+    .mc-subpills { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+    .mc-subpills::-webkit-scrollbar { display: none; }
+    .mc-sub { flex-shrink: 0; border: 1px solid var(--border); background: rgba(23,22,19,0.55); color: var(--muted); font-family: inherit; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 99px; cursor: pointer; }
+    .mc-sub.is-active { background: var(--amber); border-color: var(--amber); color: #191815; }
+    .mc-view-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    .mc-deck-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .mc-scene { width: 100%; max-width: 640px; min-height: 225px; perspective: 1100px; cursor: pointer; }
+    .mc-card-3d { position: relative; width: 100%; min-height: 225px; transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+    .mc-card-3d.is-flipped { transform: rotateY(180deg); }
+    .mc-face { position: absolute; inset: 0; width: 100%; min-height: 225px; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--border); }
+    .mc-front { background: linear-gradient(160deg, #2a2620, #1f1d19); box-shadow: 0 12px 30px rgba(0,0,0,0.35); }
+    .mc-back { background: linear-gradient(160deg, #25301f, #1d2419); border-color: var(--green-border); transform: rotateY(180deg); }
+    .mc-face-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .mc-face-q { text-align: center; font-size: 16px; font-weight: 800; color: var(--cream); line-height: 1.45; margin: 12px 0; flex: 1; display: flex; align-items: center; justify-content: center; }
+    .mc-face-a { direction: ltr; text-align: center; font-family: 'Inter', system-ui, sans-serif; font-size: 14px; font-weight: 700; color: var(--green); line-height: 1.45; margin: 8px 0; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+    .mc-ans-bullet { background: rgba(194,208,159,0.12); border: 1px solid var(--green-border); border-radius: 10px; padding: 5px 11px; width: fit-content; max-width: 100%; }
+    .mc-note { font-size: 11.5px; color: var(--amber); text-align: center; direction: rtl; }
+    .mc-hint { text-align: center; font-size: 11.5px; color: var(--muted); font-weight: 700; }
+    .mc-nav-row { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .mc-btn { border: 1px solid var(--border); background: var(--surface); color: var(--cream); font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 8px 14px; border-radius: 10px; cursor: pointer; }
+    .mc-btn-primary { background: var(--burgundy); border-color: #a93b2d; color: #fff; }
+    .mc-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 680px) { .mc-grid { grid-template-columns: 1fr 1fr; } }
+    .mc-grid .mc-scene, .mc-grid .mc-card-3d, .mc-grid .mc-face { min-height: 185px; }
+    .mc-grid .mc-face { padding: 12px 13px; border-radius: 14px; }
+    .mc-grid .mc-face-q { font-size: 13.5px; margin: 6px 0; }
+    .mc-grid .mc-face-a { font-size: 12.2px; margin: 6px 0; }
+
+    .footer-actions { margin-top: 16px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .btn-ghost { border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 700; padding: 7px 14px; border-radius: 10px; cursor: pointer; }
+    .empty { text-align: center; color: var(--muted); padding: 36px 12px; font-size: 13.5px; }
+  
+    @media (min-width: 680px) { .teaser-row-3 { grid-template-columns: repeat(3, 1fr); } }
+    .wr-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 13px 14px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .wr-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .wr-title { direction: ltr; text-align: left; font-family: 'Inter', system-ui, sans-serif; font-size: 13.8px; font-weight: 700; color: var(--cream); margin: 0; flex: 1; min-width: 190px; }
+    .wr-mnem {
+      background: rgba(138, 42, 31, 0.22); border: 1px solid rgba(217, 83, 79, 0.42);
+      color: #ffd7d0; border-radius: 10px; padding: 7px 10px; font-size: 12.2px; font-weight: 700; line-height: 1.55;
+    }
+    .wr-body { direction: ltr; text-align: left; font-family: 'Inter', system-ui, sans-serif; font-size: 12.7px; color: var(--text); line-height: 1.55; }
+    .wr-body ul, .wr-body ol { margin: 5px 0; padding-left: 19px; }
+    .wr-body li { margin-bottom: 4px; }
+    .wr-body p { margin: 5px 0; }
+    .wr-body table { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 12px; display: block; overflow-x: auto; }
+    .wr-body th, .wr-body td { border: 1px solid var(--border-soft); padding: 6px 8px; text-align: left; vertical-align: top; }
+    .wr-body th { background: rgba(255,255,255,0.06); color: var(--cream); font-weight: 700; }
+    .wr-tip { font-size: 11.8px; color: var(--muted); border-right: 3px solid var(--amber); background: rgba(234,184,108,0.08); border-radius: 6px; padding: 5px 9px; }
+    .wr-hide-btn {
+      border: 1px dashed rgba(251, 230, 206, 0.34); background: rgba(255,255,255,0.03); color: var(--cream);
+      font-family: inherit; font-size: 12px; font-weight: 700; padding: 9px 12px; border-radius: 10px; cursor: pointer; text-align: center;
+    }
+    .wr-hide-btn:hover { background: rgba(255,255,255,0.07); }
+    .sec-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      background: linear-gradient(135deg, rgba(138,42,31,0.28), rgba(34,32,28,0.96));
+      border: 1px solid rgba(251,230,206,0.22); border-radius: 12px; padding: 10px 13px; margin-top: 6px;
+    }
+    .sec-banner h2 { margin: 0; font-size: 14px; font-weight: 800; color: var(--cream); }
+    .chk-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 720px) { .chk-grid { grid-template-columns: repeat(2, 1fr); } }
+    .chk-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 13px; }
+    .chk-card h3 { margin: 0 0 8px; font-size: 13.5px; font-weight: 800; color: var(--amber); }
+    .chk-item {
+      display: flex; align-items: flex-start; gap: 8px; width: 100%; text-align: left; direction: ltr;
+      background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 4px 6px;
+      color: var(--text); font-family: 'Inter', system-ui, sans-serif; font-size: 12.2px; cursor: pointer; line-height: 1.45;
+    }
+    .chk-item:hover { background: rgba(255,255,255,0.04); }
+    .chk-box { width: 16px; height: 16px; border-radius: 4px; border: 1px solid rgba(251,230,206,0.35); display: grid; place-items: center; font-size: 11px; flex-shrink: 0; margin-top: 2px; }
+    .chk-item.is-done { color: var(--green); text-decoration: line-through; opacity: 0.85; }
+    .chk-item.is-done .chk-box { background: var(--green); border-color: var(--green); color: #191815; font-weight: 900; }
+    .karv-box {
+      background: rgba(142,197,252,0.1); border: 1px solid rgba(142,197,252,0.35);
+      border-radius: 11px; padding: 9px 12px; font-size: 12.4px; color: var(--cream); line-height: 1.6;
+    }
+    </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="title-row">
+        <div class="brand">
+          <button class="menu-btn" id="openDrawer" type="button" aria-label="فتح القائمة">☰ الأقسام</button>
+          <span class="brand-dot"></span>
+          <h1>باطنة علاج طبيعي — الفاينل (د. لبيب)</h1>
+        </div>
+        <div class="nav-links">
+          <a class="back-pill" href="/year-3/cvp/oral">العملي والشفوي</a>
+          <a class="back-pill" href="/year-3/cvp/midterm">الميد</a>
+          <a class="back-pill" href="/">الرئيسية</a>
+          <span class="counter-pill" id="savedCounter">حفظت 0 / 90</span>
+        </div>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+      <div class="controls-row">
+        <div class="mode-switch" role="tablist">
+          <button class="mode-btn is-active" id="modeCram" type="button">حفظ سريع</button>
+          <button class="mode-btn" id="modeQuiz" type="button">اختبر نفسك</button>
+        </div>
+        <div class="search-box">
+          <input id="searchInput" type="search" placeholder="ابحث بكلمة أو سؤال (COPD, ECG, Karvonen, PAD, ABI...)" autocomplete="off" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-scrim" id="drawerScrim"></div>
+
+  <div class="shell">
+    <aside class="sidebar" id="filtersStrip" aria-label="الأقسام والفلاتر">
+      <div class="sb-close-row">
+        <span class="sb-title">الأقسام</span>
+        <button class="sb-close-btn" id="closeDrawer" type="button" aria-label="إغلاق القائمة">✕</button>
+      </div>
+
+      <div class="sb-group">
+        <div class="sb-kicker">الامتحان وتحليل الدكتور</div>
+        <button class="sb-item is-active" data-filter="predicted" type="button"><span>النموذج المتوقع (50 درجة)</span><span class="sb-count" dir="ltr">30+5</span></button>
+        <button class="sb-item sb-item-blue" data-filter="blueprint" type="button"><span>تحليل دماغ د. لبيب</span><span class="sb-count">تحليل</span></button>
+      </div>
+
+      <div class="sb-divider"></div>
+
+      <div class="sb-group">
+        <div class="sb-kicker">الريتن المرتب بالأهمية (28)</div>
+        <button class="sb-item sb-item-mc" data-filter="written_all" type="button"><span>كل أسئلة الريتن</span><span class="sb-count">28</span></button>
+        <button class="sb-item" data-filter="written_t1" type="button"><span>الأولوية القصوى</span><span class="sb-count">10</span></button>
+        <button class="sb-item" data-filter="written_past" type="button"><span>الريتن الفعلي (PT10 · PT11)</span><span class="sb-count">5</span></button>
+        <button class="sb-item" data-filter="written_pt12" type="button"><span>كتاب PT12 (Arterial · Venous)</span><span class="sb-count">8</span></button>
+      </div>
+
+      <div class="sb-divider"></div>
+
+      <div class="sb-group">
+        <div class="sb-kicker">بنك الـ MCQ الكامل (90)</div>
+        <button class="sb-item" data-filter="mcq_all" type="button"><span>كل أسئلة الـ MCQ</span><span class="sb-count">90</span></button>
+        <button class="sb-item sb-item-blue" data-filter="mcq_pt11" type="button"><span>امتحان PT11 الفعلي</span><span class="sb-count">30</span></button>
+        <button class="sb-item" data-filter="mcq_pt10" type="button"><span>امتحان PT10 الفعلي</span><span class="sb-count">71</span></button>
+        <button class="sb-item" data-filter="mcq_pt12" type="button"><span>إضافات كتاب PT12</span><span class="sb-count">20</span></button>
+        <button class="sb-item" data-filter="mcq_fixes" type="button"><span>فيها تعديل</span><span class="sb-count">11</span></button>
+        <button class="sb-item" data-filter="mcq_unsaved" type="button"><span>لسه ما اتحفظش</span><span class="sb-count">•••</span></button>
+      </div>
+
+      <div class="sb-divider"></div>
+
+      <div class="sb-group">
+        <div class="sb-kicker">المراجعة السريعة</div>
+        <button class="sb-item sb-item-true" data-filter="tuhdidat" type="button"><span>تحديدات د. لبيب + جدول الحالات</span><span class="sb-count">61</span></button>
+        <button class="sb-item sb-item-mc" data-filter="cards" type="button"><span>كاردات سريعة</span><span class="sb-count">36</span></button>
+      </div>
+    </aside>
+
+    <main class="main-col">
+      <section class="intro-card">
+        <div class="intro-title">باطنة علاج طبيعي (د. محمود لبيب) — النموذج المتوقع والريتن المرتب</div>
+        <p class="intro-sub">
+          مقارنة فعلية بين <b>PT9 · PT10 · PT11 · كتاب PT12</b>: في فاينل PT11 كل الـ <b>30 MCQ</b> تقريباً اتنسخوا بالحرف من PT10، والـ <b>5 أسئلة ريتن</b> جم كلهم من بنك الـ 31 سؤال.
+          هنا النموذج المتوقع (<b>50 درجة</b>) + <b>28 سؤال ريتن</b> مرتبين من الأقوى للأقل + <b>90 MCQ</b> متراجعين ومتصححين.
+        </p>
+        <div class="stat-grid">
+          <div class="stat-box"><div class="stat-num" dir="ltr">30 + 5</div><div class="stat-lbl">النموذج المتوقع</div></div>
+          <div class="stat-box"><div class="stat-num">28</div><div class="stat-lbl">سؤال ريتن</div></div>
+          <div class="stat-box"><div class="stat-num">90</div><div class="stat-lbl">سؤال MCQ</div></div>
+          <div class="stat-box"><div class="stat-num">61</div><div class="stat-lbl">تحديدات رسمية</div></div>
+        </div>
+        <div class="fix-note" style="margin-top:10px;border-right-color:var(--amber);background:var(--amber-bg);color:var(--cream);line-height:1.75;">
+          <b>تنبيه مهم لـ PT12:</b> <span dir="ltr">Medical treatment · Chest X-ray</span> (الأدوية والأشعة) <b>ملغيين</b>، وتحديدات دفعتنا الرسمية لسه مانزلتش على الجروب (لحد 30 ديسمبر 5 م) — أول ما تنزل هنعدّل الترتيب عليها فوراً. وخد آلة حاسبة معاك عشان مسألة <b>Karvonen</b> (<span dir="ltr"><code>RHR + % × (MHR − RHR)</code></span>).
+        </div>
+        <div class="teaser-row teaser-row-3">
+          <button class="teaser-btn t-blue" id="openBlueprint" type="button">
+            <span>تحليل دماغ د. لبيب (PT9–PT12)</span><span>افتحه ←</span>
+          </button>
+          <button class="teaser-btn t-amber" id="openWrittenT1" type="button">
+            <span>أهم 10 أسئلة ريتن بالتحشيشة</span><span>افتحهم ←</span>
+          </button>
+          <button class="teaser-btn t-green" id="openTuhdidat" type="button">
+            <span>تحديدات الـ 61 نقطة + جدول الحالات</span><span>افتحها ←</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="q-list" id="qList"></div>
+
+      <div class="footer-actions">
+        <button class="btn-ghost" id="resetSaved" type="button">تصفير علامات الحفظ</button>
+        <button class="btn-ghost" id="scrollTop" type="button">↑ فوق</button>
+      </div>
+    </main>
+  </div>
+
+  <script id="payload" type="application/json">{"mcqs": [{"uid": "pt11_q1", "kind": "mcq", "text": "Expectoration of blood from below vocal cord called ..................", "options": ["Haemoptysis", "Heamatemsis", "Epistaxis", "None of the above"], "correctIndex": 0, "sources": ["PT11 #1", "PT10 #1"], "topic": "chest", "pt11": true, "pt10": true, "pt12": false, "hook": "Haemoptysis = دم من تحت الـ vocal cords (رئة) · Haematemesis = قيء دم (معدة) · Epistaxis = رعاف (أنف).", "correction": "", "weight": 40, "prob_label": "PT10 · PT11", "badge_kind": "hot", "num": 1}, {"uid": "pt11_q2", "kind": "mcq", "text": "The 1st step of cough is ..................", "options": ["Deep breathing", "Epiglottis opening", "Forced expiration", "huffing"], "correctIndex": 0, "sources": ["PT11 #2", "PT10 #3"], "topic": "chest", "pt11": true, "pt10": true, "pt12": false, "hook": "الخطوات: 1) Deep inspiration (شهيق عميق) ← 2) Glottis closure (انضغاط) ← 3) Forced expiration / Glottis opening (طرد).", "correction": "", "weight": 40, "prob_label": "PT10 · PT11", "badge_kind": "hot", "num": 2}, {"uid": "pt11_q3", "kind": "mcq", "text": "......... Exercise test protocol with Athletes", "options": ["Ramp", "Constant", "Incremental", "Cardioplegic solution"], "correctIndex": 0, "sources": ["PT11 #3", "PT10 #8"], "topic": "rehab", "pt11": true, "pt10": true, "pt12": false, "hook": "Athletes = Ramp (زيادة تدريجية ناعمة كل 3 ثواني). لاحظ إن Cardioplegic solution اختيار حشو متكرر من د. لبيب!", "correction": "", "weight": 40, "prob_label": "PT10 · PT11", "badge_kind": "hot", "num": 3}, {"uid": "pt11_q4", "kind": "mcq", "text": "......... Exercise test protocol used with cardiac patients", "options": ["Ramp", "Constant", "Incremental", "Cardioplegic solution"], "correctIndex": 2, "sources": ["PT11 #4", "PT10 #9"], "topic": "rehab", "pt11": true, "pt10": true, "pt12": false, "hook": "Cardiac patients = Incremental (زيادة الحمل كل 3 دقايق على التريدميل أو كل دقيقتين على العجلة).", "correction": "", "weight": 40, "prob_label": "PT10 · PT11", "badge_kind": "hot", "num": 4}, {"uid": "pt11_q5", "kind": "mcq", "text": "......... Incision used in open heart surgery", "options": ["Median sternotomy", "Anterolat thoractomy", "Posterolat thoractomy", "Cardioplegic solution"], "correctIndex": 0, "sources": ["PT11 #5", "PT10 #10"], "topic": "surgery", "pt11": true, "pt10": true, "pt12": false, "hook": "الفتح الرئيسي للقلب المفتوح (CABG وتغيير الصمامات) = Median sternotomy.", "correction": "", "weight": 40, "prob_label": "PT10 · PT11", "badge_kind": "hot", "num": 5}, {"uid": "pt11_q6", "kind": "mcq", "text": "......... incision used in lung surgery", "options": ["Median sternotomy", "Anterolat thoractomy", "Posterolat thoractomy", "Cardioplegic solution"], "correctIndex": 2, "sources": ["PT11 #6", "PT10 #11"], "topic": "surgery", "pt11": true, "pt10": true, "pt12": false, "hook": "جراحة الرئة والمريء = Posterolateral thoracotomy.", "correction": "", "weight": 40, "prob_label": "PT10 · PT11", "badge_kind": "hot", "num": 6}, {"uid": "pt11_q7", "kind": "mcq", "text": "Angina pain is described as:", "options": ["Minutes pain, compressive sensation", "Second pain, compressive sensation", "Minutes pain, highly localized pain", "Second pain, not referred pain"], "correctIndex": 0, "sources": ["PT11 #7", "PT10 #12"], "topic": "cardio", "pt11": true, "pt10": true, "pt12": false, "hook": "الذبحة الصدرية: دقائق (10–15 دقيقة، مش ثواني)، ضغط/ثقل عاصر، وبيرجع يختفي بالراحة أو النيتريت، وبيسمّع (referred).", "correction": "", "weight": 40, "prob_label": "PT10 · PT11", "badge_kind": "hot", "num": 7}, {"uid": "pt11_q8", "kind": "mcq", "text": "Awareness of the heart beats is ..................", "options": ["Palpation", "Palpitation", "Dyspnea", "haemoptysis"], "correctIndex": 1, "sources": ["PT11 #8", "PT10 #15"], "topic": "cardio", "pt11": true, "pt10": true, "pt12": false, "hook": "فخ إملائي كلاسيكي: Palpitation (خفقان) مش Palpation (جس باليد)!", "correction": "", "weight": 40, "prob_label": "PT10 · PT11", "badge_kind": "hot", "num": 8}, {"uid": "pt11_q9", "kind": "mcq", "text": "CABG, used ......... incision", "options": ["Median sternotomy", "Anterolat thoractomy", "Posterolat thoractomy", "Cardioplegic solution"], "correctIndex": 0, "sources": ["PT11 #9", "PT10 #17"], "topic": "surgery", "pt11": true, "pt10": true, "pt12": false, "hook": "CABG = Coronary Artery Bypass Graft، وبيستخدم Median sternotomy.", "correction": "", "weight": 38, "prob_label": "PT10 · PT11", "badge_kind": "hot", "num": 9}, {"uid": "pt11_q10", "kind": "mcq", "text": "Cardioplegic solution in open heart surgery lead to ..................", "options": ["Diaphragmatic paralysis (phrenic nerve)", "Abdominal paralysis", "Intercostal paralysis", "None of them"], "correctIndex": 0, "sources": ["PT11 #10", "PT10 #21"], "topic": "surgery", "pt11": true, "pt10": true, "pt12": false, "hook": "المحلول البارد (Cardioplegic) بيجمد عضلة القلب فممكن يعمل إصابة باردة للـ Phrenic nerve ← شلل الحجاب الحاجز!", "correction": "", "weight": 40, "prob_label": "PT10 · PT11", "badge_kind": "hot", "num": 10}, {"uid": "pt11_q11", "kind": "mcq", "text": "Orthopnea ..................", "options": ["dyspnea during flat", "dyspnea during sitting", "dyspnea during ex", "dyspnea during standing"], "correctIndex": 0, "sources": ["PT11 #11", "PT10 #34"], "topic": "cardio", "pt11": true, "pt10": true, "pt12": false, "hook": "Orthopnea = ضيق تنفس لما المريض ينام مسطح (flat/supine) وبيرتاح لما يقعد أو يقف.", "correction": "", "weight": 40, "prob_label": "PT10 · PT11", "badge_kind": "hot", "num": 11}, {"uid": "pt11_q12", "kind": "mcq", "text": "Post pulmonary pump dysfunction occur in ..................", "options": ["Open heart surgery", "Closed heart surgery", "Lung surgery", "Cardioplegic solution"], "correctIndex": 0, "sources": ["PT11 #12"], "topic": "surgery", "pt11": true, "pt10": false, "pt12": false, "hook": "جهاز القلب والرئة (Cardiopulmonary bypass pump) بيستخدم في جراحة القلب المفتوح فقط.", "correction": "", "weight": 38, "prob_label": "PT11 جديد", "badge_kind": "hot", "num": 12}, {"uid": "pt11_q13", "kind": "mcq", "text": "Pulmonary edema (pulmonary congestion) occurs in:", "options": ["Rt side heart failure", "Lt side heart failure", "Pleural effusion", "Pneumothorax"], "correctIndex": 1, "sources": ["PT11 #13", "PT10 #39"], "topic": "cardio", "pt11": true, "pt10": true, "pt12": false, "hook": "الشمال (Left HF) بيعمل احتقان رئوي (Pulmonary congestion/edema) · اليمين (Right HF) بيعمل احتقان جهازي (Systemic venous congestion & LL edema).", "correction": "", "weight": 40, "prob_label": "PT10 · PT11", "badge_kind": "hot", "num": 13}, {"uid": "pt11_q14", "kind": "mcq", "text": "P-wave represent ..................", "options": ["Atrial contraction", "Ventricular contraction", "Atrial relaxation", "Ventricular relaxation"], "correctIndex": 0, "sources": ["PT11 #14", "PT10 #41"], "topic": "ecg", "pt11": true, "pt10": true, "pt12": false, "hook": "P = Atrial depolarization/contraction · QRS = Ventricular depolarization/contraction · T = Ventricular repolarization/relaxation.", "correction": "", "weight": 40, "prob_label": "PT10 · PT11", "badge_kind": "hot", "num": 14}, {"uid": "pt11_q15", "kind": "mcq", "text": "Q-T interval in ECG means ..................", "options": ["Ventricular contraction", "Ventricular contraction and relaxation", "Atrial contraction", "Atrial contraction and relaxation"], "correctIndex": 1, "sources": ["PT11 #15", "PT10 #42"], "topic": "ecg", "pt11": true, "pt10": true, "pt12": false, "hook": "QT interval = إجمالي انقباض وارتخاء البطين (ventricular depolarization + repolarization).", "correction": "", "weight": 40, "prob_label": "PT10 · PT11", "badge_kind": "hot", "num": 15}, {"uid": "pt11_q16", "kind": "mcq", "text": "QRS represent ..................", "options": ["Atrial contraction", "Ventricular contraction", "Atrial relaxation", "Ventricular relaxation"], "correctIndex": 1, "sources": ["PT11 #16", "PT10 #43"], "topic": "ecg", "pt11": true, "pt10": true, "pt12": false, "hook": "المدة الطبيعية لـ QRS في كتاب د. لبيب ص61 = 0.06–0.10 ثانية (أو 0.04–0.12 في الملاحظات).", "correction": "", "weight": 40, "prob_label": "PT10 · PT11", "badge_kind": "hot", "num": 16}, {"uid": "pt11_q17", "kind": "mcq", "text": "S-t depression indicate ..................", "options": ["Myocardial infarction", "Myocardial ischemia", "Tachy cardia", "Brady cardia"], "correctIndex": 1, "sources": ["PT11 #17", "PT10 #47"], "topic": "ecg", "pt11": true, "pt10": true, "pt12": false, "hook": "ST depression (≥1 mm أفقي/هابط) = Myocardial Ischemia (ذبحة/Angina).", "correction": "", "weight": 40, "prob_label": "PT10 · PT11", "badge_kind": "hot", "num": 17}, {"uid": "pt11_q18", "kind": "mcq", "text": "S-t segment elevation indicate ..................", "options": ["Myocardial infarction", "Myocardial ischemia", "Tachy cardia", "Brady cardia"], "correctIndex": 0, "sources": ["PT11 #18", "PT10 #48"], "topic": "ecg", "pt11": true, "pt10": true, "pt12": false, "hook": "ST elevation (≥1 mm) = Myocardial Infarction (جلطة حادة / إصابة).", "correction": "", "weight": 40, "prob_label": "PT10 · PT11", "badge_kind": "hot", "num": 18}, {"uid": "pt11_q19", "kind": "mcq", "text": "Symptoms of pulmonary congestion ..................", "options": ["Ortheopnea", "paraxmal nocturnal dyspnea", "haemoptysis", "all of them"], "correctIndex": 3, "sources": ["PT11 #19", "PT10 #50"], "topic": "cardio", "pt11": true, "pt10": true, "pt12": false, "hook": "التلاتة سوا (Orthopnea + PND + Haemoptysis/frothy sputum) من أعراض احتقان الرئة (Left HF).", "correction": "", "weight": 40, "prob_label": "PT10 · PT11", "badge_kind": "hot", "num": 19}, {"uid": "pt11_q20", "kind": "mcq", "text": "Normal S.A firing rate ..................", "options": ["60 – 100 beat / min", "70 – 150 beat / min", "20 – 25 beat / min", "30 beat / min"], "correctIndex": 0, "sources": ["PT11 #20", "PT10 #52"], "topic": "ecg", "pt11": true, "pt10": true, "pt12": false, "hook": "SA node = 60–100 · AV node = 40–60 · Ventricular (Purkinje) = 20–45 نبضة/دقيقة.", "correction": "", "weight": 40, "prob_label": "PT10 · PT11", "badge_kind": "hot", "num": 20}, {"uid": "pt11_q21", "kind": "mcq", "text": "Which factor typically decrease the symptoms of angina pain ..................", "options": ["Exercise", "Heavy meal", "Stress", "Sublingual nitrates"], "correctIndex": 3, "sources": ["PT11 #21", "PT10 #56"], "topic": "cardio", "pt11": true, "pt10": true, "pt12": false, "hook": "Exercise · Heavy meal · Stress بيزوّدوا الذبحة · Rest & Sublingual nitrates بيقللوها (إلا لو استمرت >15 دقيقة تبقى MI).", "correction": "", "weight": 40, "prob_label": "PT10 · PT11", "badge_kind": "hot", "num": 21}, {"uid": "pt11_q22", "kind": "mcq", "text": "Dyspnea, cough, haemoptysis are symptoms of ..................", "options": ["Systemic venous congestion", "Pulmonary congestion", "Low cardiac out put", "Palpitation"], "correctIndex": 1, "sources": ["PT11 #22", "PT10 #57"], "topic": "cardio", "pt11": true, "pt10": true, "pt12": false, "hook": "كحة + نهجان + بلغم بدم = احتقان رئوي (Pulmonary congestion).", "correction": "", "weight": 38, "prob_label": "PT10 · PT11", "badge_kind": "hot", "num": 22}, {"uid": "pt11_q23", "kind": "mcq", "text": "Pace makers of the heart is ..................", "options": ["S.A node with 40 – 60 beat/min", "A.V node with 60 – 100 beat/min", "ventricular cell with 20– 45 beat/min", "Atrial muscle with 100 beat/min"], "correctIndex": 2, "sources": ["PT11 #23", "PT10 #62"], "topic": "ecg", "pt11": true, "pt10": true, "pt12": false, "hook": "فخ د. لبيب المعتمد سنتين ورا بعض: عكس أرقام SA وAV في A وB عشان يوقعك — الصح الوحيد هو C (Ventricular cell 20–45).", "correction": "فخ متكرر في PT10 وPT11: الاختيار A كاتب SA=40–60 (غلط، ده بتاع AV!) وB كاتب AV=60–100 (غلط، ده بتاع SA!). الإجابة الوحيدة الصح C.", "weight": 42, "prob_label": "فخ PT10 · PT11", "badge_kind": "hot", "num": 23}, {"uid": "pt11_q24", "kind": "mcq", "text": "Abnormal chest shape in C.O.P.D is ..................", "options": ["Burrell", "Pigon", "Flat", "Funnel"], "correctIndex": 0, "sources": ["PT11 #24", "PT10 #69"], "topic": "chest", "pt11": true, "pt10": true, "pt12": false, "hook": "Barrel chest (برميلي — مكتوب حرفياً Burrell في ورقة الامتحان!) = COPD وEmphysema (زيادة AP diameter).", "correction": "", "weight": 40, "prob_label": "PT10 · PT11", "badge_kind": "hot", "num": 24}, {"uid": "pt11_q25", "kind": "mcq", "text": "Amount of air remained in lung after maximum expiration is ..................", "options": ["Tidal volume", "Residual volume", "Inspiratory reserve volume", "Forced expiratory volume"], "correctIndex": 1, "sources": ["PT11 #25", "PT10 #70", "PT12 Mid #11"], "topic": "chest", "pt11": true, "pt10": true, "pt12": true, "hook": "Residual Volume (RV) = الهوا المتبقي بعد أقصى زفير — وما ينفعش يتقاس بالـ spirometry البسيطة.", "correction": "", "weight": 42, "prob_label": "PT10 · PT11 · PT12", "badge_kind": "hot", "num": 25}, {"uid": "pt11_q26", "kind": "mcq", "text": "Diaphragm can ↑ .................. in chest", "options": ["Vertical diameter", "Transverse diameter", "A-P diameter", "None of the above"], "correctIndex": 0, "sources": ["PT11 #26", "PT10 #71"], "topic": "chest", "pt11": true, "pt10": true, "pt12": false, "hook": "Diaphragm ↑ Vertical (75–80% من الشهيق) · External intercostals ↑ AP & Transverse (bucket-handle).", "correction": "", "weight": 40, "prob_label": "PT10 · PT11", "badge_kind": "hot", "num": 26}, {"uid": "pt11_q27", "kind": "mcq", "text": "Total lung capacity equal ..................", "options": ["tv + IRv +ERV", "tv + ERV", "tv + IRV + ERV + R.V", "None of the above"], "correctIndex": 2, "sources": ["PT11 #27", "PT10 #72"], "topic": "chest", "pt11": true, "pt10": true, "pt12": false, "hook": "TLC = VC + RV = TV + IRV + ERV + RV (خلي بالك VC = TV + IRV + ERV من غير RV).", "correction": "", "weight": 40, "prob_label": "PT10 · PT11", "badge_kind": "hot", "num": 27}, {"uid": "pt11_q28", "kind": "mcq", "text": "Right lung contain ..................", "options": ["2 lobes", "3 lobes", "4 lobes", "1 lobes"], "correctIndex": 1, "sources": ["PT11 #28", "PT10 #73", "PT12 Mid #1"], "topic": "chest", "pt11": true, "pt10": true, "pt12": true, "hook": "Right lung = 3 lobes · Left lung = 2 lobes + cardiac notch & lingula.", "correction": "", "weight": 42, "prob_label": "PT10 · PT11 · PT12", "badge_kind": "hot", "num": 28}, {"uid": "pt11_q29", "kind": "mcq", "text": "Yellow expectoration indicate ..................", "options": ["normal", "infection", "heart failure", "respiratory failure"], "correctIndex": 1, "sources": ["PT11 #29", "PT10 #74"], "topic": "chest", "pt11": true, "pt10": true, "pt12": false, "hook": "بلغم أصفر/أخضر = Infection · أبيض/رغوي وردي = Heart failure (pulmonary edema) · Rusty (صدئ) = Pneumonia.", "correction": "", "weight": 40, "prob_label": "PT10 · PT11", "badge_kind": "hot", "num": 29}, {"uid": "pt11_q30", "kind": "mcq", "text": "Rusty sputum indicate ..................", "options": ["pneumonia", "heart failure (lt – side)", "respiratory failure", "heavy smoking"], "correctIndex": 0, "sources": ["PT11 #30", "PT10 #75"], "topic": "chest", "pt11": true, "pt10": true, "pt12": false, "hook": "Rusty sputum (لون الصدأ) = علامة كلاسيكية لـ Pneumococcal Pneumonia!", "correction": "", "weight": 40, "prob_label": "PT10 · PT11", "badge_kind": "hot", "num": 30}, {"uid": "pt10_q2", "kind": "mcq", "text": "Acute effect of exercise:", "options": ["increase blood pressure", "decrease blood pleasure", "No change in blood pressure", "decrease diastolic blood pressure"], "correctIndex": 0, "sources": ["PT10 #2"], "topic": "rehab", "pt11": false, "pt10": true, "pt12": false, "hook": "التمرين الحاد بيزوّد الـ Systolic BP والـ HR والـ COP (المفروض ضغط الدم الانبساطي يثبت أو يتغير بسيط).", "correction": "", "weight": 30, "prob_label": "PT10", "badge_kind": "amber", "num": 31}, {"uid": "pt10_q4", "kind": "mcq", "text": "Involuntary cough suppression occur in ..................", "options": ["Pain", "Fear", "Anxiety", "Quadriplegia"], "correctIndex": 3, "sources": ["PT10 #4"], "topic": "icu", "pt11": false, "pt10": true, "pt12": false, "hook": "Voluntary = Pain, Fear, Anxiety (بإرادة المريض) · Involuntary = Quadriplegia / coma / neurological weakness.", "correction": "", "weight": 34, "prob_label": "PT10 · PT9", "badge_kind": "hot", "num": 32}, {"uid": "pt10_q5", "kind": "mcq", "text": ".................. used with mechanical ventilation.", "options": ["Endotracheal tube", "Oropharyngeal tube", "Nasopharyngeal tube", "None of the above"], "correctIndex": 0, "sources": ["PT10 #5"], "topic": "icu", "pt11": false, "pt10": true, "pt12": false, "hook": "التنفس الصناعي (Mechanical Ventilation) بيحتاج Endotracheal tube (ETT) أو Tracheostomy.", "correction": "", "weight": 32, "prob_label": "PT10", "badge_kind": "amber", "num": 33}, {"uid": "pt10_q6", "kind": "mcq", "text": "......... occur during suction.", "options": ["Brady cardia + hypotension", "Brady cardia + hypertension", "Tachy cardia + hypotension", "Tachy cardia + hypertension"], "correctIndex": 0, "sources": ["PT10 #6"], "topic": "icu", "pt11": false, "pt10": true, "pt12": false, "hook": "تنبيه الـ Vagus nerve أثناء الـ Suction بيعمل Bradycardia + Hypotension (عشان كده الـ suction آخره 10–15 ثانية).", "correction": "", "weight": 36, "prob_label": "PT10 · مهم", "badge_kind": "hot", "num": 34}, {"uid": "pt10_q7", "kind": "mcq", "text": "Oropharyngeal tube used in ..................", "options": ["Unconscious patient", "Conscious patient", "On mechanical ventilation", "During suction"], "correctIndex": 0, "sources": ["PT10 #7"], "topic": "icu", "pt11": false, "pt10": true, "pt12": false, "hook": "الـ Oropharyngeal airway بيُستخدم في المريض الفاقد للوعي بس عشان ميحصلش gag reflex/vomiting.", "correction": "", "weight": 30, "prob_label": "PT10", "badge_kind": "amber", "num": 35}, {"uid": "pt10_q13", "kind": "mcq", "text": "Aortic valve located at ..................", "options": ["lt side heart", "Rt ventricle", "Rt side heart", "lt atrium"], "correctIndex": 0, "sources": ["PT10 #13", "PT9"], "topic": "cardio", "pt11": false, "pt10": true, "pt12": false, "hook": "الشمال (Left) = Mitral + Aortic · اليمين (Right) = Tricuspid + Pulmonary.", "correction": "", "weight": 32, "prob_label": "PT10 · PT9", "badge_kind": "amber", "num": 36}, {"uid": "pt10_q14", "kind": "mcq", "text": "Applied for about 10 minutes in form of light calisthenics and muscular stretch before ex. In cardiac patient:", "options": ["Cooling down", "warming up", "Isometric ex.", "sub maximum exercise"], "correctIndex": 1, "sources": ["PT10 #14"], "topic": "rehab", "pt11": false, "pt10": true, "pt12": false, "hook": "Warm-up (5–10 دقايق قبل التمرين لتفادي تغير مفاجئ في احتياج عضلة القلب للأكسجين).", "correction": "", "weight": 30, "prob_label": "PT10", "badge_kind": "amber", "num": 37}, {"uid": "pt10_q16", "kind": "mcq", "text": "Benefits of exercise for cardiac patients:", "options": ["Increase blood pressure", "↓ tissue oxygenation", "↓ low density lipoprotein and cholesterol", "none of them"], "correctIndex": 2, "sources": ["PT10 #16"], "topic": "rehab", "pt11": false, "pt10": true, "pt12": false, "hook": "التمرين المنتظم بيقلل الـ LDL والكوليسترول الضار وبيحسّن الـ HDL والقدرة الوظيفية.", "correction": "تصحيح من ورقة طالب PT10: الطالب علّم على D (none of them) بالغلط — الإجابة الصحيحة C (↓ LDL and cholesterol).", "weight": 34, "prob_label": "تعديل PT10", "badge_kind": "hot", "num": 38}, {"uid": "pt10_q18", "kind": "mcq", "text": "Cardiac edema can be decreased by ..................", "options": ["elevation", "ice", "compression", "none of them"], "correctIndex": 0, "sources": ["PT10 #18"], "topic": "cardio", "pt11": false, "pt10": true, "pt12": false, "hook": "مذكور بالنص في بنك الريتن #7 (Cardiac Edema Features): \"decreases with leg elevation\".", "correction": "تصحيح من ورقة طالب PT10: الطالب حاطط دايرة حمرا على D (none of them) بالغلط — الصح A (elevation) لأن الـ cardiac edema dependent وبتقل مع رفع الرجلين.", "weight": 36, "prob_label": "تعديل PT10", "badge_kind": "hot", "num": 39}, {"uid": "pt10_q20", "kind": "mcq", "text": "Cardiac edema occurs in ..................", "options": ["Rt side heart failure", "Lt side heart failure", "Pleural effusion", "Pneumothorax"], "correctIndex": 0, "sources": ["PT10 #20"], "topic": "cardio", "pt11": false, "pt10": true, "pt12": false, "hook": "Right HF ← Systemic venous congestion ← Cardiac LL edema.", "correction": "", "weight": 34, "prob_label": "PT10", "badge_kind": "amber", "num": 40}, {"uid": "pt10_q22", "kind": "mcq", "text": "Cardiopulmonary exercise test done by ..................", "options": ["Normal people", "Cardiac patients", "Athletes", "All of them"], "correctIndex": 3, "sources": ["PT10 #22", "PT9"], "topic": "rehab", "pt11": false, "pt10": true, "pt12": false, "hook": "الـ CPET بيتعمل للأصحاء والمرضى والرياضيين على حد سواء.", "correction": "", "weight": 30, "prob_label": "PT10 · PT9", "badge_kind": "amber", "num": 41}, {"uid": "pt10_q23", "kind": "mcq", "text": "Cardiopulmonary exercise test done to ..................", "options": ["Unexplained dyspnea", "Intensity for cardiac patients", "Determine fitness level", "All of them"], "correctIndex": 3, "sources": ["PT10 #23", "PT9"], "topic": "rehab", "pt11": false, "pt10": true, "pt12": false, "hook": "الـ CPET المعيار الذهبي لتحديد VO2peak وتشخيص سبب النهجان ووصف شدة التمرين.", "correction": "", "weight": 30, "prob_label": "PT10 · PT9", "badge_kind": "amber", "num": 42}, {"uid": "pt10_q24", "kind": "mcq", "text": "Contraindication for entry into inpatient and outpatient exercise program, .........", "options": ["un stable angina", "coronary by pass", "old myocardial infarction", "Valve surgery"], "correctIndex": 0, "sources": ["PT10 #24"], "topic": "rehab", "pt11": false, "pt10": true, "pt12": false, "hook": "Unstable angina ممنوع يدخل البرنامج! أما CABG وold MI وValve surgery دول أصلاً حالات Cardiac Rehab.", "correction": "", "weight": 36, "prob_label": "PT10 · مهم", "badge_kind": "hot", "num": 43}, {"uid": "pt10_q25", "kind": "mcq", "text": "Excessive blood pressure rise diastole > ......... consider criteria for termination of exercise", "options": ["180 mmg", "160 mmg", "220 mmg", "110 mmg"], "correctIndex": 3, "sources": ["PT10 #25"], "topic": "rehab", "pt11": false, "pt10": true, "pt12": false, "hook": "حد إيقاف التمرين للضغط الانبساطي (Diastole) > 110 mmHg (وفي بعض مراجع Stress test: >115).", "correction": "", "weight": 36, "prob_label": "PT10 · أرقام", "badge_kind": "hot", "num": 44}, {"uid": "pt10_q26", "kind": "mcq", "text": "Excessive blood pressure rise systole > ......... consider criteria for termination of exercise", "options": ["180 mmg", "160 mmg", "220 mmg", "110 mmg"], "correctIndex": 2, "sources": ["PT10 #26"], "topic": "rehab", "pt11": false, "pt10": true, "pt12": false, "hook": "حد إيقاف التمرين للضغط الانقباضي (Systole) > 220 mmHg (أو هبوط >20 mmHg أو >10 في Stress test مع ischemia).", "correction": "تصحيح من ورقة طالب PT10: الطالب علّم على D (110) بالغلط لأنه لخبط مع سؤال 25! للانقباضي (Systole) الصح C (220 mmHg).", "weight": 38, "prob_label": "تعديل PT10", "badge_kind": "hot", "num": 45}, {"uid": "pt10_q27", "kind": "mcq", "text": "For cardiac patients, try to avoid ..................", "options": ["Isometric", "aerobic", "Isotonic", "mild"], "correctIndex": 0, "sources": ["PT10 #27"], "topic": "rehab", "pt11": false, "pt10": true, "pt12": false, "hook": "الـ Isometric مع كتم النفس (Valsalva) بيرفع الضغط وعبء القلب فجأة.", "correction": "تصحيح من ورقة طالب PT10: الطالب علّم على B (aerobic) بالغلط — الصح A (Isometric) (الـ aerobic هو أساس التأهيل أصلاً!).", "weight": 36, "prob_label": "تعديل PT10", "badge_kind": "hot", "num": 46}, {"uid": "pt10_q28", "kind": "mcq", "text": "Heart block, in ECG ..................", "options": ["Pathological delay in A.V node", "Physiological delay in A.V node", "Tachycardia", "Atrial fibrillation"], "correctIndex": 0, "sources": ["PT10 #28"], "topic": "ecg", "pt11": false, "pt10": true, "pt12": false, "hook": "التأخير الفسيولوجي الطبيعي في AV node = PR interval (0.12–0.20s) · التأخير المرضي = Heart block (bradycardia وCI للـ PT).", "correction": "", "weight": 34, "prob_label": "PT10", "badge_kind": "amber", "num": 47}, {"uid": "pt10_q29", "kind": "mcq", "text": "If resting heart rate was 80 b/min and maximum heart rate reaches 180 b/min, what is the training H.R at 60% of maximum effort (Karvonen)?", "options": ["200 b/min", "180 b/min", "111 b/min", "None of the above"], "correctIndex": 3, "sources": ["PT10 #29"], "topic": "rehab", "pt11": false, "pt10": true, "pt12": false, "hook": "معادلة Karvonen: Target HR = RHR + % × (MHR − RHR) = 80 + 0.60 × (180 − 80) = 140 b/min ← مش في الاختيارات، فالصح D (None of the above)!", "correction": "خد بالك! احسبها بالآلة الحاسبة في الامتحان: 80 + 0.6×100 = 140 (مش 180 ولا 111!).", "weight": 38, "prob_label": "مسألة PT10", "badge_kind": "hot", "num": 48}, {"uid": "pt10_q30", "kind": "mcq", "text": "Inpatient rehabilitation after cardiothoracic surgery, the patient can walk 50 feet/steps with slow pace at ............ day", "options": ["1st", "2nd", "3rd", "4th"], "correctIndex": 2, "sources": ["PT10 #30", "PT9"], "topic": "rehab", "pt11": false, "pt10": true, "pt12": false, "hook": "جدول د. لبيب: Day 2 = Sitting · Day 3 = Walking 50 ft · Day 6 = Down stairs.", "correction": "", "weight": 36, "prob_label": "PT10 · PT9", "badge_kind": "hot", "num": 49}, {"uid": "pt10_q31", "kind": "mcq", "text": "Inpatient rehabilitation after cardiothoracic surgery, the patient can practice walking few stair steps at ............ day", "options": ["4th", "5th", "6th", "7th"], "correctIndex": 2, "sources": ["PT10 #31"], "topic": "rehab", "pt11": false, "pt10": true, "pt12": false, "hook": "تأكيد د. لبيب نفسه في PT10: Day 2 sitting · Day 3 walking 50 ft · Day 6 down stairs!", "correction": "تصحيح من ورقة طالب PT10: الورقة عليها تظليل على 5th وعلامة على 4th، لكن د. محمود لبيب نفسه نبّه إن المشي على السلالم يبدأ اليوم 6 (C: 6th).", "weight": 38, "prob_label": "تعديل PT10", "badge_kind": "hot", "num": 50}, {"uid": "pt10_q32", "kind": "mcq", "text": "Mitral valve replacement, used ......... incision", "options": ["Median sternotomy", "Anterolat theracotomy", "Posterolat theracotomy", "Cardioplegic solution"], "correctIndex": 0, "sources": ["PT10 #32", "PT9"], "topic": "surgery", "pt11": false, "pt10": true, "pt12": false, "hook": "التغيير الجراحي الكلاسيكي للصمام الميترالي (MVR) والـ CABG بيتعمل بـ Median sternotomy (الـ Anterolateral للـ minimally invasive فقط).", "correction": "تصحيح من ورقة طالب PT10: الطالب علّم على B بالغلط (واصفر على A) — الصح A (Median sternotomy).", "weight": 34, "prob_label": "تعديل PT10", "badge_kind": "hot", "num": 51}, {"uid": "pt10_q33", "kind": "mcq", "text": "Normal impulse conduction in heart:", "options": ["S.A node - A.V node - Bundle Branch - purkinje", "S.A node - purkinje - A.V node - Bundle Branch", "A.V node and S.A node and Bundle of his purkinje", "A.V node and Bundle of his - purkinje s.a node"], "correctIndex": 0, "sources": ["PT10 #33"], "topic": "ecg", "pt11": false, "pt10": true, "pt12": false, "hook": "المسار الطبيعي: SA → AV → Bundle of His → Bundle Branches → Purkinje fibers.", "correction": "", "weight": 30, "prob_label": "PT10", "badge_kind": "amber", "num": 52}, {"uid": "pt10_q35", "kind": "mcq", "text": "P-QRS-T represent ............", "options": ["One cardiac cycle", "Ventricular contraction and relaxation", "Atrial contraction", "Ventricular relaxation"], "correctIndex": 0, "sources": ["PT10 #35"], "topic": "ecg", "pt11": false, "pt10": true, "pt12": false, "hook": "P + QRS + T سوا بيمثلوا دورة قلبية كاملة (One cardiac cycle).", "correction": "تصحيح من ورقة طالب PT10: الطالب علّم على B بالغلط (ده تعريف QT interval!) — الصح A (One cardiac cycle).", "weight": 36, "prob_label": "تعديل PT10", "badge_kind": "hot", "num": 53}, {"uid": "pt10_q36", "kind": "mcq", "text": "Palpitation, may occur due to ..................", "options": ["Valve stenosis", "psychological", "tachycardia", "Valve stenosis and psychological and tachycardia"], "correctIndex": 3, "sources": ["PT10 #36"], "topic": "cardio", "pt11": false, "pt10": true, "pt12": false, "hook": "أسباب الخفقان بتجمع المشاكل القلبية والنفسية (anxiety/neurosis) واضطرابات النبض.", "correction": "", "weight": 28, "prob_label": "PT10", "badge_kind": "amber", "num": 54}, {"uid": "pt10_q37", "kind": "mcq", "text": "Phase I cardiac rehabilitation in hospital is usually ......... days in duration", "options": ["7–14 day", "3 month", "6–12 month", "Lifelong"], "correctIndex": 0, "sources": ["PT10 #37"], "topic": "rehab", "pt11": false, "pt10": true, "pt12": false, "hook": "Phase I (Inpatient) = 7–14 يوم (أثناء الإقامة في المستشفى).", "correction": "", "weight": 34, "prob_label": "PT10 · أرقام", "badge_kind": "hot", "num": 55}, {"uid": "pt10_q40", "kind": "mcq", "text": "Pulmonary valve located at ..................", "options": ["Rt side heart", "lt side heart", "lt atrium", "lt ventricle"], "correctIndex": 0, "sources": ["PT10 #40", "PT9"], "topic": "cardio", "pt11": false, "pt10": true, "pt12": false, "hook": "اليمين (Right) = Tricuspid + Pulmonary · الشمال (Left) = Mitral + Aortic.", "correction": "تصحيح من ورقة طالب PT10: الطالب علّم على B بالغلط (الهايلايت الأصفر صح على A)! الصح A (Rt side heart).", "weight": 34, "prob_label": "تعديل PT10", "badge_kind": "hot", "num": 56}, {"uid": "pt10_q44", "kind": "mcq", "text": "RR interval in ECG represent:", "options": ["Delay in A.V node", "Time between two successive heart beats", "Myocardial infarction", "Myocardial ischemia"], "correctIndex": 1, "sources": ["PT10 #44"], "topic": "ecg", "pt11": false, "pt10": true, "pt12": false, "hook": "RR interval = الوقت بين نبضتين متتاليتين (لحساب معدل ضربات القلب). أما تأخير AV node فهو PR interval!", "correction": "تصحيح من ورقة طالب PT10: الطالب علّم على A بالغلط (وكاتب جنبها PR interval!) — الصح B (Time between two successive heart beats).", "weight": 36, "prob_label": "تعديل PT10", "badge_kind": "hot", "num": 57}, {"uid": "pt10_q45", "kind": "mcq", "text": "Rt side of the heart contains:", "options": ["Oxygenated blood", "De oxygenated blood", "Mitral and Aortic valve", "Aortic artery"], "correctIndex": 1, "sources": ["PT10 #45"], "topic": "cardio", "pt11": false, "pt10": true, "pt12": false, "hook": "Right side = Deoxygenated blood + Tricuspid & Pulmonary valves.", "correction": "", "weight": 26, "prob_label": "PT10", "badge_kind": "muted", "num": 58}, {"uid": "pt10_q46", "kind": "mcq", "text": "Left side of the heart contains:", "options": ["Oxygenated blood", "De oxygenated blood", "Tricuspid and pulmonary valve", "Pulmonary artery"], "correctIndex": 0, "sources": ["PT10 #46"], "topic": "cardio", "pt11": false, "pt10": true, "pt12": false, "hook": "Left side = Oxygenated blood + Mitral & Aortic valves.", "correction": "", "weight": 26, "prob_label": "PT10", "badge_kind": "muted", "num": 59}, {"uid": "pt10_q49", "kind": "mcq", "text": "Silent myocardial ischemia occur in ..................", "options": ["Diabetes", "old age", "After CABG", "All of them"], "correctIndex": 3, "sources": ["PT10 #49"], "topic": "cardio", "pt11": false, "pt10": true, "pt12": false, "hook": "السكر (neuropathy) وكبار السن وبعد عملية CABG ممكن يجيهم ischemia من غير ألم صدر!", "correction": "", "weight": 32, "prob_label": "PT10", "badge_kind": "amber", "num": 60}, {"uid": "pt10_q51", "kind": "mcq", "text": "Systemic venous congestion occur with ..................", "options": ["Rt side heart failure", "Angina", "early phase of left side heart failure", "none of them"], "correctIndex": 0, "sources": ["PT10 #51"], "topic": "cardio", "pt11": false, "pt10": true, "pt12": false, "hook": "احتقان الأوردة الجهازية (كبد، استسقاء، تورم رجلين، أنوريكسيا) = Right HF.", "correction": "", "weight": 34, "prob_label": "PT10", "badge_kind": "amber", "num": 61}, {"uid": "pt10_q53", "kind": "mcq", "text": "V1 location as element of chest leads in ECG:", "options": ["4th intercostal space right to sternum", "4th intercostal space left to sternum", "5th intercostal space at left mid clavicular line", "Between V2 and V3"], "correctIndex": 0, "sources": ["PT10 #53"], "topic": "ecg", "pt11": false, "pt10": true, "pt12": false, "hook": "V1 = 4th ICS يمين القص · V2 = 4th ICS شمال القص · V4 = 5th ICS left MCL · V3 بين V2 وV4.", "correction": "", "weight": 34, "prob_label": "PT10 · ECG", "badge_kind": "amber", "num": 62}, {"uid": "pt10_q54", "kind": "mcq", "text": "V4 location as element of chest leads in ECG:", "options": ["4th intercostal space right to sternum", "4th intercostal space left to sternum", "5th intercostal space at left mid clavicular line", "Between V2 and V3"], "correctIndex": 2, "sources": ["PT10 #54"], "topic": "ecg", "pt11": false, "pt10": true, "pt12": false, "hook": "V4 = 5th intercostal space عند الـ left mid-clavicular line.", "correction": "", "weight": 34, "prob_label": "PT10 · ECG", "badge_kind": "amber", "num": 63}, {"uid": "pt10_q55", "kind": "mcq", "text": "What does CABG stand for?", "options": ["Coronary artery by pass graft", "Cardio pulmonary exercise test", "Chest- angina and breathing guidelines", "Cardiac artery blood gases"], "correctIndex": 0, "sources": ["PT10 #55"], "topic": "surgery", "pt11": false, "pt10": true, "pt12": false, "hook": "اختصار CABG = Coronary Artery Bypass Graft.", "correction": "", "weight": 28, "prob_label": "PT10", "badge_kind": "muted", "num": 64}, {"uid": "pt10_q59", "kind": "mcq", "text": "Exercise session in phase III include:", "options": ["warm up", "training exercise", "cool down", "warm up and training phase and cool down"], "correctIndex": 3, "sources": ["PT10 #59"], "topic": "rehab", "pt11": false, "pt10": true, "pt12": false, "hook": "أي جلسة تأهيل قلبي بتتكون من Warm-up + Training + Cool-down.", "correction": "", "weight": 28, "prob_label": "PT10", "badge_kind": "muted", "num": 65}, {"uid": "pt10_q60", "kind": "mcq", "text": "Precaution for cardiac patient:", "options": ["don't use upper body exercise", "don't use large muscle group exercise", "using isometric and isotonic exercise", "use vigorous hard exercise"], "correctIndex": 0, "sources": ["PT10 #60", "PT9"], "topic": "rehab", "pt11": false, "pt10": true, "pt12": false, "hook": "قاعدة د. لبيب في PT9 وPT10: \"Arm activity needs more energy/O2 than leg activity\" — تجنب التحميل الشديد على الأطراف العلوية!", "correction": "", "weight": 36, "prob_label": "PT10 · PT9", "badge_kind": "hot", "num": 66}, {"uid": "pt10_q61", "kind": "mcq", "text": "When to stop exercise for cardiac patient:", "options": ["typical chest pain only", "dizziness", "dyspnea", "typical chest pain and dizziness and dyspnea"], "correctIndex": 3, "sources": ["PT10 #61"], "topic": "rehab", "pt11": false, "pt10": true, "pt12": false, "hook": "كل الأعراض دي (ألم صدر + دوخة + نهجان شديد) بتستدعي إيقاف التمرين فوراً.", "correction": "", "weight": 32, "prob_label": "PT10", "badge_kind": "amber", "num": 67}, {"uid": "pt10_q63", "kind": "mcq", "text": "Calculate HR from ECG paper by:", "options": ["300 / number of small box between R-R", "300 / number of large box between R-R", "200 / number of large box between P-R", "200 / number of large box between Q-T"], "correctIndex": 1, "sources": ["PT10 #63"], "topic": "ecg", "pt11": false, "pt10": true, "pt12": false, "hook": "للإيقاع المنتظم: HR = 300 ÷ عدد المربعات الكبيرة بين R-R (أو 1500 ÷ عدد المربعات الصغيرة).", "correction": "", "weight": 36, "prob_label": "PT10 · ECG", "badge_kind": "hot", "num": 68}, {"uid": "pt10_q64", "kind": "mcq", "text": "Patients unable to do cardiac rehabilitation:", "options": ["sever valve stenosis", "after CABG", "after old myocardial infarction", "normal and Athletes"], "correctIndex": 0, "sources": ["PT10 #64"], "topic": "rehab", "pt11": false, "pt10": true, "pt12": false, "hook": "Severe aortic/valve stenosis من موانع دخول برامج التأهيل واختبار الجهد.", "correction": "", "weight": 32, "prob_label": "PT10", "badge_kind": "amber", "num": 69}, {"uid": "pt10_q65", "kind": "mcq", "text": "Phase I cardiac rehabilitation:", "options": ["in patient phase", "out patient phase", "home phase", "lasts for one year"], "correctIndex": 0, "sources": ["PT10 #65"], "topic": "rehab", "pt11": false, "pt10": true, "pt12": false, "hook": "Phase I = Inpatient · Phase II = Outpatient supervised · Phase III = Maintenance/Community.", "correction": "", "weight": 30, "prob_label": "PT10", "badge_kind": "amber", "num": 70}, {"uid": "pt10_q66", "kind": "mcq", "text": "Patients able to do cardiac rehabilitation:", "options": ["sever aortic stenosis", "unstable angina", "old myocardial infarction", "uncontrolled heart failure"], "correctIndex": 2, "sources": ["PT10 #66"], "topic": "rehab", "pt11": false, "pt10": true, "pt12": false, "hook": "Old/stable MI بيدخل Cardiac Rehab، إنما severe AS وunstable angina وdecompensated HF موانع مطلقة.", "correction": "", "weight": 30, "prob_label": "PT10", "badge_kind": "amber", "num": 71}, {"uid": "pt10_q68", "kind": "mcq", "text": "Cardiac rehabilitation focuses on:", "options": ["Short term goal only", "Short and long term goal", "Long term goal only", "none of them"], "correctIndex": 1, "sources": ["PT10 #68"], "topic": "rehab", "pt11": false, "pt10": true, "pt12": false, "hook": "التأهيل القلبي ليه أهداف قصيرة المدى (تحسين اللياقة وتقليل الأعراض) وطويلة المدى (الوقاية الثانوية وتقليل عوامل الخطورة).", "correction": "", "weight": 28, "prob_label": "PT10", "badge_kind": "muted", "num": 72}, {"uid": "pt12_art_hallmark", "kind": "mcq", "text": "What is the hallmark symptom of Peripheral Arterial Disease (PAD)?", "options": ["Intermittent claudication relieved by rest", "Pitting edema worsened by standing", "Rest pain relieved by leg elevation", "Brownish hemosiderin pigmentation"], "correctIndex": 0, "sources": ["PT12 Book p.80"], "topic": "vascular", "pt11": false, "pt10": false, "pt12": true, "hook": "علامة الـ PAD المميزة: Intermittent claudication (ألم عضلي إقفاري مع المشي وبيرتاح بالوقوف).", "correction": "", "weight": 36, "prob_label": "كتاب PT12", "badge_kind": "new", "num": 73}, {"uid": "pt12_art_buerger", "kind": "mcq", "text": "Thromboangiitis obliterans (Buerger’s disease) is strongly linked to:", "options": ["Tobacco use in young smokers", "Deep vein valve incompetence", "Autoimmune mitral valve stenosis", "Oral contraceptive therapy in pregnancy"], "correctIndex": 0, "sources": ["PT12 Book p.81"], "topic": "vascular", "pt11": false, "pt10": false, "pt12": true, "hook": "Buerger’s disease = التهاب وسد شرياني في المدخنين الصغار (Smoking cessation أهم خطوة).", "correction": "", "weight": 34, "prob_label": "كتاب PT12", "badge_kind": "new", "num": 74}, {"uid": "pt12_art_6ps", "kind": "mcq", "text": "Acute arterial occlusion is a vascular emergency presenting with the classic \"6 Ps\", which include:", "options": ["Pain, Pallor, Pulselessness, Paresthesia, Paralysis, Poikilothermia", "Pain, Pitting edema, Pruritus, Pigmentation, Palpitation, Pallor", "Purpura, Pleurisy, Polyuria, Pallor, Paralysis, Pain", "Paresthesia, Pulse bounding, Pyrexia, Pain, Plethora, Pallor"], "correctIndex": 0, "sources": ["PT12 Book p.83"], "topic": "vascular", "pt11": false, "pt10": false, "pt12": true, "hook": "احفظ الـ 6 Ps للانسداد الشرياني الحاد — طوارئ وعائية بتستدعي تحويل فوري!", "correction": "", "weight": 36, "prob_label": "كتاب PT12", "badge_kind": "new", "num": 75}, {"uid": "pt12_art_fontaine", "kind": "mcq", "text": "According to the Fontaine classification of PAD, Stage IIb corresponds to:", "options": ["Asymptomatic disease", "Mild claudication (pain-free walking > 200 m)", "Moderate–severe claudication (pain-free walking < 200 m)", "Ulceration or gangrene (critical limb ischemia)"], "correctIndex": 2, "sources": ["PT12 Book p.84"], "topic": "vascular", "pt11": false, "pt10": false, "pt12": true, "hook": "Fontaine: I (بدون أعراض) · IIa (>200m) · IIb (<200m) · III (Rest pain) · IV (Ulcer/Gangrene).", "correction": "", "weight": 34, "prob_label": "كتاب PT12", "badge_kind": "new", "num": 76}, {"uid": "pt12_art_abi_norm", "kind": "mcq", "text": "Which Ankle-Brachial Index (ABI) value indicates normal arterial perfusion?", "options": ["1.00 – 1.30", "0.91 – 0.99", "0.41 – 0.90", "0.00 – 0.40"], "correctIndex": 0, "sources": ["PT12 Book p.87"], "topic": "vascular", "pt11": false, "pt10": false, "pt12": true, "hook": "ABI: >1.30 (calcified/non-compressible) · 1.00–1.30 (Normal) · 0.91–0.99 (Borderline) · 0.41–0.90 (Mild–Mod PAD) · ≤0.40 (Severe/Critical).", "correction": "", "weight": 36, "prob_label": "كتاب PT12", "badge_kind": "new", "num": 77}, {"uid": "pt12_art_abi_calc", "kind": "mcq", "text": "An Ankle-Brachial Index (ABI) greater than 1.30 indicates:", "options": ["Normal circulation", "Non-compressible / calcified vessel (common in diabetes/CKD)", "Mild-to-moderate PAD", "Critical limb ischemia"], "correctIndex": 1, "sources": ["PT12 Book p.85/87"], "topic": "vascular", "pt11": false, "pt10": false, "pt12": true, "hook": "تصلّب/تكلّس الشرايين في مرضى السكر والكلى بيدي ABI عالي كاذب (>1.30) يخبي الـ ischemia الحقيقية!", "correction": "", "weight": 35, "prob_label": "كتاب PT12", "badge_kind": "new", "num": 78}, {"uid": "pt12_art_rx", "kind": "mcq", "text": "In supervised treadmill walking (gold standard for PAD claudication), what intensity & minimum duration are prescribed?", "options": ["Walk to moderate pain (3/4), rest, resume — 3x/wk for ≥12 weeks", "Walk past severe pain (4/4) continuously — 1x/wk for 2 weeks", "High-intensity isometric squat training only — 4 weeks", "Bed rest with legs elevated above heart — 6 weeks"], "correctIndex": 0, "sources": ["PT12 Book p.89"], "topic": "vascular", "pt11": false, "pt10": false, "pt12": true, "hook": "البرنامج الذهبي للـ PAD: مشي على التريدميل لحد ألم 3–4/4، راحة ثم تكملة، 30–60 دقيقة، 3 مرات/أسبوع لمدة ≥12 أسبوع.", "correction": "", "weight": 36, "prob_label": "كتاب PT12", "badge_kind": "new", "num": 79}, {"uid": "pt12_ven_ulcer", "kind": "mcq", "text": "Chronic venous insufficiency (CVI) ulcers are most classically located:", "options": ["Over the medial malleolus (peri-malleolar)", "On the tips of the toes", "Over the greater trochanter", "On the lateral heel pad only"], "correctIndex": 0, "sources": ["PT12 Book p.92–93"], "topic": "vascular", "pt11": false, "pt10": false, "pt12": true, "hook": "قرحة الوريد (Venous) = عند الـ medial malleolus مع لون بني (hemosiderin) · قرحة الشريان = أطراف الأصابع ومؤلمة.", "correction": "", "weight": 34, "prob_label": "كتاب PT12", "badge_kind": "new", "num": 80}, {"uid": "pt12_ven_tests", "kind": "mcq", "text": "Which clinical test evaluates deep venous system patency during ambulation with a tourniquet applied?", "options": ["Perthes test", "Trendelenburg test", "Buerger’s test", "Homan’s sign"], "correctIndex": 0, "sources": ["PT12 Book p.94"], "topic": "vascular", "pt11": false, "pt10": false, "pt12": true, "hook": "Perthes = Deep venous patency أثناء المشي بتورنيكيه · Trendelenburg = Superficial vs deep valve competence · Homan’s = calf pain (low specificity).", "correction": "", "weight": 35, "prob_label": "كتاب PT12", "badge_kind": "new", "num": 81}, {"uid": "pt12_ven_comp", "kind": "mcq", "text": "What graduated compression stocking pressure range is recommended for venous disorders after ruling out DVT and arterial insufficiency?", "options": ["18 – 40 mmHg", "5 – 10 mmHg", "60 – 80 mmHg", "100 – 120 mmHg"], "correctIndex": 0, "sources": ["PT12 Book p.95"], "topic": "vascular", "pt11": false, "pt10": false, "pt12": true, "hook": "الشراب الضاغط المتدرج 18–40 mmHg — ولازم الأول تتأكد بالـ ABPI إن مفيش قصور شرياني، وتستبعد Acute DVT!", "correction": "", "weight": 34, "prob_label": "كتاب PT12", "badge_kind": "new", "num": 82}, {"uid": "pt12_ven_dvt_ci", "kind": "mcq", "text": "In a patient with untreated ACUTE Deep Vein Thrombosis (DVT), which physical therapy intervention is CONTRAINDICATED?", "options": ["Compression therapy, massage, and vigorous exercise", "Urgent medical referral and anticoagulation", "Temporary bed rest pending medical clearance", "Monitoring calf circumference and fever"], "correctIndex": 0, "sources": ["PT12 Book p.93/96"], "topic": "vascular", "pt11": false, "pt10": false, "pt12": true, "hook": "ممنوع نهائياً compression أو massage أو تمرين عنيف في Acute DVT بسبب خطر الـ Pulmonary Embolism!", "correction": "", "weight": 36, "prob_label": "كتاب PT12", "badge_kind": "new", "num": 83}, {"uid": "pt12_ven_duplex", "kind": "mcq", "text": "What is the first-line, non-invasive investigation for assessing venous reflux, obstruction, and thrombus?", "options": ["Duplex ultrasonography", "Contrast venography", "D-dimer alone", "CT/MR venography"], "correctIndex": 0, "sources": ["PT12 Book p.95"], "topic": "vascular", "pt11": false, "pt10": false, "pt12": true, "hook": "Duplex US = الفحص الأول غير الجراحي (B-mode + Doppler) · D-dimer بيُستخدم لاستبعاد DVT لما الاحتمال ضعيف.", "correction": "", "weight": 32, "prob_label": "كتاب PT12", "badge_kind": "new", "num": 84}, {"uid": "pt12_mid_rmb", "kind": "mcq", "text": "Why is the right main bronchus the more common site for aspirated foreign bodies?", "options": ["It is wider, shorter, and more vertical", "It is narrower, longer, and more horizontal", "It has more cartilage rings than the left", "It lies directly under the heart"], "correctIndex": 0, "sources": ["PT12 Mid #3"], "topic": "chest", "pt11": false, "pt10": false, "pt12": true, "hook": "Right main bronchus: wider, shorter, more vertical → معظم الأجسام الغريبة بتنزل فيه.", "correction": "", "weight": 32, "prob_label": "ميد PT12", "badge_kind": "new", "num": 85}, {"uid": "pt12_mid_fev1", "kind": "mcq", "text": "Which spirometry finding is typical of an obstructive pattern (and confirms COPD post-bronchodilator)?", "options": ["Reduced FEV1/FVC ratio (< 0.70)", "Normal or elevated FEV1/FVC ratio (> 0.80)", "Increased FVC with normal FEV1", "Decreased residual volume"], "correctIndex": 0, "sources": ["PT12 Mid #13/#18"], "topic": "chest", "pt11": false, "pt10": false, "pt12": true, "hook": "Obstructive = FEV1/FVC < 0.70 (وRV بتزيد بسبب air trapping) · Restrictive = النسبة طبيعية أو عالية وVC/TLC بيقلوا.", "correction": "", "weight": 34, "prob_label": "ميد PT12", "badge_kind": "new", "num": 86}, {"uid": "pt12_mid_rf2", "kind": "mcq", "text": "Type II (hypercapnic) respiratory failure is defined by:", "options": ["PaO2 < 60 mmHg with PaCO2 > 50 mmHg", "PaO2 < 60 mmHg with normal PaCO2", "pH > 7.45 with low PaCO2", "PaO2 > 90 mmHg with high PaCO2"], "correctIndex": 0, "sources": ["PT12 Mid #16"], "topic": "chest", "pt11": false, "pt10": false, "pt12": true, "hook": "Type I = Hypoxemic (PaO2 <60) · Type II = Hypercapnic (PaO2 <60 + PaCO2 >50).", "correction": "", "weight": 32, "prob_label": "ميد PT12", "badge_kind": "new", "num": 87}, {"uid": "pt12_mid_gold3", "kind": "mcq", "text": "According to the GOLD classification, which FEV1 range corresponds to GOLD 3 (severe COPD)?", "options": ["FEV1 ≥ 80%", "50% ≤ FEV1 < 80%", "30% ≤ FEV1 < 50%", "FEV1 < 30%"], "correctIndex": 2, "sources": ["PT12 Mid #19"], "topic": "chest", "pt11": false, "pt10": false, "pt12": true, "hook": "GOLD 1: ≥80% · GOLD 2: 50–79% · GOLD 3: 30–49% · GOLD 4: <30%.", "correction": "", "weight": 32, "prob_label": "ميد PT12", "badge_kind": "new", "num": 88}, {"uid": "pt12_mid_plb", "kind": "mcq", "text": "Which breathing technique reduces air trapping and eases dyspnea in COPD patients?", "options": ["Pursed-lip breathing", "Forced breath holding", "Rapid shallow breathing", "Glossopharyngeal hyperventilation"], "correctIndex": 0, "sources": ["PT12 Mid #20"], "topic": "chest", "pt11": false, "pt10": false, "pt12": true, "hook": "Pursed-lip breathing بيعمل back-pressure يمنع انهيار الشعب الهوائية ويقلل الـ air trapping.", "correction": "", "weight": 34, "prob_label": "ميد PT12", "badge_kind": "new", "num": 89}, {"uid": "pt12_mid_pneumo", "kind": "mcq", "text": "Surfactant is produced by which cells, and what is its main function?", "options": ["Type II pneumocytes; reduces alveolar surface tension", "Type I pneumocytes; forms blood-air barrier", "Alveolar macrophages; clears bacteria", "Goblet cells; secretes thick mucus"], "correctIndex": 0, "sources": ["PT12 Mid #8"], "topic": "chest", "pt11": false, "pt10": false, "pt12": true, "hook": "Type II pneumocytes ← Surfactant (بيقلل الـ surface tension ويمنع انهيار الحويصلات).", "correction": "", "weight": 30, "prob_label": "ميد PT12", "badge_kind": "new", "num": 90}], "written": [{"id": "w1", "rank": 1, "tier": "tier1", "title": "Contraindications for Entry into Inpatient & Outpatient Exercise Programs (+ Stress Test Absolute/Relative CI)", "past_tag": "PT10 · PT11 (سنتين ورا بعض)", "tags": ["PT10 Written #1", "PT11 Written #5", "PT12 Book p.71", "Written Bank #12/#31"], "mnemonic": "«غير مستقر (Unstable angina) · قلب فاشل (Decompensated CHF) · ضغط فوق 200/100 (أو 110) · أرِذميا/3° AV block · ضيق أورطي شديد · التهاب قلب/غشاء · جلطة رئة/DVT · سكر غير مسيطر عليه»", "html": "<p><b>A. Entry into Inpatient &amp; Outpatient Exercise Programs (Bank #31):<\/b><\/p>\n       <ul>\n         <li>Unstable angina · Uncontrolled / decompensated CHF<\/li>\n         <li>Resting BP <b>&gt;200/100 mmHg<\/b> (Book p.71 Stress Test: <b>&gt;200/110 mmHg<\/b>) · Orthostatic BP drop <b>&gt;20 mmHg<\/b><\/li>\n         <li>Moderate-to-severe aortic stenosis · Uncontrolled arrhythmias · Sinus tachycardia <b>&gt;120 bpm<\/b><\/li>\n         <li><b>3° AV block<\/b> · Active pericarditis / myocarditis · Resting ST displacement <b>&gt;3 mm<\/b><\/li>\n         <li>Recent embolism / thrombophlebitis · Uncontrolled diabetes · Orthopedic limitations<\/li>\n       <\/ul>\n       <p><b>B. Exercise Stress Test Absolute vs Relative CI (PT12 Book p.71):<\/b><\/p>\n       <ul>\n         <li><b>Absolute (9):<\/b> Acute MI (&lt;2 days), unstable angina, uncontrolled symptomatic arrhythmia, symptomatic severe AS, decompensated HF, acute PE/infarction/DVT, acute myocarditis/pericarditis, acute aortic dissection, physical impairment preventing safe test.<\/li>\n         <li><b>Relative (10):<\/b> Left main stenosis, moderate–severe AS, uncontrolled tachyarrhythmia, high-degree AV block, HCM, recent stroke/TIA, mental impairment, resting HTN &gt;200/110, uncorrected anemia/electrolytes/thyrotoxicosis.<\/li>\n       <\/ul>", "tip": "أعلى سؤال احتمال يتكرر للمرة التالتة على التوالي — جه في PT10 وجه في PT11 وموجود نصاً في كتاب PT12 ص71!", "in_pt12_book": true, "in_past_written": true}, {"id": "w2", "rank": 2, "tier": "tier1", "title": "Criteria for Terminating an Exercise Session (Inpatient & Stress Test Stop Criteria)", "past_tag": "بنك الريتن #30 · كتاب PT12 ص75–76", "tags": ["Written Bank #30", "PT12 Book p.75–76", "PT10 MCQ #25/#26/#61"], "mnemonic": "«تعب/جهاز عطلان · أعراض (دوخة، تشوش، زرقة، نهجان، غثيان، ذبحة) · ECG (ST فوق 3mm، VT، LBBB جديد، 2°/3° block) · ضغط (وقع فوق 20 أو طار فوق 220/110) · نبض هبط فوق 10»", "html": "<p><b>Inpatient Exercise Termination (Bank #30):<\/b><\/p>\n       <ul>\n         <li><b>General:<\/b> Patient fatigue · Equipment failure<\/li>\n         <li><b>Symptoms:<\/b> Light-headedness, confusion, cyanosis, excessive dyspnea, nausea, onset of angina<\/li>\n         <li><b>ECG:<\/b> ST displacement <b>&gt;3 mm<\/b> · Ventricular tachycardia · New LBBB · <b>2° / 3° AV block<\/b><\/li>\n         <li><b>Blood Pressure:<\/b> Drop <b>&gt;20 mmHg<\/b> · Excessive rise <b>&gt;220/110 mmHg<\/b><\/li>\n         <li><b>Heart Rate:<\/b> Inappropriate bradycardia (drop <b>&gt;10 bpm<\/b> with ↑ or steady workload)<\/li>\n       <\/ul>\n       <p><b>Stress Test Absolute Stop (Book p.75):<\/b> SBP drop &gt;10 mmHg + ischemia · mod-severe angina · CNS symptoms (ataxia, dizziness, near-syncope) · poor perfusion (cyanosis/pallor) · sustained VT · ST elevation ≥1 mm · monitoring failure · patient request.<\/p>", "tip": "اربطه بسؤال PT10 #25 (Diastole >110) و#26 (Systole >220) عشان تضمن الاتنين ريتن وMCQ.", "in_pt12_book": true, "in_past_written": false}, {"id": "w3", "rank": 3, "tier": "tier1", "title": "Clinical Problems & Physical Therapy Management of COPD", "past_tag": "PT10 · PT11 (سنتين ورا بعض)", "tags": ["PT10 Written #2", "PT11 Written #2", "تحديدات #7", "Written Bank #16"], "mnemonic": "«7 مشاكل: نهجان بيزيد، كحة ببلغم مزمنة، صفير، ضيق صدر، عدوى متكررة، هبوط طاقة/وزن، ورم كاحل (Cor pulmonale) + Barrel chest و↓VC / ↑TLC»", "html": "<p><b>Clinical Problems:<\/b><\/p>\n       <ul>\n         <li>Progressive dyspnea (esp. with exertion) · Chronic productive cough · Wheezing · Chest tightness<\/li>\n         <li>Frequent respiratory infections · Lack of energy · Weight loss (late) · Ankle swelling (Cor pulmonale / RVF)<\/li>\n         <li><b>Deformity &amp; Volumes:<\/b> Barrel chest (↑ AP diameter) · <b>↓ VC, ↓ FEV1 (&lt;0.70 ratio), ↑ RV &amp; ↑ TLC<\/b> (air trapping)<\/li>\n       <\/ul>\n       <p><b>Causes (PT10 asked):<\/b> Cigarette smoking (leading), occupational dusts/chemicals, air pollution, α1-antitrypsin deficiency, recurrent childhood infections.<\/p>\n       <p><b>Physical Therapy Treatment (remember: NO drugs/medical tx!):<\/b><\/p>\n       <ul>\n         <li><b>Breathing exercises:<\/b> Pursed-lip breathing (prevents airway collapse) · Diaphragmatic breathing · Lower costal expansion<\/li>\n         <li><b>Secretion clearance:<\/b> Postural drainage + Percussion/Vibration/Shaking · Huffing/FET · Controlled cough<\/li>\n         <li><b>Conditioning &amp; Posture:<\/b> Graded aerobic training (walking/cycling) · Upper/lower limb endurance · Forward-leaning relaxation positions · Energy conservation &amp; pacing<\/li>\n       <\/ul>", "tip": "جه في PT10 (أسباب وعلاج طبيعي) وجه في PT11 (مشاكل إكلينيكية) — لو طلب علاج افتكر إن الأدوية ملغية من د. لبيب!", "in_pt12_book": false, "in_past_written": true}, {"id": "w4", "rank": 4, "tier": "tier1", "title": "Clinical Problems & Physical Therapy Management of Bronchial Asthma", "past_tag": "PT11 Written #1", "tags": ["PT11 Written #1", "تحديدات #6", "Written Bank #15"], "mnemonic": "«أزمة هوائية: نهجان زفيري · ضيق صدر · صفير (Wheezing) · كحة جافة لبلغم لزج آخر الأزمة · أعراض ليلية بتسوء بالفيروسات»", "html": "<p><b>Clinical Problems:<\/b><\/p>\n       <ul>\n         <li>Shortness of breath (mainly expiratory dyspnea) · Chest tightness or pain<\/li>\n         <li>Wheezing (expiratory) · Cough (dry initially, viscid/mucoid sputum at end of attack)<\/li>\n         <li>Nighttime / early-morning symptoms worsened by respiratory viruses, allergens, cold air, or exercise<\/li>\n       <\/ul>\n       <p><b>Physical Therapy Management (between attacks / controlled):<\/b><\/p>\n       <ul>\n         <li>Relaxation positions (lean forward) &amp; control of panic during mild breathlessness<\/li>\n         <li>Pursed-lip breathing &amp; diaphragmatic breathing (↓ work of breathing)<\/li>\n         <li>Bronchial hygiene ONLY if secretions exist · Graded aerobic conditioning (with warm-up &amp; avoiding triggers)<\/li>\n       <\/ul>", "tip": "جه في PT11 بالنص كسؤال 1 في الريتن — خليه قصير وواضح ومقسم نقط.", "in_pt12_book": false, "in_past_written": true}, {"id": "w5", "rank": 5, "tier": "tier1", "title": "Clinical Problems of Pleural Effusion (+ Key PT Precaution)", "past_tag": "PT11 Written #3", "tags": ["PT11 Written #3", "تحديدات الشفوي #9", "Written Bank #17"], "mnemonic": "«جنب مية: ألم جنبي (Pleuritic) · نهجان · كحة ناشفة · سخونية · انتفاخ جهة واحدة + ممنوع Postural Drainage!»", "html": "<p><b>Clinical Problems (5 points):<\/b><\/p>\n       <ol>\n         <li><b>Pleuritic chest pain<\/b> (sharp, worsens with cough or deep inspiration)<\/li>\n         <li><b>Dyspnea<\/b> (proportional to fluid amount)<\/li>\n         <li><b>Dry, usually non-productive cough<\/b><\/li>\n         <li><b>Fever<\/b> (especially if exudative/infective)<\/li>\n         <li><b>Unilateral chest bulging<\/b> (plus ↓ expansion, stony dullness, ↓ breath sounds, ↓ TVF, trachea shifted to OPPOSITE side!)<\/li>\n       <\/ol>\n       <p><b>Key PT Note:<\/b> Postural Drainage is <b>CONTRAINDICATED<\/b> in pleural effusion &amp; pneumothorax (fluid is outside the airways — drained via chest tube / aspiration).<\/p>", "tip": "ملاحظة الـ OPPOSITE tracheal shift وكون الـ PD ممنوع فيها بتتكرر كتير في أسئلة د. لبيب.", "in_pt12_book": false, "in_past_written": true}, {"id": "w6", "rank": 6, "tier": "tier1", "title": "Clinical Problems of Pneumonia & Lung Abscess (+ Suppurative Syndrome)", "past_tag": "PT11 Written #4", "tags": ["PT11 Written #4", "تحديدات الشفوي #10–11", "Written Bank #18–19"], "mnemonic": "«صديد وحمى: حرارة ورعشة، عرق ليلي، كحة (Rusty في pneumonia / منتنة كتيرة في abscess)، نهجان، ألم صدر، أنيميا وفقدان وزن»", "html": "<p><b>Clinical Problems (Bank #18):<\/b><\/p>\n       <ul>\n         <li><b>Fever &amp; rigors/chills<\/b> (very high 39–40°C in acute pneumonia) · <b>Night sweats<\/b><\/li>\n         <li><b>Cough &amp; sputum:<\/b> <b>Rusty sputum<\/b> in pneumonia · copious fetid purulent sputum (related to posture) in lung abscess<\/li>\n         <li><b>Dyspnea<\/b> · <b>Chest pain<\/b> (pleuritic) · <b>Weight loss, fatigue &amp; anemia<\/b> (chronic toxemia in abscess)<\/li>\n       <\/ul>\n       <p><b>Suppurative Lung Syndrome (SLS — Bank #19):<\/b><\/p>\n       <ul>\n         <li><b>Definition:<\/b> Acute or chronic destructive lung/bronchial infections with pus formation.<\/li>\n         <li><b>Examples:<\/b> Pneumonia (suppurative), <b>Lung abscess<\/b>, <b>Saccular bronchiectasis<\/b>, Mucoviscidosis (cystic fibrosis).<\/li>\n       <\/ul>", "tip": "اربط بين Rusty sputum (جه في PT10 وPT11 MCQ) وبين SLS عشان تلم كل أسئلة الـ supuration سوا.", "in_pt12_book": false, "in_past_written": true}, {"id": "w7", "rank": 7, "tier": "tier1", "title": "Stable Angina vs. Myocardial Infarction (+ First Aid & Exercise Precautions)", "past_tag": "كتاب PT12 ص51–58 · بنك #29", "tags": ["Written Bank #29", "تحديدات الشفوي #20", "PT12 Book p.55–58"], "mnemonic": "«أنجينا: انسداد جزئي، 10–15 دقيقة، بترتاح بالنيتريت، ST تحت | جلطة MI: انسداد كامل، >20 دقيقة–6 ساعات، مابتروحش بالنيتريت، ST فوق»", "html": "<table>\n         <thead><tr><th>Feature<\/th><th>Stable Angina<\/th><th>Myocardial Infarction (MI)<\/th><\/tr><\/thead>\n         <tbody>\n           <tr><td><b>Occlusion<\/b><\/td><td>Partial coronary stenosis<\/td><td>Complete occlusion<\/td><\/tr>\n           <tr><td><b>Site / Radiation<\/b><\/td><td colspan=\"2\">Retrosternal compressive → L shoulder, jaw, medial L arm, L little finger<\/td><\/tr>\n           <tr><td><b>Duration<\/b><\/td><td>10–15 minutes<\/td><td>&gt;20 min (up to 6 hours)<\/td><\/tr>\n           <tr><td><b>Relief<\/b><\/td><td>Rest &amp; sublingual nitrates<\/td><td>NOT relieved by rest/nitrates (needs urgent EMS/PCI)<\/td><\/tr>\n           <tr><td><b>ECG<\/b><\/td><td>Transient <b>ST depression<\/b> / T inversion (\"W\")<\/td><td><b>ST elevation<\/b>, hyperacute T → Q waves (\"M\")<\/td><\/tr>\n         <\/tbody>\n       <\/table>\n       <p><b>First Aid Red Flag (Book p.55):<\/b> Stop activity, sit/lie comfortably, loosen clothes, sublingual nitroglycerin (q5 min, up to 3 doses), chew aspirin 300 mg if available, call EMS if pain <b>&gt;15 min<\/b>. <b>Exercise Precaution:<\/b> avoid extreme temperatures, heavy meals, and isometric/Valsalva exercises.<\/p>", "tip": "تحديد أساسي موجود نصاً في كتاب PT12 الجديد + جه منه سؤالين في PT11 MCQ.", "in_pt12_book": true, "in_past_written": false}, {"id": "w8", "rank": 8, "tier": "tier1", "title": "Cardiac Rehabilitation Phases (I–III), Day 2/3/6 Milestones, Intensity & Outcomes", "past_tag": "تحديدات 6 نقاط · PT10 · كتاب PT12", "tags": ["تحديدات Cardiac Rehab (6 pts)", "PT10 #29/#30/#31/#37/#65", "PT12 Book p.58–60"], "mnemonic": "«المراحل: I مستشفى (7–14 يوم) · II بره متابعة (6–12 أسبوع) · III مدى الحياة | الأيام: 2 قعاد · 3 مشي 50 قدم · 6 سلم | كارفونين = RHR + %(MHR−RHR)»", "html": "<table>\n         <thead><tr><th>Phase<\/th><th>Setting &amp; Duration<\/th><th>Main Aims &amp; Key Details<\/th><\/tr><\/thead>\n         <tbody>\n           <tr><td><b>Phase I<\/b><\/td><td>Inpatient (<b>7–14 days<\/b>)<\/td><td>Prevent deconditioning, early mobilization, breathing/ROM, education. <b>Day 2:<\/b> sitting · <b>Day 3:<\/b> walking 50 ft · <b>Day 6:<\/b> down stairs.<\/td><\/tr>\n           <tr><td><b>Phase II<\/b><\/td><td>Outpatient supervised (6–12 wks)<\/td><td>Monitored aerobic exercise (warm-up + training + cool-down), ECG telemetry for high-risk, gradual progressive resistance (no heavy isometric/Valsalva).<\/td><\/tr>\n           <tr><td><b>Phase III<\/b><\/td><td>Maintenance / community (long-term)<\/td><td>Independent exercise, lifelong risk-factor control, psychosocial support &amp; return to work (<b>75–80%<\/b> return 8–10 wks; <b>40 days sooner<\/b> with rehab!).<\/td><\/tr>\n         <\/tbody>\n       <\/table>\n       <p><b>Intensity Formula (Karvonen):<\/b> <code>Target HR = RHR + % × (MHR − RHR)<\/code> (remember PT10 case: 80 + 0.6×100 = <b>140 bpm<\/b>!). Use <b>Borg RPE (6–20)<\/b> alongside HR (esp. on beta-blockers). <b>Outcomes:<\/b> ↑ functional capacity (METs), ↓ LDL/cholesterol, ↓ mortality/readmission, ↑ return to work.<\/p>", "tip": "أهم جزء بييجي عليه مسائل وحفظ أرقام (Day 2/3/6 · 7–14 يوم · 40 يوم بدري · Karvonen).", "in_pt12_book": true, "in_past_written": false}, {"id": "w9", "rank": 9, "tier": "tier1", "title": "Exercise Stress Test — Indications & Protocols (Treadmill, Cycle & 6MWT)", "past_tag": "تحديدات · كتاب PT12 ص69–74", "tags": ["تحديدات Cardio #1–2", "PT12 Book p.69–74", "PT11 #3–4", "Written Bank #10–11"], "mnemonic": "«بروتوكولات: Incremental مرضى (كل 3 د) · Ramp رياضيين (كل 3 ث) · Constant ثابت | تريدميل: Bruce ثقيل · Mod Bruce & Naughton للمرضى · 6MWT مشي 6 دقايق»", "html": "<p><b>Indications (3 groups — Book pp.69–70):<\/b><\/p>\n       <ul>\n         <li><b>Diagnostic:<\/b> Chest pain of uncertain origin (CAD), exercise-induced arrhythmias/HTN/symptoms.<\/li>\n         <li><b>Prognostic / Risk stratification:<\/b> Post-MI, PCI, CABG, pre-entry before cardiac rehab, prognosis in stable CAD/HF.<\/li>\n         <li><b>Functional:<\/b> Peak METs/VO2peak, safe target HR/workload, evaluate treatment/rehab efficacy, return-to-work.<\/li>\n       <\/ul>\n       <p><b>Major Protocols:<\/b><\/p>\n       <ul>\n         <li><b>Incremental:<\/b> Cardiac patients — workload ↑ every <b>3 min<\/b> (or 25 W/2 min on cycle).<\/li>\n         <li><b>Ramping:<\/b> Athletes / CPET — smooth continuous ↑ (every <b>3 sec<\/b>). · <b>Constant:<\/b> fixed workload.<\/li>\n         <li><b>Bruce:<\/b> 3-min stages (2.7 km/h, 10% start, large ~2–3 MET jumps — often too hard early!).<\/li>\n         <li><b>Modified Bruce:<\/b> adds 2 warm-up stages (1.7 mph @ 0% &amp; 5%) — preferred early post-event.<\/li>\n         <li><b>Naughton:<\/b> 2-min stages (~1 MET increments) — very gradual (HF, post-MI/CABG).<\/li>\n         <li><b>6MWT (submaximal field test):<\/b> distance walked in 6 min on flat corridor (repeated q4–6 wks).<\/li>\n       <\/ul>", "tip": "جه منها سؤالين في PT11 وسؤالين في PT10 — ومشروحة بتوسع في كتاب PT12 ص69–74.", "in_pt12_book": true, "in_past_written": false}, {"id": "w10", "rank": 10, "tier": "tier1", "title": "ECG Waves, Intervals, Paper Grid & Clinical Relevance in Cardiac Rehab", "past_tag": "تحديدات 8 نقاط · 7 أسئلة PT11", "tags": ["تحديدات ECG (8 pts)", "PT12 Book p.61–65", "PT11 #14–20 & #23"], "mnemonic": "«P أذين · PR توصيل (0.12–0.20) · QRS بطين (0.06–0.10) · ST هضبة (تحت=ischemia / فوق=MI) · T ارتخاء · QT انقباض+ارتخاء · RR نبضتين (300/المربعات)»", "html": "<table>\n         <thead><tr><th>Component<\/th><th>Represents<\/th><th>Normal / Key Clinical Meaning<\/th><\/tr><\/thead>\n         <tbody>\n           <tr><td><b>P wave<\/b><\/td><td>Atrial depolarization (contraction)<\/td><td>Small, rounded, upright in Lead II (clearest P wave).<\/td><\/tr>\n           <tr><td><b>PR interval<\/b><\/td><td>Atrial → ventricular (AV) conduction<\/td><td><b>0.12–0.20 sec<\/b>. Prolonged = <b>Heart block<\/b> (pathological AV delay).<\/td><\/tr>\n           <tr><td><b>QRS complex<\/b><\/td><td>Ventricular depolarization (contraction)<\/td><td><b>0.06–0.10 sec<\/b> (notes: 0.04–0.12). Wide = BBB / PVC.<\/td><\/tr>\n           <tr><td><b>ST segment<\/b><\/td><td>Early ventricular repolarization (plateau)<\/td><td>Normally isoelectric. <b>↓ ≥1 mm = Ischemia<\/b> · <b>↑ ≥1 mm = MI<\/b>.<\/td><\/tr>\n           <tr><td><b>T wave<\/b><\/td><td>Ventricular repolarization (relaxation)<\/td><td>Upright; inversion suggests ischemia.<\/td><\/tr>\n           <tr><td><b>QT interval<\/b><\/td><td>Total ventricular depolarization + repolarization<\/td><td>Varies with HR (QTc); contraction + relaxation.<\/td><\/tr>\n           <tr><td><b>RR interval<\/b><\/td><td>Time between 2 successive heartbeats<\/td><td>Regular HR = <b>300 ÷ large boxes<\/b> (or 1500 ÷ small boxes).<\/td><\/tr>\n           <tr><td><b>P–QRS–T<\/b><\/td><td>One complete cardiac cycle<\/td><td>Paper: small box = <b>0.04 s / 0.1 mV<\/b> · large box = <b>0.2 s / 0.5 mV<\/b>.<\/td><\/tr>\n         <\/tbody>\n       <\/table>\n       <p><b>Pacemakers:<\/b> SA node <b>60–100<\/b> · AV node <b>40–60<\/b> · Ventricular (Purkinje) <b>20–45 bpm<\/b>. <b>Chest leads:<\/b> V1 = 4th ICS R sternal · V4 = 5th ICS L MCL.<\/p>", "tip": "محاضرة الـ ECG عليها لوحدها 7 أسئلة MCQ في PT11 و8 نقط كاملة في تحديدات د. لبيب!", "in_pt12_book": true, "in_past_written": false}, {"id": "w11", "rank": 11, "tier": "tier2", "title": "Differential Diagnosis: Cardiac Asthma vs. Bronchial Asthma", "past_tag": "تحديدات الشفوي #1 · بنك #1", "tags": ["Written Bank #1", "تحديدات الشفوي #1"], "mnemonic": "«قلبي (كبير، ليلي بعد ساعة، دقائق، شهيقي، رغوي وردي، مورفين ينفع وأدرينالين ممنوع) | شعبي (صغير، الفجر، ساعات، زفيري، بلغم لزج، سالبيوتامول وأدرينالين ينفع ومورفين ممنوع)»", "html": "<table>\n         <thead><tr><th>Feature<\/th><th>Cardiac Asthma<\/th><th>Bronchial Asthma<\/th><\/tr><\/thead>\n         <tbody>\n           <tr><td><b>Cause<\/b><\/td><td>Pulmonary congestion (LVF / mitral stenosis)<\/td><td>Allergic bronchospasm<\/td><\/tr>\n           <tr><td><b>Age / Time<\/b><\/td><td>Usually old · Nocturnal (~1 hr after sleep)<\/td><td>Usually young · Anytime (often early morning)<\/td><\/tr>\n           <tr><td><b>Duration / Dyspnea<\/b><\/td><td>Short (minutes) · Mainly <b>inspiratory<\/b><\/td><td>Variable (hours) · Mainly <b>expiratory<\/b><\/td><\/tr>\n           <tr><td><b>Picture &amp; Sputum<\/b><\/td><td>Severe dyspnea, cyanosis, sweating, frothy blood-tinged sputum<\/td><td>Wheezy chest, dry cough → viscid sputum at end<\/td><\/tr>\n           <tr><td><b>Cardiac Findings<\/b><\/td><td>LVF, gallop rhythm, MI<\/td><td>Heart normal (may have RVE/COPD)<\/td><\/tr>\n           <tr><td><b>Drug Response<\/b><\/td><td>Salbutamol no relief · <b>Morphine DOC<\/b> · Adrenaline CI<\/td><td><b>Salbutamol relieves<\/b> · Morphine CI · Adrenaline DOC<\/td><\/tr>\n         <\/tbody>\n       <\/table>", "tip": "جدول مقارنة كلاسيكي رقم 1 في بنك الريتن (ملحوظة: احفظ الجدول عشان تفهم الفرق الإكلينيكي حتى لو الأدوية ملغية).", "in_pt12_book": false, "in_past_written": false}, {"id": "w12", "rank": 12, "tier": "tier2", "title": "Pulmonary Congestion vs. Systemic Venous Congestion vs. Low Cardiac Output", "past_tag": "تحديدات الكارديو #5–6 والشفوي #2/#5", "tags": ["Written Bank #2/#3/#6", "PT11 #11/#13/#19/#22"], "mnemonic": "«شمال (رئة): Orthopnea + PND + Hemoptysis | يمين (وريدي): كبد RUQ + معدة + مخ + ورم رجلين + استسقاء + بوال ليلي | Low COP: مخ (دوخة) + قلب (ذبحة) + كلى + برد وشحوب»", "html": "<ul>\n         <li><b>Pulmonary Congestion (Left HF):<\/b> Dyspnea, <b>Orthopnea<\/b> (flat → relieved sitting/standing), <b>PND<\/b> (~2 hrs after sleep + frothy/blood-tinged sputum), cough, hemoptysis, pulmonary edema.<\/li>\n         <li><b>Systemic Venous Congestion (Right HF — 6 organs):<\/b> (1) Liver: RUQ pain, enlarged tender liver · (2) GIT: anorexia, nausea, vomiting, dyspepsia · (3) Brain: insomnia, irritability · (4) Lower-limb bilateral pitting edema · (5) Ascites (after edema; <i>ascites precox<\/i> in tricuspid disease) · (6) Renal: daytime oliguria, nighttime polyuria.<\/li>\n         <li><b>Low C.O.P.:<\/b> Brain (headache, dizziness, blurring vision, syncope) · Heart (angina, claudication) · Kidney (oliguria) · GIT (distention, constipation) · Skin (pallor, coldness, peripheral cyanosis, underbuilt if chronic).<\/li>\n       <\/ul>", "tip": "التلاتة دول هما أساس أسئلة الـ HF والـ Symptoms في PT10 وPT11.", "in_pt12_book": false, "in_past_written": false}, {"id": "w13", "rank": 13, "tier": "tier2", "title": "Cardiac Edema — Features, Aetiology & Pathogenesis", "past_tag": "تحديدات الشفوي #6 و#12 · PT9", "tags": ["Written Bank #7/#20", "PT9 Recall", "PT10 #18/#20"], "mnemonic": "«مواصفات: Bilateral · Symmetrical · Pitting · Dependent · بتزيد آخر اليوم · بتقل برفع الرجلين | أسباب: RHF + Pericardial + Low COP + Ostial stenosis»", "html": "<p><b>Features (6):<\/b> Bilateral · Symmetrical · Pitting · Dependent / gravitational · Increases as day progresses (evening) · Decreases with leg elevation (sign of CHF).<\/p>\n       <p><b>Aetiology:<\/b> (1) Right Heart Failure (most common) · (2) Pericardial diseases (effusion, constrictive pericarditis) · (3) Low Cardiac Output · (4) Coronary ostial stenosis.<\/p>", "tip": "اتكرر سؤال تقليل الـ cardiac edema بالـ elevation في PT10 #18!", "in_pt12_book": false, "in_past_written": false}, {"id": "w14", "rank": 14, "tier": "tier2", "title": "Types of Chest Incisions/Scars, Open Heart Mechanism & Complications", "past_tag": "تحديدات الشفوي #7/#8/#21 · PT11 #5–6/#9–10/#12", "tags": ["Written Bank #8/#9", "PT11 #5/#6/#9/#10/#12", "PT9 Recall"], "mnemonic": "«قص في النص (CABG/Valve) · تحت الترقوة (Pacemaker) · إبط (Sympathectomy) · أمامي جانبي (minimally invasive valve) · خلفي جانبي (رئة/مريء)»", "html": "<table>\n         <thead><tr><th>Scar / Incision<\/th><th>Procedure<\/th><\/tr><\/thead>\n         <tbody>\n           <tr><td><b>Midline sternotomy<\/b><\/td><td>CABG, valve replacement (open heart surgery)<\/td><\/tr>\n           <tr><td><b>Posterolateral thoracotomy<\/b><\/td><td>Lung surgery, esophageal &amp; posterior mediastinal surgery<\/td><\/tr>\n           <tr><td><b>Anterolateral (4th/5th ICS)<\/b><\/td><td>Minimally invasive cardiac valve surgery<\/td><\/tr>\n           <tr><td><b>Infraclavicular<\/b><\/td><td>Pacemaker / ICD implantation<\/td><\/tr>\n           <tr><td><b>Axillary<\/b><\/td><td>Thoracic sympathectomy, 1st rib resection, pulmonary resections<\/td><\/tr>\n           <tr><td><b>Left mid-axillary<\/b><\/td><td>Subcutaneous ICD (S-ICD)<\/td><\/tr>\n         <\/tbody>\n       <\/table>\n       <p><b>Key Open Heart Complications:<\/b> Cardiopulmonary bypass (<b>post-pulmonary pump dysfunction<\/b>) · <b>Cardioplegic solution<\/b> → phrenic nerve cold injury → diaphragmatic paralysis · Atelectasis &amp; chest infection · Sternotomy pain/instability · Arrhythmias · Pleural effusion.<\/p>", "tip": "القلب المفتوح والجروح جه منها 5 أسئلة MCQ في PT11!", "in_pt12_book": false, "in_past_written": false}, {"id": "w15", "rank": 15, "tier": "tier2", "title": "Lung Volumes, Capacities & Muscles of Respiration", "past_tag": "تحديدات الشست #1–2 · PT11 #25–27", "tags": ["Written Bank #13/#14", "PT11 #25/#26/#27", "PT12 Mid #4–5/#11–12"], "mnemonic": "«4 أحجام: TV, IRV, ERV, RV | 4 سعات: IC=TV+IRV · FRC=ERV+RV · VC=TV+IRV+ERV · TLC=VC+RV | أساسي: Diaphragm + Ext intercostals»", "html": "<ul>\n         <li><b>Volumes (4):<\/b> TV (normal breath) · IRV (max inhaled after normal insp.) · ERV (max exhaled after normal exp.) · <b>RV<\/b> (remains after max exp. — cannot be measured by simple spirometry!).<\/li>\n         <li><b>Capacities (4):<\/b> <b>IC<\/b> = TV + IRV · <b>FRC<\/b> = ERV + RV · <b>VC<\/b> = TV + IRV + ERV (IC + ERV) · <b>TLC<\/b> = VC + RV.<\/li>\n         <li><b>Obstructive vs Restrictive:<\/b> Obstructive (↓ FEV1/FVC &lt;0.70, ↓ VC, ↑ RV, ↑ TLC in COPD) · Restrictive (↓ TLC/TV/VC/IRV; RV/ERV/FEV1 preserved).<\/li>\n         <li><b>Primary inspiratory muscles:<\/b> <b>Diaphragm<\/b> (75–80% insp., ↑ vertical; loses 70% ability after 48–72h on MV) &amp; <b>External intercostals<\/b> (bucket-handle, ↑ AP &amp; transverse). <b>Accessory:<\/b> SCM, scalenes, upper trap, pec major/minor, serratus anterior, lat dorsi.<\/li>\n       <\/ul>", "tip": "معادلات TLC وRV والـ Diaphragm مضمونة في كل امتحان.", "in_pt12_book": false, "in_past_written": false}, {"id": "w16", "rank": 16, "tier": "tier2", "title": "Postural Drainage, Breathing Exercises (Indications/CI) & Cough Stimulation", "past_tag": "تحديدات الشست #9–11", "tags": ["تحديدات Chest #9–11", "PT10 Notes"], "mnemonic": "«PD ممنوع في: Pleural effusion · Pneumothorax · نزيف · ارتفاع ضغط مخ | تسريع الكحة: Percussion · Vibration · Shaking · Huffing · Humidification»", "html": "<ul>\n         <li><b>Postural Drainage Indications:<\/b> Retained secretions &gt;30 mL/day, bronchiectasis, lung abscess, cystic fibrosis, atelectasis, pneumonia with mucus plugging.<\/li>\n         <li><b>Postural Drainage CI:<\/b> <b>Pleural effusion &amp; Pneumothorax<\/b> (classic exam point!), active hemoptysis, unstable cardiovascular status, ↑ ICP / recent head trauma, recent spinal/esophageal surgery, pulmonary edema.<\/li>\n         <li><b>Breathing Exercises:<\/b> Indications: COPD, asthma, restrictive disease, post-op thoracic/abdominal, weaning from MV. CI: unstable hemodynamic/cardiac status, acute respiratory failure requiring intubation, undrained pneumothorax.<\/li>\n         <li><b>PT Modalities to Increase Cough:<\/b> Positioning (sitting/leaning forward) · Deep inspiration · Percussion, vibration &amp; shaking · Huffing / FET · Manual assisted cough · Humidification / hydration · Tracheal tickle (ICU).<\/li>\n       <\/ul>", "tip": "د. لبيب مأكد على منع PD في Pleural effusion وPneumothorax في نوتس PT10.", "in_pt12_book": false, "in_past_written": false}, {"id": "w17", "rank": 17, "tier": "tier2", "title": "Physiology of Cough & ICU Suction (Steps & Complications)", "past_tag": "تحديدات ICU #2/#6 · PT11 #2 · PT10 #6", "tags": ["Written Bank #23", "PT11 #2", "PT10 #4/#6"], "mnemonic": "«الكحة: شهيق ← قفل ← طرد (Medulla: V, IX, X ← Recurrent laryngeal + Spinal) | الساكشن: 10–15 ثانية + أكسجين قبل وبعد + مضاعفاته Bradycardia + Hypotension»", "html": "<ul>\n         <li><b>Cough Physiology:<\/b> (1) Inspiratory phase (deep breath) → (2) Compressive phase (forced exp. against closed glottis) → (3) Expulsive phase (sudden opening expels mucus). <b>Center:<\/b> Medulla oblongata. <b>Afferents:<\/b> CN V, IX, X. <b>Efferents:<\/b> Recurrent laryngeal nerve + spinal nerves (expiratory muscles).<\/li>\n         <li><b>Suction Steps:<\/b> Pre-oxygenate (100% O2) · Aseptic sterile catheter (no suction while inserting!) · Apply intermittent suction while withdrawing rotating gently (<b>≤10–15 sec<\/b>) · Re-oxygenate &amp; monitor HR/SpO2.<\/li>\n         <li><b>Suction Complications:<\/b> <b>Bradycardia + Hypotension<\/b> (vagal stimulation — PT10 #6!), hypoxia, arrhythmia, mucosal trauma/bleeding, bronchospasm, atelectasis, ↑ ICP, infection.<\/li>\n       <\/ul>", "tip": "الساكشن + الكحة جه فيهم سؤالين مباشرين في PT10 وسؤال في PT11.", "in_pt12_book": false, "in_past_written": false}, {"id": "w18", "rank": 18, "tier": "tier2", "title": "Arterial Disease (PAD) — 6 Ps, Fontaine Stages, ABI & Supervised Walking PT Program", "past_tag": "كتاب PT12 الجديد ص78–89 + د. دعاء 8 ديسمبر", "tags": ["PT12 Book pp.78–89", "Dr. Doaa Dec 8"], "mnemonic": "«6 Ps: Pain · Pallor · Pulselessness · Paresthesia · Paralysis · Poikilothermia | المشي الذهبي: لألم 3/4 ← راحة ← كمل، 3×/أسبوع، ≥12 أسبوع»", "html": "<ul>\n         <li><b>Hallmark &amp; Etiology:<\/b> <b>Intermittent claudication<\/b> (pain with walking, relieved by rest). Main cause: Atherosclerosis (&gt;90% PAD) · Buerger’s (young smokers) · Raynaud’s (cold/stress vasospasm).<\/li>\n         <li><b>Acute Limb Ischemia (\"6 Ps\" emergency):<\/b> Pain, Pallor, Pulselessness, Paresthesia, Paralysis, Poikilothermia → immediate vascular referral!<\/li>\n         <li><b>Fontaine Stages:<\/b> I Asymptomatic · IIa Mild (&gt;200 m) · IIb Mod–severe (&lt;200 m) · III Rest pain · IV Ulcer/gangrene.<\/li>\n         <li><b>ABI Table:<\/b> &gt;1.30 Non-compressible/calcified · <b>1.00–1.30 Normal<\/b> · 0.91–0.99 Borderline · 0.41–0.90 Mild–Mod PAD · 0.00–0.40 Severe/critical.<\/li>\n         <li><b>Supervised Walking PT Program (Gold Standard):<\/b> Treadmill walking to <b>3–4/4 claudication pain<\/b>, rest, resume · <b>3×/week (30–60 min)<\/b> · minimum <b>12 weeks<\/b> + warm-up/cool-down 5–10 min + smoking cessation &amp; daily foot care.<\/li>\n       <\/ul>", "tip": "شابتر جديد مضاف بالكامل في كتاب PT12 ص78–89 ود. دعاء نزلت السلايد بتاعته كآخر محاضرة!", "in_pt12_book": true, "in_past_written": false}, {"id": "w19", "rank": 19, "tier": "tier2", "title": "Venous Disorders (Varicose Veins, CVI, DVT) — Tests, Compression & PT Management", "past_tag": "كتاب PT12 الجديد ص90–95", "tags": ["PT12 Book pp.90–95"], "mnemonic": "«قرحة وريدية: عند الـ medial malleolus + لون بني | فحوصات: Homan · Trendelenburg · Perthes · Duplex | علاج: شراب 18–40 + ضخ كاحل + رفع الرجل (ممنوع مع Acute DVT!)»", "html": "<ul>\n         <li><b>Classic CVI Features:<\/b> Leg aching/heaviness (worse standing), dilated tortuous veins, evening edema, itching, <b>brownish hemosiderin staining<\/b>, lipodermatosclerosis, ulcers over <b>medial malleolus<\/b>.<\/li>\n         <li><b>Clinical Tests &amp; Investigations:<\/b> Homan’s sign (calf pain, low specificity) · <b>Trendelenburg<\/b> (superficial vs deep valve competence) · <b>Perthes<\/b> (deep patency while walking w/ tourniquet) · First-line imaging: <b>Duplex US<\/b> · ABPI to rule out arterial disease before compression!<\/li>\n         <li><b>PT Management (ONLY after excluding acute DVT!):<\/b> Graduated compression stockings (<b>18–40 mmHg<\/b>) / IPC · Active ankle pumping &amp; calf strengthening · Limb elevation above heart · MLD / gentle effleurage (CI in acute DVT/infection!).<\/li>\n       <\/ul>", "tip": "آخر شابتر في كتاب د. محمود لبيب (ص90–95) — لو جاب حاجة جديدة في PT12 هتكون من ده أو Arterial.", "in_pt12_book": true, "in_past_written": false}, {"id": "w20", "rank": 20, "tier": "tier2", "title": "Differential Diagnosis of Retrosternal Pain & Chest Pain Analysis", "past_tag": "تحديدات الكارديو #3 والشفوي #15", "tags": ["Written Bank #24", "تحديدات الشفوي #15"], "mnemonic": "«قلب (Angina/MI · Pericarditis) · أوعية (PE · Aortic dissection) · صدر ومريء (Tracheitis · GERD · Bronchogenic CA)»", "html": "<ul>\n         <li><b>Cardiac:<\/b> Angina pectoris (10–15 min, relieved rest/nitrates) · Myocardial infarction (&gt;20 min, NOT relieved) · Pericarditis.<\/li>\n         <li><b>Vascular:<\/b> Pulmonary embolism (PE) · Aortic aneurysm / dissection (tearing pain radiating to back).<\/li>\n         <li><b>Pulmonary / Mediastinal / GI:<\/b> Tracheitis · Bronchogenic carcinoma (mediastinal invasion) · Esophageal pain (GERD, spasm).<\/li>\n       <\/ul>\n       <p><b>Chest Pain Analysis (Lecture points):<\/b> Site · Character/shape · Radiation/referred pain · Factors increasing &amp; decreasing · Duration · Associated symptoms · Causes.<\/p>", "tip": "د. لبيب مأكد في تحديدات PT9 إن Chest Pain يتذاكر من المحاضرة.", "in_pt12_book": false, "in_past_written": false}, {"id": "w21", "rank": 21, "tier": "tier2", "title": "Causes of Hemoptysis (False vs True) & Respiratory Causes of Dyspnea", "past_tag": "تحديدات الشفوي #13 · بنك #21–22", "tags": ["Written Bank #21/#22", "PT11 #1"], "mnemonic": "«Hemoptysis كاذب: Epistaxis | حقيقي: التهاب (TB/Bronchiectasis/Pneumonia) + أورام (Lung CA) + قلب (MS/LVF/PE) + دم/صدمة»", "html": "<ul>\n         <li><b>Hemoptysis — False (above vocal cords):<\/b> Epistaxis. <b>True (below vocal cords):<\/b> Inflammatory (TB, bronchiectasis, chronic bronchitis, pneumonia) · Neoplastic (lung CA, bronchial adenoma) · Cardiac (mitral stenosis, LVF, PE) · General (trauma, bleeding disorders).<\/li>\n         <li><b>Respiratory Causes of Dyspnea (7):<\/b> (1) Ventilatory (obstructive/restrictive) · (2) Pleuropulmonary (consolidation, collapse, pneumothorax, infarction) · (3) Chest wall (obesity, kyphoscoliosis, diaphragmatic paralysis) · (4) Diffusion (ILD, fibrosis, sarcoidosis, pneumoconiosis) · (5) Perfusion (PE, V/Q mismatch) · (6) Tumors · (7) CAD.<\/li>\n       <\/ul>", "tip": "اربط تعريف Hemoptysis هنا مع سؤال 1 في PT10 وPT11.", "in_pt12_book": false, "in_past_written": false}, {"id": "w22", "rank": 22, "tier": "tier2", "title": "Respiratory Causes of Clubbing & Lower Limb Edema in Chest Patients", "past_tag": "تحديدات الشفوي #16–17 · بنك #25–26", "tags": ["Written Bank #25/#26"], "mnemonic": "«Clubbing ناحية واحدة (Cervical rib/Pancoast/Axillary LN) · ناحيتين (SLS/Lung CA/Asbestosis/TB/Cor pulmonale/Fibrosis) | Edema: PE (ناحية) · Cor pulmonale/Hypoprotein/Amyloid (ناحيتين)»", "html": "<ul>\n         <li><b>Clubbing — Unilateral:<\/b> Cervical rib, Pancoast tumor, axillary lymph node enlargement. <b>Bilateral:<\/b> Suppurative Lung Syndrome (SLS), lung malignancy w/ osteoarthropathy, asbestosis, fibroid TB, hypoxic cor pulmonale, cryptogenic fibrosing alveolitis.<\/li>\n         <li><b>LL Edema in Chest Patient — Unilateral (+ tender calf + dyspnea):<\/b> Pulmonary Embolism (DVT origin). <b>Bilateral:<\/b> (1) Cor pulmonale (RVF) · (2) Hypoproteinemia (chronic pus loss) · (3) Amyloidosis (chronic toxemia in SLS) · (4) Massive pleural aspiration (&gt;2L) · (5) Severe respiratory acidosis (NaHCO3/water retention).<\/li>\n       <\/ul>", "tip": "سؤال مهم في التفريق بين Unilateral وBilateral في الامتحان.", "in_pt12_book": false, "in_past_written": false}, {"id": "w23", "rank": 23, "tier": "tier3", "title": "Palpitation Analysis", "past_tag": "تحديدات الشفوي #3", "tags": ["Written Bank #4", "PT11 #8", "PT10 #36"], "mnemonic": "", "html": "<ul><li><b>Definition:<\/b> Uncomfortable awareness of one’s own heartbeat (NOT palpation!).<\/li><li><b>Ask about:<\/b> Rate (rapid/slow) · Rhythm (regular/irregular) · Relation to effort · Onset/offset &amp; duration.<\/li><li><b>Causes:<\/b> Tachycardia, bradycardia, arrhythmia, neurosis/anxiety, valve stenosis, forcible contractions (anemia).<\/li><\/ul>", "tip": "اربطه بسؤال PT11 #8 (awareness of heart beats).", "in_pt12_book": false, "in_past_written": false}, {"id": "w24", "rank": 24, "tier": "tier3", "title": "Symptoms of Congenital Heart Disease", "past_tag": "تحديدات الشفوي #4", "tags": ["Written Bank #5"], "mnemonic": "", "html": "<ul><li>Underbuilt / failure to thrive · Repeated winter bronchitis · Easy fatigability<\/li><li><b>Squatting position<\/b> (increases systemic vascular resistance) · Cyanotic spells · Dyspnea<\/li><\/ul>", "tip": "خليه محفوظ كـ 6 كلمات مفتاحية.", "in_pt12_book": false, "in_past_written": false}, {"id": "w25", "rank": 25, "tier": "tier3", "title": "Causes of Tachypnea & Shallow Breathing", "past_tag": "تحديدات الشفوي #18–19", "tags": ["Written Bank #27/#28"], "mnemonic": "", "html": "<ul><li><b>Tachypnea:<\/b> Pneumonia, Pulmonary Embolism, Hysteria, Bronchial Asthma.<\/li><li><b>Shallow Breathing:<\/b> Painful conditions (pleurisy, rib fracture), Barbiturate poisoning (CNS depression), Pneumonia, Pulmonary Embolism.<\/li><\/ul>", "tip": "لاحظ إن Pneumonia وPE مشتركين في الاتنين.", "in_pt12_book": false, "in_past_written": false}, {"id": "w26", "rank": 26, "tier": "tier3", "title": "Chest Deformities & Expectoration / Sputum Types", "past_tag": "تحديدات الشست #4–5 · PT11 #24/#29–30", "tags": ["تحديدات Chest #4–5", "PT11 #24/#29/#30"], "mnemonic": "", "html": "<ul><li><b>Deformities:<\/b> <b>Barrel<\/b> (COPD/emphysema, ↑ AP) · <b>Pigeon / Pectus carinatum<\/b> (protruding sternum) · <b>Funnel / Pectus excavatum<\/b> (depressed sternum) · Flat chest · Kyphoscoliosis · Rickety rosary.<\/li><li><b>Sputum:<\/b> <b>Yellow/green<\/b> = infection · <b>Rusty<\/b> = pneumonia · <b>Pink frothy<\/b> = pulmonary edema (LVF) · <b>Copious layered fetid<\/b> = bronchiectasis / lung abscess · <b>White viscid<\/b> = bronchial asthma.<\/li><\/ul>", "tip": "3 أسئلة MCQ في PT11 جم من الجزئية دي وحدها!", "in_pt12_book": false, "in_past_written": false}, {"id": "w27", "rank": 27, "tier": "tier3", "title": "ICU Physical Therapy Complete (Mucociliary, Bagging/Lavage, Tubes & Cough Suppression)", "past_tag": "تحديدات ICU #1–8", "tags": ["تحديدات ICU (8 pts)", "PT10 #4/#5/#7"], "mnemonic": "", "html": "<ul><li><b>Mucociliary action:<\/b> Beating cilia propel mucus toward pharynx (impaired by smoking, high O2, dry air, ETT, infection).<\/li><li><b>Tubes in ICU:<\/b> Endotracheal tube (mechanical ventilation) · Tracheostomy · Oropharyngeal airway (unconscious patients ONLY) · Nasopharyngeal · Chest tube / underwater seal.<\/li><li><b>Bagging &amp; Lavage:<\/b> Manual hyperinflation (AMBU bag) ± sterile saline instillation to loosen thick secretions prior to suctioning.<\/li><li><b>Cough Suppression:<\/b> Voluntary (pain, fear, anxiety) vs Involuntary (<b>quadriplegia<\/b>, coma, neuromuscular weakness — PT10 #4!).<\/li><li><b>Modified PD:<\/b> Omit head-down Trendelenburg when unstable, ↑ ICP, GERD, or hemodynamic compromise.<\/li><\/ul>", "tip": "تغطي كل الـ 8 نقط بتوع تحديدات الـ ICU.", "in_pt12_book": false, "in_past_written": false}, {"id": "w28", "rank": 28, "tier": "tier3", "title": "Chest Cases Quick Differentiation Table (Cases.pdf)", "past_tag": "ملف Cases.pdf", "tags": ["Cases.pdf"], "mnemonic": "", "html": "<table>\n         <thead><tr><th>Finding<\/th><th>Pleural Effusion<\/th><th>COPD<\/th><th>Asthma<\/th><th>Lung Abscess<\/th><\/tr><\/thead>\n         <tbody>\n           <tr><td><b>Tracheal shift<\/b><\/td><td>Opposite side<\/td><td>Central<\/td><td>Central<\/td><td>Same side (later fibrosis)<\/td><\/tr>\n           <tr><td><b>Percussion<\/b><\/td><td>Stony dull<\/td><td>Hyperresonant<\/td><td>Normal / hyperresonant<\/td><td>Dullness<\/td><\/tr>\n           <tr><td><b>Breath sound<\/b><\/td><td>↓ / Absent<\/td><td>↓ vesicular, prolonged exp.<\/td><td>Wheezing (exp.)<\/td><td>Crepitations / bronchial<\/td><\/tr>\n           <tr><td><b>TVF<\/b><\/td><td>Decreased<\/td><td>Decreased<\/td><td>Normal / ↓<\/td><td><b>Increased<\/b> (consolidation)<\/td><\/tr>\n           <tr><td><b>VC / TLC / FEV1<\/b><\/td><td>↓ VC · ↓ TLC<\/td><td>↓ VC · <b>↑ TLC<\/b> · ↓ FEV1<\/td><td>Reversible ↓ FEV1<\/td><td>↓ VC · ↓ TLC<\/td><\/tr>\n           <tr><td><b>Chest shape<\/b><\/td><td>Unilateral bulge<\/td><td>Barrel chest<\/td><td>Normal / hyperinflated<\/td><td>Localized flatness<\/td><\/tr>\n         <\/tbody>\n       <\/table>", "tip": "ملخص Cases.pdf كامل في جدول واحد — مهم جداً لأي Case أو سؤال مقارنة!", "in_pt12_book": false, "in_past_written": false}], "predicted": {"mcq_uids": ["pt11_q14", "pt11_q15", "pt11_q16", "pt11_q17", "pt11_q18", "pt11_q20", "pt11_q23", "pt11_q1", "pt11_q2", "pt11_q24", "pt11_q25", "pt11_q26", "pt11_q27", "pt11_q30", "pt11_q7", "pt11_q8", "pt11_q11", "pt11_q13", "pt11_q21", "pt11_q5", "pt11_q6", "pt11_q10", "pt11_q3", "pt11_q4", "pt10_q29", "pt10_q26", "pt10_q6", "pt12_art_6ps", "pt12_art_abi_norm", "pt12_ven_dvt_ci"], "written_ids": ["w1", "w3", "w7", "w8", "w18"]}, "tuhdidat": [{"group": "Chest (11 نقطة)", "items": ["1. Muscles of respiration", "2. Lung volumes & capacity", "3. Haemoptysis & haematemesis", "4. Expectorations", "5. Types of chest deformities (normal & abnormal)", "6. Clinical problems of asthma", "7. Clinical problems of COPD", "8. Restrictive lung diseases (من المحاضرة)", "9. Indication & contraindications of postural drainage", "10. Indication & contraindications of breathing exercises", "11. PT modalities to increase cough stimulation"]}, {"group": "Cardio (6 نقط)", "items": ["1. Exercise stress test indication & contraindications", "2. Protocols of stress test", "3. Chest pain: site, shape, factors ↑/↓, causes, referred pain", "4. Symptoms of myocardial ischemia", "5. Symptoms of systemic venous congestion", "6. Symptoms of pulmonary congestion"]}, {"group": "ECG (8 نقط — مهم جداً)", "items": ["1. Define P wave", "2. QT interval", "3. QRS complex", "4. P-QRS-T (One cardiac cycle)", "5. ST segment", "6. RR interval", "7. PR interval", "8. T wave"]}, {"group": "ICU (8 نقط)", "items": ["1. Mucociliary action", "2. Steps & complications of suction", "3. Percussion & vibration in ICU", "4. Bagging & lavage", "5. Types of tubes in ICU", "6. Steps & complications of cough", "7. Cough suppression (voluntary / involuntary)", "8. Modified postural drainage"]}, {"group": "Cardiac Rehab (6 نقط)", "items": ["1. Duration of every phase", "2. Aims of every phase", "3. Exercise intensity & prescription (Karvonen)", "4. Borg scale (مهم جداً)", "5. Outcomes of cardiac rehab", "6. Cardiac rehab day-by-day tables (Day 2 / 3 / 6)"]}, {"group": "Oral / Written List (22 نقطة)", "items": ["1. D.D. Cardiac asthma & Bronchial asthma", "2. Symptoms of low C.O.P.", "3. Palpitation", "4. Symptoms of congenital heart disease", "5. Definition: Orthopnea, PND", "6. Cardiac edema features", "7. Types of chest incision", "8. Mechanism of open heart surgery", "9. Clinical problems of pleural effusion", "10. Clinical problems of pneumonia & lung abscess", "11. Definition suppurative syndrome & examples", "12. Aetiology & pathogenesis of cardiac oedema", "13. Respiratory causes of dyspnea", "14. Physiology of cough", "15. DD of retrosternal pain", "16. Causes of edema in lower limb in chest case", "17. Respiratory causes of clubbing", "18. Causes of tachypnea", "19. Causes of shallow breathing", "20. Stable angina vs myocardial infarction", "21. Complications of open heart surgery", "22. Number & location of heart valves"]}], "casesTable": {"headers": ["Finding", "Pleural Effusion", "COPD", "Asthma", "Lung Abscess"], "rows": [["Tracheal shift", "Opposite side", "Central", "Central", "Same side (later fibrosis)"], ["Percussion", "Stony dull", "Hyperresonant", "Normal / hyperresonant", "Dullness"], ["Breath sound", "↓ / Absent", "↓ vesicular, prolonged exp.", "Expiratory wheeze", "Crepitations / bronchial"], ["TVF", "Decreased", "Decreased", "Normal / ↓", "Increased (consolidation)"], ["VC / TLC / FEV1", "↓ VC · ↓ TLC", "↓ VC · ↑ TLC · ↓ FEV1", "Reversible ↓ FEV1", "↓ VC · ↓ TLC"], ["Chest shape", "Unilateral bulge", "Barrel chest", "Normal / hyperinflated", "Localized flatness"]]}, "flashcards": [{"uid": "f1", "cat": "ECG & أرقام", "q": "P wave · QRS · T wave · QT · P–QRS–T؟", "ans": ["P = Atrial depol", "QRS = Ventricular depol (0.06–0.10s)", "T = Ventricular repol", "QT = Vent. contraction + relaxation", "P-QRS-T = One cardiac cycle"], "note": "PT11 كان فيها 7 أسئلة ECG!"}, {"uid": "f2", "cat": "ECG & أرقام", "q": "ST depression مقابل ST elevation؟", "ans": ["ST ↓ (≥1 mm) = Myocardial Ischemia (Angina)", "ST ↑ (≥1 mm) = Myocardial Infarction (MI)"], "note": "اتكرروا الاتنين في PT10 وPT11."}, {"uid": "f3", "cat": "ECG & أرقام", "q": "Normal Pacemaker firing rates؟", "ans": ["SA node = 60–100 bpm", "AV node = 40–60 bpm", "Ventricular (Purkinje) = 20–45 bpm"], "note": "فخ PT11 #23 بيعكس أرقام SA وAV!"}, {"uid": "f4", "cat": "ECG & أرقام", "q": "PR interval & RR interval & Heart Rate؟", "ans": ["PR = 0.12–0.20s (AV delay)", "RR = Time between 2 beats", "HR = 300 ÷ large boxes (or 1500 ÷ small)"], "note": "PT10 #44 كان فيه خطأ طالب (RR مش AV delay)."}, {"uid": "f5", "cat": "ECG & أرقام", "q": "مربعات ورقة الـ ECG؟", "ans": ["Small box = 0.04 s · 0.1 mV", "Large box = 0.2 s · 0.5 mV", "Standardization = 1 mV (10 small / 2 large)"], "note": "بتتكرر في النوتس والـ MCQ."}, {"uid": "f6", "cat": "ECG & أرقام", "q": "مكان V1 وV4 وLead II؟", "ans": ["V1 = 4th ICS right of sternum", "V4 = 5th ICS left MCL", "Lead II = clearest P wave for rhythm"], "note": "PT10 #53 و#54."}, {"uid": "f7", "cat": "Rehab & أرقام", "q": "Cardiac Rehab Day 2 · 3 · 6؟", "ans": ["Day 2 = Sitting", "Day 3 = Walking 50 ft", "Day 6 = Down stairs"], "note": "تأكيد مباشر من د. محمود لبيب في PT10."}, {"uid": "f8", "cat": "Rehab & أرقام", "q": "معادلة Karvonen (مثال PT10: RHR 80, MHR 180, 60%)؟", "ans": ["Target HR = RHR + % × (MHR − RHR)", "80 + 0.60 × (180 − 80) = 140 bpm"], "note": "الإجابة في PT10 كانت D: None of the above."}, {"uid": "f9", "cat": "Rehab & أرقام", "q": "حدود ضغط الدم لإيقاف التمرين (BP Termination)؟", "ans": ["Systole > 220 mmHg", "Diastole > 110 mmHg", "BP drop > 20 mmHg (or >10 w/ ischemia)"], "note": "PT10 #25 و#26!"}, {"uid": "f10", "cat": "Rehab & أرقام", "q": "مدة Phase I ونسبة العودة للعمل بعد MI؟", "ans": ["Phase I = 7–14 days (inpatient)", "75–80% return in 8–10 weeks", "Rehab returns 40 days sooner"], "note": "أرقام د. لبيب في نوتس PT10."}, {"uid": "f11", "cat": "Rehab & أرقام", "q": "Stress Test: Incremental vs Ramp؟", "ans": ["Incremental = Cardiac patients (q3 min)", "Ramp = Athletes / CPET (q3 sec)", "Constant = Fixed workload"], "note": "جم الاتنين ورا بعض في PT10 وPT11."}, {"uid": "f12", "cat": "Rehab & أرقام", "q": "Bruce vs Mod Bruce vs Naughton؟", "ans": ["Bruce = big jumps (~2–3 METs)", "Mod Bruce = adds 2 warm-up stages", "Naughton = gentle (~1 MET/2 min, HF/MI)"], "note": "كتاب PT12 ص73."}, {"uid": "f13", "cat": "Rehab & أرقام", "q": "Precaution: Upper vs Lower body & Isometric؟", "ans": ["Arm activity needs MORE O2/energy than leg", "Avoid heavy isometric / Valsalva"], "note": "PT9 + PT10 #27 و#60."}, {"uid": "f14", "cat": "Rehab & أرقام", "q": "Contraindications للـ Rehab (دخول)؟", "ans": ["Unstable angina · Decompensated CHF", "Resting BP >200/100 (or 110) · Severe AS", "3° AV block · Acute myocarditis/PE/DVT"], "note": "اتكررت ريتن في PT10 وPT11!"}, {"uid": "f15", "cat": "Chest & أرقام", "q": "أحجام وسعات الرئة الأساسية؟", "ans": ["VC = TV + IRV + ERV", "TLC = VC + RV", "FRC = ERV + RV · IC = TV + IRV", "RV cannot be measured by simple spirometry"], "note": "PT11 #25 و#27 + PT12 Mid."}, {"uid": "f16", "cat": "Chest & أرقام", "q": "Diaphragm vs External intercostals؟", "ans": ["Diaphragm ↑ Vertical (75–80% insp.)", "External intercostals ↑ AP & Transverse", "MV 48–72h → diaphragm loses 70% ability"], "note": "PT11 #26 + نوتس PT10."}, {"uid": "f17", "cat": "Chest & أرقام", "q": "ألوان البلغم (Sputum)؟", "ans": ["Yellow/green = Infection", "Rusty = Pneumonia", "Pink frothy = LVF / Pulmonary edema", "White viscid = Asthma"], "note": "PT11 #29 و#30."}, {"uid": "f18", "cat": "Chest & أرقام", "q": "Chest deformities؟", "ans": ["Barrel (COPD, ↑ AP)", "Pigeon / Pectus carinatum (outward)", "Funnel / Pectus excavatum (caved-in)"], "note": "PT11 #24 (مكتوبة Burrell)."}, {"uid": "f19", "cat": "Chest & أرقام", "q": "موانع الـ Postural Drainage؟", "ans": ["Pleural effusion & Pneumothorax", "Active hemoptysis · ↑ ICP · unstable CV"], "note": "ملاحظة مهمة من د. لبيب."}, {"uid": "f20", "cat": "Chest & أرقام", "q": "GOLD COPD & ABG؟", "ans": ["FEV1/FVC < 0.70 confirms COPD", "GOLD 3 = 30–49% FEV1", "Type II RF: PaO2 <60 + PaCO2 >50"], "note": "ميدتيرم PT12!"}, {"uid": "f21", "cat": "Cardio & جراحة", "q": "Left HF vs Right HF؟", "ans": ["Left HF → Pulmonary congestion (Orthopnea, PND, hemoptysis)", "Right HF → Systemic congestion (RUQ, ascites, LL edema)"], "note": "PT11 #13 و#19 و#22 + PT10 #51."}, {"uid": "f22", "cat": "Cardio & جراحة", "q": "Stable Angina vs MI؟", "ans": ["Angina: 10–15 min, relieved by rest/nitrates, ST ↓", "MI: >20 min–6h, NOT relieved, ST ↑"], "note": "Red flag: >15 min → EMS."}, {"uid": "f23", "cat": "Cardio & جراحة", "q": "مواقع الصمامات (Valves)؟", "ans": ["Right side = Tricuspid + Pulmonary (deoxygenated)", "Left side = Mitral + Aortic (oxygenated)"], "note": "PT10 #13 و#40 و#45–46."}, {"uid": "f24", "cat": "Cardio & جراحة", "q": "Open heart incisions؟", "ans": ["Median sternotomy = CABG / valve replacement", "Posterolateral = Lung / esophagus", "Anterolateral = minimally invasive valve"], "note": "PT11 #5 و#6 و#9 + PT10 #32."}, {"uid": "f25", "cat": "Cardio & جراحة", "q": "Cardioplegic solution complication؟", "ans": ["Cold injury to Phrenic nerve", "→ Diaphragmatic paralysis"], "note": "PT11 #10 + PT10 #21."}, {"uid": "f26", "cat": "Cardio & جراحة", "q": "Post-pulmonary pump dysfunction؟", "ans": ["Occurs in Open Heart Surgery (CPB machine)"], "note": "PT11 #12."}, {"uid": "f27", "cat": "Cardio & جراحة", "q": "Cardiac edema features؟", "ans": ["Bilateral, symmetrical, pitting, dependent", "↑ evening, ↓ with leg elevation"], "note": "تعديل PT10 #18!"}, {"uid": "f28", "cat": "ICU & تصحيحات", "q": "أخطر مضاعفة للـ Suction؟", "ans": ["Bradycardia + Hypotension (vagal stimulation)", "Limit suction ≤10–15 sec + pre-O2"], "note": "PT10 #6."}, {"uid": "f29", "cat": "ICU & تصحيحات", "q": "Oropharyngeal tube vs Endotracheal tube؟", "ans": ["Oropharyngeal = Unconscious ONLY", "Endotracheal = Mechanical ventilation"], "note": "PT10 #5 و#7."}, {"uid": "f30", "cat": "ICU & تصحيحات", "q": "Voluntary vs Involuntary cough suppression؟", "ans": ["Voluntary = Pain, fear, anxiety", "Involuntary = Quadriplegia / coma"], "note": "PT10 #4."}, {"uid": "f31", "cat": "Vascular PT12", "q": "الـ 6 Ps للانسداد الشرياني الحاد؟", "ans": ["Pain, Pallor, Pulselessness", "Paresthesia, Paralysis, Poikilothermia"], "note": "كتاب PT12 ص83 — طوارئ!"}, {"uid": "f32", "cat": "Vascular PT12", "q": "Fontaine Stages للـ PAD؟", "ans": ["I: Asymptomatic · IIa: >200m · IIb: <200m", "III: Rest pain · IV: Ulcer/gangrene"], "note": "كتاب PT12 ص84."}, {"uid": "f33", "cat": "Vascular PT12", "q": "قيم الـ ABI الكاملة؟", "ans": [">1.30 Calcified · 1.00–1.30 Normal", "0.91–0.99 Borderline · 0.41–0.90 Mild–Mod", "0.00–0.40 Severe/Critical"], "note": "كتاب PT12 ص87."}, {"uid": "f34", "cat": "Vascular PT12", "q": "البرنامج الذهبي للـ PAD (Treadmill)؟", "ans": ["Walk to 3–4/4 pain, rest, resume", "3×/wk (30–60 min) for ≥12 weeks"], "note": "كتاب PT12 ص89."}, {"uid": "f35", "cat": "Vascular PT12", "q": "Perthes vs Trendelenburg vs Homan’s؟", "ans": ["Perthes = Deep venous patency (walk w/ tourniquet)", "Trendelenburg = Superficial vs deep valves", "Homan’s = calf pain (low specificity)"], "note": "كتاب PT12 ص94."}, {"uid": "f36", "cat": "Vascular PT12", "q": "CVI Compression & Acute DVT rule؟", "ans": ["Compression stockings: 18–40 mmHg (check ABPI!)", "Acute DVT: NO compression/massage/vigorous ex!"], "note": "كتاب PT12 ص95–96."}], "stats": {"mcqs": 90, "pt11": 30, "pt10": 71, "pt12": 20, "fixes": 11, "written": 28, "wt1": 10, "wpast": 5, "wpt12": 8, "cards": 36, "tuhdidat": 61}}</script>
+  <script>
+    (function () {
+      const DATA = JSON.parse(document.getElementById('payload').textContent);
+      const STORE_KEY = 'pt12_cvp_pt_final_v1';
+      let state = { saved: {}, quiz: {}, wrongFirst: {}, chk: {}, mode: 'cram', filter: 'predicted', q: '' };
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state.saved = parsed.saved || {};
+            state.chk = parsed.chk || {};
+          }
+        }
+      } catch (e) {}
+
+      const expandedOpts = {};
+      const flippedCard = {};
+      const wrRevealed = {};
+      let wrRecallMode = false;
+      let cardCat = 'all';
+      let cardView = 'deck';
+      let cardIdx = 0;
+      let cardOrder = DATA.flashcards.map((_, i) => i);
+      const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+      function persist() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify({ saved: state.saved, chk: state.chk })); } catch (e) {}
+      }
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function updateProgress() {
+        let done = 0;
+        for (const it of DATA.mcqs) if (state.saved[it.uid]) done++;
+        const total = DATA.mcqs.length;
+        document.getElementById('savedCounter').textContent = `حفظت ${done} / ${total}`;
+        document.getElementById('progFill').style.width = `${Math.round((done / total) * 100)}%`;
+      }
+      function badgeClass(k) {
+        if (k === 'hot') return 'pill-hot';
+        if (k === 'amber') return 'pill-amber';
+        if (k === 'new') return 'pill-new';
+        return 'pill-muted';
+      }
+
+      function renderBlueprint() {
+        return `
+          <div class="panel-box" style="border-color:rgba(234,184,108,0.48);background:linear-gradient(135deg, rgba(234,184,108,0.14), rgba(34,32,28,0.96));">
+            <h2 class="panel-title" style="color:var(--amber);">خلاصة تحليل دماغ د. محمود لبيب (بالدليل من الورق)</h2>
+            <ul class="bp-list">
+              <li><b>نسخ حرفي للـ MCQ (إثبات من PT10 ← PT11):</b> تقريباً كل أسئلة <b>PT11 (30 MCQ)</b> اتنسخت بالحرف من <b>PT10</b> — حتى بنفس الأخطاء المطبعية (<code>Burrell</code> · <code>Pigon</code> · <code>theractomy</code> · ونفس اختيار الحشو <code>Cardioplegic solution</code>!).</li>
+              <li><b>توزيع الـ 30 MCQ في PT11:</b> <b>7</b> ECG &amp; Pacemakers · <b>7</b> Chest (volumes/symptoms/sputum/COPD) · <b>5</b> Cardio symptoms/Angina/Edema · <b>4</b> Open heart &amp; incisions · <b>4</b> Rehab/Stress test · <b>1</b> Haemoptysis + <b>1</b> Cough + <b>1</b> Pulmonary pump.</li>
+              <li><b>الريتن جاي مباشرة من بنك الـ 31 سؤال:</b> في PT11 جاب <b>5 أسئلة بـ 20 درجة</b> (4 درجات للسؤال) — الـ 5 كلهم جُم بالنص من <code>CVP Written Questions.pdf</code> (Asthma · COPD · Pleural effusion · Pneumonia &amp; Abscess · Exercise CI)، واتنين منهم (COPD · Exercise CI) هما نفس السؤالين اللي جم في PT10!</li>
+              <li><b>مقالب متعمدة في كل امتحان:</b> بيعكس أرقام SA وAV في سؤال <code>Pacemakers of the heart</code> (الصح <code>C: Ventricular 20–45</code>)، ويحط أسئلة حسابية/أرقام من المحاضرات زي <code>Karvonen</code> و<code>Day 2/3/6</code> و<code>BP &gt;220/110</code>.</li>
+              <li><b>أبرز فرق في PT12:</b> كتاب PT12 الجديد فيه شابترين كاملين جداد (<b>Arterial Disease ص78–89</b> + <b>Venous Disorders ص90–95</b>) ود. دعاء نزلت سلايد Arterial كآخر محاضرة — فلازم تتوقع منهم سؤال MCQ أو ريتن!</li>
+            </ul>
+          </div>
+
+          <div class="panel-box">
+            <h2 class="panel-title">مقارنة الامتحانات السابقة (PT7 → PT12)</h2>
+            <div class="bp-table-wrap">
+              <table class="bp-table">
+                <thead><tr><th>الدفعة</th><th>الشكل والدرجات</th><th>أهم الملاحظات</th></tr></thead>
+                <tbody>
+                  <tr><td><b>PT7 / PT8</b></td><td dir="ltr" style="text-align:right;">100 Objective (MCQ + T/F)</td><td>موقعة <code>Best wishes Dr. Mahmoud Labib</code></td></tr>
+                  <tr><td><b>PT9</b></td><td dir="ltr" style="text-align:right;">MCQ + T/F (من التحديدات)</td><td>نزل <b>61 نقطة تحديدات</b> — الطلاب أكدوا الامتحان مخرجش منها</td></tr>
+                  <tr><td><b>PT10 (5/1/2025)</b></td><td dir="ltr" style="text-align:right;">75 MCQ + 2 Written</td><td>الريتن: Exercise CI · COPD (causes + PT) + مسألة Karvonen</td></tr>
+                  <tr style="background:rgba(194,208,159,0.14);"><td><b>PT11 (17/1/2026)</b></td><td dir="ltr" style="text-align:right;">30 MCQ (30) + 5 Written (20)</td><td><b>50 درجة:</b> نفس PT10 بالحرف + 5 ريتن من بنك الـ 31 سؤال</td></tr>
+                  <tr style="background:rgba(142,197,252,0.12);"><td><b>PT12 (متوقع)</b></td><td dir="ltr" style="text-align:right;">30 MCQ + 5 Short Notes</td><td>الـ Medical tx وX-ray ملغيين · مضاف Arterial · Venous في الكتاب</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel-box">
+            <h2 class="panel-title">أخطاء كانت في ورق طلاب PT10 (اتصلّحت هنا)</h2>
+            <ul class="bp-list">
+              <li><code>P-QRS-T</code> = <b>One cardiac cycle</b> (مش QT interval!).</li>
+              <li><code>RR interval</code> = <b>Time between two successive heart beats</b> (مش AV delay — ده PR interval!).</li>
+              <li><code>Benefits of exercise</code> = <b>↓ LDL and cholesterol</b> (مش None of them).</li>
+              <li><code>Cardiac edema decreased by</code> = <b>Elevation</b> (مش None of them).</li>
+              <li><code>Excessive BP rise</code>: Diastole <b>&gt;110</b> (#25=D) · Systole <b>&gt;220</b> (#26=C).</li>
+              <li><code>Avoid for cardiac patient</code> = <b>Isometric</b> (مش Aerobic!).</li>
+              <li><code>Walk stairs day</code> = <b>6th day</b> (Day 2 sitting · Day 3 walking 50 ft · Day 6 stairs).</li>
+              <li><code>Mitral valve replacement</code> = <b>Median sternotomy</b> · <code>Pulmonary valve</code> = <b>Rt side heart</b>.</li>
+            </ul>
+          </div>
+
+          <div class="karv-box">
+            <b>ملخص حساب Karvonen السريع (جه في PT10 كمسألة):</b><br/>
+            <code dir="ltr">Target HR = RHR + (% Intensity) × (MHR − RHR)</code><br/>
+            مثال PT10: <span dir="ltr">RHR = 80 · MHR = 180 · 60% → 80 + 0.60 × 100 = <b>140 bpm</b></span> (لو الرقم مش في الاختيارات اختار <b>None of the above</b>).
+          </div>
+        `;
+      }
+
+      function renderMcqCard(it, displayNum) {
+        const isSaved = !!state.saved[it.uid];
+        const rightText = it.options[it.correctIndex];
+        let bodyHtml = '';
+        if (state.mode === 'cram') {
+          const showOpts = !!expandedOpts[it.uid];
+          const optsHtml = showOpts
+            ? `<div class="mini-opts">${it.options.map((o, i) => `<span class="mini-opt${i === it.correctIndex ? ' is-right' : ''}">${LETTERS[i]}. ${esc(o)}</span>`).join('')}</div>`
+            : '';
+          bodyHtml = `<div class="cram-ans"><span>✓</span><span>${esc(rightText)}</span></div><button class="show-opts-btn" type="button" data-exp="${it.uid}">${showOpts ? 'إخفاء الاختيارات' : 'عرض باقي الاختيارات'}</button>${optsHtml}`;
+          if (it.hook) bodyHtml += `<div class="hook"><b>ملحوظة:</b> ${esc(it.hook)}</div>`;
+          if (it.correction) bodyHtml += `<div class="fix-note">${esc(it.correction)}</div>`;
+        } else {
+          const picked = state.quiz[it.uid];
+          const answered = picked !== undefined;
+          bodyHtml = `<div class="quiz-opts">${it.options.map((o, i) => {
+            const cls = ['quiz-opt'];
+            if (answered) {
+              if (i === it.correctIndex) cls.push('is-correct');
+              else if (i === picked) cls.push('is-wrong');
+            }
+            return `<button type="button" class="${cls.join(' ')}" data-pick="${it.uid}:${i}"><span class="ltr">${LETTERS[i]}</span><span>${esc(o)}</span></button>`;
+          }).join('')}</div>`;
+          if (answered && it.hook) bodyHtml += `<div class="hook"><b>ملحوظة:</b> ${esc(it.hook)}</div>`;
+          if (answered && it.correction) bodyHtml += `<div class="fix-note">${esc(it.correction)}</div>`;
+        }
+        return `
+          <article class="q-card${isSaved ? ' is-saved' : ''}">
+            <div class="q-head">
+              <div class="badges">
+                <span class="num-pill" dir="ltr">#${displayNum}</span>
+                <span class="pill ${badgeClass(it.badge_kind)}">${esc(it.prob_label)}</span>
+                ${it.correction ? '<span class="pill pill-fix">تعديل</span>' : ''}
+              </div>
+              <button class="save-btn${isSaved ? ' is-saved' : ''}" type="button" data-save="${it.uid}">${isSaved ? '✓ حفظته' : 'احفظه'}</button>
+            </div>
+            <div class="src-line">${esc(it.sources.join(' · '))}</div>
+            <div class="q-text">${esc(it.text)}</div>
+            ${bodyHtml}
+          </article>
+        `;
+      }
+
+      function renderWrittenCard(w, displayLabel) {
+        const hidden = wrRecallMode && !wrRevealed[w.id];
+        const tierLabel = w.tier === 'tier1' ? 'أولوية قصوى' : (w.tier === 'tier2' ? 'مرشّح بقوة' : 'تكملة');
+        const tierCls = w.tier === 'tier1' ? 'pill-hot' : (w.tier === 'tier2' ? 'pill-amber' : 'pill-muted');
+        return `
+          <article class="wr-card">
+            <div class="wr-head">
+              <h3 class="wr-title">${displayLabel ? `<span class="num-pill" style="margin-right:6px;">${displayLabel}</span>` : ''}${esc(w.title)}</h3>
+              <div class="badges">
+                <span class="pill ${tierCls}">${tierLabel}</span>
+                <span class="pill pill-new">${esc(w.past_tag)}</span>
+              </div>
+            </div>
+            ${hidden
+              ? `<button type="button" class="wr-hide-btn" data-wrrev="${w.id}">اكشف التحشيشة والإجابة ↓</button>`
+              : `${w.mnemonic ? `<div class="wr-mnem">التحشيشة: ${esc(w.mnemonic)}</div>` : ''}
+                 <div class="wr-body">${w.html}</div>
+                 ${w.tip ? `<div class="wr-tip">${esc(w.tip)}</div>` : ''}`
+            }
+          </article>
+        `;
+      }
+
+      function renderPredicted() {
+        const q = state.q.trim().toLowerCase();
+        const predMcqs = DATA.predicted.mcq_uids.map(id => DATA.mcqs.find(m => m.uid === id)).filter(Boolean);
+        const predWr = DATA.predicted.written_ids.map(id => DATA.written.find(w => w.id === id)).filter(Boolean);
+        const out = [
+          `<div class="panel-box" style="border-color:rgba(142,197,252,0.44);background:linear-gradient(135deg, rgba(142,197,252,0.12), rgba(34,32,28,0.96));">
+            <div class="panel-title" style="color:var(--blue);">نموذج امتحان فاينل PT12 المتوقع (50 درجة · ساعتين)</div>
+            <p class="panel-sub" style="margin:0;">متفصل على نفس تقسيمة د. محمود لبيب في PT11: <b>30 MCQ (30 درجة)</b> + <b>5 Short Notes (20 درجة · 4 للواحد)</b>. بدّل لوضع <b>اختبر نفسك</b> فوق عشان تحل وتصحح لنفسك!</p>
+          </div>`
+        ];
+        if (state.mode === 'quiz') {
+          let ans = 0, right = 0;
+          for (const it of predMcqs) {
+            const pk = state.quiz[it.uid];
+            if (pk !== undefined) { ans++; if (pk === it.correctIndex) right++; }
+          }
+          out.push(`<div class="quiz-bar"><span class="quiz-score">نتيجة النموذج المتوقع (Part I): ${right} / 30 (مجاب ${ans})</span><button type="button" class="quiz-reset-btn" data-quizreset="1">↻ إعادة الاختبار</button></div>`);
+        }
+        out.push(`<div class="sec-banner"><h2>Part I — Choose the Correct Answer (30 Marks)</h2><span class="pill pill-new" dir="ltr">30 MCQs</span></div>`);
+        predMcqs.forEach((it, idx) => {
+          if (q && !(`${it.text} ${it.options.join(' ')} ${it.hook} ${it.correction} ${it.sources.join(' ')}`).toLowerCase().includes(q)) return;
+          out.push(renderMcqCard(it, idx + 1));
+        });
+        out.push(`
+          <div class="sec-banner">
+            <h2>Part II — Write Short Notes About (20 Marks · 4 Marks Each)</h2>
+            <button type="button" class="m-act-btn" id="toggleWrRecall">${wrRecallMode ? 'إظهار كل الإجابات' : 'اختبر نفسك (اخفِ الإجابات)'}</button>
+          </div>
+        `);
+        predWr.forEach((w, idx) => {
+          if (q && !(`${w.title} ${w.mnemonic} ${w.html} ${w.tip}`).toLowerCase().includes(q)) return;
+          out.push(renderWrittenCard(w, `Q${idx + 1}`));
+        });
+        return out.join('');
+      }
+
+      function renderWrittenTab(mode) {
+        const q = state.q.trim().toLowerCase();
+        let pool = DATA.written;
+        let heading = `كل أسئلة الريتن المرتبة بالأهمية (${DATA.written.length} سؤال)`;
+        if (mode === 'written_t1') { pool = pool.filter(w => w.tier === 'tier1'); heading = `الأولوية القصوى — شبه مؤكد ييجي منهم (${pool.length} أسئلة)`; }
+        if (mode === 'written_past') { pool = pool.filter(w => w.in_past_written); heading = `الأسئلة اللي جت فعلاً ريتن في PT10 · PT11 (${pool.length} أسئلة)`; }
+        if (mode === 'written_pt12') { pool = pool.filter(w => w.in_pt12_book); heading = `الريتن المغطى في كتاب PT12 الجديد (${pool.length} أسئلة)`; }
+        const out = [
+          `<div class="panel-box" style="border-color:rgba(234,184,108,0.44);background:var(--amber-bg);">
+            <div class="q-head" style="margin-bottom:4px;">
+              <div class="panel-title" style="color:var(--amber);margin:0;">${heading}</div>
+              <button type="button" class="m-act-btn" id="toggleWrRecall">${wrRecallMode ? 'إظهار كل الإجابات' : 'اختبر نفسك (اخفِ الإجابات)'}</button>
+            </div>
+            <p class="panel-sub" style="margin:0;">مرتبين من #1 للأقل احتمالاً مع تحشيشة بالمصري جاهزة للبصمجة (الأدوية · <span dir="ltr">X-ray</span> متشالين حسب كلام د. لبيب).</p>
+          </div>`
+        ];
+        for (const w of pool) {
+          if (q && !(`${w.title} ${w.past_tag} ${w.mnemonic} ${w.html} ${w.tip}`).toLowerCase().includes(q)) continue;
+          out.push(renderWrittenCard(w, `#${w.rank}`));
+        }
+        return out.length > 1 ? out.join('') : out[0] + '<div class="empty">مفيش أسئلة مطابقة للبحث.</div>';
+      }
+
+      function renderMcqTab(mode) {
+        const q = state.q.trim().toLowerCase();
+        let pool = DATA.mcqs;
+        if (mode === 'mcq_pt11') pool = pool.filter(m => m.pt11);
+        if (mode === 'mcq_pt10') pool = pool.filter(m => m.pt10);
+        if (mode === 'mcq_pt12') pool = pool.filter(m => m.pt12);
+        if (mode === 'mcq_fixes') pool = pool.filter(m => m.correction);
+        if (mode === 'mcq_unsaved') pool = pool.filter(m => !state.saved[m.uid]);
+
+        const out = [];
+        if (state.mode === 'quiz') {
+          let ans = 0, right = 0;
+          for (const it of pool) {
+            const pk = state.quiz[it.uid];
+            if (pk !== undefined) { ans++; if (pk === it.correctIndex) right++; }
+          }
+          out.push(`<div class="quiz-bar"><span class="quiz-score">نتيجتك: ${right} صح من ${ans} (إجمالي ${pool.length})</span><button type="button" class="quiz-reset-btn" data-quizreset="1">↻ إعادة الاختبار</button></div>`);
+        }
+        pool.forEach((it, idx) => {
+          if (q && !(`${it.num} ${it.topic} ${it.text} ${it.options.join(' ')} ${it.hook} ${it.correction} ${it.sources.join(' ')}`).toLowerCase().includes(q)) return;
+          out.push(renderMcqCard(it, it.num));
+        });
+        return out.length ? out.join('') : '<div class="empty">مفيش أسئلة مطابقة للفلتر أو البحث ده.</div>';
+      }
+
+      function renderTuhdidat() {
+        let done = 0, total = 0;
+        const groupsHtml = DATA.tuhdidat.map((g, gi) => {
+          const itemsHtml = g.items.map((txt, ii) => {
+            total++;
+            const key = `${gi}_${ii}`;
+            const isDone = !!state.chk[key];
+            if (isDone) done++;
+            return `<button type="button" class="chk-item${isDone ? ' is-done' : ''}" data-chk="${key}"><span class="chk-box">${isDone ? '✓' : ''}</span><span>${esc(txt)}</span></button>`;
+          }).join('');
+          return `<div class="chk-card"><h3>${esc(g.group)}</h3>${itemsHtml}</div>`;
+        }).join('');
+
+        const tbl = DATA.casesTable;
+        const casesHtml = `
+          <div class="panel-box">
+            <h2 class="panel-title">جدول مقارنة الحالات الأربعة (من ملف Cases.pdf)</h2>
+            <div class="bp-table-wrap">
+              <table class="bp-table" dir="ltr" style="text-align:left;font-family:'Inter',sans-serif;">
+                <thead><tr>${tbl.headers.map(h => `<th style="text-align:left;">${esc(h)}</th>`).join('')}</tr></thead>
+                <tbody>${tbl.rows.map(r => `<tr>${r.map((c, ci) => `<td style="text-align:left;${ci === 0 ? 'font-weight:700;color:var(--cream);' : ''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+              </table>
+            </div>
+          </div>
+        `;
+        return `
+          <div class="panel-box" style="border-color:rgba(194,208,159,0.42);background:var(--green-bg);">
+            <div class="q-head" style="margin-bottom:4px;">
+              <h2 class="panel-title" style="color:var(--green);margin:0;">تحديدات د. محمود لبيب الرسمية (61 نقطة — علّم اللي خلصته)</h2>
+              <span class="pill pill-new" dir="ltr">${done} / ${total}</span>
+            </div>
+            <p class="panel-sub" style="margin:0;">دي الـ 61 نقطة بتوع <code>CVP PT Final PT9.pdf</code> اللي امتحان PT9 وPT10 وPT11 مخرجوش منهم (اضغط على أي نقطة تعلمها صح وتتحفظ في جهازك).</p>
+          </div>
+          <div class="chk-grid">${groupsHtml}</div>
+          ${casesHtml}
+        `;
+      }
+
+      function renderCards() {
+        const q = state.q.trim().toLowerCase();
+        const cats = ['all', 'ECG & أرقام', 'Rehab & أرقام', 'Chest & أرقام', 'Cardio & جراحة', 'ICU & تصحيحات', 'Vascular PT12'];
+        const ordered = cardOrder.map(i => DATA.flashcards[i]);
+        const pool = ordered.filter(c => {
+          if (cardCat !== 'all' && c.cat !== cardCat) return false;
+          if (q && !(`${c.cat} ${c.q} ${c.ans.join(' ')} ${c.note}`).toLowerCase().includes(q)) return false;
+          return true;
+        });
+        if (cardIdx >= pool.length) cardIdx = 0;
+        const headHtml = `
+          <div class="mc-toolbar">
+            <div class="mc-head-row">
+              <span class="mc-title">كاردات سريعة (${pool.length})</span>
+              <div class="mc-view-btns">
+                <button type="button" class="mc-sub${cardView === 'deck' ? ' is-active' : ''}" data-cview="deck">كارت واحد</button>
+                <button type="button" class="mc-sub${cardView === 'grid' ? ' is-active' : ''}" data-cview="grid">عرض الكل</button>
+                <button type="button" class="mc-sub" data-cshuffle="1">خلط</button>
+              </div>
+            </div>
+            <div class="mc-subpills">${cats.map(cat => `<button type="button" class="mc-sub${cardCat === cat ? ' is-active' : ''}" data-ccat="${esc(cat)}">${cat === 'all' ? 'الكل' : esc(cat)}</button>`).join('')}</div>
+          </div>
+        `;
+        function cardHtml(c, iLabel) {
+          const isFlip = !!flippedCard[c.uid];
+          return `
+            <div class="mc-scene" data-cflip="${c.uid}" role="button" tabindex="0">
+              <div class="mc-card-3d${isFlip ? ' is-flipped' : ''}">
+                <div class="mc-face mc-front">
+                  <div class="mc-face-top"><span class="num-pill">${iLabel}</span><span class="pill pill-amber">${esc(c.cat)}</span></div>
+                  <div class="mc-face-q">${esc(c.q)}</div>
+                  <div class="mc-hint">اضغط عشان الكارت يلف ↻</div>
+                </div>
+                <div class="mc-face mc-back">
+                  <div class="mc-face-top"><span class="num-pill">${iLabel}</span><span class="pill pill-new">الإجابة</span></div>
+                  <div class="mc-face-a">${c.ans.map(a => `<div class="mc-ans-bullet">${esc(a)}</div>`).join('')}${c.note ? `<div class="mc-note">${esc(c.note)}</div>` : ''}</div>
+                  <div class="mc-hint">اضغط تاني عشان ترجع ↺</div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        if (!pool.length) return headHtml + '<div class="empty">مفيش كاردات مطابقة.</div>';
+        if (cardView === 'deck') {
+          const cur = pool[cardIdx];
+          return headHtml + `
+            <div class="mc-deck-wrap">
+              <div style="font-size:12px;color:var(--muted);font-weight:700;">كارت ${cardIdx + 1} من ${pool.length}</div>
+              ${cardHtml(cur, `C${cardIdx + 1}`)}
+              <div class="mc-nav-row">
+                <button type="button" class="mc-btn" data-cnav="-1">→ السابق</button>
+                <button type="button" class="mc-btn mc-btn-primary" data-cflip="${cur.uid}">↻ اقلب الكارت</button>
+                <button type="button" class="mc-btn" data-cnav="1">التالي ←</button>
+              </div>
+            </div>
+          `;
+        }
+        return headHtml + `<div class="mc-grid">${pool.map((c, idx) => cardHtml(c, `C${idx + 1}`)).join('')}</div>`;
+      }
+
+      function render() {
+        const list = document.getElementById('qList');
+        const f = state.filter;
+        if (f === 'predicted') list.innerHTML = renderPredicted();
+        else if (f === 'blueprint') list.innerHTML = renderBlueprint();
+        else if (f.startsWith('written_')) list.innerHTML = renderWrittenTab(f);
+        else if (f === 'tuhdidat') list.innerHTML = renderTuhdidat();
+        else if (f === 'cards') list.innerHTML = renderCards();
+        else list.innerHTML = renderMcqTab(f);
+        updateProgress();
+      }
+
+      function setDrawer(open) {
+        document.getElementById('filtersStrip').classList.toggle('is-open', open);
+        document.getElementById('drawerScrim').classList.toggle('is-open', open);
+      }
+      function selectFilter(f) {
+        document.querySelectorAll('.sb-item').forEach(c => c.classList.toggle('is-active', c.dataset.filter === f));
+        state.filter = f;
+        setDrawer(false);
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.getElementById('modeCram').addEventListener('click', () => {
+        state.mode = 'cram';
+        document.getElementById('modeCram').classList.add('is-active');
+        document.getElementById('modeQuiz').classList.remove('is-active');
+        render();
+      });
+      document.getElementById('modeQuiz').addEventListener('click', () => {
+        state.mode = 'quiz';
+        document.getElementById('modeQuiz').classList.add('is-active');
+        document.getElementById('modeCram').classList.remove('is-active');
+        render();
+      });
+      document.getElementById('searchInput').addEventListener('input', (e) => { state.q = e.target.value; render(); });
+      document.getElementById('openDrawer').addEventListener('click', () => setDrawer(true));
+      document.getElementById('closeDrawer').addEventListener('click', () => setDrawer(false));
+      document.getElementById('drawerScrim').addEventListener('click', () => setDrawer(false));
+      document.getElementById('filtersStrip').addEventListener('click', (e) => {
+        const btn = e.target.closest('.sb-item');
+        if (btn) selectFilter(btn.dataset.filter);
+      });
+      document.getElementById('openBlueprint').addEventListener('click', () => selectFilter('blueprint'));
+      document.getElementById('openWrittenT1').addEventListener('click', () => selectFilter('written_t1'));
+      document.getElementById('openTuhdidat').addEventListener('click', () => selectFilter('tuhdidat'));
+      document.getElementById('scrollTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      document.getElementById('resetSaved').addEventListener('click', () => {
+        if (!confirm('متأكد تمسح كل علامات الحفظ والتحديدات؟')) return;
+        state.saved = {}; state.quiz = {}; state.wrongFirst = {}; state.chk = {}; persist(); render();
+      });
+
+      document.getElementById('qList').addEventListener('click', (e) => {
+        const wrTog = e.target.closest('#toggleWrRecall');
+        if (wrTog) { wrRecallMode = !wrRecallMode; Object.keys(wrRevealed).forEach(k => delete wrRevealed[k]); render(); return; }
+        const wrRev = e.target.closest('[data-wrrev]');
+        if (wrRev) { wrRevealed[wrRev.dataset.wrrev] = true; render(); return; }
+
+        const chk = e.target.closest('[data-chk]');
+        if (chk) {
+          const k = chk.dataset.chk;
+          if (state.chk[k]) delete state.chk[k]; else state.chk[k] = 1;
+          persist(); render(); return;
+        }
+        const save = e.target.closest('[data-save]');
+        if (save) {
+          const id = save.dataset.save;
+          if (state.saved[id]) delete state.saved[id]; else state.saved[id] = 1;
+          persist(); render(); return;
+        }
+        const exp = e.target.closest('[data-exp]');
+        if (exp) { expandedOpts[exp.dataset.exp] = !expandedOpts[exp.dataset.exp]; render(); return; }
+        const pick = e.target.closest('[data-pick]');
+        if (pick) {
+          const parts = pick.dataset.pick.split(':');
+          const id = parts[0]; const idx = Number(parts[1]);
+          const item = DATA.mcqs.find(x => x.uid === id);
+          const isFirst = state.quiz[id] === undefined && !state.wrongFirst[id];
+          state.quiz[id] = idx;
+          if (item) {
+            if (idx === item.correctIndex && isFirst) {
+              state.saved[id] = 1; persist();
+            } else if (idx !== item.correctIndex && isFirst) {
+              state.wrongFirst[id] = 1;
+            }
+          }
+          render(); return;
+        }
+        const qreset = e.target.closest('[data-quizreset]');
+        if (qreset) { state.quiz = {}; state.wrongFirst = {}; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+
+        const cview = e.target.closest('[data-cview]');
+        if (cview) { cardView = cview.dataset.cview; render(); return; }
+        const ccat = e.target.closest('[data-ccat]');
+        if (ccat) { cardCat = ccat.dataset.ccat; cardIdx = 0; render(); return; }
+        const cshuf = e.target.closest('[data-cshuffle]');
+        if (cshuf) {
+          for (let i = cardOrder.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = cardOrder[i]; cardOrder[i] = cardOrder[j]; cardOrder[j] = tmp;
+          }
+          cardIdx = 0; render(); return;
+        }
+        const cnav = e.target.closest('[data-cnav]');
+        if (cnav) {
+          const q = state.q.trim().toLowerCase();
+          const poolLen = DATA.flashcards.filter(c => {
+            if (cardCat !== 'all' && c.cat !== cardCat) return false;
+            if (q && !(`${c.cat} ${c.q} ${c.ans.join(' ')} ${c.note}`).toLowerCase().includes(q)) return false;
+            return true;
+          }).length || 1;
+          cardIdx = (cardIdx + Number(cnav.dataset.cnav) + poolLen) % poolLen;
+          render(); return;
+        }
+        const cflip = e.target.closest('[data-cflip]');
+        if (cflip) {
+          const id = cflip.dataset.cflip;
+          flippedCard[id] = !flippedCard[id];
+          render();
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

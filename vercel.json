@@ -254,6 +254,14 @@
       "destination": "/year-3/rehabilitation/final.html"
     },
     {
+      "source": "/year-3/cvp/final",
+      "destination": "/year-3/cvp/final.html"
+    },
+    {
+      "source": "/year-3/cvp/final/",
+      "destination": "/year-3/cvp/final.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

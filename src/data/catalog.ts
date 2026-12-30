@@ -337,6 +337,14 @@ export const COURSE_CATALOG: CourseCatalogItem[] = [
     shortTag: 'CVP — باطنة',
     exams: [
       {
+        route: '/year-3/cvp/final',
+        dataId: 'year-3__cvp__final',
+        type: 'fin',
+        label: 'الفاينل المتوقع وبنك د. لبيب',
+        note: 'تحليل دماغ د. لبيب + نموذج متوقع (30 MCQ + 5 ريتن) + 28 سؤال ريتن مرتب بالأولوية + بنك PT10/PT11 + تحديدات 61 نقطة',
+        standalone: true,
+      },
+      {
         route: '/year-3/cvp/oral',
         dataId: 'year-3__cvp__oral',
         type: 'oral',
