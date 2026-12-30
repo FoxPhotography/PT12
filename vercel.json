@@ -154,6 +154,15 @@
       ]
     },
     {
+      "source": "/p/fox-rehab-6n2v8k(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
       "source": "/assets/p/(.*)",
       "headers": [
         {
@@ -187,6 +196,14 @@
     {
       "source": "/p/fox-thera-4p8w2n/",
       "destination": "/p/fox-thera-4p8w2n.html"
+    },
+    {
+      "source": "/p/fox-rehab-6n2v8k",
+      "destination": "/p/fox-rehab-6n2v8k.html"
+    },
+    {
+      "source": "/p/fox-rehab-6n2v8k/",
+      "destination": "/p/fox-rehab-6n2v8k.html"
     },
     {
       "source": "/year-3/ergonomics/final",
