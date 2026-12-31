@@ -116,6 +116,17 @@
   border-color: rgba(232, 210, 181, 0.3);
 }
 
+.cvpr-link-pdf {
+  background: rgba(194, 208, 159, 0.16);
+  border-color: rgba(194, 208, 159, 0.45);
+  color: var(--green);
+}
+
+.cvpr-link-pdf:hover {
+  background: rgba(194, 208, 159, 0.25);
+  border-color: rgba(194, 208, 159, 0.65);
+}
+
 .cvpr-hero-title {
   margin: 0;
   font-size: clamp(19px, 3.6vw, 28px);

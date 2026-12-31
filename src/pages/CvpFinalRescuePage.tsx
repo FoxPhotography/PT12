@@ -16,6 +16,7 @@ import {
   AlertTriangle,
   Stethoscope,
   ClipboardList,
+  Download,
 } from 'lucide-react';
 import BorderGlow from '../components/rb/BorderGlow';
 import ShinyText from '../components/rb/ShinyText';
@@ -596,6 +597,14 @@ export default function CvpFinalRescuePage({
               />
             </div>
             <div className="cvpr-hero-links">
+              <a
+                className="cvpr-link-pill cvpr-link-pdf"
+                href="/downloads/Pivot_CVP_PT_Written_PT12.pdf"
+                download
+              >
+                <Download size={13} />
+                <span>تحميل PDF للطباعة</span>
+              </a>
               <Link className="cvpr-link-pill" to="/year-3/cvp/oral">
                 العملي والشفوي
               </Link>
