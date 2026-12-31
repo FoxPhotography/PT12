@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quality Principles — الفاينل الشامل (135 سؤال) | pivot</title>
+  <meta name="description" content="الـ 7 أسئلة المتكررة PT9/PT10 + فاينل PT8 (بتعديلات Q40=A, Q56=D) + بنك الكواليتي + ملخصات وتعديلات." />
+  <meta property="og:title" content="Quality Principles — الفاينل الشامل (135 سؤال) | pivot" />
+  <meta property="og:description" content="الـ 7 أسئلة المتكررة PT9/PT10 + فاينل PT8 (بتعديلات Q40=A, Q56=D) + بنك الكواليتي + ملخصات وتعديلات." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #191815;
+      --surface: #22201c;
+      --surface-2: #2c2924;
+      --border: rgba(251, 230, 206, 0.14);
+      --border-soft: rgba(251, 230, 206, 0.08);
+      --cream: #fbe6ce;
+      --text: #f3eadc;
+      --muted: #b6b1a3;
+      --burgundy: #8a2a1f;
+      --burgundy-soft: rgba(138, 42, 31, 0.24);
+      --green: #c2d09f;
+      --green-bg: rgba(194, 208, 159, 0.14);
+      --green-border: rgba(194, 208, 159, 0.42);
+      --amber: #eab86c;
+      --amber-bg: rgba(234, 184, 108, 0.14);
+      --red: #f28b82;
+      --red-bg: rgba(242, 139, 130, 0.15);
+      --blue: #8ec5fc;
+      --blue-bg: rgba(142, 197, 252, 0.13);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background:
+        radial-gradient(900px 420px at 85% -10%, rgba(138, 42, 31, 0.22), transparent 60%),
+        radial-gradient(700px 360px at 10% 0%, rgba(194, 208, 159, 0.10), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', system-ui, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(25, 24, 21, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+    .topbar-inner { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+    .title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--burgundy); box-shadow: 0 0 0 3px var(--burgundy-soft); flex-shrink: 0; }
+    .brand h1 { margin: 0; font-size: 15.5px; font-weight: 800; color: var(--cream); }
+    .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .back-pill, .counter-pill {
+      text-decoration: none; font-size: 11.5px; font-weight: 700; color: var(--cream);
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 3px 10px; border-radius: 99px; white-space: nowrap;
+    }
+    .back-pill:hover { border-color: rgba(251,230,206,0.42); }
+    .prog-track { height: 4px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; }
+    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--burgundy), var(--amber), var(--green)); transition: width .25s ease; }
+    .controls-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .mode-switch {
+      display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 3px; flex-shrink: 0;
+    }
+    .mode-btn {
+      border: 0; background: transparent; color: var(--muted); font-family: inherit;
+      font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 8px; cursor: pointer; white-space: nowrap;
+    }
+    .mode-btn.is-active { background: var(--cream); color: #191815; }
+    .search-box { flex: 1; min-width: 170px; }
+    .search-box input {
+      width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      color: var(--cream); font-family: inherit; font-size: 13px; padding: 7px 11px; outline: none;
+    }
+    .search-box input:focus { border-color: rgba(251,230,206,0.42); }
+
+    .menu-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--cream);
+      font-family: inherit; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 99px;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .drawer-scrim { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(10, 9, 8, 0.65); backdrop-filter: blur(3px); }
+    .drawer-scrim.is-open { display: block; }
+
+    .shell {
+      max-width: 1240px; margin: 0 auto; padding: 14px 14px 56px;
+      display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start;
+    }
+    .main-col { min-width: 0; }
+    .sidebar {
+      position: fixed; top: 0; right: 0; bottom: 0; width: 276px; max-width: 86vw; z-index: 70;
+      background: #1e1c18; border-left: 1px solid var(--border);
+      padding: 14px 12px 28px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 12px;
+      transform: translateX(105%); transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: -12px 0 36px rgba(0,0,0,0.45);
+    }
+    .sidebar.is-open { transform: translateX(0); }
+    .sb-close-row { display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--border-soft); }
+    .sb-title { font-size: 13px; font-weight: 800; color: var(--cream); }
+    .sb-close-btn { border: 1px solid var(--border); background: var(--surface-2); color: var(--cream); border-radius: 8px; width: 28px; height: 28px; cursor: pointer; font-size: 14px; line-height: 1; }
+    .sb-group { display: flex; flex-direction: column; gap: 5px; }
+    .sb-kicker { font-size: 10.5px; font-weight: 800; color: var(--muted); padding: 0 8px 2px; letter-spacing: 0.2px; }
+    .sb-divider { height: 1px; background: var(--border-soft); margin: 2px 6px; }
+    .sb-item {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      border: 1px solid transparent; background: transparent; color: var(--muted);
+      font-family: inherit; font-size: 12.5px; font-weight: 700; text-align: right;
+      padding: 7px 10px; border-radius: 10px; cursor: pointer; transition: background .14s ease, color .14s ease;
+    }
+    .sb-item:hover { background: rgba(255,255,255,0.05); color: var(--cream); }
+    .sb-item.is-active { background: var(--burgundy); border-color: #a93b2d; color: #fff; }
+    .sb-count {
+      font-family: 'Inter', system-ui, sans-serif; font-size: 11px; font-weight: 700;
+      padding: 1px 7px; border-radius: 99px; background: rgba(255,255,255,0.08); color: var(--cream); flex-shrink: 0;
+    }
+    .sb-item.is-active .sb-count { background: rgba(0,0,0,0.28); color: #fff; }
+    .sb-item-true { color: var(--green); border-color: rgba(194,208,159,0.22); background: rgba(194,208,159,0.06); }
+    .sb-item-true.is-active { background: #4a5d32; border-color: var(--green); color: #fff; }
+    .sb-item-mc { color: var(--amber); border-color: rgba(234,184,108,0.22); background: rgba(234,184,108,0.06); }
+    .sb-item-mc.is-active { background: #8a5a19; border-color: var(--amber); color: #fff; }
+    .sb-item-blue { color: var(--blue); border-color: rgba(142,197,252,0.24); background: rgba(142,197,252,0.06); }
+    .sb-item-blue.is-active { background: #26598a; border-color: var(--blue); color: #fff; }
+
+    @media (min-width: 960px) {
+      .menu-btn, .sb-close-row, .drawer-scrim { display: none !important; }
+      .shell { grid-template-columns: 270px minmax(0, 1fr); gap: 18px; }
+      .sidebar {
+        position: sticky; top: 108px; right: auto; bottom: auto; width: auto; max-width: none;
+        transform: none !important; z-index: 10;
+        background: var(--surface); border: 1px solid var(--border); border-left: 1px solid var(--border);
+        border-radius: 16px; box-shadow: none; max-height: calc(100vh - 124px);
+      }
+    }
+
+    .intro-card {
+      background: linear-gradient(135deg, rgba(138, 42, 31, 0.24), rgba(34, 32, 28, 0.96));
+      border: 1px solid rgba(251, 230, 206, 0.2); border-radius: var(--radius);
+      padding: 13px 15px; margin-bottom: 12px;
+    }
+    .intro-title { font-size: 14.5px; font-weight: 800; color: var(--cream); margin-bottom: 4px; }
+    .intro-sub { font-size: 12.2px; color: #ddd2c0; margin: 0 0 10px; line-height: 1.55; }
+    .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    @media (max-width: 540px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+    .stat-box { background: rgba(23,22,19,0.55); border: 1px solid var(--border-soft); border-radius: 10px; padding: 7px 9px; text-align: center; }
+    .stat-num { font-size: 16px; font-weight: 800; color: var(--cream); line-height: 1.2; }
+    .stat-lbl { font-size: 10.5px; color: var(--muted); }
+    .teaser-row { display: grid; grid-template-columns: 1fr; gap: 7px; margin-top: 10px; }
+    @media (min-width: 680px) { .teaser-row { grid-template-columns: 1fr 1fr; } }
+    .teaser-btn {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      width: 100%; border-radius: 10px; padding: 8px 11px; font-family: inherit;
+      font-size: 11.8px; font-weight: 700; cursor: pointer; text-align: right;
+    }
+    .teaser-btn > span:last-child { white-space: nowrap; flex-shrink: 0; }
+    .t-green { border: 1px solid var(--green-border); background: var(--green-bg); color: var(--green); }
+    .t-amber { border: 1px solid rgba(234,184,108,0.45); background: var(--amber-bg); color: var(--amber); }
+    .t-blue { border: 1px solid rgba(142,197,252,0.42); background: var(--blue-bg); color: var(--blue); }
+    .t-red { border: 1px solid rgba(242,139,130,0.45); background: var(--red-bg); color: #ffd4cc; }
+
+    @media (max-width: 540px) {
+      .topbar { padding: 8px 10px; }
+      .topbar-inner { gap: 6px; }
+      .brand h1 { font-size: 13.5px; line-height: 1.3; }
+      .back-pill, .counter-pill { font-size: 10.5px; padding: 2px 8px; }
+      .mode-btn { font-size: 11.5px; padding: 4px 10px; }
+      .search-box input { padding: 6px 10px; font-size: 12.5px; }
+    }
+
+    .q-list { display: flex; flex-direction: column; gap: 10px; }
+    .q-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 13px;
+      transition: border-color .15s ease;
+    }
+    .q-card.is-saved { border-color: var(--green-border); background: linear-gradient(180deg, rgba(194,208,159,0.06), var(--surface)); }
+    .q-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .num-pill { font-family: 'Inter', system-ui, sans-serif; font-weight: 700; font-size: 11.5px; background: var(--cream); color: #191815; padding: 2px 8px; border-radius: 99px; }
+    .pill { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 99px; border: 1px solid transparent; }
+    .pill-hot { background: var(--burgundy-soft); border-color: rgba(217,83,79,0.45); color: #ffcac2; }
+    .pill-amber { background: var(--amber-bg); border-color: rgba(234,184,108,0.4); color: var(--amber); }
+    .pill-new { background: var(--blue-bg); border-color: rgba(142,197,252,0.4); color: var(--blue); }
+    .pill-muted { background: rgba(255,255,255,0.06); border-color: var(--border-soft); color: var(--muted); }
+    .pill-fix { background: var(--red-bg); border-color: rgba(242,139,130,0.48); color: #ffd4cc; }
+    .src-line { font-size: 10.8px; color: var(--muted); margin-bottom: 6px; direction: ltr; text-align: left; font-family: 'Inter', system-ui, sans-serif; }
+    .save-btn { border: 1px solid var(--border); background: rgba(255,255,255,0.04); color: var(--muted); font-family: inherit; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px; cursor: pointer; }
+    .save-btn.is-saved { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
+    .q-text { direction: ltr; text-align: left; font-family: 'Inter', system-ui, sans-serif; font-size: 14px; font-weight: 600; color: var(--cream); line-height: 1.48; margin-bottom: 8px; }
+    .cram-ans {
+      direction: ltr; text-align: left; font-family: 'Inter', system-ui, sans-serif;
+      display: flex; align-items: center; gap: 8px;
+      background: var(--green-bg); border: 1px solid var(--green-border); color: var(--green);
+      border-radius: 10px; padding: 8px 11px; font-size: 13.5px; font-weight: 700;
+    }
+    .show-opts-btn { margin-top: 6px; border: 0; background: none; color: var(--muted); font-family: inherit; font-size: 11px; cursor: pointer; padding: 2px 0; text-decoration: underline; }
+    .mini-opts { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 5px; direction: ltr; }
+    .mini-opt { font-family: 'Inter', system-ui, sans-serif; font-size: 11.5px; padding: 3px 8px; border-radius: 8px; border: 1px solid var(--border-soft); color: var(--muted); background: rgba(255,255,255,0.03); }
+    .mini-opt.is-right { color: var(--green); border-color: var(--green-border); background: var(--green-bg); font-weight: 600; }
+    .quiz-opts { display: grid; grid-template-columns: 1fr; gap: 6px; direction: ltr; }
+    @media (min-width: 640px) { .quiz-opts { grid-template-columns: 1fr 1fr; } }
+    .quiz-opt {
+      display: flex; align-items: center; gap: 8px; text-align: left; font-family: 'Inter', system-ui, sans-serif;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 10px; border-radius: 10px; font-size: 13px; cursor: pointer;
+    }
+    .quiz-opt .ltr { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; font-weight: 700; font-size: 11px; background: rgba(255,255,255,0.08); flex-shrink: 0; }
+    .quiz-opt.is-correct { background: var(--green-bg); border-color: var(--green-border); color: var(--green); font-weight: 700; }
+    .quiz-opt.is-wrong { background: var(--red-bg); border-color: rgba(242,139,130,0.55); color: var(--red); }
+    .hook { margin-top: 7px; font-size: 12px; color: #ddd2c0; background: rgba(255,255,255,0.04); border-right: 3px solid var(--green); border-radius: 6px; padding: 5px 9px; }
+    .fix-note { margin-top: 6px; font-size: 12px; color: #ffd4cc; background: var(--red-bg); border-right: 3px solid var(--red); border-radius: 6px; padding: 6px 9px; }
+    .quiz-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; }
+    .quiz-score { font-size: 12.5px; font-weight: 700; color: var(--cream); }
+    .quiz-reset-btn { border: 1px solid rgba(217,83,79,0.5); background: var(--burgundy-soft); color: #ffd4cc; font-family: inherit; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 99px; cursor: pointer; }
+
+    /* Panels, Blueprint, Written */
+    .panel-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 15px; }
+    .panel-title { font-size: 15px; font-weight: 800; color: var(--cream); margin: 0 0 6px; }
+    .panel-sub { font-size: 12.5px; color: #ddd2c0; margin: 0 0 10px; line-height: 1.6; }
+    .bp-table-wrap { overflow-x: auto; border: 1px solid var(--border-soft); border-radius: 10px; margin-top: 8px; }
+    .bp-table { width: 100%; border-collapse: collapse; min-width: 520px; font-size: 12.2px; }
+    .bp-table th, .bp-table td { padding: 8px 10px; border-bottom: 1px solid var(--border-soft); text-align: right; vertical-align: top; }
+    .bp-table th { background: rgba(255,255,255,0.05); color: var(--cream); font-weight: 800; }
+    .bp-list { margin: 6px 0 0; padding-right: 18px; font-size: 12.5px; color: #e2d9cb; line-height: 1.65; }
+    .bp-list li { margin-bottom: 5px; }
+    .written-body { direction: ltr; text-align: left; font-family: 'Inter', system-ui, sans-serif; font-size: 13px; color: var(--text); line-height: 1.55; margin-top: 8px; }
+    .written-body table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 12.5px; }
+    .written-body th, .written-body td { border: 1px solid var(--border-soft); padding: 7px 9px; text-align: left; vertical-align: top; }
+    .written-body th { background: rgba(255,255,255,0.06); color: var(--cream); }
+    .written-body ol { margin: 6px 0; padding-left: 20px; }
+    .written-body li { margin-bottom: 5px; }
+    .true-rule-box { background: linear-gradient(135deg, rgba(194,208,159,0.16), rgba(34,32,28,0.96)); border: 1px solid var(--green-border); border-radius: var(--radius); padding: 12px 14px; }
+    .true-pill { font-family: 'Inter', system-ui, sans-serif; font-weight: 800; font-size: 11px; background: var(--green); color: #191815; padding: 2px 9px; border-radius: 99px; }
+
+    /* Real Interactive Matching Tables (Click-to-Match, NO ugly native select) */
+    .match-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 13px 14px; }
+    .match-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .match-title { direction: ltr; text-align: left; font-family: 'Inter', system-ui, sans-serif; font-size: 13.5px; font-weight: 700; color: var(--cream); }
+    .match-grid { display: grid; grid-template-columns: 1fr; gap: 10px; direction: ltr; margin-top: 8px; }
+    @media (min-width: 720px) { .match-grid { grid-template-columns: 1fr 1.4fr; } }
+    .match-col { display: flex; flex-direction: column; gap: 7px; }
+    .match-btn {
+      text-align: left; font-family: 'Inter', system-ui, sans-serif; font-size: 12.6px; line-height: 1.42;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 10px; border-radius: 10px; cursor: pointer; display: flex; gap: 8px; align-items: flex-start;
+    }
+    .match-btn .m-badge {
+      width: 22px; height: 22px; border-radius: 6px; flex-shrink: 0;
+      display: grid; place-items: center; font-size: 11px; font-weight: 800;
+      background: rgba(255,255,255,0.08); color: var(--cream);
+    }
+    .match-btn.is-selected { border-color: var(--amber); background: var(--amber-bg); color: var(--cream); }
+    .match-btn.is-matched { border-color: var(--green-border); background: var(--green-bg); color: var(--green); font-weight: 600; }
+    .match-btn.is-matched .m-badge { background: var(--green); color: #191815; }
+    .match-btn.is-wrong { border-color: var(--red); background: var(--red-bg); color: var(--red); }
+    .match-cram-table { width: 100%; border-collapse: collapse; direction: ltr; font-family: 'Inter', system-ui, sans-serif; font-size: 12.6px; margin-top: 6px; }
+    .match-cram-table td { border: 1px solid var(--border-soft); padding: 8px 10px; vertical-align: top; }
+    .match-cram-table td:first-child { width: 34%; font-weight: 700; color: var(--cream); background: rgba(255,255,255,0.03); }
+    .match-cram-table td:last-child { color: var(--green); }
+    .match-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+    .m-act-btn { border: 1px solid var(--border); background: var(--surface-2); color: var(--cream); font-family: inherit; font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 99px; cursor: pointer; }
+
+    /* 3D Flip Flashcards */
+    .mc-toolbar { display: flex; flex-direction: column; gap: 8px; background: linear-gradient(135deg, rgba(234,184,108,0.14), rgba(34,32,28,0.96)); border: 1px solid rgba(234,184,108,0.38); border-radius: var(--radius); padding: 12px; }
+    .mc-head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .mc-title { font-size: 14px; font-weight: 800; color: var(--amber); }
+    .mc-subpills { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+    .mc-subpills::-webkit-scrollbar { display: none; }
+    .mc-sub { flex-shrink: 0; border: 1px solid var(--border); background: rgba(23,22,19,0.55); color: var(--muted); font-family: inherit; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 99px; cursor: pointer; }
+    .mc-sub.is-active { background: var(--amber); border-color: var(--amber); color: #191815; }
+    .mc-view-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    .mc-deck-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .mc-scene { width: 100%; max-width: 640px; min-height: 225px; perspective: 1100px; cursor: pointer; }
+    .mc-card-3d { position: relative; width: 100%; min-height: 225px; transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+    .mc-card-3d.is-flipped { transform: rotateY(180deg); }
+    .mc-face { position: absolute; inset: 0; width: 100%; min-height: 225px; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--border); }
+    .mc-front { background: linear-gradient(160deg, #2a2620, #1f1d19); box-shadow: 0 12px 30px rgba(0,0,0,0.35); }
+    .mc-back { background: linear-gradient(160deg, #25301f, #1d2419); border-color: var(--green-border); transform: rotateY(180deg); }
+    .mc-face-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .mc-face-q { text-align: center; font-size: 16px; font-weight: 800; color: var(--cream); line-height: 1.45; margin: 12px 0; flex: 1; display: flex; align-items: center; justify-content: center; }
+    .mc-face-a { direction: ltr; text-align: center; font-family: 'Inter', system-ui, sans-serif; font-size: 14px; font-weight: 700; color: var(--green); line-height: 1.45; margin: 8px 0; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+    .mc-ans-bullet { background: rgba(194,208,159,0.12); border: 1px solid var(--green-border); border-radius: 10px; padding: 5px 11px; width: fit-content; max-width: 100%; }
+    .mc-note { font-size: 11.5px; color: var(--amber); text-align: center; direction: rtl; }
+    .mc-hint { text-align: center; font-size: 11.5px; color: var(--muted); font-weight: 700; }
+    .mc-nav-row { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .mc-btn { border: 1px solid var(--border); background: var(--surface); color: var(--cream); font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 8px 14px; border-radius: 10px; cursor: pointer; }
+    .mc-btn-primary { background: var(--burgundy); border-color: #a93b2d; color: #fff; }
+    .mc-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 680px) { .mc-grid { grid-template-columns: 1fr 1fr; } }
+    .mc-grid .mc-scene, .mc-grid .mc-card-3d, .mc-grid .mc-face { min-height: 185px; }
+    .mc-grid .mc-face { padding: 12px 13px; border-radius: 14px; }
+    .mc-grid .mc-face-q { font-size: 13.5px; margin: 6px 0; }
+    .mc-grid .mc-face-a { font-size: 12.2px; margin: 6px 0; }
+
+    .footer-actions { margin-top: 16px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .btn-ghost { border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 700; padding: 7px 14px; border-radius: 10px; cursor: pointer; }
+    .empty { text-align: center; color: var(--muted); padding: 36px 12px; font-size: 13.5px; }
+  
+    @media (min-width: 680px) { .teaser-row-3 { grid-template-columns: repeat(3, 1fr); } }
+    .sum-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 720px) { .sum-grid { grid-template-columns: repeat(2, 1fr); } }
+    .sum-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 13px; }
+    .sum-card h3 { margin: 0 0 6px; font-size: 13.5px; font-weight: 800; color: var(--cream); display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .sum-bullets { direction: ltr; text-align: left; margin: 0; padding-left: 17px; font-family: 'Inter', system-ui, sans-serif; font-size: 12.2px; color: #ddd2c0; line-height: 1.52; }
+    .sum-bullets li { margin-bottom: 4px; }
+    .wr-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 13px 14px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .wr-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .wr-title { direction: ltr; text-align: left; font-family: 'Inter', system-ui, sans-serif; font-size: 13.8px; font-weight: 700; color: var(--cream); margin: 0; flex: 1; min-width: 190px; }
+    .wr-mnem {
+      background: rgba(138, 42, 31, 0.22); border: 1px solid rgba(217, 83, 79, 0.42);
+      color: #ffd7d0; border-radius: 10px; padding: 7px 10px; font-size: 12.2px; font-weight: 700; line-height: 1.55;
+    }
+    .wr-body { direction: ltr; text-align: left; font-family: 'Inter', system-ui, sans-serif; font-size: 12.7px; color: var(--text); line-height: 1.55; }
+    .wr-body ul, .wr-body ol { margin: 5px 0; padding-left: 19px; }
+    .wr-body li { margin-bottom: 4px; }
+    .wr-body p { margin: 5px 0; }
+    .wr-body table { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 12px; display: block; overflow-x: auto; }
+    .wr-body th, .wr-body td { border: 1px solid var(--border-soft); padding: 6px 8px; text-align: left; vertical-align: top; }
+    .wr-body th { background: rgba(255,255,255,0.06); color: var(--cream); font-weight: 700; }
+    .wr-tip { font-size: 11.8px; color: var(--muted); border-right: 3px solid var(--amber); background: rgba(234,184,108,0.08); border-radius: 6px; padding: 5px 9px; }
+    .wr-hide-btn {
+      border: 1px dashed rgba(251, 230, 206, 0.34); background: rgba(255,255,255,0.03); color: var(--cream);
+      font-family: inherit; font-size: 12px; font-weight: 700; padding: 9px 12px; border-radius: 10px; cursor: pointer; text-align: center;
+    }
+    .wr-hide-btn:hover { background: rgba(255,255,255,0.07); }
+    .sec-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      background: linear-gradient(135deg, rgba(138,42,31,0.28), rgba(34,32,28,0.96));
+      border: 1px solid rgba(251,230,206,0.22); border-radius: 12px; padding: 10px 13px; margin-top: 6px;
+    }
+    .sec-banner h2 { margin: 0; font-size: 14px; font-weight: 800; color: var(--cream); }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="title-row">
+        <div class="brand">
+          <button class="menu-btn" id="openDrawer" type="button" aria-label="فتح القائمة">☰ الأقسام</button>
+          <span class="brand-dot"></span>
+          <h1>الجودة — الفاينل (135 سؤال)</h1>
+        </div>
+        <div class="nav-links">
+          <a class="back-pill" href="/year-3/quality/midterm">الميد (Ch 1–4)</a>
+          <a class="back-pill" href="/">الرئيسية</a>
+          <span class="counter-pill" id="savedCounter">حفظت 0 / 135</span>
+        </div>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+      <div class="controls-row">
+        <div class="mode-switch" role="tablist">
+          <button class="mode-btn is-active" id="modeCram" type="button">حفظ سريع</button>
+          <button class="mode-btn" id="modeQuiz" type="button">اختبر نفسك</button>
+        </div>
+        <div class="search-box">
+          <input id="searchInput" type="search" placeholder="ابحث (Accreditation, Mission, Vision, SWOT, Customer, Deming...)" autocomplete="off" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-scrim" id="drawerScrim"></div>
+
+  <div class="shell">
+    <aside class="sidebar" id="filtersStrip" aria-label="الأقسام والفلاتر">
+      <div class="sb-close-row">
+        <span class="sb-title">الأقسام</span>
+        <button class="sb-close-btn" id="closeDrawer" type="button" aria-label="إغلاق القائمة">✕</button>
+      </div>
+      <div class="sb-group">
+        <div class="sb-kicker">الأسئلة (135)</div>
+        <button class="sb-item is-active" data-filter="all" type="button"><span>الكل</span><span class="sb-count" dir="ltr">135</span></button>
+        <button class="sb-item sb-item-mc" data-filter="pt9_7" type="button"><span>الـ 7 المتكررة PT9 · PT10</span><span class="sb-count" dir="ltr">7</span></button>
+        <button class="sb-item sb-item-blue" data-filter="postmid" type="button"><span>بعد الميد (Leader · Accred)</span><span class="sb-count" dir="ltr">31</span></button>
+        <button class="sb-item" data-filter="pt8" type="button"><span>فاينل PT8 (Model B)</span><span class="sb-count" dir="ltr">78</span></button>
+        <button class="sb-item" data-filter="bank" type="button"><span>بنك الكواليتي</span><span class="sb-count" dir="ltr">50</span></button>
+        <button class="sb-item" data-filter="tf" type="button"><span>True / False</span><span class="sb-count" dir="ltr">18</span></button>
+        <button class="sb-item" data-filter="fixes" type="button"><span>فيها تعديل</span><span class="sb-count" dir="ltr">5</span></button>
+        <button class="sb-item" data-filter="unsaved" type="button"><span>لسه ما اتحفظش</span><span class="sb-count" dir="ltr">•••</span></button>
+      </div>
+      <div class="sb-divider"></div>
+      <div class="sb-group">
+        <div class="sb-kicker">المراجعة السريعة</div>
+        <button class="sb-item sb-item-true" data-filter="summary" type="button"><span>زبدة المواضيع والأرقام</span><span class="sb-count" dir="ltr">4</span></button>
+        <button class="sb-item sb-item-blue" data-filter="blueprint" type="button"><span>أفخاخ وتعديلات PT8–PT10</span><span class="sb-count" dir="ltr">ملخص</span></button>
+        <button class="sb-item sb-item-mc" data-filter="cards" type="button"><span>كاردات سريعة</span><span class="sb-count" dir="ltr">12</span></button>
+        <button class="sb-item sb-item-true" data-filter="trueonly" type="button"><span>جمل True بس</span><span class="sb-count" dir="ltr">11</span></button>
+      </div>
+    </aside>
+
+    <main class="main-col">
+      <section class="intro-card">
+        <div class="intro-title">مبادئ الجودة — الامتحان الإلكتروني (الأحد 17 يناير · 12:30–2:30)</div>
+        <p class="intro-sub">مجمّع من <b>الـ 7 أسئلة المتكررة (PT9 · PT10)</b> + <b>فاينل PT8 Model B</b> (مع تعديلات Ultradata) + <b>بنك الكواليتي</b> بإجمالي <b>135 سؤال</b>.</p>
+        <div class="stat-grid">
+          <div class="stat-box"><div class="stat-num" dir="ltr">135</div><div class="stat-lbl">إجمالي الأسئلة</div></div>
+          <div class="stat-box"><div class="stat-num" dir="ltr">7</div><div class="stat-lbl">PT9 · PT10</div></div>
+          <div class="stat-box"><div class="stat-num" dir="ltr">78</div><div class="stat-lbl">PT8 Final</div></div>
+          <div class="stat-box"><div class="stat-num" dir="ltr">50</div><div class="stat-lbl">بنك الكواليتي</div></div>
+        </div>
+        <div class="fix-note" style="margin-top:10px;border-right-color:var(--amber);background:var(--amber-bg);color:var(--cream);line-height:1.7;"><b>تعديلات وتحذير مهم:</b> الـ <b>7 أسئلة</b> بتوع <span dir="ltr"><code>PT9</code> (Accreditation · Licensure · Certification)</span> جُم فعلاً في فاينل <span dir="ltr"><code>PT10</code></span>! وتعديلات <span dir="ltr"><code>PT8</code></span> الرسمية: <span dir="ltr"><b>#40 = A (Leaders)</b> · <b>#56 = D (b &amp; c)</b></span> · <span dir="ltr"><code>Built upon</code> = <b>Mission</b></span> · <span dir="ltr"><code>Guided by</code> = <b>Vision</b></span>.</div>
+        <div class="teaser-row teaser-row-3">
+          <button class="teaser-btn t-amber" data-jump="pt9_7" type="button"><span>الـ 7 أسئلة المتكررة PT9 · PT10</span><span>افتحهم ←</span></button>
+          <button class="teaser-btn t-blue" data-jump="postmid" type="button"><span>بعد الميد (31 سؤال)</span><span>افتحه ←</span></button>
+          <button class="teaser-btn t-green" data-jump="summary" type="button"><span>زبدة المواضيع + الأرقام الذهبية</span><span>افتحها ←</span></button>
+        </div>
+      </section>
+
+      <div class="q-list" id="qList"></div>
+
+      <div class="footer-actions">
+        <button class="btn-ghost" id="resetSaved" type="button">تصفير علامات الحفظ</button>
+        <button class="btn-ghost" id="scrollTop" type="button">↑ فوق</button>
+      </div>
+    </main>
+  </div>
+
+  <script id="payload" type="application/json">{"storeKey": "pt12_quality_final_v1", "defaultFilter": "all", "items": [{"uid": "q_p9_1", "kind": "mcq", "text": "Accreditation is often a ______ process in which organizations choose to participate, rather than one required by law and regulation.", "options": ["Voluntary", "Involuntary"], "correctIndex": 0, "sources": ["PT9 · PT10 Extra #1"], "tag": "PT9 · PT10", "tag_cls": "pill-hot", "cat": "pt9_7", "hook": "عملية اختيارية (Voluntary) بتختارها المنظمة، مش إجبارية بالقانون.", "correction": "", "filters": ["pt9_7", "postmid"], "num": 1}, {"uid": "q_p9_2", "kind": "mcq", "text": "Accreditation provides a visible commitment by an organization to improve all of the following EXCEPT:", "options": ["All the quality of patient care", "Ensure a safe environment", "Reduce risks to patients only", "Gained worldwide attention as an effective quality evaluation and management tool"], "correctIndex": 2, "sources": ["PT9 · PT10 Extra #2"], "tag": "PT9 · PT10", "tag_cls": "pill-hot", "cat": "pt9_7", "hook": "الاعتماد بيقلل المخاطر على المرضى والموظفين والزوار مش المرضى بس (only)!", "correction": "", "filters": ["pt9_7", "postmid"], "num": 2}, {"uid": "q_p9_3", "kind": "mcq", "text": "______ is a process by which a governmental authority grants permission to an individual practitioner or health care organization to operate or to engage in an occupation or profession.", "options": ["Licensure", "Certification", "Accreditation"], "correctIndex": 0, "sources": ["PT9 · PT10 Extra #3"], "tag": "PT9 · PT10", "tag_cls": "pill-hot", "cat": "pt9_7", "hook": "سلطة حكومية (Governmental authority) = Licensure (الترخيص).", "correction": "", "filters": ["pt9_7", "postmid"], "num": 3}, {"uid": "q_p9_4", "kind": "mcq", "text": "______ regulations are generally established to ensure that an organization or individual meets minimum standards to protect public health and safety.", "options": ["Licensure", "Certification", "Accreditation"], "correctIndex": 0, "sources": ["PT9 · PT10 Extra #4"], "tag": "PT9 · PT10", "tag_cls": "pill-hot", "cat": "pt9_7", "hook": "الحد الأدنى لحماية الصحة العامة = Licensure.", "correction": "", "filters": ["pt9_7", "postmid"], "num": 4}, {"uid": "q_p9_5", "kind": "mcq", "text": "______ usually applies only to organizations.", "options": ["Licensure", "Certification", "Accreditation"], "correctIndex": 2, "sources": ["PT9 · PT10 Extra #5"], "tag": "PT9 · PT10", "tag_cls": "pill-hot", "cat": "pt9_7", "hook": "Accreditation = ORGANIZATIONS ONLY · Licensure/Certification = individuals & organizations.", "correction": "", "filters": ["pt9_7", "postmid"], "num": 5}, {"uid": "q_p9_6", "kind": "mcq", "text": "______ may apply to individuals and organizations.", "options": ["Licensure", "Certification", "Accreditation"], "correctIndex": 1, "sources": ["PT9 · PT10 Extra #6"], "tag": "PT9 · PT10", "tag_cls": "pill-hot", "cat": "pt9_7", "hook": "مفتاح PT9 المطبوع كاتب B (Certification) — وخلي بالك Licensure برضه بتطبق على الاتنين.", "correction": "", "filters": ["pt9_7", "postmid"], "num": 6}, {"uid": "q_p9_7", "kind": "mcq", "text": "______ is a process in creating collective organizational commitment of quality improvement and service system focusing on patient-oriented mindedness.", "options": ["Licensure", "Certification", "Hospital Accreditation"], "correctIndex": 2, "sources": ["PT9 · PT10 Extra #7"], "tag": "PT9 · PT10", "tag_cls": "pill-hot", "cat": "pt9_7", "hook": "", "correction": "", "filters": ["pt9_7", "postmid"], "num": 7}, {"uid": "q_p8_1", "kind": "mcq", "text": "Quality means the following points EXCEPT:", "options": ["Best service", "Least cost", "High pay", "Best outcome"], "correctIndex": 2, "sources": ["PT8 #1"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 8}, {"uid": "q_p8_2", "kind": "mcq", "text": "The evaluation of actual quality performance, comparing actual performance to quality goals and acting on the differences refers to:", "options": ["Quality Planning", "Quality Management", "Quality Control", "Quality Improvement"], "correctIndex": 2, "sources": ["PT8 #2"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 9}, {"uid": "q_p8_3", "kind": "mcq", "text": "Anything to assess or improve quality can be considered as:", "options": ["Quality Assurance", "Quality Planning", "All the above", "None of the above"], "correctIndex": 0, "sources": ["PT8 #3"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 10}, {"uid": "q_p8_4", "kind": "mcq", "text": "______ relies on subjective evaluations:", "options": ["Quality Assurance", "Total Quality Management (TQM)", "Quality Planning", "None of the above"], "correctIndex": 0, "sources": ["PT8 #4"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 11}, {"uid": "q_p8_5", "kind": "mcq", "text": "The roots of quality assurance initiatives in healthcare extend at least as far back as the time of:", "options": ["The Crimean War", "2nd War", "1854–1856", "a & c"], "correctIndex": 3, "sources": ["PT8 #5"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 12}, {"uid": "q_p8_6", "kind": "mcq", "text": "______ the 20th century, product inspection was the means to check quality:", "options": ["After", "Prior to", "During", "In"], "correctIndex": 1, "sources": ["PT8 #6"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 13}, {"uid": "q_p8_7", "kind": "mcq", "text": "Total quality management era was from:", "options": ["Pre 1900", "1950–1970", "1900–1930", "1930–1950"], "correctIndex": 1, "sources": ["PT8 #7"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 14}, {"uid": "q_p8_8", "kind": "mcq", "text": "Quality Improvement includes:", "options": ["Study a specific existing process failure", "Analyze causes of failure", "Solutions to chronic problems", "All the above"], "correctIndex": 3, "sources": ["PT8 #8"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 15}, {"uid": "q_p8_9", "kind": "mcq", "text": "Quality planning (QP) is performed by:", "options": ["Leaders", "All departments", "Teams", "Committees"], "correctIndex": 0, "sources": ["PT8 #9"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 16}, {"uid": "q_p8_10", "kind": "mcq", "text": "Quality control (QC) is performed by:", "options": ["Leaders", "All departments", "Teams", "Committees"], "correctIndex": 1, "sources": ["PT8 #10"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 17}, {"uid": "q_p8_11", "kind": "mcq", "text": "Quality improvement (QI) is performed by:", "options": ["Leaders", "All departments", "a & b", "Employees"], "correctIndex": 3, "sources": ["PT8 #11"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "مطبوع في PT8 (d) Employees — وفي بنك الكواليتي #5 مكتوب Teams & Committees (فرق صياغة بين الاتنين!).", "correction": "", "filters": ["pt8"], "num": 18}, {"uid": "q_p8_12", "kind": "mcq", "text": "Framework for quality of patient care according to the Donabedian Model includes the following EXCEPT:", "options": ["Structure", "Control", "Process", "Outcome"], "correctIndex": 1, "sources": ["PT8 #12"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 19}, {"uid": "q_p8_13", "kind": "mcq", "text": "Structure in the Donabedian Model refers to:", "options": ["The resources", "Registration", "Cleaning", "Medication dispersion"], "correctIndex": 0, "sources": ["PT8 #13"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 20}, {"uid": "q_p8_14", "kind": "mcq", "text": "Types of process in the Donabedian Model include the following EXCEPT:", "options": ["Clinical", "Support or care delivery", "Functional", "Governance"], "correctIndex": 2, "sources": ["PT8 #14"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 21}, {"uid": "q_p8_15", "kind": "mcq", "text": "Types of outcome in the Donabedian Model include:", "options": ["Clinical", "Support or care delivery", "Perceived", "Governance"], "correctIndex": 2, "sources": ["PT8 #15"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 22}, {"uid": "q_p8_16", "kind": "mcq", "text": "______ is a never-ending activity of continuous improvement:", "options": ["Quality Assurance", "Total Quality Management", "Quality Planning", "None of the above"], "correctIndex": 1, "sources": ["PT8 #16"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 23}, {"uid": "q_p8_17", "kind": "mcq", "text": "______ emphasizes the need to focus on the process generating the episodes and put mechanisms in place to better control the process:", "options": ["Quality Assurance", "Total Quality Management", "Quality Planning", "None of the above"], "correctIndex": 1, "sources": ["PT8 #17"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 24}, {"uid": "q_p8_18", "kind": "mcq", "text": "______ stresses conformance to standards (quality in fact):", "options": ["Quality Assurance", "Total Quality Management", "Quality Planning", "None of the above"], "correctIndex": 0, "sources": ["PT8 #18"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 25}, {"uid": "q_p8_19", "kind": "mcq", "text": "Quality Planning includes:", "options": ["Improve a specific existing process", "Analyze causes of failure", "Identify & prioritize customer needs", "Solutions to chronic problems"], "correctIndex": 2, "sources": ["PT8 #19"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 26}, {"uid": "q_p8_20", "kind": "mcq", "text": "Quality Control includes all the following EXCEPT:", "options": ["Utilize data to manage processes", "Identify & track customers", "Provide feedback to compare performance", "Measurement of key processes"], "correctIndex": 1, "sources": ["PT8 #20"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 27}, {"uid": "q_p8_21", "kind": "mcq", "text": "Functional outcome in the Donabedian Model includes:", "options": ["Long-term health status", "Patient progress to meet objectives", "Activities of daily living status", "All the previous"], "correctIndex": 3, "sources": ["PT8 #21"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 28}, {"uid": "q_p8_22", "kind": "mcq", "text": "Quality Management Cycle involves all the following EXCEPT:", "options": ["Quality of hospital care", "Quality Planning", "Quality Control / Measurement", "Quality Improvement"], "correctIndex": 0, "sources": ["PT8 #22"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 29}, {"uid": "q_p8_23", "kind": "mcq", "text": "Stages of Team Growth consist of the following EXCEPT:", "options": ["Forming", "Storming", "Norming", "Preceding"], "correctIndex": 3, "sources": ["PT8 #23"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 30}, {"uid": "q_p8_24", "kind": "mcq", "text": "Perceived outcome in the Donabedian Model includes all the following EXCEPT:", "options": ["Patient / Family satisfaction", "Knowledge", "Peer accountability", "Rates of complications"], "correctIndex": 3, "sources": ["PT8 #24"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 31}, {"uid": "q_p8_25", "kind": "mcq", "text": "Traditional Clinical Model of decision-making relied upon the following EXCEPT:", "options": ["Our opinion", "Data collection", "Intuition", "Rationalization, rumor and/or hearsay"], "correctIndex": 1, "sources": ["PT8 #25"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 32}, {"uid": "q_p8_26", "kind": "mcq", "text": "______ is about coping with complexity through planning, budgeting, organizing, staffing, monitoring and controlling results:", "options": ["Management", "Team", "Leaders", "Department"], "correctIndex": 0, "sources": ["PT8 #26"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "Complexity = Management · Change = Leaders!", "correction": "", "filters": ["pt8", "postmid"], "num": 33}, {"uid": "q_p8_27", "kind": "mcq", "text": "______ are responsible for coping with change by developing a vision for change and aligning the subsystems of the organization:", "options": ["Management", "Team", "Leaders", "Department"], "correctIndex": 2, "sources": ["PT8 #27"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8", "postmid"], "num": 34}, {"uid": "q_p8_28", "kind": "mcq", "text": "Productivity Management includes the following EXCEPT:", "options": ["Physician profiles", "Trend analysis", "Increasing efficiency", "Analysis of customer satisfaction"], "correctIndex": 1, "sources": ["PT8 #28"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 35}, {"uid": "q_p8_29", "kind": "mcq", "text": "Risk Management includes the following EXCEPT:", "options": ["Physician profiles", "Trend analysis", "Customer satisfaction complaint tracking", "Clinical case management trend analysis"], "correctIndex": 0, "sources": ["PT8 #29"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 36}, {"uid": "q_p8_30", "kind": "mcq", "text": "The percent of \"Plan\" in the SHEWHART cycle (PDCA) is:", "options": ["90%", "25%", "50%", "10%"], "correctIndex": 2, "sources": ["PT8 #30"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "Shewhart (PDCA) = 50% Plan · Deming (PDSA) = 25% Plan (triangle).", "correction": "", "filters": ["pt8"], "num": 37}, {"uid": "q_p8_31", "kind": "mcq", "text": "The percent of \"Plan\" in the DEMING cycle (PDSA) is:", "options": ["90%", "25%", "50%", "10%"], "correctIndex": 1, "sources": ["PT8 #31"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 38}, {"uid": "q_p8_32", "kind": "mcq", "text": "Points to cover in annual evaluation of a team involve the following EXCEPT:", "options": ["Original problem", "Goals", "Activities", "Decision-making"], "correctIndex": 3, "sources": ["PT8 #32"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 39}, {"uid": "q_p8_33", "kind": "mcq", "text": "The plans and activities developed by an organization in pursuit of its goals and objectives refer to:", "options": ["Strategy", "Quality", "Mission", "Vision"], "correctIndex": 0, "sources": ["PT8 #33"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 40}, {"uid": "q_p8_34", "kind": "mcq", "text": "The goals of Strategic Planning are EXCEPT:", "options": ["Foster novelty", "Enable variable decision making", "Create organizational motivation", "Provide a process for coping with change"], "correctIndex": 1, "sources": ["PT8 #34"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 41}, {"uid": "q_p8_35", "kind": "mcq", "text": "Benefits of Strategic Planning are EXCEPT:", "options": ["A sense of ownership of the plan", "Effective use of resources", "Inefficiency", "A base for measurement"], "correctIndex": 2, "sources": ["PT8 #35"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 42}, {"uid": "q_p8_36", "kind": "mcq", "text": "In SWOT Analysis, Strengths include:", "options": ["Where are new customers", "Competitive advantages and why", "Where do we not deliver", "Legislation"], "correctIndex": 1, "sources": ["PT8 #36"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 43}, {"uid": "q_p8_37", "kind": "mcq", "text": "In SWOT Analysis, Weaknesses include:", "options": ["Outmoded technology", "What do we do well", "Where do we not compete well", "Regulation"], "correctIndex": 2, "sources": ["PT8 #37"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 44}, {"uid": "q_p8_38", "kind": "mcq", "text": "In SWOT Analysis, Opportunities include:", "options": ["Cash-strapped", "Consider competitors", "Where do we not compete well", "Where might we expand our presence"], "correctIndex": 3, "sources": ["PT8 #38"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 45}, {"uid": "q_p8_39", "kind": "mcq", "text": "In SWOT Analysis, Threats include:", "options": ["Shifting demographics", "Where are new customers?", "Why do customers come back", "Employee skill needs"], "correctIndex": 0, "sources": ["PT8 #39"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 46}, {"uid": "q_p8_40", "kind": "mcq", "text": "The mission, vision, and values must be communicated routinely and continuously by:", "options": ["Leaders", "Every individual in the organization", "All the previous", "None of the previous"], "correctIndex": 0, "sources": ["PT8 #40"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "تعديل PT8 الرسمي (Ultradata): رقم 40 = A (Leaders) مش C!", "filters": ["pt8"], "num": 47}, {"uid": "q_p8_41", "kind": "mcq", "text": "Mission refers to:", "options": ["The organization's purpose or reason for existing", "Organization's statement of its goals for the future", "All the previous", "None of the previous"], "correctIndex": 0, "sources": ["PT8 #41"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 48}, {"uid": "q_p8_43", "kind": "mcq", "text": "External Analysis includes the following assessments EXCEPT:", "options": ["Environmental", "Community", "Resources", "Cultural"], "correctIndex": 2, "sources": ["PT8 #43"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 49}, {"uid": "q_p8_44", "kind": "mcq", "text": "What are we assessing during External Analysis? All the following EXCEPT:", "options": ["Regulatory environment", "Employees needs", "Age", "Ethnicity"], "correctIndex": 1, "sources": ["PT8 #44"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 50}, {"uid": "q_p8_45", "kind": "mcq", "text": "Internal Analysis includes EXCEPT:", "options": ["Resources", "Capabilities", "Regulatory environment", "Tangible and intangible resources"], "correctIndex": 2, "sources": ["PT8 #45"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 51}, {"uid": "q_p8_46", "kind": "mcq", "text": "Vision is:", "options": ["The organization's purpose or reason for existing", "An organization's statement of its goals for the future", "It answers why we are here", "Whom do we serve"], "correctIndex": 1, "sources": ["PT8 #46"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 52}, {"uid": "q_p8_47", "kind": "mcq", "text": "Vision is an organization's statement of its goals for the future described in:", "options": ["Measurable terms", "Clarify the direction for everyone in the organization", "a & b", "The organization's purpose or reason for existing"], "correctIndex": 2, "sources": ["PT8 #47"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 53}, {"uid": "q_p8_48", "kind": "mcq", "text": "An organization's direction is built upon:", "options": ["Its mission", "Its vision", "Its quality", "None of the previous"], "correctIndex": 0, "sources": ["PT8 #48"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "تعديل رسمي: Built upon = A (its mission) — أما Guided upon (#51) = B (its vision)!", "filters": ["pt8"], "num": 54}, {"uid": "q_p8_49", "kind": "mcq", "text": "During implementation of the plan, progress should be reviewed at least on a ______ basis by the board:", "options": ["Quarterly", "Biannual", "Every year", "None of the above"], "correctIndex": 0, "sources": ["PT8 #49"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 55}, {"uid": "q_p8_50", "kind": "mcq", "text": "The last step of strategic planning (evaluating progress & taking corrective action) refers to:", "options": ["Measure and control", "Issue analysis", "External analysis", "SWOT analysis"], "correctIndex": 0, "sources": ["PT8 #50"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 56}, {"uid": "q_p8_51", "kind": "mcq", "text": "An organization's direction is guided by:", "options": ["Its mission", "Its vision", "Its quality", "None of the previous"], "correctIndex": 1, "sources": ["PT8 #51"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "فرق مهم جداً: BUILT upon → Mission · GUIDED by → Vision!", "correction": "", "filters": ["pt8"], "num": 57}, {"uid": "q_p8_52", "kind": "mcq", "text": "In general, ______ are broad, general statements specifying a purpose or desired outcome:", "options": ["Goals", "Objectives", "Vision", "Mission"], "correctIndex": 0, "sources": ["PT8 #52"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 58}, {"uid": "q_p8_53", "kind": "mcq", "text": "______ are specific, narrow, concrete, action-oriented statements:", "options": ["Goals", "Objectives", "Vision", "Mission"], "correctIndex": 1, "sources": ["PT8 #53"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 59}, {"uid": "q_p8_54", "kind": "mcq", "text": "Gaps between desired performance and actual performance require:", "options": ["Inattention", "Negligence", "Corrective action", "Abstraction"], "correctIndex": 2, "sources": ["PT8 #54"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 60}, {"uid": "q_p8_55", "kind": "mcq", "text": "Strategic planning should be done:", "options": ["When an organization is just getting started", "In preparation for a new major venture", "At least once a year", "All previous"], "correctIndex": 3, "sources": ["PT8 #55"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 61}, {"uid": "q_p8_56", "kind": "mcq", "text": "In the last step of strategic planning, management evaluates whether strategy accomplishes goals set forth in the ______ step:", "options": ["Measure and control", "First step", "External analysis", "b & c"], "correctIndex": 3, "sources": ["PT8 #56"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "تعديل PT8 الرسمي (Ultradata): رقم 56 = D (b & c) مش B!", "filters": ["pt8"], "num": 62}, {"uid": "q_p8_58", "kind": "mcq", "text": "The cost of getting a new member includes the following EXCEPT:", "options": ["Advertising charge", "Marketing fee", "Underwriting prices", "Loss of an old one"], "correctIndex": 3, "sources": ["PT8 #58"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8", "postmid"], "num": 63}, {"uid": "q_p8_59", "kind": "mcq", "text": "Each unhappy customer will tell his or her story to at least ______ people:", "options": ["2", "5", "9", "50"], "correctIndex": 2, "sources": ["PT8 #59"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "العميل غير الراضي بيحكي لـ 9 أشخاص على الأقل!", "correction": "", "filters": ["pt8", "postmid"], "num": 64}, {"uid": "q_p8_60", "kind": "mcq", "text": "13% of those unhappy former customers will tell their stories to more than ______ people:", "options": ["20", "50", "2", "1"], "correctIndex": 0, "sources": ["PT8 #60"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8", "postmid"], "num": 65}, {"uid": "q_p8_61", "kind": "mcq", "text": "Physical labor in healthcare services includes:", "options": ["Talking to the patient on the way", "Transporting a patient from triage to x-ray", "Showing empathy", "Showing compassion"], "correctIndex": 1, "sources": ["PT8 #61"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8", "postmid"], "num": 66}, {"uid": "q_p8_62", "kind": "mcq", "text": "Emotional labor in healthcare services includes:", "options": ["Talking to the patient on the way", "Explaining the turns ahead of time", "Showing some respect", "All the previous"], "correctIndex": 3, "sources": ["PT8 #62"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8", "postmid"], "num": 67}, {"uid": "q_p8_63", "kind": "mcq", "text": "Emotional labor in healthcare is far ______ challenging than physical labor:", "options": ["Less", "More", "Equal", "No"], "correctIndex": 1, "sources": ["PT8 #63"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8", "postmid"], "num": 68}, {"uid": "q_p8_64", "kind": "mcq", "text": "Gap analysis determines changes for current strategy based on:", "options": ["Strategic goals & objectives", "Evaluation of external & internal environments", "Strategic opportunities & threats", "All the previous"], "correctIndex": 3, "sources": ["PT8 #64"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8"], "num": 69}, {"uid": "q_p8_65", "kind": "mcq", "text": "______ has become the new yardstick for measuring performance in healthcare:", "options": ["Customer service", "Attracting new customers", "Physical labor", "Emotional labor"], "correctIndex": 0, "sources": ["PT8 #65"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8", "postmid"], "num": 70}, {"uid": "q_p8_66", "kind": "mcq", "text": "Research concluded that it is ______ times more expensive to get a new customer than to keep an old one:", "options": ["2", "5–6", "20", "50"], "correctIndex": 1, "sources": ["PT8 #66"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8", "postmid"], "num": 71}, {"uid": "q_p8_67", "kind": "mcq", "text": "What's in customer service for the employee?", "options": ["Less energy", "Well relationships", "More stress", "Lesser job satisfaction"], "correctIndex": 1, "sources": ["PT8 #67"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8", "postmid"], "num": 72}, {"uid": "q_p8_68", "kind": "mcq", "text": "What's in customer service for the organization?", "options": ["Less complaints", "Reduced absenteeism", "Increased productivity", "All above"], "correctIndex": 3, "sources": ["PT8 #68"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8", "postmid"], "num": 73}, {"uid": "q_p8_69", "kind": "mcq", "text": "Why should we measure customer satisfaction?", "options": ["Measuring the quality", "Improve services", "Gain feedback", "All the previous"], "correctIndex": 3, "sources": ["PT8 #69"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8", "postmid"], "num": 74}, {"uid": "q_p8_70", "kind": "mcq", "text": "From a business perspective, results of ______ surveys can be an early marker for changes in market share:", "options": ["Patient satisfaction", "Unhappy patients", "a & b", "None"], "correctIndex": 0, "sources": ["PT8 #70"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8", "postmid"], "num": 75}, {"uid": "q_p8_71", "kind": "mcq", "text": "Patient satisfaction surveys typically evaluate:", "options": ["Technical quality", "Interpersonal aspects of care", "Availability of professionals", "All the previous"], "correctIndex": 3, "sources": ["PT8 #71"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8", "postmid"], "num": 76}, {"uid": "q_p8_72", "kind": "mcq", "text": "What's in customer service for the community?", "options": ["More jobs", "Better service for residents", "a & b", "None"], "correctIndex": 2, "sources": ["PT8 #72"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8", "postmid"], "num": 77}, {"uid": "q_p8_73", "kind": "mcq", "text": "A person (or organization) paying to receive services/goods with the right to judge quality is:", "options": ["External customer", "Internal customer", "A customer", "None"], "correctIndex": 2, "sources": ["PT8 #73"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8", "postmid"], "num": 78}, {"uid": "q_p8_74", "kind": "mcq", "text": "The problem with the \"find it, fix it\" approach to medicine is that it ignores the ______ while focusing only on the disease:", "options": ["Human", "Machine", "Technical care", "None"], "correctIndex": 0, "sources": ["PT8 #74"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8", "postmid"], "num": 79}, {"uid": "q_p8_75", "kind": "mcq", "text": "Objectives taken into account in Quality of Conformance include EXCEPT:", "options": ["Physical needs of patients", "Non-physical needs of patients", "Unprotection", "Nursing care"], "correctIndex": 2, "sources": ["PT8 #75"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8", "postmid"], "num": 80}, {"uid": "q_p8_76", "kind": "mcq", "text": "\"Quality in fact\" involves meeting:", "options": ["Conformance to standards", "Expectations of your customer", "a & b", "None"], "correctIndex": 0, "sources": ["PT8 #76"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8", "postmid"], "num": 81}, {"uid": "q_p8_77", "kind": "mcq", "text": "Any episode where the customer contacts the organization and gets an impression of service quality is:", "options": ["Quality of behavior", "Quality assurance", "Moment of truth", "A quality program"], "correctIndex": 2, "sources": ["PT8 #77"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8", "postmid"], "num": 82}, {"uid": "q_p8_78", "kind": "mcq", "text": "\"Quality in perception\" involves meeting:", "options": ["Conformance to standards", "Expectations of the customer", "a & b", "None"], "correctIndex": 1, "sources": ["PT8 #78"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8", "postmid"], "num": 83}, {"uid": "q_p8_79", "kind": "mcq", "text": "The ______ theory of Service Quality states that there are two sides to the customer’s perception of service quality:", "options": ["First", "Second", "Third", "Fourth"], "correctIndex": 0, "sources": ["PT8 #79"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8", "postmid"], "num": 84}, {"uid": "q_p8_80", "kind": "mcq", "text": "The ______ theory of Service Quality refers to the degree of perceived risk and the related cost of the service:", "options": ["First", "Second", "Third", "Fourth"], "correctIndex": 3, "sources": ["PT8 #80"], "tag": "PT8 2023", "tag_cls": "pill-hot", "cat": "pt8", "hook": "", "correction": "", "filters": ["pt8", "postmid"], "num": 85}, {"uid": "qb_1", "kind": "mcq", "text": "The ……. Is one way of coping with adynamic and complex environment.", "options": ["Strategic planning.", "Strategy.", "A&B.", "All of the above."], "correctIndex": 0, "sources": ["بنك الكواليتي #1"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 86}, {"uid": "qb_2", "kind": "mcq", "text": "Team consists of ….. to….. people.", "options": ["4/6", "2/5", "5/10", "5/8"], "correctIndex": 3, "sources": ["بنك الكواليتي #2"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 87}, {"uid": "qb_3", "kind": "mcq", "text": "One of the following things is astage of team growth …..", "options": ["Storming.", "Performing.", "Norming.", "All of the above."], "correctIndex": 3, "sources": ["بنك الكواليتي #3"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 88}, {"uid": "qb_4", "kind": "mcq", "text": "….. is performed by leaders looking at global issues.", "options": ["QC", "QB", "QI", "None of them"], "correctIndex": 1, "sources": ["بنك الكواليتي #4"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "ملاحظة: مفتاح البنك كاتب B (QB typo) — غالباً يقصد QI/QP (المقصود بالقيادة QP/QI).", "filters": ["bank"], "num": 89}, {"uid": "qb_5", "kind": "mcq", "text": "QI is performed by .….", "options": ["Teams", "Organization", "Committes", "A&C"], "correctIndex": 3, "sources": ["بنك الكواليتي #5"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 90}, {"uid": "qb_6", "kind": "mcq", "text": "The reasons of why health care organization include…..", "options": ["Humanistic reason", "Efficiency reason", "Economic reason", "All of the above"], "correctIndex": 3, "sources": ["بنك الكواليتي #6"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 91}, {"uid": "qb_7", "kind": "mcq", "text": "The art of caring, in the….. reason, patient are customers", "options": ["Humanistic", "Marketing", "Economic", "Efficiency"], "correctIndex": 2, "sources": ["بنك الكواليتي #7"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 92}, {"uid": "qb_8", "kind": "mcq", "text": "There are….. theory of service quality.", "options": ["5", "3", "6", "4"], "correctIndex": 3, "sources": ["بنك الكواليتي #8"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 93}, {"uid": "qb_9", "kind": "mcq", "text": "The….. is enable patients to easing reach the service providers in person or viatelephone", "options": ["Information", "Accessibility", "Convenience", "Communications"], "correctIndex": 1, "sources": ["بنك الكواليتي #9"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 94}, {"uid": "qb_10", "kind": "tf", "text": "The convenience is to speak & writeclearly and address the patient at his her level", "options": ["True", "False"], "correctIndex": 1, "sources": ["بنك الكواليتي #10"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 95}, {"uid": "qb_11", "kind": "mcq", "text": "The…… show compassion in providing care", "options": ["Dignity", "Caring", "A & B", "Empathy"], "correctIndex": 1, "sources": ["بنك الكواليتي #11"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 96}, {"uid": "qb_12", "kind": "mcq", "text": "According to……. Quality is defined as the level of achievement of heath system intrinsic goal for health improvement", "options": ["Who", "ISO 9000", "A & B", "None of them"], "correctIndex": 0, "sources": ["بنك الكواليتي #12"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 97}, {"uid": "qb_13", "kind": "tf", "text": "The qualitybis consistent supply of productor service according to expected standers", "options": ["True", "False"], "correctIndex": 0, "sources": ["بنك الكواليتي #13"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 98}, {"uid": "qb_14", "kind": "mcq", "text": "The….. is adegree of excellence which is provided by the recipient or the observer of care rather than by the provider of care.", "options": ["Measurable quality", "Appreciative", "Perceptive quality", "All of them"], "correctIndex": 2, "sources": ["بنك الكواليتي #14"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 99}, {"uid": "qb_15", "kind": "mcq", "text": "Which of the following is from the aspect of quality?", "options": ["Appreciative", "Perceptive", "Measurable", "All of them"], "correctIndex": 3, "sources": ["بنك الكواليتي #15"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 100}, {"uid": "qb_16", "kind": "mcq", "text": "The….. is stresses conformance to sstandards and directive what good quality means", "options": ["QI", "QA", "TQM", "All of them"], "correctIndex": 1, "sources": ["بنك الكواليتي #16"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 101}, {"uid": "qb_17", "kind": "tf", "text": "The team is the basic unit of quality structures", "options": ["True", "False"], "correctIndex": 0, "sources": ["بنك الكواليتي #17"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 102}, {"uid": "qb_18", "kind": "mcq", "text": "According to stages of team growth, acceptance team process& roles, relation ships and expectations sett let", "options": ["Forming", "Norming", "A &B", "Storming"], "correctIndex": 1, "sources": ["بنك الكواليتي #18"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 103}, {"uid": "qb_19", "kind": "tf", "text": "According to stages of team growth, performingand solving problems and implementing changes", "options": ["True", "False"], "correctIndex": 0, "sources": ["بنك الكواليتي #19"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 104}, {"uid": "qb_20", "kind": "tf", "text": "Leader ship and management are identical", "options": ["True", "False"], "correctIndex": 1, "sources": ["بنك الكواليتي #20"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 105}, {"uid": "qb_21", "kind": "mcq", "text": "The….. are responsible for coping with change by developing a vision for change, aligning the subsy stems of organization", "options": ["Leaders", "Management", "Both of them", "None of them"], "correctIndex": 0, "sources": ["بنك الكواليتي #21"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 106}, {"uid": "qb_22", "kind": "mcq", "text": "Which of the following is form the responsibility of the team", "options": ["Recommend replication", "Identify root causes", "Feed back helpful experience", "All of them"], "correctIndex": 3, "sources": ["بنك الكواليتي #22"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 107}, {"uid": "qb_23", "kind": "mcq", "text": "According to shewhart cycle, \"A\" refers to…..", "options": ["Check", "Act", "Do", "Pain"], "correctIndex": 1, "sources": ["بنك الكواليتي #23"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "تصحيح مفتاح البنك المطبوع: مكتوب D (Pain!) بالغلط — حرف A في Shewhart PDCA = Act (B)!", "filters": ["bank"], "num": 108}, {"uid": "qb_24", "kind": "mcq", "text": "According to shewhart cycle, implement the changes on aboard scale refers to…..", "options": ["Do", "Act", "Check", "plan"], "correctIndex": 1, "sources": ["بنك الكواليتي #24"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 109}, {"uid": "qb_25", "kind": "tf", "text": "According to shewhart cycle, plan refers to measure outcomes compared to predicted outcomes", "options": ["True", "False"], "correctIndex": 1, "sources": ["بنك الكواليتي #25"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 110}, {"uid": "qb_26", "kind": "tf", "text": "P.D.C.A act to hold gains or re-adjust", "options": ["True", "False"], "correctIndex": 0, "sources": ["بنك الكواليتي #26"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 111}, {"uid": "qb_27", "kind": "mcq", "text": "Health care involves …...", "options": ["Customers", "Employees", "Managers", "All of them"], "correctIndex": 3, "sources": ["بنك الكواليتي #27"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 112}, {"uid": "qb_28", "kind": "mcq", "text": "The…… be able to answer all relevant questions about the disease, the diagnosis, the symtoms", "options": ["Knowledge ability", "Responsiveness", "Information", "Communication"], "correctIndex": 0, "sources": ["بنك الكواليتي #28"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 113}, {"uid": "qb_29", "kind": "tf", "text": "Convenience defined as the activity of developing the products and process required to meet customers needs", "options": ["True", "False"], "correctIndex": 1, "sources": ["بنك الكواليتي #29"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 114}, {"uid": "qb_30", "kind": "tf", "text": "Anything to assess orimprove quality can be considered as quality assurance", "options": ["True", "False"], "correctIndex": 0, "sources": ["بنك الكواليتي #30"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 115}, {"uid": "qb_31", "kind": "mcq", "text": "the….. is driven by adevenation of quality based on the needs and expections of the custorners", "options": ["TQM", "QA", "QI", "All of them"], "correctIndex": 0, "sources": ["بنك الكواليتي #31"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 116}, {"uid": "qb_32", "kind": "tf", "text": "Juran triology = QP+QC", "options": ["True", "False"], "correctIndex": 1, "sources": ["بنك الكواليتي #32"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 117}, {"uid": "qb_33", "kind": "mcq", "text": "The….. is patient who buys the health services at the connected and closely related to health care such as food", "options": ["Buyer", "Employee", "Managers", "All of them"], "correctIndex": 0, "sources": ["بنك الكواليتي #33"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 118}, {"uid": "qb_34", "kind": "tf", "text": "QA is driven by regular measurments", "options": ["True", "False"], "correctIndex": 1, "sources": ["بنك الكواليتي #34"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 119}, {"uid": "qb_35", "kind": "mcq", "text": "The….. is perfomed organization wide by all department", "options": ["QP", "QC", "QI", "All of them"], "correctIndex": 1, "sources": ["بنك الكواليتي #35"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 120}, {"uid": "qb_36", "kind": "mcq", "text": "According to Juran model, measurement of out come, measurement of current performance, measurement of key process, refers to…..", "options": ["Planning", "Improve", "Control", "All of them"], "correctIndex": 2, "sources": ["بنك الكواليتي #36"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 121}, {"uid": "qb_37", "kind": "mcq", "text": "According to donabedian model, ….. refers to the resources that are invested in ahealth program and processed in a various way", "options": ["Process", "Structure", "Out come", "All of them"], "correctIndex": 1, "sources": ["بنك الكواليتي #37"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 122}, {"uid": "qb_38", "kind": "mcq", "text": "According to donabedian model, which are the following is form types of process…..", "options": ["clinicl", "support", "managerial", "all of them"], "correctIndex": 3, "sources": ["بنك الكواليتي #38"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 123}, {"uid": "qb_39", "kind": "tf", "text": "If we are to make appropriated decisions to truly improve the and services provided to our patient over time, we must collect data that convert with analysis into understandable, useful information", "options": ["True", "False"], "correctIndex": 0, "sources": ["بنك الكواليتي #39"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 124}, {"uid": "qb_40", "kind": "tf", "text": "In the past, we relied upon our opinion, logic intuition", "options": ["True", "False"], "correctIndex": 0, "sources": ["بنك الكواليتي #40"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 125}, {"uid": "qb_41", "kind": "tf", "text": "Managing team is an art only", "options": ["True", "False"], "correctIndex": 1, "sources": ["بنك الكواليتي #41"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 126}, {"uid": "qb_42", "kind": "tf", "text": "Accept improvement projects is one of the team responsibility", "options": ["True", "False"], "correctIndex": 0, "sources": ["بنك الكواليتي #42"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 127}, {"uid": "qb_43", "kind": "mcq", "text": "The ….. is about coping with complexity through organization, setting a goal", "options": ["Leadership", "Manaement", "Both of them", "None of them"], "correctIndex": 1, "sources": ["بنك الكواليتي #43"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 128}, {"uid": "qb_44", "kind": "tf", "text": "The PDCA cycle was lated adapted by deming as a plan, do, study, act", "options": ["True", "False"], "correctIndex": 0, "sources": ["بنك الكواليتي #44"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 129}, {"uid": "qb_45", "kind": "mcq", "text": "The ….. is a key type of pattern indicating ageneral tendency or dirction of events or conditions", "options": ["QI", "Trend", "QC", "TQM"], "correctIndex": 1, "sources": ["بنك الكواليتي #45"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 130}, {"uid": "qb_46", "kind": "tf", "text": "Strategic planning create organizational focus", "options": ["True", "False"], "correctIndex": 0, "sources": ["بنك الكواليتي #46"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 131}, {"uid": "qb_47", "kind": "mcq", "text": "Step….. refers to assessment of internal enviroment, according to strategic planning", "options": ["2", "1", "3", "4"], "correctIndex": 0, "sources": ["بنك الكواليتي #47"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 132}, {"uid": "qb_48", "kind": "mcq", "text": "Step….. refers to issue analysis, according to strategic planning", "options": ["2", "1", "3", "4"], "correctIndex": 2, "sources": ["بنك الكواليتي #48"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 133}, {"uid": "qb_49", "kind": "tf", "text": "Step 4 of strategic analysis is gap analysis to determine changes for current strategty", "options": ["True", "False"], "correctIndex": 0, "sources": ["بنك الكواليتي #49"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 134}, {"uid": "qb_50", "kind": "mcq", "text": "Step 1 of strategic analysis refer to assessment of…..", "options": ["Internal", "External", "A&B", "None of them"], "correctIndex": 1, "sources": ["بنك الكواليتي #50"], "tag": "بنك الكواليتي", "tag_cls": "pill-amber", "cat": "bank", "hook": "", "correction": "", "filters": ["bank"], "num": 135}], "written": [], "predicted": null, "trueList": [{"num": 1, "uid": "qb_13", "text": "The qualitybis consistent supply of productor service according to expected standers", "sources": "بنك الكواليتي #13", "hook": ""}, {"num": 2, "uid": "qb_17", "text": "The team is the basic unit of quality structures", "sources": "بنك الكواليتي #17", "hook": ""}, {"num": 3, "uid": "qb_19", "text": "According to stages of team growth, performingand solving problems and implementing changes", "sources": "بنك الكواليتي #19", "hook": ""}, {"num": 4, "uid": "qb_26", "text": "P.D.C.A act to hold gains or re-adjust", "sources": "بنك الكواليتي #26", "hook": ""}, {"num": 5, "uid": "qb_30", "text": "Anything to assess orimprove quality can be considered as quality assurance", "sources": "بنك الكواليتي #30", "hook": ""}, {"num": 6, "uid": "qb_39", "text": "If we are to make appropriated decisions to truly improve the and services provided to our patient over time, we must collect data that convert with analysis into understandable, useful information", "sources": "بنك الكواليتي #39", "hook": ""}, {"num": 7, "uid": "qb_40", "text": "In the past, we relied upon our opinion, logic intuition", "sources": "بنك الكواليتي #40", "hook": ""}, {"num": 8, "uid": "qb_42", "text": "Accept improvement projects is one of the team responsibility", "sources": "بنك الكواليتي #42", "hook": ""}, {"num": 9, "uid": "qb_44", "text": "The PDCA cycle was lated adapted by deming as a plan, do, study, act", "sources": "بنك الكواليتي #44", "hook": ""}, {"num": 10, "uid": "qb_46", "text": "Strategic planning create organizational focus", "sources": "بنك الكواليتي #46", "hook": ""}, {"num": 11, "uid": "qb_49", "text": "Step 4 of strategic analysis is gap analysis to determine changes for current strategty", "sources": "بنك الكواليتي #49", "hook": ""}], "tfStats": {"total": 18, "true": 11, "false": 7, "truePct": 61.1, "falsePct": 38.9}, "summaries": [{"tag": "PT9 · PT10", "tag_cls": "pill-hot", "title": "Accreditation vs Licensure vs Certification", "bullets": ["Accreditation = VOLUNTARY process, applies ONLY to ORGANIZATIONS (hospital accreditation = collective patient-oriented commitment).", "Licensure = GOVERNMENTAL authority grants permission to protect public health & safety (minimum standards; individuals & organizations).", "Certification = may apply to individuals and organizations (advanced/specialty standard)."]}, {"tag": "Leader", "tag_cls": "pill-blue", "title": "Leadership vs Management & Mission/Vision", "bullets": ["Management = coping with COMPLEXITY (planning, budgeting, organizing, staffing, controlling).", "Leadership = coping with CHANGE (developing vision, aligning subsystems, creative).", "Mission = reason for existing / \"whom do we serve\" → direction is BUILT UPON mission.", "Vision = future measurable goals / clarifies direction → direction is GUIDED BY vision.", "Goals = broad/abstract · Objectives = specific, narrow, concrete, action-oriented."]}, {"tag": "Customer", "tag_cls": "pill-amber", "title": "Healthcare Customer & 4 Service Theories", "bullets": ["New yardstick of healthcare performance = Customer Service.", "Unhappy customer tells ≥9 people · 13% tell >20 people · Costs 5–6× more to get a new customer than keep an old one.", "Emotional labor (talking, explaining, respect) is MORE challenging than physical labor (transporting patient).", "Quality in fact = Conformance to standards · Quality in perception = Expectations of customer · Moment of Truth = impression episode.", "Theory 1 = Two sides of customer perception · Theory 4 = Perceived risk & related cost."]}, {"tag": "Models", "tag_cls": "pill-true", "title": "Donabedian · Cycles · Strategic Planning", "bullets": ["Donabedian: Structure (resources) → Process (clinical, support, governance) → Outcome (clinical, functional, perceived).", "Shewhart (PDCA) = 50% Plan · Deming (PDSA) = 25% Plan (triangle).", "SWOT: Strengths (competitive advantages) · Weaknesses (don’t compete well) · Opportunities (expand presence) · Threats (shifting demographics).", "Strategic review: quarterly by board. Step 1 = External · Step 2 = Internal · Step 3 = Issue · Step 4 = Gap analysis · Last = Measure & control."]}], "blueprintHtml": "\n<div class=\"panel-box\" style=\"border-color:rgba(234,184,108,0.46);background:var(--amber-bg);\">\n  <h2 class=\"panel-title\" style=\"color:var(--amber);\">تنبيهات وتعديلات مهمة قبل امتحان الجودة (الأحد 17 يناير)<\/h2>\n  <ul class=\"bp-list\">\n    <li><b>تحذير PT10 الحقيقي:<\/b> الـ <b>7 أسئلة<\/b> بتوع <code>PT9<\/code> (Accreditation / Licensure / Certification) اللي الناس افتكرتهم ملغيين <b>جم فعلاً في فاينل PT10!<\/b> موجودين هنا في أول فلتر.<\/li>\n    <li><b>تعديلات PT8 الرسمية (Ultradata):<\/b> رقم <b>40 = A<\/b> (<code>Leaders<\/code>) · رقم <b>56 = D<\/b> (<code>b &amp; c<\/code>).<\/li>\n    <li><b>أكتر سؤالين بيلخبطوا:<\/b> <code>Built upon<\/code> → <b>Mission<\/b> · <code>Guided by<\/code> → <b>Vision<\/b>.<\/li>\n    <li><b>Management vs Leaders:<\/b> <code>Complexity<\/code> → Management · <code>Change<\/code> → Leaders.<\/li>\n    <li><b>Quality in fact vs perception:<\/b> <code>in fact<\/code> → Conformance to standards · <code>in perception<\/code> → Customer expectations.<\/li>\n    <li><b>الأرقام الذهبية:<\/b> Unhappy tells <b>9<\/b> · 13% tell <b>&gt;20<\/b> · New customer costs <b>5–6×<\/b> · Shewhart Plan <b>50%<\/b> · Deming Plan <b>25%<\/b>.<\/li>\n  <\/ul>\n<\/div>\n", "flashcards": [{"uid": "qf1", "cat": "Accreditation", "q": "Accreditation vs Licensure vs Certification؟", "ans": ["Accreditation = Voluntary, ORGANIZATIONS only", "Licensure = Governmental, minimum standards (safety)", "Certification = individuals & organizations"], "note": "PT9 · PT10 الـ 7 أسئلة!"}, {"uid": "qf2", "cat": "Leader & Vision", "q": "Built upon vs Guided by؟", "ans": ["BUILT upon = Mission", "GUIDED by = Vision"], "note": "PT8 #48 و#51!"}, {"uid": "qf3", "cat": "Leader & Vision", "q": "Complexity vs Change؟", "ans": ["Complexity = Management", "Change = Leaders"], "note": "PT8 #26 و#27."}, {"uid": "qf4", "cat": "Leader & Vision", "q": "Goals vs Objectives؟", "ans": ["Goals = broad / abstract", "Objectives = specific, narrow, concrete"], "note": "PT8 #52 و#53."}, {"uid": "qf5", "cat": "Customer", "q": "أرقام العميل غير الراضي وتكلفة العميل الجديد؟", "ans": ["Unhappy tells ≥ 9 people", "13% tell > 20 people", "New customer costs 5–6× more"], "note": "PT8 #59 · #60 · #66."}, {"uid": "qf6", "cat": "Customer", "q": "Quality in fact vs Quality in perception؟", "ans": ["Quality in fact = Conformance to standards", "Quality in perception = Customer expectations"], "note": "PT8 #76 و#78."}, {"uid": "qf7", "cat": "Customer", "q": "Theory 1 vs Theory 4 & Moment of Truth؟", "ans": ["1st theory = two sides of perception", "4th theory = perceived risk & cost", "Moment of truth = contact/impression episode"], "note": "PT8 #77 · #79 · #80."}, {"uid": "qf8", "cat": "Models & Cycles", "q": "Shewhart Plan % مقابل Deming Plan %؟", "ans": ["Shewhart (PDCA) = 50% Plan", "Deming (PDSA) = 25% Plan"], "note": "PT8 #30 و#31."}, {"uid": "qf9", "cat": "Models & Cycles", "q": "SWOT: Strengths · Weaknesses · Opportunities · Threats؟", "ans": ["S: competitive advantages · W: not compete well", "O: expand presence · T: shifting demographics"], "note": "PT8 #36–39."}, {"uid": "qf10", "cat": "Models & Cycles", "q": "Donabedian Model الـ 3 مكونات؟", "ans": ["Structure (resources) · Process · Outcome"], "note": "Control مش من Donabedian!"}, {"uid": "qf11", "cat": "Models & Cycles", "q": "مراجعة خطة الاستراتيجية وتكرارها؟", "ans": ["Board review: Quarterly", "Strategic planning: at least once/year"], "note": "PT8 #49 و#55."}, {"uid": "qf12", "cat": "Models & Cycles", "q": "TQM era & Crimean War dates؟", "ans": ["TQM era = 1950–1970", "Crimean War = 1854–1856"], "note": "PT8 #5 و#7."}], "cardCats": ["all", "Accreditation", "Leader & Vision", "Customer", "Models & Cycles"]}</script>
+  <script>
+    (function () {
+      const DATA = JSON.parse(document.getElementById('payload').textContent);
+      const STORE_KEY = DATA.storeKey;
+      let state = { saved: {}, quiz: {}, wrongFirst: {}, mode: 'cram', filter: DATA.defaultFilter || 'all', q: '' };
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') state.saved = parsed.saved || {};
+        }
+      } catch (e) {}
+
+      const expandedOpts = {};
+      const flippedCard = {};
+      const wrRevealed = {};
+      let wrRecallMode = false;
+      let cardCat = 'all';
+      let cardView = 'deck';
+      let cardIdx = 0;
+      let cardOrder = DATA.flashcards.map((_, i) => i);
+      const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+      function persist() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify({ saved: state.saved })); } catch (e) {}
+      }
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function updateProgress() {
+        let done = 0;
+        for (const it of DATA.items) if (state.saved[it.uid]) done++;
+        const total = DATA.items.length;
+        document.getElementById('savedCounter').textContent = `حفظت ${done} / ${total}`;
+        document.getElementById('progFill').style.width = `${total ? Math.round((done / total) * 100) : 0}%`;
+      }
+      function renderItemCard(it, displayNum) {
+        const isSaved = !!state.saved[it.uid];
+        const rightText = it.options[it.correctIndex];
+        const kindLabel = it.kind === 'tf' ? 'T / F' : 'MCQ';
+        let bodyHtml = '';
+        if (state.mode === 'cram') {
+          const showOpts = !!expandedOpts[it.uid];
+          const optsHtml = showOpts && it.options.length > 2
+            ? `<div class="mini-opts">${it.options.map((o, i) => `<span class="mini-opt${i === it.correctIndex ? ' is-right' : ''}">${LETTERS[i]}. ${esc(o)}</span>`).join('')}</div>`
+            : '';
+          const toggleBtn = it.options.length > 2
+            ? `<button class="show-opts-btn" type="button" data-exp="${it.uid}">${showOpts ? 'إخفاء الاختيارات' : 'عرض باقي الاختيارات'}</button>`
+            : '';
+          bodyHtml = `<div class="cram-ans"><span>✓</span><span>${esc(rightText)}</span></div>${toggleBtn}${optsHtml}`;
+          if (it.hook) bodyHtml += `<div class="hook"><b>ملحوظة:</b> ${esc(it.hook)}</div>`;
+          if (it.correction) bodyHtml += `<div class="fix-note">${esc(it.correction)}</div>`;
+        } else {
+          const picked = state.quiz[it.uid];
+          const answered = picked !== undefined;
+          bodyHtml = `<div class="quiz-opts">${it.options.map((o, i) => {
+            const cls = ['quiz-opt'];
+            if (answered) {
+              if (i === it.correctIndex) cls.push('is-correct');
+              else if (i === picked) cls.push('is-wrong');
+            }
+            return `<button type="button" class="${cls.join(' ')}" data-pick="${it.uid}:${i}"><span class="ltr">${LETTERS[i]}</span><span>${esc(o)}</span></button>`;
+          }).join('')}</div>`;
+          if (answered && it.hook) bodyHtml += `<div class="hook"><b>ملحوظة:</b> ${esc(it.hook)}</div>`;
+          if (answered && it.correction) bodyHtml += `<div class="fix-note">${esc(it.correction)}</div>`;
+        }
+        return `
+          <article class="q-card${isSaved ? ' is-saved' : ''}">
+            <div class="q-head">
+              <div class="badges">
+                <span class="num-pill" dir="ltr">#${displayNum}</span>
+                ${it.tag ? `<span class="pill ${esc(it.tag_cls || 'pill-amber')}">${esc(it.tag)}</span>` : ''}
+                <span class="pill pill-muted">${kindLabel}</span>
+                ${it.correction ? '<span class="pill pill-fix">تعديل / تنبيه</span>' : ''}
+              </div>
+              <button class="save-btn${isSaved ? ' is-saved' : ''}" type="button" data-save="${it.uid}">${isSaved ? '✓ حفظته' : 'احفظه'}</button>
+            </div>
+            <div class="src-line">${esc((it.sources || []).join(' · '))}</div>
+            <div class="q-text">${esc(it.text)}</div>
+            ${bodyHtml}
+          </article>
+        `;
+      }
+      function renderWrittenCard(w, displayLabel) {
+        const hidden = wrRecallMode && !wrRevealed[w.id];
+        const tierLabel = w.tier === 'tier1' ? 'أولوية قصوى' : (w.tier === 'tier2' ? 'مرشّح بقوة' : 'تكملة');
+        const tierCls = w.tier === 'tier1' ? 'pill-hot' : (w.tier === 'tier2' ? 'pill-amber' : 'pill-muted');
+        return `
+          <article class="wr-card">
+            <div class="wr-head">
+              <h3 class="wr-title">${displayLabel ? `<span class="num-pill" style="margin-right:6px;">${displayLabel}</span>` : ''}${esc(w.title)}</h3>
+              <div class="badges">
+                <span class="pill ${tierCls}">${tierLabel}</span>
+                ${w.past_tag ? `<span class="pill pill-new">${esc(w.past_tag)}</span>` : ''}
+              </div>
+            </div>
+            ${hidden
+              ? `<button type="button" class="wr-hide-btn" data-wrrev="${w.id}">اكشف التحشيشة والإجابة ↓</button>`
+              : `${w.mnemonic ? `<div class="wr-mnem">التحشيشة: ${esc(w.mnemonic)}</div>` : ''}
+                 <div class="wr-body">${w.html}</div>
+                 ${w.tip ? `<div class="wr-tip">${esc(w.tip)}</div>` : ''}`
+            }
+          </article>
+        `;
+      }
+      function renderPredicted() {
+        const p = DATA.predicted;
+        if (!p) return '<div class="empty">لا يوجد نموذج متوقع.</div>';
+        const q = state.q.trim().toLowerCase();
+        const mPool = (p.mcq_uids || []).map(id => DATA.items.find(x => x.uid === id)).filter(Boolean);
+        const tPool = (p.tf_uids || []).map(id => DATA.items.find(x => x.uid === id)).filter(Boolean);
+        const wPool = (p.written_ids || []).map(id => DATA.written.find(x => x.id === id)).filter(Boolean);
+        const allObj = mPool.concat(tPool);
+        const out = [
+          `<div class="panel-box" style="border-color:rgba(142,197,252,0.44);background:linear-gradient(135deg, rgba(142,197,252,0.12), rgba(34,32,28,0.96));">
+            <div class="panel-title" style="color:var(--blue);">${esc(p.title)}</div>
+            <p class="panel-sub" style="margin:0;">${p.sub_html}</p>
+          </div>`
+        ];
+        if (state.mode === 'quiz' && allObj.length) {
+          let ans = 0, right = 0;
+          for (const it of allObj) { const pk = state.quiz[it.uid]; if (pk !== undefined) { ans++; if (pk === it.correctIndex) right++; } }
+          out.push(`<div class="quiz-bar"><span class="quiz-score">نتيجة النموذج المتوقع: ${right} صح من ${ans} (إجمالي ${allObj.length})</span><button type="button" class="quiz-reset-btn" data-quizreset="1">↻ إعادة الاختبار</button></div>`);
+        }
+        if (mPool.length) {
+          out.push(`<div class="sec-banner"><h2>Part I — Multiple Choice Questions (MCQ)</h2><span class="pill pill-new" dir="ltr">${mPool.length} MCQ</span></div>`);
+          mPool.forEach((it, idx) => {
+            if (q && !(`${it.text} ${it.options.join(' ')} ${it.hook} ${it.correction}`).toLowerCase().includes(q)) return;
+            out.push(renderItemCard(it, idx + 1));
+          });
+        }
+        if (tPool.length) {
+          out.push(`<div class="sec-banner"><h2>Part II — True or False</h2><span class="pill pill-new" dir="ltr">${tPool.length} T/F</span></div>`);
+          tPool.forEach((it, idx) => {
+            if (q && !(`${it.text} ${it.hook} ${it.correction}`).toLowerCase().includes(q)) return;
+            out.push(renderItemCard(it, mPool.length + idx + 1));
+          });
+        }
+        if (wPool.length) {
+          out.push(`<div class="sec-banner"><h2>Part III — Short Note / Written Questions</h2><button type="button" class="m-act-btn" id="toggleWrRecall">${wrRecallMode ? 'إظهار كل الإجابات' : 'اختبر نفسك (اخفِ الإجابات)'}</button></div>`);
+          wPool.forEach((w, idx) => {
+            if (q && !(`${w.title} ${w.mnemonic} ${w.html} ${w.tip}`).toLowerCase().includes(q)) return;
+            out.push(renderWrittenCard(w, `Q${idx + 1}`));
+          });
+        }
+        return out.join('');
+      }
+      function renderWritten(f) {
+        const q = state.q.trim().toLowerCase();
+        const pool = DATA.written.filter(w => f === 'written_all' || (w.filters || []).includes(f));
+        const out = [
+          `<div class="panel-box" style="border-color:rgba(234,184,108,0.44);background:var(--amber-bg);">
+            <div class="q-head" style="margin-bottom:4px;">
+              <div class="panel-title" style="color:var(--amber);margin:0;">أسئلة الريتن والمقالي القصير (${pool.length} سؤال)</div>
+              <button type="button" class="m-act-btn" id="toggleWrRecall">${wrRecallMode ? 'إظهار كل الإجابات' : 'اختبر نفسك (اخفِ الإجابات)'}</button>
+            </div>
+            <p class="panel-sub" style="margin:0;">مرتبة من الأهم للأقل مع تحشيشة بالمصري وزرار لإخفاء الإجابات للمراجعة.</p>
+          </div>`
+        ];
+        for (const w of pool) {
+          if (q && !(`${w.title} ${w.past_tag} ${w.mnemonic} ${w.html} ${w.tip}`).toLowerCase().includes(q)) continue;
+          out.push(renderWrittenCard(w, `#${w.rank}`));
+        }
+        return out.length > 1 ? out.join('') : out[0] + '<div class="empty">مفيش أسئلة مطابقة.</div>';
+      }
+      function renderTrueOnly() {
+        const q = state.q.trim().toLowerCase();
+        const s = DATA.tfStats;
+        const out = [
+          `<div class="true-rule-box">
+            <div style="font-size:14px;font-weight:800;color:var(--green);margin-bottom:4px;">جمل True بس في الصح والغلط (${DATA.trueList.length} جملة)</div>
+            <p style="font-size:12.2px;color:#e2d9cb;margin:0;line-height:1.6;">
+              من <b>${s.total}</b> سؤال صح وغلط: <b>${s.true}</b> إجابتهم <b>True</b> (${s.truePct}%) و<b>${s.false}</b> إجابتهم <b>False</b> (${s.falsePct}%). احفظ جمل الـ True دي كويس وأي تغيير رقم أو كلمة معاكسة بيبقى False.
+            </p>
+          </div>`
+        ];
+        for (const t of DATA.trueList) {
+          if (q && !(`t${t.num} ${t.text} ${t.hook} ${t.sources}`).toLowerCase().includes(q)) continue;
+          const isSaved = !!state.saved[t.uid];
+          out.push(`
+            <article class="q-card${isSaved ? ' is-saved' : ''}">
+              <div class="q-head">
+                <div class="badges"><span class="num-pill" dir="ltr">T${t.num}</span><span class="true-pill">TRUE ✓</span></div>
+                <button class="save-btn${isSaved ? ' is-saved' : ''}" type="button" data-save="${t.uid}">${isSaved ? '✓ حفظته' : 'احفظه'}</button>
+              </div>
+              <div class="src-line">${esc(t.sources)}</div>
+              <div class="q-text">${esc(t.text)}</div>
+              ${t.hook ? `<div class="hook">${esc(t.hook)}</div>` : ''}
+            </article>
+          `);
+        }
+        return out.join('');
+      }
+      function renderSummary() {
+        const q = state.q.trim().toLowerCase();
+        const cards = DATA.summaries.filter(s => !q || (`${s.tag} ${s.title} ${s.bullets.join(' ')}`).toLowerCase().includes(q)).map(s => `
+          <div class="sum-card">
+            <h3><span class="pill ${esc(s.tag_cls || 'pill-new')}">${esc(s.tag)}</span><span>${esc(s.title)}</span></h3>
+            <ul class="sum-bullets">${s.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
+          </div>
+        `).join('');
+        return `<div class="sum-grid">${cards || '<div class="empty">مفيش ملخص مطابق.</div>'}</div>`;
+      }
+      function renderCards() {
+        const q = state.q.trim().toLowerCase();
+        const ordered = cardOrder.map(i => DATA.flashcards[i]);
+        const pool = ordered.filter(c => (cardCat === 'all' || c.cat === cardCat) && (!q || (`${c.cat} ${c.q} ${c.ans.join(' ')} ${c.note}`).toLowerCase().includes(q)));
+        if (cardIdx >= pool.length) cardIdx = 0;
+        const headHtml = `
+          <div class="mc-toolbar">
+            <div class="mc-head-row">
+              <span class="mc-title">كاردات سريعة (${pool.length})</span>
+              <div class="mc-view-btns">
+                <button type="button" class="mc-sub${cardView === 'deck' ? ' is-active' : ''}" data-cview="deck">كارت واحد</button>
+                <button type="button" class="mc-sub${cardView === 'grid' ? ' is-active' : ''}" data-cview="grid">عرض الكل</button>
+                <button type="button" class="mc-sub" data-cshuffle="1">خلط</button>
+              </div>
+            </div>
+            <div class="mc-subpills">${DATA.cardCats.map(cat => `<button type="button" class="mc-sub${cardCat === cat ? ' is-active' : ''}" data-ccat="${esc(cat)}">${cat === 'all' ? 'الكل' : esc(cat)}</button>`).join('')}</div>
+          </div>
+        `;
+        function cardHtml(c, iLabel) {
+          const isFlip = !!flippedCard[c.uid];
+          return `
+            <div class="mc-scene" data-cflip="${c.uid}" role="button" tabindex="0">
+              <div class="mc-card-3d${isFlip ? ' is-flipped' : ''}">
+                <div class="mc-face mc-front">
+                  <div class="mc-face-top"><span class="num-pill">${iLabel}</span><span class="pill pill-amber">${esc(c.cat)}</span></div>
+                  <div class="mc-face-q">${esc(c.q)}</div>
+                  <div class="mc-hint">اضغط عشان الكارت يلف ↻</div>
+                </div>
+                <div class="mc-face mc-back">
+                  <div class="mc-face-top"><span class="num-pill">${iLabel}</span><span class="pill pill-new">الإجابة</span></div>
+                  <div class="mc-face-a">${c.ans.map(a => `<div class="mc-ans-bullet">${esc(a)}</div>`).join('')}${c.note ? `<div class="mc-note">${esc(c.note)}</div>` : ''}</div>
+                  <div class="mc-hint">اضغط تاني عشان ترجع ↺</div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        if (!pool.length) return headHtml + '<div class="empty">مفيش كاردات مطابقة.</div>';
+        if (cardView === 'deck') {
+          const cur = pool[cardIdx];
+          return headHtml + `
+            <div class="mc-deck-wrap">
+              <div style="font-size:12px;color:var(--muted);font-weight:700;">كارت ${cardIdx + 1} من ${pool.length}</div>
+              ${cardHtml(cur, `C${cardIdx + 1}`)}
+              <div class="mc-nav-row">
+                <button type="button" class="mc-btn" data-cnav="-1">→ السابق</button>
+                <button type="button" class="mc-btn mc-btn-primary" data-cflip="${cur.uid}">↻ اقلب الكارت</button>
+                <button type="button" class="mc-btn" data-cnav="1">التالي ←</button>
+              </div>
+            </div>
+          `;
+        }
+        return headHtml + `<div class="mc-grid">${pool.map((c, idx) => cardHtml(c, `C${idx + 1}`)).join('')}</div>`;
+      }
+      function renderList(f) {
+        const q = state.q.trim().toLowerCase();
+        const pool = DATA.items.filter(it => {
+          if (f === 'unsaved') { if (state.saved[it.uid]) return false; }
+          else if (f === 'mcq') { if (it.kind !== 'mcq') return false; }
+          else if (f === 'tf') { if (it.kind !== 'tf') return false; }
+          else if (f === 'fixes') { if (!it.correction) return false; }
+          else if (f !== 'all' && f !== 'mcq_all' && !(it.filters || []).includes(f)) return false;
+          if (!q) return true;
+          return (`#${it.num} ${it.cat || ''} ${it.text} ${it.options.join(' ')} ${it.hook || ''} ${it.correction || ''} ${(it.sources || []).join(' ')}`).toLowerCase().includes(q);
+        });
+        const out = [];
+        if (state.mode === 'quiz') {
+          let ans = 0, right = 0;
+          for (const it of pool) { const pk = state.quiz[it.uid]; if (pk !== undefined) { ans++; if (pk === it.correctIndex) right++; } }
+          out.push(`<div class="quiz-bar"><span class="quiz-score">نتيجتك: ${right} صح من ${ans} (إجمالي ${pool.length})</span><button type="button" class="quiz-reset-btn" data-quizreset="1">↻ إعادة الاختبار</button></div>`);
+        }
+        for (const it of pool) out.push(renderItemCard(it, it.num));
+        return out.length ? out.join('') : '<div class="empty">مفيش أسئلة مطابقة للفلتر أو البحث ده.</div>';
+      }
+
+      function render() {
+        const list = document.getElementById('qList');
+        const f = state.filter;
+        if (f === 'predicted') list.innerHTML = renderPredicted();
+        else if (f.startsWith('written_')) list.innerHTML = renderWritten(f);
+        else if (f === 'trueonly') list.innerHTML = renderTrueOnly();
+        else if (f === 'summary') list.innerHTML = renderSummary();
+        else if (f === 'blueprint') list.innerHTML = DATA.blueprintHtml || '<div class="empty">لا يوجد.</div>';
+        else if (f === 'cards') list.innerHTML = renderCards();
+        else list.innerHTML = renderList(f);
+        updateProgress();
+      }
+      function setDrawer(open) {
+        document.getElementById('filtersStrip').classList.toggle('is-open', open);
+        document.getElementById('drawerScrim').classList.toggle('is-open', open);
+      }
+      function selectFilter(f) {
+        document.querySelectorAll('.sb-item').forEach(c => c.classList.toggle('is-active', c.dataset.filter === f));
+        state.filter = f; setDrawer(false); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.getElementById('modeCram').addEventListener('click', () => {
+        state.mode = 'cram'; document.getElementById('modeCram').classList.add('is-active'); document.getElementById('modeQuiz').classList.remove('is-active'); render();
+      });
+      document.getElementById('modeQuiz').addEventListener('click', () => {
+        state.mode = 'quiz'; document.getElementById('modeQuiz').classList.add('is-active'); document.getElementById('modeCram').classList.remove('is-active'); render();
+      });
+      document.getElementById('searchInput').addEventListener('input', (e) => { state.q = e.target.value; render(); });
+      document.getElementById('openDrawer').addEventListener('click', () => setDrawer(true));
+      document.getElementById('closeDrawer').addEventListener('click', () => setDrawer(false));
+      document.getElementById('drawerScrim').addEventListener('click', () => setDrawer(false));
+      document.getElementById('filtersStrip').addEventListener('click', (e) => {
+        const btn = e.target.closest('.sb-item'); if (btn) selectFilter(btn.dataset.filter);
+      });
+      document.querySelectorAll('[data-jump]').forEach(btn => btn.addEventListener('click', () => selectFilter(btn.dataset.jump)));
+      document.getElementById('scrollTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      document.getElementById('resetSaved').addEventListener('click', () => {
+        if (!confirm('متأكد تمسح كل علامات الحفظ؟')) return;
+        state.saved = {}; state.quiz = {}; state.wrongFirst = {}; persist(); render();
+      });
+
+      document.getElementById('qList').addEventListener('click', (e) => {
+        const wrTog = e.target.closest('#toggleWrRecall');
+        if (wrTog) { wrRecallMode = !wrRecallMode; Object.keys(wrRevealed).forEach(k => delete wrRevealed[k]); render(); return; }
+        const wrRev = e.target.closest('[data-wrrev]');
+        if (wrRev) { wrRevealed[wrRev.dataset.wrrev] = true; render(); return; }
+
+        const save = e.target.closest('[data-save]');
+        if (save) { const id = save.dataset.save; if (state.saved[id]) delete state.saved[id]; else state.saved[id] = 1; persist(); render(); return; }
+        const exp = e.target.closest('[data-exp]');
+        if (exp) { expandedOpts[exp.dataset.exp] = !expandedOpts[exp.dataset.exp]; render(); return; }
+        const pick = e.target.closest('[data-pick]');
+        if (pick) {
+          const [id, idxStr] = pick.dataset.pick.split(':');
+          const idx = Number(idxStr);
+          const item = DATA.items.find(x => x.uid === id);
+          const isFirst = state.quiz[id] === undefined && !state.wrongFirst[id];
+          state.quiz[id] = idx;
+          if (item) {
+            if (idx === item.correctIndex && isFirst) { state.saved[id] = 1; persist(); }
+            else if (idx !== item.correctIndex && isFirst) { state.wrongFirst[id] = 1; }
+          }
+          render(); return;
+        }
+        const qreset = e.target.closest('[data-quizreset]');
+        if (qreset) { state.quiz = {}; state.wrongFirst = {}; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+
+        const cview = e.target.closest('[data-cview]');
+        if (cview) { cardView = cview.dataset.cview; render(); return; }
+        const ccat = e.target.closest('[data-ccat]');
+        if (ccat) { cardCat = ccat.dataset.ccat; cardIdx = 0; render(); return; }
+        const cshuf = e.target.closest('[data-cshuffle]');
+        if (cshuf) {
+          for (let i = cardOrder.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = cardOrder[i]; cardOrder[i] = cardOrder[j]; cardOrder[j] = t; }
+          cardIdx = 0; render(); return;
+        }
+        const cnav = e.target.closest('[data-cnav]');
+        if (cnav) {
+          const q = state.q.trim().toLowerCase();
+          const poolLen = DATA.flashcards.filter(c => (cardCat === 'all' || c.cat === cardCat) && (!q || (`${c.cat} ${c.q} ${c.ans.join(' ')} ${c.note}`).toLowerCase().includes(q))).length || 1;
+          cardIdx = (cardIdx + Number(cnav.dataset.cnav) + poolLen) % poolLen; render(); return;
+        }
+        const cflip = e.target.closest('[data-cflip]');
+        if (cflip) { flippedCard[cflip.dataset.cflip] = !flippedCard[cflip.dataset.cflip]; render(); }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

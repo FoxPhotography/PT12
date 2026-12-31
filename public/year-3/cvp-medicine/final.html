@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CVP Medicine — الفاينل الشامل (214 MCQ) | pivot</title>
+  <meta name="description" content="94 سؤال Chest (Asthma · COPD · TB · Lung Cancer · Abscess) + 120 سؤال Cardio د. أحمد المرسي + ملخصات وكاردات." />
+  <meta property="og:title" content="CVP Medicine — الفاينل الشامل (214 MCQ) | pivot" />
+  <meta property="og:description" content="94 سؤال Chest (Asthma · COPD · TB · Lung Cancer · Abscess) + 120 سؤال Cardio د. أحمد المرسي + ملخصات وكاردات." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #191815;
+      --surface: #22201c;
+      --surface-2: #2c2924;
+      --border: rgba(251, 230, 206, 0.14);
+      --border-soft: rgba(251, 230, 206, 0.08);
+      --cream: #fbe6ce;
+      --text: #f3eadc;
+      --muted: #b6b1a3;
+      --burgundy: #8a2a1f;
+      --burgundy-soft: rgba(138, 42, 31, 0.24);
+      --green: #c2d09f;
+      --green-bg: rgba(194, 208, 159, 0.14);
+      --green-border: rgba(194, 208, 159, 0.42);
+      --amber: #eab86c;
+      --amber-bg: rgba(234, 184, 108, 0.14);
+      --red: #f28b82;
+      --red-bg: rgba(242, 139, 130, 0.15);
+      --blue: #8ec5fc;
+      --blue-bg: rgba(142, 197, 252, 0.13);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background:
+        radial-gradient(900px 420px at 85% -10%, rgba(138, 42, 31, 0.22), transparent 60%),
+        radial-gradient(700px 360px at 10% 0%, rgba(194, 208, 159, 0.10), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', system-ui, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(25, 24, 21, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+    .topbar-inner { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+    .title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--burgundy); box-shadow: 0 0 0 3px var(--burgundy-soft); flex-shrink: 0; }
+    .brand h1 { margin: 0; font-size: 15.5px; font-weight: 800; color: var(--cream); }
+    .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .back-pill, .counter-pill {
+      text-decoration: none; font-size: 11.5px; font-weight: 700; color: var(--cream);
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 3px 10px; border-radius: 99px; white-space: nowrap;
+    }
+    .back-pill:hover { border-color: rgba(251,230,206,0.42); }
+    .prog-track { height: 4px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; }
+    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--burgundy), var(--amber), var(--green)); transition: width .25s ease; }
+    .controls-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .mode-switch {
+      display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 3px; flex-shrink: 0;
+    }
+    .mode-btn {
+      border: 0; background: transparent; color: var(--muted); font-family: inherit;
+      font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 8px; cursor: pointer; white-space: nowrap;
+    }
+    .mode-btn.is-active { background: var(--cream); color: #191815; }
+    .search-box { flex: 1; min-width: 170px; }
+    .search-box input {
+      width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      color: var(--cream); font-family: inherit; font-size: 13px; padding: 7px 11px; outline: none;
+    }
+    .search-box input:focus { border-color: rgba(251,230,206,0.42); }
+
+    .menu-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--cream);
+      font-family: inherit; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 99px;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .drawer-scrim { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(10, 9, 8, 0.65); backdrop-filter: blur(3px); }
+    .drawer-scrim.is-open { display: block; }
+
+    .shell {
+      max-width: 1240px; margin: 0 auto; padding: 14px 14px 56px;
+      display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start;
+    }
+    .main-col { min-width: 0; }
+    .sidebar {
+      position: fixed; top: 0; right: 0; bottom: 0; width: 276px; max-width: 86vw; z-index: 70;
+      background: #1e1c18; border-left: 1px solid var(--border);
+      padding: 14px 12px 28px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 12px;
+      transform: translateX(105%); transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: -12px 0 36px rgba(0,0,0,0.45);
+    }
+    .sidebar.is-open { transform: translateX(0); }
+    .sb-close-row { display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--border-soft); }
+    .sb-title { font-size: 13px; font-weight: 800; color: var(--cream); }
+    .sb-close-btn { border: 1px solid var(--border); background: var(--surface-2); color: var(--cream); border-radius: 8px; width: 28px; height: 28px; cursor: pointer; font-size: 14px; line-height: 1; }
+    .sb-group { display: flex; flex-direction: column; gap: 5px; }
+    .sb-kicker { font-size: 10.5px; font-weight: 800; color: var(--muted); padding: 0 8px 2px; letter-spacing: 0.2px; }
+    .sb-divider { height: 1px; background: var(--border-soft); margin: 2px 6px; }
+    .sb-item {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      border: 1px solid transparent; background: transparent; color: var(--muted);
+      font-family: inherit; font-size: 12.5px; font-weight: 700; text-align: right;
+      padding: 7px 10px; border-radius: 10px; cursor: pointer; transition: background .14s ease, color .14s ease;
+    }
+    .sb-item:hover { background: rgba(255,255,255,0.05); color: var(--cream); }
+    .sb-item.is-active { background: var(--burgundy); border-color: #a93b2d; color: #fff; }
+    .sb-count {
+      font-family: 'Inter', system-ui, sans-serif; font-size: 11px; font-weight: 700;
+      padding: 1px 7px; border-radius: 99px; background: rgba(255,255,255,0.08); color: var(--cream); flex-shrink: 0;
+    }
+    .sb-item.is-active .sb-count { background: rgba(0,0,0,0.28); color: #fff; }
+    .sb-item-true { color: var(--green); border-color: rgba(194,208,159,0.22); background: rgba(194,208,159,0.06); }
+    .sb-item-true.is-active { background: #4a5d32; border-color: var(--green); color: #fff; }
+    .sb-item-mc { color: var(--amber); border-color: rgba(234,184,108,0.22); background: rgba(234,184,108,0.06); }
+    .sb-item-mc.is-active { background: #8a5a19; border-color: var(--amber); color: #fff; }
+    .sb-item-blue { color: var(--blue); border-color: rgba(142,197,252,0.24); background: rgba(142,197,252,0.06); }
+    .sb-item-blue.is-active { background: #26598a; border-color: var(--blue); color: #fff; }
+
+    @media (min-width: 960px) {
+      .menu-btn, .sb-close-row, .drawer-scrim { display: none !important; }
+      .shell { grid-template-columns: 270px minmax(0, 1fr); gap: 18px; }
+      .sidebar {
+        position: sticky; top: 108px; right: auto; bottom: auto; width: auto; max-width: none;
+        transform: none !important; z-index: 10;
+        background: var(--surface); border: 1px solid var(--border); border-left: 1px solid var(--border);
+        border-radius: 16px; box-shadow: none; max-height: calc(100vh - 124px);
+      }
+    }
+
+    .intro-card {
+      background: linear-gradient(135deg, rgba(138, 42, 31, 0.24), rgba(34, 32, 28, 0.96));
+      border: 1px solid rgba(251, 230, 206, 0.2); border-radius: var(--radius);
+      padding: 13px 15px; margin-bottom: 12px;
+    }
+    .intro-title { font-size: 14.5px; font-weight: 800; color: var(--cream); margin-bottom: 4px; }
+    .intro-sub { font-size: 12.2px; color: #ddd2c0; margin: 0 0 10px; line-height: 1.55; }
+    .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    @media (max-width: 540px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+    .stat-box { background: rgba(23,22,19,0.55); border: 1px solid var(--border-soft); border-radius: 10px; padding: 7px 9px; text-align: center; }
+    .stat-num { font-size: 16px; font-weight: 800; color: var(--cream); line-height: 1.2; }
+    .stat-lbl { font-size: 10.5px; color: var(--muted); }
+    .teaser-row { display: grid; grid-template-columns: 1fr; gap: 7px; margin-top: 10px; }
+    @media (min-width: 680px) { .teaser-row { grid-template-columns: 1fr 1fr; } }
+    .teaser-btn {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      width: 100%; border-radius: 10px; padding: 8px 11px; font-family: inherit;
+      font-size: 11.8px; font-weight: 700; cursor: pointer; text-align: right;
+    }
+    .teaser-btn > span:last-child { white-space: nowrap; flex-shrink: 0; }
+    .t-green { border: 1px solid var(--green-border); background: var(--green-bg); color: var(--green); }
+    .t-amber { border: 1px solid rgba(234,184,108,0.45); background: var(--amber-bg); color: var(--amber); }
+    .t-blue { border: 1px solid rgba(142,197,252,0.42); background: var(--blue-bg); color: var(--blue); }
+    .t-red { border: 1px solid rgba(242,139,130,0.45); background: var(--red-bg); color: #ffd4cc; }
+
+    @media (max-width: 540px) {
+      .topbar { padding: 8px 10px; }
+      .topbar-inner { gap: 6px; }
+      .brand h1 { font-size: 13.5px; line-height: 1.3; }
+      .back-pill, .counter-pill { font-size: 10.5px; padding: 2px 8px; }
+      .mode-btn { font-size: 11.5px; padding: 4px 10px; }
+      .search-box input { padding: 6px 10px; font-size: 12.5px; }
+    }
+
+    .q-list { display: flex; flex-direction: column; gap: 10px; }
+    .q-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 13px;
+      transition: border-color .15s ease;
+    }
+    .q-card.is-saved { border-color: var(--green-border); background: linear-gradient(180deg, rgba(194,208,159,0.06), var(--surface)); }
+    .q-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .num-pill { font-family: 'Inter', system-ui, sans-serif; font-weight: 700; font-size: 11.5px; background: var(--cream); color: #191815; padding: 2px 8px; border-radius: 99px; }
+    .pill { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 99px; border: 1px solid transparent; }
+    .pill-hot { background: var(--burgundy-soft); border-color: rgba(217,83,79,0.45); color: #ffcac2; }
+    .pill-amber { background: var(--amber-bg); border-color: rgba(234,184,108,0.4); color: var(--amber); }
+    .pill-new { background: var(--blue-bg); border-color: rgba(142,197,252,0.4); color: var(--blue); }
+    .pill-muted { background: rgba(255,255,255,0.06); border-color: var(--border-soft); color: var(--muted); }
+    .pill-fix { background: var(--red-bg); border-color: rgba(242,139,130,0.48); color: #ffd4cc; }
+    .src-line { font-size: 10.8px; color: var(--muted); margin-bottom: 6px; direction: ltr; text-align: left; font-family: 'Inter', system-ui, sans-serif; }
+    .save-btn { border: 1px solid var(--border); background: rgba(255,255,255,0.04); color: var(--muted); font-family: inherit; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px; cursor: pointer; }
+    .save-btn.is-saved { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
+    .q-text { direction: ltr; text-align: left; font-family: 'Inter', system-ui, sans-serif; font-size: 14px; font-weight: 600; color: var(--cream); line-height: 1.48; margin-bottom: 8px; }
+    .cram-ans {
+      direction: ltr; text-align: left; font-family: 'Inter', system-ui, sans-serif;
+      display: flex; align-items: center; gap: 8px;
+      background: var(--green-bg); border: 1px solid var(--green-border); color: var(--green);
+      border-radius: 10px; padding: 8px 11px; font-size: 13.5px; font-weight: 700;
+    }
+    .show-opts-btn { margin-top: 6px; border: 0; background: none; color: var(--muted); font-family: inherit; font-size: 11px; cursor: pointer; padding: 2px 0; text-decoration: underline; }
+    .mini-opts { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 5px; direction: ltr; }
+    .mini-opt { font-family: 'Inter', system-ui, sans-serif; font-size: 11.5px; padding: 3px 8px; border-radius: 8px; border: 1px solid var(--border-soft); color: var(--muted); background: rgba(255,255,255,0.03); }
+    .mini-opt.is-right { color: var(--green); border-color: var(--green-border); background: var(--green-bg); font-weight: 600; }
+    .quiz-opts { display: grid; grid-template-columns: 1fr; gap: 6px; direction: ltr; }
+    @media (min-width: 640px) { .quiz-opts { grid-template-columns: 1fr 1fr; } }
+    .quiz-opt {
+      display: flex; align-items: center; gap: 8px; text-align: left; font-family: 'Inter', system-ui, sans-serif;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 10px; border-radius: 10px; font-size: 13px; cursor: pointer;
+    }
+    .quiz-opt .ltr { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; font-weight: 700; font-size: 11px; background: rgba(255,255,255,0.08); flex-shrink: 0; }
+    .quiz-opt.is-correct { background: var(--green-bg); border-color: var(--green-border); color: var(--green); font-weight: 700; }
+    .quiz-opt.is-wrong { background: var(--red-bg); border-color: rgba(242,139,130,0.55); color: var(--red); }
+    .hook { margin-top: 7px; font-size: 12px; color: #ddd2c0; background: rgba(255,255,255,0.04); border-right: 3px solid var(--green); border-radius: 6px; padding: 5px 9px; }
+    .fix-note { margin-top: 6px; font-size: 12px; color: #ffd4cc; background: var(--red-bg); border-right: 3px solid var(--red); border-radius: 6px; padding: 6px 9px; }
+    .quiz-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; }
+    .quiz-score { font-size: 12.5px; font-weight: 700; color: var(--cream); }
+    .quiz-reset-btn { border: 1px solid rgba(217,83,79,0.5); background: var(--burgundy-soft); color: #ffd4cc; font-family: inherit; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 99px; cursor: pointer; }
+
+    /* Panels, Blueprint, Written */
+    .panel-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 15px; }
+    .panel-title { font-size: 15px; font-weight: 800; color: var(--cream); margin: 0 0 6px; }
+    .panel-sub { font-size: 12.5px; color: #ddd2c0; margin: 0 0 10px; line-height: 1.6; }
+    .bp-table-wrap { overflow-x: auto; border: 1px solid var(--border-soft); border-radius: 10px; margin-top: 8px; }
+    .bp-table { width: 100%; border-collapse: collapse; min-width: 520px; font-size: 12.2px; }
+    .bp-table th, .bp-table td { padding: 8px 10px; border-bottom: 1px solid var(--border-soft); text-align: right; vertical-align: top; }
+    .bp-table th { background: rgba(255,255,255,0.05); color: var(--cream); font-weight: 800; }
+    .bp-list { margin: 6px 0 0; padding-right: 18px; font-size: 12.5px; color: #e2d9cb; line-height: 1.65; }
+    .bp-list li { margin-bottom: 5px; }
+    .written-body { direction: ltr; text-align: left; font-family: 'Inter', system-ui, sans-serif; font-size: 13px; color: var(--text); line-height: 1.55; margin-top: 8px; }
+    .written-body table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 12.5px; }
+    .written-body th, .written-body td { border: 1px solid var(--border-soft); padding: 7px 9px; text-align: left; vertical-align: top; }
+    .written-body th { background: rgba(255,255,255,0.06); color: var(--cream); }
+    .written-body ol { margin: 6px 0; padding-left: 20px; }
+    .written-body li { margin-bottom: 5px; }
+    .true-rule-box { background: linear-gradient(135deg, rgba(194,208,159,0.16), rgba(34,32,28,0.96)); border: 1px solid var(--green-border); border-radius: var(--radius); padding: 12px 14px; }
+    .true-pill { font-family: 'Inter', system-ui, sans-serif; font-weight: 800; font-size: 11px; background: var(--green); color: #191815; padding: 2px 9px; border-radius: 99px; }
+
+    /* Real Interactive Matching Tables (Click-to-Match, NO ugly native select) */
+    .match-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 13px 14px; }
+    .match-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .match-title { direction: ltr; text-align: left; font-family: 'Inter', system-ui, sans-serif; font-size: 13.5px; font-weight: 700; color: var(--cream); }
+    .match-grid { display: grid; grid-template-columns: 1fr; gap: 10px; direction: ltr; margin-top: 8px; }
+    @media (min-width: 720px) { .match-grid { grid-template-columns: 1fr 1.4fr; } }
+    .match-col { display: flex; flex-direction: column; gap: 7px; }
+    .match-btn {
+      text-align: left; font-family: 'Inter', system-ui, sans-serif; font-size: 12.6px; line-height: 1.42;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 10px; border-radius: 10px; cursor: pointer; display: flex; gap: 8px; align-items: flex-start;
+    }
+    .match-btn .m-badge {
+      width: 22px; height: 22px; border-radius: 6px; flex-shrink: 0;
+      display: grid; place-items: center; font-size: 11px; font-weight: 800;
+      background: rgba(255,255,255,0.08); color: var(--cream);
+    }
+    .match-btn.is-selected { border-color: var(--amber); background: var(--amber-bg); color: var(--cream); }
+    .match-btn.is-matched { border-color: var(--green-border); background: var(--green-bg); color: var(--green); font-weight: 600; }
+    .match-btn.is-matched .m-badge { background: var(--green); color: #191815; }
+    .match-btn.is-wrong { border-color: var(--red); background: var(--red-bg); color: var(--red); }
+    .match-cram-table { width: 100%; border-collapse: collapse; direction: ltr; font-family: 'Inter', system-ui, sans-serif; font-size: 12.6px; margin-top: 6px; }
+    .match-cram-table td { border: 1px solid var(--border-soft); padding: 8px 10px; vertical-align: top; }
+    .match-cram-table td:first-child { width: 34%; font-weight: 700; color: var(--cream); background: rgba(255,255,255,0.03); }
+    .match-cram-table td:last-child { color: var(--green); }
+    .match-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+    .m-act-btn { border: 1px solid var(--border); background: var(--surface-2); color: var(--cream); font-family: inherit; font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 99px; cursor: pointer; }
+
+    /* 3D Flip Flashcards */
+    .mc-toolbar { display: flex; flex-direction: column; gap: 8px; background: linear-gradient(135deg, rgba(234,184,108,0.14), rgba(34,32,28,0.96)); border: 1px solid rgba(234,184,108,0.38); border-radius: var(--radius); padding: 12px; }
+    .mc-head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .mc-title { font-size: 14px; font-weight: 800; color: var(--amber); }
+    .mc-subpills { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+    .mc-subpills::-webkit-scrollbar { display: none; }
+    .mc-sub { flex-shrink: 0; border: 1px solid var(--border); background: rgba(23,22,19,0.55); color: var(--muted); font-family: inherit; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 99px; cursor: pointer; }
+    .mc-sub.is-active { background: var(--amber); border-color: var(--amber); color: #191815; }
+    .mc-view-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    .mc-deck-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .mc-scene { width: 100%; max-width: 640px; min-height: 225px; perspective: 1100px; cursor: pointer; }
+    .mc-card-3d { position: relative; width: 100%; min-height: 225px; transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+    .mc-card-3d.is-flipped { transform: rotateY(180deg); }
+    .mc-face { position: absolute; inset: 0; width: 100%; min-height: 225px; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--border); }
+    .mc-front { background: linear-gradient(160deg, #2a2620, #1f1d19); box-shadow: 0 12px 30px rgba(0,0,0,0.35); }
+    .mc-back { background: linear-gradient(160deg, #25301f, #1d2419); border-color: var(--green-border); transform: rotateY(180deg); }
+    .mc-face-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .mc-face-q { text-align: center; font-size: 16px; font-weight: 800; color: var(--cream); line-height: 1.45; margin: 12px 0; flex: 1; display: flex; align-items: center; justify-content: center; }
+    .mc-face-a { direction: ltr; text-align: center; font-family: 'Inter', system-ui, sans-serif; font-size: 14px; font-weight: 700; color: var(--green); line-height: 1.45; margin: 8px 0; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+    .mc-ans-bullet { background: rgba(194,208,159,0.12); border: 1px solid var(--green-border); border-radius: 10px; padding: 5px 11px; width: fit-content; max-width: 100%; }
+    .mc-note { font-size: 11.5px; color: var(--amber); text-align: center; direction: rtl; }
+    .mc-hint { text-align: center; font-size: 11.5px; color: var(--muted); font-weight: 700; }
+    .mc-nav-row { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .mc-btn { border: 1px solid var(--border); background: var(--surface); color: var(--cream); font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 8px 14px; border-radius: 10px; cursor: pointer; }
+    .mc-btn-primary { background: var(--burgundy); border-color: #a93b2d; color: #fff; }
+    .mc-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 680px) { .mc-grid { grid-template-columns: 1fr 1fr; } }
+    .mc-grid .mc-scene, .mc-grid .mc-card-3d, .mc-grid .mc-face { min-height: 185px; }
+    .mc-grid .mc-face { padding: 12px 13px; border-radius: 14px; }
+    .mc-grid .mc-face-q { font-size: 13.5px; margin: 6px 0; }
+    .mc-grid .mc-face-a { font-size: 12.2px; margin: 6px 0; }
+
+    .footer-actions { margin-top: 16px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .btn-ghost { border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 700; padding: 7px 14px; border-radius: 10px; cursor: pointer; }
+    .empty { text-align: center; color: var(--muted); padding: 36px 12px; font-size: 13.5px; }
+  
+    @media (min-width: 680px) { .teaser-row-3 { grid-template-columns: repeat(3, 1fr); } }
+    .sum-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 720px) { .sum-grid { grid-template-columns: repeat(2, 1fr); } }
+    .sum-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 13px; }
+    .sum-card h3 { margin: 0 0 6px; font-size: 13.5px; font-weight: 800; color: var(--cream); display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .sum-bullets { direction: ltr; text-align: left; margin: 0; padding-left: 17px; font-family: 'Inter', system-ui, sans-serif; font-size: 12.2px; color: #ddd2c0; line-height: 1.52; }
+    .sum-bullets li { margin-bottom: 4px; }
+    .wr-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 13px 14px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .wr-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .wr-title { direction: ltr; text-align: left; font-family: 'Inter', system-ui, sans-serif; font-size: 13.8px; font-weight: 700; color: var(--cream); margin: 0; flex: 1; min-width: 190px; }
+    .wr-mnem {
+      background: rgba(138, 42, 31, 0.22); border: 1px solid rgba(217, 83, 79, 0.42);
+      color: #ffd7d0; border-radius: 10px; padding: 7px 10px; font-size: 12.2px; font-weight: 700; line-height: 1.55;
+    }
+    .wr-body { direction: ltr; text-align: left; font-family: 'Inter', system-ui, sans-serif; font-size: 12.7px; color: var(--text); line-height: 1.55; }
+    .wr-body ul, .wr-body ol { margin: 5px 0; padding-left: 19px; }
+    .wr-body li { margin-bottom: 4px; }
+    .wr-body p { margin: 5px 0; }
+    .wr-body table { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 12px; display: block; overflow-x: auto; }
+    .wr-body th, .wr-body td { border: 1px solid var(--border-soft); padding: 6px 8px; text-align: left; vertical-align: top; }
+    .wr-body th { background: rgba(255,255,255,0.06); color: var(--cream); font-weight: 700; }
+    .wr-tip { font-size: 11.8px; color: var(--muted); border-right: 3px solid var(--amber); background: rgba(234,184,108,0.08); border-radius: 6px; padding: 5px 9px; }
+    .wr-hide-btn {
+      border: 1px dashed rgba(251, 230, 206, 0.34); background: rgba(255,255,255,0.03); color: var(--cream);
+      font-family: inherit; font-size: 12px; font-weight: 700; padding: 9px 12px; border-radius: 10px; cursor: pointer; text-align: center;
+    }
+    .wr-hide-btn:hover { background: rgba(255,255,255,0.07); }
+    .sec-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      background: linear-gradient(135deg, rgba(138,42,31,0.28), rgba(34,32,28,0.96));
+      border: 1px solid rgba(251,230,206,0.22); border-radius: 12px; padding: 10px 13px; margin-top: 6px;
+    }
+    .sec-banner h2 { margin: 0; font-size: 14px; font-weight: 800; color: var(--cream); }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="title-row">
+        <div class="brand">
+          <button class="menu-btn" id="openDrawer" type="button" aria-label="فتح القائمة">☰ الأقسام</button>
+          <span class="brand-dot"></span>
+          <h1>CVP Medicine — الفاينل (214 MCQ)</h1>
+        </div>
+        <div class="nav-links">
+          <a class="back-pill" href="/year-3/cvp-medicine/midterm">محاضرات الكارديو</a>
+          <a class="back-pill" href="/">الرئيسية</a>
+          <span class="counter-pill" id="savedCounter">حفظت 0 / 214</span>
+        </div>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+      <div class="controls-row">
+        <div class="mode-switch" role="tablist">
+          <button class="mode-btn is-active" id="modeCram" type="button">حفظ سريع</button>
+          <button class="mode-btn" id="modeQuiz" type="button">اختبر نفسك</button>
+        </div>
+        <div class="search-box">
+          <input id="searchInput" type="search" placeholder="ابحث بكلمة (Asthma, COPD, TB, Cancer, Abscess, Valve...)" autocomplete="off" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-scrim" id="drawerScrim"></div>
+
+  <div class="shell">
+    <aside class="sidebar" id="filtersStrip" aria-label="الأقسام والفلاتر">
+      <div class="sb-close-row">
+        <span class="sb-title">الأقسام</span>
+        <button class="sb-close-btn" id="closeDrawer" type="button" aria-label="إغلاق القائمة">✕</button>
+      </div>
+      <div class="sb-group">
+        <div class="sb-kicker">بنك الـ MCQ (214)</div>
+        <button class="sb-item is-active" data-filter="all" type="button"><span>الكل (Chest + Cardio)</span><span class="sb-count" dir="ltr">214</span></button>
+        <button class="sb-item sb-item-blue" data-filter="chest" type="button"><span>بنك الـ Chest كامل (جديد)</span><span class="sb-count" dir="ltr">94</span></button>
+        <button class="sb-item" data-filter="cardio_final" type="button"><span>بنك الكارديو للفاينل</span><span class="sb-count" dir="ltr">100</span></button>
+        <button class="sb-item" data-filter="cardio_all" type="button"><span>كل الكارديو (فاينل + ميد)</span><span class="sb-count" dir="ltr">120</span></button>
+        <button class="sb-item" data-filter="asthma_copd" type="button"><span>Asthma · COPD</span><span class="sb-count" dir="ltr">37</span></button>
+        <button class="sb-item" data-filter="tb_cancer" type="button"><span>TB · Cancer · Abscess</span><span class="sb-count" dir="ltr">46</span></button>
+        <button class="sb-item" data-filter="fixes" type="button"><span>ملاحظات مفتاح البنك</span><span class="sb-count" dir="ltr">3</span></button>
+        <button class="sb-item" data-filter="unsaved" type="button"><span>لسه ما اتحفظش</span><span class="sb-count" dir="ltr">•••</span></button>
+      </div>
+      <div class="sb-divider"></div>
+      <div class="sb-group">
+        <div class="sb-kicker">ملخص وكاردات</div>
+        <button class="sb-item sb-item-true" data-filter="summary" type="button"><span>زبدة الـ Chest · الكارديو</span><span class="sb-count" dir="ltr">6</span></button>
+        <button class="sb-item sb-item-mc" data-filter="cards" type="button"><span>كاردات سريعة</span><span class="sb-count" dir="ltr">18</span></button>
+      </div>
+    </aside>
+
+    <main class="main-col">
+      <section class="intro-card">
+        <div class="intro-title">باطنة ميديسن — الامتحان الإلكتروني (الثلاثاء 5 يناير · 1–3 م)</div>
+        <p class="intro-sub">مجمّع النصين في مكان واحد بدون تكرار: <b>94 سؤال Chest</b> (بنك 2024 + فرق PT9) + <b>120 سؤال Cardio</b> (بنك د. أحمد المرسي: 100 فاينل + 20 ميد).</p>
+        <div class="stat-grid">
+          <div class="stat-box"><div class="stat-num" dir="ltr">214</div><div class="stat-lbl">إجمالي MCQ</div></div>
+          <div class="stat-box"><div class="stat-num" dir="ltr">94</div><div class="stat-lbl">Chest (جديد)</div></div>
+          <div class="stat-box"><div class="stat-num" dir="ltr">100</div><div class="stat-lbl">Cardio فاينل</div></div>
+          <div class="stat-box"><div class="stat-num" dir="ltr">18</div><div class="stat-lbl">كارت سريع</div></div>
+        </div>
+        <div class="fix-note" style="margin-top:10px;border-right-color:var(--amber);background:var(--amber-bg);color:var(--cream);line-height:1.7;"><b>تحديث الجروبات (22 · 31 ديسمبر):</b> جزء الكارديو من بنك د. أحمد المرسي (كامل هنا)، وجزء الشيست تراجع فيه <b>فويس الشيست الـ 10 دقايق</b> وبوربوينت <span dir="ltr"><code>Asthma-COPD-TB-LungCancer.pptx</code></span> مع الـ 94 سؤال هنا!</div>
+        <div class="teaser-row teaser-row-3">
+          <button class="teaser-btn t-blue" data-jump="chest" type="button"><span>بنك الـ Chest كامل (94 سؤال)</span><span>افتحه ←</span></button>
+          <button class="teaser-btn t-green" data-jump="summary" type="button"><span>زبدة الـ Chest · الكارديو</span><span>افتحها ←</span></button>
+          <button class="teaser-btn t-amber" data-jump="cards" type="button"><span>كاردات سريعة (18 كارت)</span><span>افتحها ←</span></button>
+        </div>
+      </section>
+
+      <div class="q-list" id="qList"></div>
+
+      <div class="footer-actions">
+        <button class="btn-ghost" id="resetSaved" type="button">تصفير علامات الحفظ</button>
+        <button class="btn-ghost" id="scrollTop" type="button">↑ فوق</button>
+      </div>
+    </main>
+  </div>
+
+  <script id="payload" type="application/json">{"storeKey": "pt12_cvp_med_final_v1", "defaultFilter": "all", "items": [{"uid": "ch_01", "kind": "mcq", "text": "Which of these is the most important risk factor for COPD?", "options": ["Smoking", "Air pollution", "Genetics", "All of the above"], "correctIndex": 3, "sources": ["Chest Bank #1"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "copd", "hook": "مفتاح البنك مسطّر All of the above (وخلّي بالك في #28: most common cause = Smoking).", "correction": "", "filters": ["chest", "asthma_copd"], "num": 1}, {"uid": "ch_02", "kind": "mcq", "text": "Which is NOT a cause of finger clubbing?", "options": ["Empyema", "Bronchogenic carcinoma", "COPD", "Cystic fibrosis"], "correctIndex": 2, "sources": ["Chest Bank #2"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "copd", "hook": "الـ COPD لوحدها مش بتعمل finger clubbing!", "correction": "", "filters": ["chest", "asthma_copd"], "num": 2}, {"uid": "ch_03", "kind": "mcq", "text": "COPD makes it harder to breathe because:", "options": ["The walls of the airways in the lungs become thick and inflamed", "The airways are clogged with excess mucus", "The lungs lose their elasticity", "All of the above"], "correctIndex": 3, "sources": ["Chest Bank #3"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "copd", "hook": "", "correction": "", "filters": ["chest", "asthma_copd"], "num": 3}, {"uid": "ch_04", "kind": "mcq", "text": "The following are Asthma potential triggers:", "options": ["Dust mites", "Pets", "Smoking", "All of the above"], "correctIndex": 3, "sources": ["Chest Bank #4"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "asthma", "hook": "", "correction": "", "filters": ["chest", "asthma_copd"], "num": 4}, {"uid": "ch_05", "kind": "mcq", "text": "Which of the following is NOT characteristic of asthma?", "options": ["Increase in IgG immunoglobulins", "Airway hyperresponsiveness", "Infiltration of eosinophils into the airways", "Increased mucus production"], "correctIndex": 0, "sources": ["Chest Bank #5"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "asthma", "hook": "في الربو الـ IgE (مش IgG) هو اللي بيعلى.", "correction": "", "filters": ["chest", "asthma_copd"], "num": 5}, {"uid": "ch_06", "kind": "mcq", "text": "Why is COPD underdiagnosed?", "options": ["The symptoms are often mild and may go unnoticed", "The disease is so rare that doctors do not recognize the symptoms", "There are no reliable tests to diagnose COPD", "The rapid progression of the disease means patients often die before it can be diagnosed"], "correctIndex": 0, "sources": ["Chest Bank #6"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "copd", "hook": "", "correction": "", "filters": ["chest", "asthma_copd"], "num": 6}, {"uid": "ch_07", "kind": "mcq", "text": "When the lungs overreact to swell or tighten up, it is usually caused by a stimulus often referred to as a:", "options": ["Cause", "Trigger", "Activator", "Initiator"], "correctIndex": 1, "sources": ["Chest Bank #7"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "asthma", "hook": "", "correction": "", "filters": ["chest", "asthma_copd"], "num": 7}, {"uid": "ch_08", "kind": "mcq", "text": "When COPD reaches an advanced stage, what treatment might be prescribed?", "options": ["Pulmonary rehabilitation", "Surgery", "Chemotherapy", "Pulmonary rehabilitation and surgery"], "correctIndex": 3, "sources": ["Chest Bank #8"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "copd", "hook": "", "correction": "", "filters": ["chest", "asthma_copd"], "num": 8}, {"uid": "ch_09", "kind": "mcq", "text": "What is the most appropriate place in therapy for long-acting beta-agonists (LABAs) in asthma?", "options": ["As monotherapy", "As rescue therapy", "In combination with ICSs", "In combination with cromolyn"], "correctIndex": 2, "sources": ["Chest Bank #9"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "asthma", "hook": "ممنوع LABA لوحده في الربو — لازم مع ICS.", "correction": "", "filters": ["chest", "asthma_copd"], "num": 9}, {"uid": "ch_10", "kind": "mcq", "text": "Late bronchoconstrictor response to allergens occurs due to:", "options": ["Preformed mediators", "Excessive mucus secretion", "Modified airways", "Neutrophils and macrophages"], "correctIndex": 0, "sources": ["Chest Bank #10"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "asthma", "hook": "", "correction": "ملاحظة مفتاح البنك: مسطّر (a) Preformed mediators — طبياً الخلايا الالتهابية هي المسؤولة عن Late response، لكن لو جه بالنص من البنك احفظ مفتاحه (a).", "filters": ["chest", "asthma_copd"], "num": 10}, {"uid": "ch_11", "kind": "mcq", "text": "COPD is usually diagnosed with which type of test?", "options": ["Exhalameter", "Echocardiogram", "Perfusion scan", "Spirometry"], "correctIndex": 3, "sources": ["Chest Bank #11"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "copd", "hook": "", "correction": "", "filters": ["chest", "asthma_copd"], "num": 11}, {"uid": "ch_12", "kind": "mcq", "text": "Risk factors of bronchial asthma — What causes an asthma attack?", "options": ["Allergens or the flu", "Smoke", "Exercise", "All of the above"], "correctIndex": 3, "sources": ["Chest Bank #12"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "asthma", "hook": "", "correction": "", "filters": ["chest", "asthma_copd"], "num": 12}, {"uid": "ch_13", "kind": "mcq", "text": "Which of the following is most commonly used to prevent adult asthma?", "options": ["Oral corticosteroids", "Montelukast", "Short-acting beta-2 agonist", "Inhalational corticosteroids"], "correctIndex": 3, "sources": ["Chest Bank #13"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "asthma", "hook": "", "correction": "", "filters": ["chest", "asthma_copd"], "num": 13}, {"uid": "ch_14", "kind": "mcq", "text": "Which of the following is most effective in prevention of exercise-induced asthma?", "options": ["Oral steroids", "Long-acting beta-2 agonist before exercise", "Short-acting beta-2 agonist before exercise", "Montelukast"], "correctIndex": 1, "sources": ["Chest Bank #14"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "asthma", "hook": "", "correction": "ملاحظة مفتاح البنك: مسطّر (b) Long-acting beta-2 agonist before exercise (عملياً SABA قبل التمرين مشهور — التزم بمفتاح البنك b لو جه بالنص).", "filters": ["chest", "asthma_copd"], "num": 14}, {"uid": "ch_15", "kind": "mcq", "text": "The symptoms of asthma include:", "options": ["Chest tightness", "Wheeze", "Sneezing", "a and b"], "correctIndex": 3, "sources": ["Chest Bank #15"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "asthma", "hook": "", "correction": "", "filters": ["chest", "asthma_copd"], "num": 15}, {"uid": "ch_16", "kind": "mcq", "text": "Which of the following is a feature of a fatal (life-threatening) asthma attack?", "options": ["O2 sat < 92%", "Raised PaCO2", "Silent chest", "Fever"], "correctIndex": 1, "sources": ["Chest Bank #16"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "asthma", "hook": "ارتفاع PaCO2 مؤشر إجهاد عضلات التنفس وفشل تنفسي وشيك (مفتاح البنك b).", "correction": "", "filters": ["chest", "asthma_copd"], "num": 16}, {"uid": "ch_17", "kind": "mcq", "text": "Which of the following cells are predominant in bronchial asthma?", "options": ["Eosinophils", "Plasma cells", "Lymphocytes", "Monocytes"], "correctIndex": 0, "sources": ["Chest Bank #17"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "asthma", "hook": "", "correction": "", "filters": ["chest", "asthma_copd"], "num": 17}, {"uid": "ch_18", "kind": "mcq", "text": "The causative agent of tuberculosis is:", "options": ["Virus", "Bacterium", "Malnutrition", "Protozoan"], "correctIndex": 1, "sources": ["Chest Bank #18", "Chest Bank #40"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "tb", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 18}, {"uid": "ch_19", "kind": "mcq", "text": "Smoking is a predisposing factor to:", "options": ["Lung cancer", "COPD", "Bronchial asthma", "All of the above"], "correctIndex": 3, "sources": ["Chest Bank #19"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "general", "hook": "", "correction": "", "filters": ["chest"], "num": 19}, {"uid": "ch_20", "kind": "mcq", "text": "For Tuberculosis, the drugs used to combat it are:", "options": ["Streptomycin, Pyrazinamide", "Isoniazid, Rifampicin", "Both (a) and (b)", "None of these"], "correctIndex": 2, "sources": ["Chest Bank #20"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "tb", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 20}, {"uid": "ch_21", "kind": "mcq", "text": "Hypertrophic pulmonary mucosa, chronic inflammation and fibrosis are found in:", "options": ["Bronchial asthma", "Emphysema", "Chronic bronchitis", "Lung cancer"], "correctIndex": 2, "sources": ["Chest Bank #21"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "copd", "hook": "", "correction": "", "filters": ["chest", "asthma_copd"], "num": 21}, {"uid": "ch_22", "kind": "mcq", "text": "Which of the following is NOT associated with chronic bronchitis?", "options": ["Chronic cough", "Increased IgE", "Smoking", "Increased mucus production"], "correctIndex": 1, "sources": ["Chest Bank #22"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "copd", "hook": "", "correction": "", "filters": ["chest", "asthma_copd"], "num": 22}, {"uid": "ch_23", "kind": "mcq", "text": "A combination of medications is applied to treat tuberculosis:", "options": ["To generate a better response", "To decrease the resistance of the organism to treatment", "Both (a) and (b)", "None of these"], "correctIndex": 2, "sources": ["Chest Bank #23", "Chest Bank #43"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "tb", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 23}, {"uid": "ch_24", "kind": "mcq", "text": "Alpha-1 antitrypsin deficiency is associated with:", "options": ["Emphysema", "Bronchial asthma", "Lung abscess", "Lung collapse"], "correctIndex": 0, "sources": ["Chest Bank #24"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "copd", "hook": "", "correction": "", "filters": ["chest", "asthma_copd"], "num": 24}, {"uid": "ch_25a", "kind": "mcq", "text": "This is the reason why diagnosing tuberculosis is turning challenging:", "options": ["Disease takes years to become active", "Symptoms are irregular, they appear and then vanish", "Symptoms are not very obvious and prominent always", "Both (b) and (c)"], "correctIndex": 0, "sources": ["Chest Bank #25a"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "tb", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 25}, {"uid": "ch_25b", "kind": "mcq", "text": "Which of the following diseases is included in the umbrella term COPD?", "options": ["Emphysema", "Chronic bronchitis", "Lung cancer", "Both a and b"], "correctIndex": 3, "sources": ["Chest Bank #25b"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "copd", "hook": "", "correction": "", "filters": ["chest", "asthma_copd"], "num": 26}, {"uid": "ch_26", "kind": "mcq", "text": "This is the main pathological hallmark/symptom of Tuberculosis:", "options": ["Liquid formation", "Tubercle formation", "Both (a) and (b)", "None of these"], "correctIndex": 1, "sources": ["Chest Bank #26"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "tb", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 27}, {"uid": "ch_27", "kind": "mcq", "text": "Diagnosis of tuberculosis is done by:", "options": ["Emulator and antiformin method", "Concentration method", "Petroff’s method", "All of the above"], "correctIndex": 3, "sources": ["Chest Bank #27"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "tb", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 28}, {"uid": "ch_28", "kind": "mcq", "text": "The most common cause of COPD is:", "options": ["Infection", "Allergy", "Smoking", "Air pollution"], "correctIndex": 2, "sources": ["Chest Bank #28"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "copd", "hook": "", "correction": "", "filters": ["chest", "asthma_copd"], "num": 29}, {"uid": "ch_29", "kind": "mcq", "text": "Shortness of breath means:", "options": ["Dyspnea", "Cough", "Wheeze", "Chest pain"], "correctIndex": 0, "sources": ["Chest Bank #29"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "general", "hook": "", "correction": "", "filters": ["chest"], "num": 30}, {"uid": "ch_59a", "kind": "mcq", "text": "Most people with COPD are (per bank key):", "options": ["Thin", "Obese", "Tall", "Young"], "correctIndex": 1, "sources": ["Chest Bank #59a (p.5)"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "copd", "hook": "مفتاح البنك مسطّر (b) Obese (زي الـ Blue Bloater في Chronic bronchitis).", "correction": "", "filters": ["chest", "asthma_copd"], "num": 31}, {"uid": "ch_30", "kind": "mcq", "text": "Persistent asthma occurs most characteristically in:", "options": ["Non-atopic older patients", "Atopic older patients", "Non-atopic children", "Atopic children"], "correctIndex": 0, "sources": ["Chest Bank #30"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "asthma", "hook": "", "correction": "", "filters": ["chest", "asthma_copd"], "num": 32}, {"uid": "ch_31", "kind": "mcq", "text": "Those with COPD are prescribed the same medications as:", "options": ["Bronchial asthma", "Lung cancer", "Flu", "None of the above"], "correctIndex": 0, "sources": ["Chest Bank #31"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "copd", "hook": "", "correction": "", "filters": ["chest", "asthma_copd"], "num": 33}, {"uid": "ch_32", "kind": "mcq", "text": "Which of the following is an acid-fast bacillus?", "options": ["Mycobacterium leprae", "Streptococci", "Mycobacterium tuberculosis", "Nocardia"], "correctIndex": 2, "sources": ["Chest Bank #32"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "tb", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 34}, {"uid": "ch_33", "kind": "mcq", "text": "Complications of bronchial asthma include:", "options": ["Respiratory failure", "Respiratory infections", "Acute severe asthma", "All of the above"], "correctIndex": 3, "sources": ["Chest Bank #33"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "asthma", "hook": "", "correction": "", "filters": ["chest", "asthma_copd"], "num": 35}, {"uid": "ch_34", "kind": "mcq", "text": "Pulmonary tuberculosis is transmitted by:", "options": ["Blood", "Infected air", "Infected food", "Infected water"], "correctIndex": 1, "sources": ["Chest Bank #34"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "tb", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 36}, {"uid": "ch_35", "kind": "mcq", "text": "Respiratory system gas exchange occurs at the:", "options": ["Trachea", "Bronchi", "Bronchioles", "Alveoli"], "correctIndex": 3, "sources": ["Chest Bank #35"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "general", "hook": "", "correction": "", "filters": ["chest"], "num": 37}, {"uid": "ch_36", "kind": "mcq", "text": "The following drugs are used in between asthma attacks EXCEPT:", "options": ["Anti-IgE drugs", "Mast cell stabilizer", "Aminophylline orally", "Beta-2 agonist inhalation"], "correctIndex": 3, "sources": ["Chest Bank #36"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "asthma", "hook": "", "correction": "", "filters": ["chest", "asthma_copd"], "num": 38}, {"uid": "ch_37", "kind": "mcq", "text": "The following are first-line antitubercular drugs EXCEPT:", "options": ["Rifampin", "PAS (Para-aminosalicylic acid)", "Isoniazid", "Streptomycin"], "correctIndex": 1, "sources": ["Chest Bank #37"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "tb", "hook": "PAS من أدوية الخط الثاني (Second-line).", "correction": "", "filters": ["chest", "tb_cancer"], "num": 39}, {"uid": "ch_38", "kind": "mcq", "text": "Which of the following antitubercular drugs acts best in acidic pH?", "options": ["INH", "Streptomycin", "Isoniazid", "Pyrazinamide"], "correctIndex": 3, "sources": ["Chest Bank #38"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "tb", "hook": "Pyrazinamide بيشتغل في الوسط الحمضي جوه الـ macrophages.", "correction": "", "filters": ["chest", "tb_cancer"], "num": 40}, {"uid": "ch_39", "kind": "mcq", "text": "IgA is increased in:", "options": ["Extrinsic asthma", "Intrinsic asthma", "Chronic asthma", "Acute asthma"], "correctIndex": 1, "sources": ["Chest Bank #39"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "asthma", "hook": "", "correction": "", "filters": ["chest", "asthma_copd"], "num": 41}, {"uid": "ch_41", "kind": "mcq", "text": "Methacholine challenge test is used for diagnosis of:", "options": ["COPD", "Bronchogenic carcinoma", "Bronchial asthma", "None of the above"], "correctIndex": 2, "sources": ["Chest Bank #41"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "asthma", "hook": "", "correction": "", "filters": ["chest", "asthma_copd"], "num": 42}, {"uid": "ch_42", "kind": "mcq", "text": "The BCG vaccine is administered for immunity against:", "options": ["Malaria", "Tuberculosis", "Jaundice", "Hepatitis"], "correctIndex": 1, "sources": ["Chest Bank #42"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "tb", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 43}, {"uid": "ch_44", "kind": "mcq", "text": "Positive family history of atopy is present in:", "options": ["Extrinsic asthma", "Intrinsic asthma", "All of the above", "None of the above"], "correctIndex": 0, "sources": ["Chest Bank #44"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "asthma", "hook": "", "correction": "", "filters": ["chest", "asthma_copd"], "num": 44}, {"uid": "ch_45", "kind": "mcq", "text": "The causative organism of Tuberculosis produces Tuberculin, which is an:", "options": ["Enzyme", "Hormone", "Endotoxin", "Exotoxin"], "correctIndex": 2, "sources": ["Chest Bank #45"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "tb", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 45}, {"uid": "ch_46", "kind": "mcq", "text": "Curschmann’s spirals are present in:", "options": ["COPD", "Bronchial asthma", "Pulmonary tuberculosis", "Bronchogenic carcinoma"], "correctIndex": 1, "sources": ["Chest Bank #46"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "asthma", "hook": "", "correction": "", "filters": ["chest", "asthma_copd"], "num": 46}, {"uid": "ch_47", "kind": "mcq", "text": "The following drugs are used during an asthma attack EXCEPT:", "options": ["Inhalational beta-2 agonist", "IV aminophylline", "Inhalational steroids", "Leukotriene receptor antagonists"], "correctIndex": 3, "sources": ["Chest Bank #47"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "asthma", "hook": "", "correction": "", "filters": ["chest", "asthma_copd"], "num": 47}, {"uid": "ch_48", "kind": "mcq", "text": "Tuberculosis can be separated into how many categories of progression?", "options": ["One", "Two", "Three", "Four"], "correctIndex": 2, "sources": ["Chest Bank #48"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "tb", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 48}, {"uid": "ch_49", "kind": "mcq", "text": "The least common type of lung cancer is:", "options": ["Adenocarcinoma", "Small cell carcinoma", "a and b", "Large cell carcinoma"], "correctIndex": 3, "sources": ["Chest Bank #49"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "cancer", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 49}, {"uid": "ch_50", "kind": "mcq", "text": "Bronchogenic carcinoma is most common in:", "options": ["Old age", "Adult", "Young", "Children"], "correctIndex": 0, "sources": ["Chest Bank #50"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "cancer", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 50}, {"uid": "ch_51", "kind": "mcq", "text": "Pneumoconiosis is a risk factor for:", "options": ["Bronchial asthma", "Bronchogenic carcinoma", "Lung abscess", "Tuberculosis"], "correctIndex": 1, "sources": ["Chest Bank #51"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "cancer", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 51}, {"uid": "ch_52", "kind": "mcq", "text": "Small cell carcinoma accounts for ______ of lung cancers:", "options": ["80%", "10%", "20%", "40%"], "correctIndex": 2, "sources": ["Chest Bank #52"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "cancer", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 52}, {"uid": "ch_53", "kind": "mcq", "text": "Which of the following occur in bronchogenic carcinoma?", "options": ["Hypotension", "Clubbing", "Cachexia", "b and c"], "correctIndex": 3, "sources": ["Chest Bank #53"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "cancer", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 53}, {"uid": "ch_54", "kind": "mcq", "text": "Adenocarcinoma of the bronchus characteristically spreads to:", "options": ["Pleura", "Mediastinum", "a and b", "Neither a nor b"], "correctIndex": 0, "sources": ["Chest Bank #54"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "cancer", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 54}, {"uid": "ch_55", "kind": "mcq", "text": "Mediastinal syndrome means:", "options": ["Dyspnea", "Dysphagia", "Compression of mediastinal structures", "None of these"], "correctIndex": 2, "sources": ["Chest Bank #55"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "cancer", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 55}, {"uid": "ch_56", "kind": "mcq", "text": "The easily visible type of bronchogenic carcinoma by bronchoscope is:", "options": ["Lymphoma", "Central", "Peripheral", "Large cell"], "correctIndex": 1, "sources": ["Chest Bank #56"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "cancer", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 56}, {"uid": "ch_57", "kind": "mcq", "text": "Bronchogenic carcinoma is most common in:", "options": ["Females", "Children", "Old males", "Young adults"], "correctIndex": 2, "sources": ["Chest Bank #57"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "cancer", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 57}, {"uid": "ch_58", "kind": "mcq", "text": "The following are manifestations of central-type bronchogenic carcinoma EXCEPT:", "options": ["Cachexia", "Pleural effusion", "Hemoptysis", "Wheeze"], "correctIndex": 1, "sources": ["Chest Bank #58"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "cancer", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 58}, {"uid": "ch_59b", "kind": "mcq", "text": "Blue Bloater is present in:", "options": ["Type B bronchitis", "Type A bronchitis", "a and b", "Emphysema"], "correctIndex": 0, "sources": ["Chest Bank #59b (p.7)"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "copd", "hook": "", "correction": "", "filters": ["chest", "asthma_copd"], "num": 59}, {"uid": "ch_60", "kind": "mcq", "text": "Which of the following are precancerous for lung cancer?", "options": ["Bronchial adenoma", "Pneumoconiosis", "All of the above", "None"], "correctIndex": 2, "sources": ["Chest Bank #60"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "cancer", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 60}, {"uid": "ch_61", "kind": "mcq", "text": "Hemoptysis means:", "options": ["Vomiting of blood", "Coughing of blood", "Bleeding per nose", "Bleeding per gums"], "correctIndex": 1, "sources": ["Chest Bank #61"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "general", "hook": "", "correction": "", "filters": ["chest"], "num": 61}, {"uid": "ch_62", "kind": "mcq", "text": "Types of wheezes (rhonchi) are:", "options": ["Sibilant and sonorous", "Consonating and non-consonating", "a and b", "Neither a nor b"], "correctIndex": 0, "sources": ["Chest Bank #62"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "general", "hook": "", "correction": "", "filters": ["chest"], "num": 62}, {"uid": "ch_63", "kind": "mcq", "text": "Treatment of bronchogenic carcinoma includes:", "options": ["Chemotherapy", "Radiotherapy", "Palliative treatment", "All of the above"], "correctIndex": 3, "sources": ["Chest Bank #63"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "cancer", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 63}, {"uid": "ch_64", "kind": "mcq", "text": "Types of Mycobacterium tuberculosis include:", "options": ["Human", "Bovine", "a and b", "Neither a nor b"], "correctIndex": 2, "sources": ["Chest Bank #64"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "tb", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 64}, {"uid": "ch_65", "kind": "mcq", "text": "Complications of pulmonary tuberculosis include:", "options": ["Miliary tuberculosis", "Amyloidosis", "Respiratory failure", "All of the above"], "correctIndex": 3, "sources": ["Chest Bank #65"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "tb", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 65}, {"uid": "ch_66", "kind": "mcq", "text": "Cyanosis means:", "options": ["Decreased hemoglobin", "Decreased bilirubin", "Bluish discoloration of skin and mucous membranes", "None"], "correctIndex": 2, "sources": ["Chest Bank #66"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "general", "hook": "", "correction": "", "filters": ["chest"], "num": 66}, {"uid": "ch_67", "kind": "mcq", "text": "Pulmonary tuberculosis heals by:", "options": ["Fibrosis", "Consolidation", "a and b", "Neither a nor b"], "correctIndex": 0, "sources": ["Chest Bank #67"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "tb", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 67}, {"uid": "ch_68", "kind": "mcq", "text": "QuantiFERON test is used for diagnosis of:", "options": ["Bronchial asthma", "COPD", "Pulmonary tuberculosis", "None"], "correctIndex": 2, "sources": ["Chest Bank #68"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "tb", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 68}, {"uid": "ch_69", "kind": "mcq", "text": "Decreased FEV1 characteristically occurs in (per bank key):", "options": ["Bronchial asthma", "COPD", "Tuberculosis", "Bronchogenic carcinoma"], "correctIndex": 0, "sources": ["Chest Bank #69"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "asthma", "hook": "مفتاح البنك مسطّر (a) Bronchial asthma (طبياً بيقل في الربو والـ COPD).", "correction": "", "filters": ["chest", "asthma_copd"], "num": 69}, {"uid": "ch_70", "kind": "mcq", "text": "Hilar lymphadenopathy is present in:", "options": ["Bronchogenic carcinoma", "Tuberculosis", "a and b", "Neither a nor b"], "correctIndex": 2, "sources": ["Chest Bank #70"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "general", "hook": "", "correction": "", "filters": ["chest"], "num": 70}, {"uid": "ch_71", "kind": "mcq", "text": "Which of the following pathophysiological changes is most responsible for emphysema?", "options": ["Mucosal edema and mucous plugging", "Destruction of alveolar wall due to proteinase", "Airway hypersensitivity", "Hypertrophy of mucous-secreting glands"], "correctIndex": 1, "sources": ["Chest Bank 2024 #71"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "copd", "hook": "", "correction": "", "filters": ["chest", "asthma_copd"], "num": 71}, {"uid": "ch_72a", "kind": "mcq", "text": "Which of the following has the greatest therapeutic effect in mortality reduction in COPD?", "options": ["Pulmonary rehabilitation", "Long-acting corticosteroids", "Smoking cessation", "O2 therapy"], "correctIndex": 2, "sources": ["Chest Bank 2024 #72a"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "copd", "hook": "", "correction": "", "filters": ["chest", "asthma_copd"], "num": 72}, {"uid": "ch_72b", "kind": "mcq", "text": "Which of the following is a classic cause of hemoptysis (per bank key)?", "options": ["Pulmonary tuberculosis", "COPD", "Bronchial asthma", "Lung abscess"], "correctIndex": 0, "sources": ["Chest Bank 2024 #72b"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "tb", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 73}, {"uid": "ch_73", "kind": "mcq", "text": "One of the following is a member of suppurative lung diseases:", "options": ["Pulmonary fibrosis", "COPD", "Bronchial asthma", "Lung abscess"], "correctIndex": 3, "sources": ["Chest Bank 2024 #73"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "suppurative", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 74}, {"uid": "ch_74", "kind": "mcq", "text": "Which of the following are occupational lung diseases?", "options": ["Asbestosis and Silicosis", "COPD and lung abscess", "Bronchial asthma and COPD", "Lung abscess and Asbestosis"], "correctIndex": 0, "sources": ["Chest Bank 2024 #74"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "general", "hook": "", "correction": "", "filters": ["chest"], "num": 75}, {"uid": "ch_75", "kind": "mcq", "text": "Which of the following causes upper airway obstruction?", "options": ["Lung fibrosis", "COPD", "Laryngeal edema", "Lung abscess"], "correctIndex": 2, "sources": ["Chest Bank 2024 #75", "Chest Bank 2024 #77"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "general", "hook": "", "correction": "", "filters": ["chest"], "num": 76}, {"uid": "ch_76", "kind": "mcq", "text": "Which of the following is a constitutional manifestation?", "options": ["Night sweating", "Chronic cough", "Dyspnea", "Expectoration"], "correctIndex": 0, "sources": ["Chest Bank 2024 #76"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "tb", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 77}, {"uid": "ch_78", "kind": "mcq", "text": "Which of the following is a paraneoplastic syndrome in bronchogenic carcinoma?", "options": ["Cachexia", "Fever", "SIADH", "Hemoptysis"], "correctIndex": 2, "sources": ["Chest Bank 2024 #78"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "cancer", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 78}, {"uid": "ch_79", "kind": "mcq", "text": "Which of the following is NOT common in primary pulmonary tuberculosis?", "options": ["Cavity", "Lymphadenopathy", "Pleural effusion", "Fibrosis"], "correctIndex": 3, "sources": ["Chest Bank 2024 #79"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "tb", "hook": "", "correction": "ملاحظة مفتاح البنك: مسطّر (d) Fibrosis (طبياً الـ Cavity نادرة في Primary TB وبتظهر في Secondary TB — التزم بمفتاح البنك لو جه بالنص).", "filters": ["chest", "tb_cancer"], "num": 79}, {"uid": "ch_80", "kind": "mcq", "text": "A 43-year-old man complains of a cup of foul purulent sputum every day, digital clubbing and coarse crackles at the left base. Most likely diagnosis?", "options": ["Bronchiectasis", "Acute lung abscess", "Bronchoalveolar cell carcinoma", "Sarcoidosis"], "correctIndex": 0, "sources": ["Chest Bank 2024 #80"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "suppurative", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 80}, {"uid": "ch_81", "kind": "mcq", "text": "Which of the following antituberculous drugs should be totally avoided in pregnancy?", "options": ["INH", "Rifampicin", "Streptomycin", "Ethambutol"], "correctIndex": 2, "sources": ["Chest Bank 2024 #81"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "tb", "hook": "Streptomycin بيسبب ototoxicity للجنين.", "correction": "", "filters": ["chest", "tb_cancer"], "num": 81}, {"uid": "ch_82", "kind": "mcq", "text": "High amylase in pleural effusion is found in all EXCEPT:", "options": ["Esophageal rupture", "Bronchogenic carcinoma", "Acute pancreatitis", "Sarcoidosis"], "correctIndex": 3, "sources": ["Chest Bank 2024 #82"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "general", "hook": "", "correction": "", "filters": ["chest"], "num": 82}, {"uid": "ch_83", "kind": "mcq", "text": "The commonest cause of superior mediastinal syndrome is:", "options": ["Lymphoma", "Bronchogenic carcinoma", "Thymoma", "Retrosternal goiter"], "correctIndex": 1, "sources": ["Chest Bank 2024 #83"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "cancer", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 83}, {"uid": "ch_pt9_71", "kind": "mcq", "text": "Which parts of the lungs are damaged by emphysema?", "options": ["Bronchioles", "Alveolar walls", "Bronchus", "Trachea"], "correctIndex": 1, "sources": ["Chest Bank PT9 #71"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "copd", "hook": "", "correction": "", "filters": ["chest", "asthma_copd"], "num": 84}, {"uid": "ch_pt9_72", "kind": "mcq", "text": "Which of the following is used to measure lung capacity?", "options": ["Spirometer", "Pulse oximeter", "Sphygmomanometer", "Thermometer"], "correctIndex": 0, "sources": ["Chest Bank PT9 #72"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "general", "hook": "", "correction": "", "filters": ["chest"], "num": 85}, {"uid": "ch_pt9_73", "kind": "mcq", "text": "Generalized miliary tuberculosis occurs when the tuberculous lesion in the lung drains into:", "options": ["A bronchus", "Pulmonary blood vessel", "Pleural cavity", "Bronchiole"], "correctIndex": 1, "sources": ["Chest Bank PT9 #73"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "tb", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 86}, {"uid": "ch_pt9_74a", "kind": "mcq", "text": "Which of the following is NOT a site of primary TB?", "options": ["Lung", "Intestine", "Skin", "Kidney"], "correctIndex": 3, "sources": ["Chest Bank PT9 #74a"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "tb", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 87}, {"uid": "ch_pt9_74b", "kind": "mcq", "text": "Tuberculosis is histologically characterized by:", "options": ["Fat necrosis", "Fibrinoid necrosis", "Caseating necrosis", "Coagulative necrosis"], "correctIndex": 2, "sources": ["Chest Bank PT9 #74b"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "tb", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 88}, {"uid": "ch_pt9_75", "kind": "mcq", "text": "Caseous necrosis of TB is caused by:", "options": ["Anoxia", "Hypersensitivity", "Toxemia", "Malnutrition"], "correctIndex": 1, "sources": ["Chest Bank PT9 #75"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "tb", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 89}, {"uid": "ch_pt9_76", "kind": "mcq", "text": "Primary complex (Ghon complex) of TB consists of:", "options": ["Ghon’s focus and lymphangitis", "Ghon’s focus only", "Lymphadenitis only", "Ghon’s focus, lymphadenitis and lymphangitis"], "correctIndex": 3, "sources": ["Chest Bank PT9 #76"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "tb", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 90}, {"uid": "ch_pt9_77", "kind": "mcq", "text": "Lung abscess is mostly caused by:", "options": ["Aerobic bacteria", "Anaerobic bacteria", "Atypical bacteria", "None"], "correctIndex": 1, "sources": ["Chest Bank PT9 #77"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "suppurative", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 91}, {"uid": "ch_pt9_78", "kind": "mcq", "text": "The typical chest radiological appearance of lung abscess is:", "options": ["Cyst", "Cavity filled with fluid", "Irregular cavity with air-fluid level", "Space-occupying lesion"], "correctIndex": 2, "sources": ["Chest Bank PT9 #78"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "suppurative", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 92}, {"uid": "ch_pt9_79", "kind": "mcq", "text": "The best antibiotic for lung abscess is:", "options": ["Clindamycin", "Rifampicin", "Doxycycline", "Erythromycin"], "correctIndex": 0, "sources": ["Chest Bank PT9 #79"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "suppurative", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 93}, {"uid": "ch_pt9_80", "kind": "mcq", "text": "The most common cause of lung abscess is:", "options": ["Foreign body", "Tuberculosis", "Aspiration", "Trauma"], "correctIndex": 2, "sources": ["Chest Bank PT9 #80"], "tag": "Chest", "tag_cls": "pill-hot", "cat": "suppurative", "hook": "", "correction": "", "filters": ["chest", "tb_cancer"], "num": 94}, {"uid": "cf_1", "kind": "mcq", "text": "The heart weighs approximately:", "options": ["About 2 kg", "About 3 kg", "Less than a pound", "About 5 pounds"], "correctIndex": 2, "sources": ["Cardio Final Bank #1"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 95}, {"uid": "cf_2", "kind": "mcq", "text": "The heart lies within the:", "options": ["Inferior mediastinum", "Pleural cavity", "Abdominal cavity", "Superior mediastinum"], "correctIndex": 0, "sources": ["Cardio Final Bank #2"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 96}, {"uid": "cf_3", "kind": "mcq", "text": "The apex of the heart is directed toward the:", "options": ["Right shoulder", "Left shoulder", "Right hip", "Left hip"], "correctIndex": 3, "sources": ["Cardio Final Bank #3"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 97}, {"uid": "cf_4", "kind": "mcq", "text": "The base of the heart points toward the right shoulder and lies beneath the:", "options": ["7th rib", "Diaphragm", "2nd rib", "5th rib"], "correctIndex": 2, "sources": ["Cardio Final Bank #4"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 98}, {"uid": "cf_5", "kind": "mcq", "text": "The fibrous pericardium:", "options": ["Forms the heart valves", "Protects the heart and anchors it to the diaphragm and sternum", "Produces blood pressure", "Pumps blood"], "correctIndex": 1, "sources": ["Cardio Final Bank #5"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 99}, {"uid": "cf_6", "kind": "mcq", "text": "The heart is approximately the size of a person's:", "options": ["Fist", "Foot", "Head", "Forearm"], "correctIndex": 0, "sources": ["Cardio Final Bank #6"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 100}, {"uid": "cf_7", "kind": "mcq", "text": "The actual pumps of the heart (discharging chambers) are the:", "options": ["Atria", "Pericardium", "Valves", "Ventricles"], "correctIndex": 3, "sources": ["Cardio Final Bank #7"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 101}, {"uid": "cf_8", "kind": "mcq", "text": "The septum that separates the two ventricles is the:", "options": ["Interventricular septum", "Mediastinum", "Pericardium", "Interatrial septum"], "correctIndex": 0, "sources": ["Cardio Final Bank #8"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 102}, {"uid": "cf_9", "kind": "mcq", "text": "The heart valves are responsible for:", "options": ["Securing one-way blood flow", "Producing blood cells", "Gas exchange", "Producing blood pressure"], "correctIndex": 0, "sources": ["Cardio Final Bank #9"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 103}, {"uid": "cf_10", "kind": "mcq", "text": "Which is NOT a function of the heart?", "options": ["Producing blood pressure", "Separating pulmonary and systemic circulations", "Producing red blood cells", "Managing blood supply"], "correctIndex": 2, "sources": ["Cardio Final Bank #10"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 104}, {"uid": "cf_11", "kind": "mcq", "text": "The first organ to form within the embryo is the:", "options": ["Kidney", "Brain", "Heart", "Liver"], "correctIndex": 2, "sources": ["Cardio Final Bank #11"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 105}, {"uid": "cf_12", "kind": "mcq", "text": "Heart developmental abnormalities affect about …… of every 1000 births:", "options": ["8–10", "100", "1–2", "50–60"], "correctIndex": 0, "sources": ["Cardio Final Bank #12"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 106}, {"uid": "cf_13", "kind": "mcq", "text": "Tetralogy of Fallot represents about …… of all congenital heart disease:", "options": ["1%", "10%", "90%", "50%"], "correctIndex": 1, "sources": ["Cardio Final Bank #13"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 107}, {"uid": "cf_14", "kind": "mcq", "text": "All are fetal shunts EXCEPT:", "options": ["Foramen ovale", "Coronary sinus", "Ductus venosus", "Ductus arteriosus"], "correctIndex": 1, "sources": ["Cardio Final Bank #14"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 108}, {"uid": "cf_15", "kind": "mcq", "text": "In fetal circulation, heart pressures are:", "options": ["Equal on both sides", "Higher on the right side than the left", "Zero on the right side", "Higher on the left side than the right"], "correctIndex": 1, "sources": ["Cardio Final Bank #15"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 109}, {"uid": "cf_16", "kind": "mcq", "text": "After birth, the fetal shunts close and remain as:", "options": ["Heart valves", "Coronary arteries", "Ligaments and fossae", "Open channels"], "correctIndex": 2, "sources": ["Cardio Final Bank #16"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 110}, {"uid": "cf_17", "kind": "mcq", "text": "Congenital heart disease is an abnormality that is:", "options": ["Present at birth, even if discovered much later", "Acquired after rheumatic fever", "Caused only by infections", "Always discovered at birth"], "correctIndex": 0, "sources": ["Cardio Final Bank #17"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 111}, {"uid": "cf_18", "kind": "mcq", "text": "Down's syndrome is associated with:", "options": ["Aortic root abnormalities", "ASD and VSD", "Mitral stenosis", "Coarctation of aorta"], "correctIndex": 1, "sources": ["Cardio Final Bank #18"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 112}, {"uid": "cf_19", "kind": "mcq", "text": "Turner's syndrome is associated with:", "options": ["PDA", "Coarctation of aorta and pulmonary stenosis", "Tricuspid regurgitation", "ASD and VSD"], "correctIndex": 1, "sources": ["Cardio Final Bank #19"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 113}, {"uid": "cf_20", "kind": "mcq", "text": "Marfan syndrome is associated with:", "options": ["Tetralogy of Fallot", "Pulmonary stenosis only", "Aortic root abnormalities", "PDA"], "correctIndex": 2, "sources": ["Cardio Final Bank #20"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 114}, {"uid": "cf_21", "kind": "mcq", "text": "Which of the following is a cyanotic congenital heart disease?", "options": ["VSD", "ASD", "Tetralogy of Fallot", "PDA"], "correctIndex": 2, "sources": ["Cardio Final Bank #21"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 115}, {"uid": "cf_22", "kind": "mcq", "text": "In left-to-right shunts, all the shunted blood ultimately goes to:", "options": ["The lungs", "The kidneys", "The brain", "The liver"], "correctIndex": 0, "sources": ["Cardio Final Bank #22"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 116}, {"uid": "cf_23", "kind": "mcq", "text": "A congenital defect with a reversed (right-to-left) shunt is called:", "options": ["Turner's syndrome", "Tetralogy of Fallot", "Marfan syndrome", "Eisenmenger's syndrome"], "correctIndex": 3, "sources": ["Cardio Final Bank #23"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 117}, {"uid": "cf_24", "kind": "mcq", "text": "An excessive left-to-right shunt causes pulmonary vasoconstriction leading to:", "options": ["Pulmonary hypertension", "Systemic hypotension", "Mitral regurgitation", "Aortic stenosis"], "correctIndex": 0, "sources": ["Cardio Final Bank #24"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 118}, {"uid": "cf_25", "kind": "mcq", "text": "The investigation that shows the type and size of the defect and the shunt ratio is:", "options": ["ECG", "Doppler echocardiography", "Blood culture", "Chest X-ray"], "correctIndex": 1, "sources": ["Cardio Final Bank #25"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 119}, {"uid": "cf_26", "kind": "mcq", "text": "Irradiation and drugs during pregnancy can cause:", "options": ["Infective endocarditis", "Coronary artery disease", "Congenital heart disease", "Rheumatic fever"], "correctIndex": 2, "sources": ["Cardio Final Bank #26"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 120}, {"uid": "cf_27", "kind": "mcq", "text": "Small septal defects can be:", "options": ["Treated by a pacemaker", "Left to close spontaneously", "Treated by CABG", "Treated by valve replacement"], "correctIndex": 1, "sources": ["Cardio Final Bank #27"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 121}, {"uid": "cf_28", "kind": "mcq", "text": "Failure of a child with CHD to gain weight and grow normally is called:", "options": ["Failure to thrive", "Cyanosis", "Syncope", "Hemoptysis"], "correctIndex": 0, "sources": ["Cardio Final Bank #28"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 122}, {"uid": "cf_29", "kind": "mcq", "text": "Myocardial ischemia means the heart muscle does not receive enough:", "options": ["Sodium", "Oxygen", "Calcium", "Vitamin D"], "correctIndex": 1, "sources": ["Cardio Final Bank #29"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 123}, {"uid": "cf_30", "kind": "mcq", "text": "Reduced coronary blood flow is usually due to:", "options": ["Anemia only", "Partial or complete blockage of the coronary arteries", "Mitral stenosis", "Pulmonary embolism"], "correctIndex": 1, "sources": ["Cardio Final Bank #30"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 124}, {"uid": "cf_31", "kind": "mcq", "text": "All of the following are risk factors for CAD EXCEPT:", "options": ["Smoking", "Diabetes", "High blood cholesterol", "Regular aerobic exercise"], "correctIndex": 3, "sources": ["Cardio Final Bank #31"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 125}, {"uid": "cf_32", "kind": "mcq", "text": "Regular aerobic exercise protects the heart by:", "options": ["Raising blood sugar", "Narrowing the coronaries", "Increasing body weight", "Reducing blood pressure and cholesterol"], "correctIndex": 3, "sources": ["Cardio Final Bank #32"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 126}, {"uid": "cf_33", "kind": "mcq", "text": "Anginal pain radiates to all of the following EXCEPT:", "options": ["Left shoulder and inner side of the arm", "Jaw", "Right lower limb", "Neck"], "correctIndex": 2, "sources": ["Cardio Final Bank #33"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 127}, {"uid": "cf_34", "kind": "mcq", "text": "The character of anginal pain is:", "options": ["Throbbing headache-like", "Stabbing and colicky", "Itching", "Compressing, burning or squeezing"], "correctIndex": 3, "sources": ["Cardio Final Bank #34"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 128}, {"uid": "cf_35", "kind": "mcq", "text": "Anginal pain may be precipitated by:", "options": ["Eating a heavy meal", "Sitting quietly", "Drinking water", "Sleeping"], "correctIndex": 0, "sources": ["Cardio Final Bank #35"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 129}, {"uid": "cf_36", "kind": "mcq", "text": "Atypical symptoms of ischemia are more common in:", "options": ["Young athletes", "Pregnant women only", "Children", "Women, older people and diabetics"], "correctIndex": 3, "sources": ["Cardio Final Bank #36"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 130}, {"uid": "cf_37", "kind": "mcq", "text": "Complications of CAD include all EXCEPT:", "options": ["Arrhythmia", "Pneumothorax", "Heart failure", "Heart attack"], "correctIndex": 1, "sources": ["Cardio Final Bank #37"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 131}, {"uid": "cf_38", "kind": "mcq", "text": "Medications used in CAD include:", "options": ["Aspirin, lipid-lowering drugs and nitrates", "Antibiotics only", "Insulin only", "Diuretics only"], "correctIndex": 0, "sources": ["Cardio Final Bank #38"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 132}, {"uid": "cf_39", "kind": "mcq", "text": "PCI stands for:", "options": ["Percutaneous coronary intervention", "Primary cardiac infarction", "Pulmonary capillary index", "Peripheral circulation index"], "correctIndex": 0, "sources": ["Cardio Final Bank #39"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 133}, {"uid": "cf_40", "kind": "mcq", "text": "CABG stands for:", "options": ["Coronary angioplasty by balloon", "Central aortic bypass graft", "Coronary artery bypass graft", "Cardiac arterial balloon graft"], "correctIndex": 2, "sources": ["Cardio Final Bank #40"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 134}, {"uid": "cf_41", "kind": "mcq", "text": "Prevention of myocardial ischemia depends mainly on:", "options": ["Bed rest", "Avoiding all exercise", "Antibiotics", "A heart-healthy lifestyle"], "correctIndex": 3, "sources": ["Cardio Final Bank #41"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 135}, {"uid": "cf_42", "kind": "mcq", "text": "The number of cardiac valves is:", "options": ["5", "4", "2", "3"], "correctIndex": 1, "sources": ["Cardio Final Bank #42"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 136}, {"uid": "cf_43", "kind": "mcq", "text": "The mitral valve allows blood flow from the left atrium to the left ventricle during:", "options": ["Systole", "Both systole and diastole", "Isovolumetric contraction", "Diastole"], "correctIndex": 3, "sources": ["Cardio Final Bank #43"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 137}, {"uid": "cf_44", "kind": "mcq", "text": "Mitral facies appear as:", "options": ["Yellow sclera", "Pinkish purple patches on the cheeks", "Pale lips", "Butterfly rash on the nose"], "correctIndex": 1, "sources": ["Cardio Final Bank #44"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 138}, {"uid": "cf_45", "kind": "mcq", "text": "Hoarseness of voice in mitral stenosis is due to compression of the:", "options": ["Left recurrent laryngeal nerve", "Sciatic nerve", "Facial nerve", "Phrenic nerve"], "correctIndex": 0, "sources": ["Cardio Final Bank #45"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 139}, {"uid": "cf_46", "kind": "mcq", "text": "Systemic embolization in mitral stenosis usually occurs in patients with:", "options": ["Hypertension", "Sinus rhythm", "Bradycardia", "Atrial fibrillation"], "correctIndex": 3, "sources": ["Cardio Final Bank #46"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 140}, {"uid": "cf_47", "kind": "mcq", "text": "Heart rate in atrial fibrillation with mitral stenosis can be controlled by:", "options": ["Antibiotics", "Digoxin", "Insulin", "Vitamin C"], "correctIndex": 1, "sources": ["Cardio Final Bank #47"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 141}, {"uid": "cf_48", "kind": "mcq", "text": "Palpable tapping S1 at the apex is a sign of:", "options": ["Mitral stenosis", "Aortic stenosis", "Tricuspid regurgitation", "Aortic regurgitation"], "correctIndex": 0, "sources": ["Cardio Final Bank #48"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 142}, {"uid": "cf_49", "kind": "mcq", "text": "Anticoagulation in mitral stenosis is given to prevent:", "options": ["Hoarseness", "Rheumatic fever", "Hypertension", "Thromboembolism"], "correctIndex": 3, "sources": ["Cardio Final Bank #49"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 143}, {"uid": "cf_50", "kind": "mcq", "text": "The old surgical method for treating mitral stenosis is:", "options": ["Pacemaker insertion", "Heart transplantation", "Surgical valvotomy", "CABG"], "correctIndex": 2, "sources": ["Cardio Final Bank #50"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 144}, {"uid": "cf_51", "kind": "mcq", "text": "Exertional dyspnea in mitral stenosis may be accompanied by:", "options": ["Skin rash", "Diarrhea", "Joint swelling", "Cough and wheezing"], "correctIndex": 3, "sources": ["Cardio Final Bank #51"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 145}, {"uid": "cf_52", "kind": "mcq", "text": "Hemoptysis in mitral stenosis means:", "options": ["Coughing of blood", "Nose bleeding", "Vomiting of blood", "Blood in urine"], "correctIndex": 0, "sources": ["Cardio Final Bank #52"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 146}, {"uid": "cf_53", "kind": "mcq", "text": "The interventional treatment of mitral stenosis is:", "options": ["Pacemaker", "TAVI", "CABG", "Balloon dilatation"], "correctIndex": 3, "sources": ["Cardio Final Bank #53"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 147}, {"uid": "cf_54", "kind": "mcq", "text": "The mitral apparatus includes all of the following EXCEPT:", "options": ["Papillary muscles", "Chordae tendineae", "Aortic annulus", "Mitral leaflets"], "correctIndex": 2, "sources": ["Cardio Final Bank #54"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 148}, {"uid": "cf_55", "kind": "mcq", "text": "In early mitral regurgitation (mild to moderate), the patient is usually:", "options": ["Unconscious", "Asymptomatic", "In shock", "Cyanosed"], "correctIndex": 1, "sources": ["Cardio Final Bank #55"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 149}, {"uid": "cf_56", "kind": "mcq", "text": "Infective endocarditis damages the heart valve by:", "options": ["Congenital fusion", "Septal defects", "Ischemia", "Vegetations"], "correctIndex": 3, "sources": ["Cardio Final Bank #56"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 150}, {"uid": "cf_57", "kind": "mcq", "text": "Mitral regurgitation may result from dysfunction of the:", "options": ["Papillary muscles", "Coronary sinus", "Interatrial septum", "Pericardium"], "correctIndex": 0, "sources": ["Cardio Final Bank #57"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 151}, {"uid": "cf_58", "kind": "mcq", "text": "Mitral valve prolapse and flail leaflets are …… causes of mitral regurgitation:", "options": ["Infective", "Degenerative", "Congenital", "Surgical"], "correctIndex": 1, "sources": ["Cardio Final Bank #58"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 152}, {"uid": "cf_59", "kind": "mcq", "text": "A mid-systolic click may occur with:", "options": ["Mitral valve prolapse", "Aortic regurgitation", "Mitral stenosis", "Tricuspid stenosis"], "correctIndex": 0, "sources": ["Cardio Final Bank #59"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 153}, {"uid": "cf_60", "kind": "mcq", "text": "The murmur of mitral regurgitation is increased in the:", "options": ["Standing position", "Left lateral position", "Prone position", "Sitting with legs crossed"], "correctIndex": 1, "sources": ["Cardio Final Bank #60"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 154}, {"uid": "cf_61", "kind": "mcq", "text": "The most common congenital cause of aortic stenosis is:", "options": ["Calcification", "Rheumatic fever", "Syphilis", "Bicuspid aortic valve"], "correctIndex": 3, "sources": ["Cardio Final Bank #61"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 155}, {"uid": "cf_62", "kind": "mcq", "text": "Chest pain in aortic stenosis is due to:", "options": ["Pleural effusion", "Esophagitis", "Rib fracture", "Imbalance between myocardial O₂ demand and supply"], "correctIndex": 3, "sources": ["Cardio Final Bank #62"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 156}, {"uid": "cf_63", "kind": "mcq", "text": "Syncope in aortic stenosis is due to:", "options": ["High cardiac output", "Hypertension", "Pulmonary embolism", "Low cardiac output"], "correctIndex": 3, "sources": ["Cardio Final Bank #63"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 157}, {"uid": "cf_64", "kind": "mcq", "text": "Pulsus parvus et tardus means a pulse that is:", "options": ["Large and collapsing", "Absent", "Irregularly irregular", "Small in volume and slow rising"], "correctIndex": 3, "sources": ["Cardio Final Bank #64"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 158}, {"uid": "cf_65", "kind": "mcq", "text": "Severe symptomatic aortic stenosis is treated by:", "options": ["Diuretics only", "Bed rest", "Antibiotics only", "Valve replacement"], "correctIndex": 3, "sources": ["Cardio Final Bank #65"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 159}, {"uid": "cf_66", "kind": "mcq", "text": "The murmur of aortic stenosis radiates to the:", "options": ["Abdomen", "Axilla", "Carotids", "Back"], "correctIndex": 2, "sources": ["Cardio Final Bank #66"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 160}, {"uid": "cf_67", "kind": "mcq", "text": "In aortic regurgitation, the apex is shifted:", "options": ["Laterally and downwards", "Medially and upwards", "Not shifted at all", "To the right side"], "correctIndex": 0, "sources": ["Cardio Final Bank #67"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 161}, {"uid": "cf_68", "kind": "mcq", "text": "TAVI is used to treat:", "options": ["Coronary artery disease", "Mitral regurgitation", "Atrial septal defect", "Aortic stenosis"], "correctIndex": 3, "sources": ["Cardio Final Bank #68"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 162}, {"uid": "cf_69", "kind": "mcq", "text": "Aortic regurgitation produces:", "options": ["Wide pulse pressure", "High diastolic blood pressure", "Low systolic blood pressure", "Narrow pulse pressure"], "correctIndex": 0, "sources": ["Cardio Final Bank #69"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 163}, {"uid": "cf_70", "kind": "mcq", "text": "Patients with aortic regurgitation may feel uncomfortable awareness of:", "options": ["Strong heartbeats", "Joint pain", "Headache", "Leg cramps"], "correctIndex": 0, "sources": ["Cardio Final Bank #70"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 164}, {"uid": "cf_71", "kind": "mcq", "text": "In aortic regurgitation, the diastolic blood pressure is:", "options": ["Low", "Zero", "High", "Unchanged"], "correctIndex": 0, "sources": ["Cardio Final Bank #71"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 165}, {"uid": "cf_72", "kind": "mcq", "text": "Aortic regurgitation causes a characteristic pulse called:", "options": ["Water hammer pulse", "Weak thready pulse", "Pulsus parvus et tardus", "Absent pulse"], "correctIndex": 0, "sources": ["Cardio Final Bank #72"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 166}, {"uid": "cf_73", "kind": "mcq", "text": "Carcinoid syndrome may cause stenosis or regurgitation of the:", "options": ["Aortic valve", "Coronary arteries", "Tricuspid valve", "Mitral valve"], "correctIndex": 2, "sources": ["Cardio Final Bank #73"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 167}, {"uid": "cf_74", "kind": "mcq", "text": "Abdominal discomfort in tricuspid stenosis is due to:", "options": ["Appendicitis", "Gastric ulcer", "Kidney stones", "Hepatomegaly"], "correctIndex": 3, "sources": ["Cardio Final Bank #74"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 168}, {"uid": "cf_75", "kind": "mcq", "text": "The murmur of aortic regurgitation is increased by:", "options": ["Holding breath in expiration only", "Leaning forward", "Lying on the right side", "Standing"], "correctIndex": 1, "sources": ["Cardio Final Bank #75"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 169}, {"uid": "cf_76", "kind": "mcq", "text": "Tricuspid stenosis raises the pressure in the:", "options": ["Left ventricle", "Aorta", "Right atrium", "Pulmonary veins"], "correctIndex": 2, "sources": ["Cardio Final Bank #76"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 170}, {"uid": "cf_77", "kind": "mcq", "text": "In tricuspid regurgitation, the neck veins are:", "options": ["Calcified", "Congested", "Absent", "Collapsed"], "correctIndex": 1, "sources": ["Cardio Final Bank #77"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 171}, {"uid": "cf_78", "kind": "mcq", "text": "Tricuspid stenosis leads to:", "options": ["Systemic venous congestion", "Aortic dilatation", "Left ventricular failure", "Pulmonary edema"], "correctIndex": 0, "sources": ["Cardio Final Bank #78"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 172}, {"uid": "cf_79", "kind": "mcq", "text": "The fluttering sensation in the neck in tricuspid stenosis is due to:", "options": ["Goiter", "Carotid pulsation", "Tall 'a' wave of JVP", "Hoarseness"], "correctIndex": 2, "sources": ["Cardio Final Bank #79"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 173}, {"uid": "cf_80", "kind": "mcq", "text": "Tricuspid murmurs are characteristically increased with:", "options": ["Inspiration", "Valsalva only", "Expiration", "Leaning forward"], "correctIndex": 0, "sources": ["Cardio Final Bank #80"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 174}, {"uid": "cf_81", "kind": "mcq", "text": "The murmur of tricuspid regurgitation is:", "options": ["Holosystolic", "Pre-systolic only", "Mid-diastolic", "Continuous"], "correctIndex": 0, "sources": ["Cardio Final Bank #81"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 175}, {"uid": "cf_82", "kind": "mcq", "text": "Before valve replacement, coronary artery disease is assessed by:", "options": ["Cardiac catheterization", "ESR", "Spirometry", "Blood culture"], "correctIndex": 0, "sources": ["Cardio Final Bank #82"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 176}, {"uid": "cf_83", "kind": "mcq", "text": "The laboratory tests for rheumatic fever and endocarditis in valvular disease are:", "options": ["Blood sugar", "ESR, ASO and blood culture", "Troponin only", "Liver enzymes"], "correctIndex": 1, "sources": ["Cardio Final Bank #83"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 177}, {"uid": "cf_84", "kind": "mcq", "text": "A systolic thrill over the apex is felt in:", "options": ["Pneumonia", "Pericarditis", "Mitral regurgitation", "Tricuspid stenosis"], "correctIndex": 2, "sources": ["Cardio Final Bank #84"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 178}, {"uid": "cf_85", "kind": "mcq", "text": "Medical treatment common to all valve lesions includes:", "options": ["Bronchodilators", "Antibiotic prophylaxis", "Steroids", "Insulin"], "correctIndex": 1, "sources": ["Cardio Final Bank #85"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 179}, {"uid": "cf_86", "kind": "mcq", "text": "The mitral valve prevents backflow from the left ventricle to the left atrium during:", "options": ["Systole", "Sleep only", "Inspiration only", "Diastole"], "correctIndex": 0, "sources": ["Cardio Final Bank #86"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 180}, {"uid": "cf_87", "kind": "mcq", "text": "All of the following are candidates for cardiac rehabilitation EXCEPT:", "options": ["After CABG", "Heart failure", "Acute myocarditis", "Peripheral arterial disease"], "correctIndex": 2, "sources": ["Cardio Final Bank #87"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 181}, {"uid": "cf_88", "kind": "mcq", "text": "STEMI and NSTEMI are types of:", "options": ["Congenital heart disease", "Acute coronary syndrome", "Cardiomyopathy", "Valvular heart disease"], "correctIndex": 1, "sources": ["Cardio Final Bank #88"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 182}, {"uid": "cf_89", "kind": "mcq", "text": "Core components of cardiac rehabilitation include prescribed exercise, risk factor control, lifestyle modification and:", "options": ["Improving psychological well-being", "Smoking", "High-salt diet", "Prolonged immobilization"], "correctIndex": 0, "sources": ["Cardio Final Bank #89"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 183}, {"uid": "cf_90", "kind": "mcq", "text": "During phase I, the patient receives information about:", "options": ["His diagnosis, medications and work issues", "Surgery techniques", "Fetal circulation", "Leisure center membership"], "correctIndex": 0, "sources": ["Cardio Final Bank #90"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 184}, {"uid": "cf_91", "kind": "mcq", "text": "Phase I includes:", "options": ["Early mobilization and adequate discharge planning", "Long-term maintenance", "Leisure center exercise", "Structured exercise 3 times weekly"], "correctIndex": 0, "sources": ["Cardio Final Bank #91"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 185}, {"uid": "cf_92", "kind": "mcq", "text": "Phase II of cardiac rehabilitation focuses on:", "options": ["Surgery", "Health education and resumption of physical activity", "ICU care", "Complete bed rest"], "correctIndex": 1, "sources": ["Cardio Final Bank #92"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 186}, {"uid": "cf_93", "kind": "mcq", "text": "Phase II may take the format of:", "options": ["Surgery", "Bed rest", "ICU monitoring", "Telephone follow-up, home visits or education sessions"], "correctIndex": 3, "sources": ["Cardio Final Bank #93"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 187}, {"uid": "cf_94", "kind": "mcq", "text": "The phase sometimes erroneously referred to as the 'exercise phase' is:", "options": ["Phase III", "Phase I", "Phase II", "Phase IV"], "correctIndex": 0, "sources": ["Cardio Final Bank #94"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 188}, {"uid": "cf_95", "kind": "mcq", "text": "Phase III combines exercise training with:", "options": ["Complete bed rest", "Surgery", "Ongoing education and psychosocial support", "Hospital admission"], "correctIndex": 2, "sources": ["Cardio Final Bank #95"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 189}, {"uid": "cf_96", "kind": "mcq", "text": "Phase IV (maintenance) continues:", "options": ["For 2 days", "For 4–6 weeks", "For 1 week", "Indefinitely"], "correctIndex": 3, "sources": ["Cardio Final Bank #96"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 190}, {"uid": "cf_97", "kind": "mcq", "text": "Acute myocardial infarction within …… is an absolute contraindication to exercise:", "options": ["Two years", "Two months", "Ten years", "Two days"], "correctIndex": 3, "sources": ["Cardio Final Bank #97"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 191}, {"uid": "cf_98", "kind": "mcq", "text": "Symptomatic severe aortic stenosis is a(n) …… contraindication to exercise:", "options": ["Relative", "Absolute", "Not a", "Temporary"], "correctIndex": 1, "sources": ["Cardio Final Bank #98"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 192}, {"uid": "cf_99", "kind": "mcq", "text": "Smoking cessation, weight loss and healthy eating are part of:", "options": ["Lifestyle modification", "Medical contraindications", "Surgical treatment", "Fetal circulation"], "correctIndex": 0, "sources": ["Cardio Final Bank #99"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 193}, {"uid": "cf_100", "kind": "mcq", "text": "Severe hypertension, electrolyte abnormalities and hypertrophic cardiomyopathy are:", "options": ["Relative contraindications to exercise", "Core components of rehabilitation", "Phases of rehabilitation", "Indications for surgery"], "correctIndex": 0, "sources": ["Cardio Final Bank #100"], "tag": "Cardio Final", "tag_cls": "pill-new", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_final", "cardio_all"], "num": 194}, {"uid": "cm_1", "kind": "mcq", "text": "The heart is enclosed in a double-walled sac called the:", "options": ["Myocardium", "Mediastinum", "Pericardium", "Endocardium"], "correctIndex": 2, "sources": ["Cardio Mid Bank #1"], "tag": "Cardio Mid", "tag_cls": "pill-muted", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_all"], "num": 195}, {"uid": "cm_2", "kind": "mcq", "text": "The receiving chambers of the heart are the:", "options": ["Ventricles", "Coronary arteries", "Great vessels", "Atria"], "correctIndex": 3, "sources": ["Cardio Mid Bank #2"], "tag": "Cardio Mid", "tag_cls": "pill-muted", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_all"], "num": 196}, {"uid": "cm_3", "kind": "mcq", "text": "The apex of the heart rests on the diaphragm at about the level of the:", "options": ["5th intercostal space", "2nd rib", "8th intercostal space", "1st intercostal space"], "correctIndex": 0, "sources": ["Cardio Mid Bank #3"], "tag": "Cardio Mid", "tag_cls": "pill-muted", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_all"], "num": 197}, {"uid": "cm_4", "kind": "mcq", "text": "The development of the heart begins during the …… week of intrauterine life:", "options": ["8th", "1st", "4th", "12th"], "correctIndex": 2, "sources": ["Cardio Mid Bank #4"], "tag": "Cardio Mid", "tag_cls": "pill-muted", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_all"], "num": 198}, {"uid": "cm_5", "kind": "mcq", "text": "In fetal circulation, the organ of gas exchange is the:", "options": ["Liver", "Kidneys", "Lungs", "Placenta"], "correctIndex": 3, "sources": ["Cardio Mid Bank #5"], "tag": "Cardio Mid", "tag_cls": "pill-muted", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_all"], "num": 199}, {"uid": "cm_6", "kind": "mcq", "text": "Maternal rubella infection is associated with:", "options": ["Mitral stenosis", "Tetralogy of Fallot", "Patent ductus arteriosus (PDA)", "Coarctation of aorta"], "correctIndex": 2, "sources": ["Cardio Mid Bank #6"], "tag": "Cardio Mid", "tag_cls": "pill-muted", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_all"], "num": 200}, {"uid": "cm_7", "kind": "mcq", "text": "Tetralogy of Fallot consists of VSD, overriding of aorta, pulmonary stenosis and:", "options": ["Left atrial enlargement", "Right ventricular hypertrophy", "Coronary blockage", "Mitral stenosis"], "correctIndex": 1, "sources": ["Cardio Mid Bank #7"], "tag": "Cardio Mid", "tag_cls": "pill-muted", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_all"], "num": 201}, {"uid": "cm_8", "kind": "mcq", "text": "The typical site of anginal pain is:", "options": ["Lumbar region", "Retrosternal", "Right hypochondrium", "Right iliac fossa"], "correctIndex": 1, "sources": ["Cardio Mid Bank #8"], "tag": "Cardio Mid", "tag_cls": "pill-muted", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_all"], "num": 202}, {"uid": "cm_9", "kind": "mcq", "text": "Anginal pain is relieved by:", "options": ["Physical exertion", "Cold temperature", "A heavy meal", "Rest and nitrates"], "correctIndex": 3, "sources": ["Cardio Mid Bank #9"], "tag": "Cardio Mid", "tag_cls": "pill-muted", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_all"], "num": 203}, {"uid": "cm_10", "kind": "mcq", "text": "Myocardial ischemia without any signs or symptoms is called:", "options": ["Heart failure", "Silent ischemia", "Pericarditis", "Unstable angina"], "correctIndex": 1, "sources": ["Cardio Mid Bank #10"], "tag": "Cardio Mid", "tag_cls": "pill-muted", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_all"], "num": 204}, {"uid": "cm_11", "kind": "mcq", "text": "Smoking, diabetes and hypertension are:", "options": ["Fetal shunts", "Treatments of angina", "Risk factors for CAD", "Types of valve disease"], "correctIndex": 2, "sources": ["Cardio Mid Bank #11"], "tag": "Cardio Mid", "tag_cls": "pill-muted", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_all"], "num": 205}, {"uid": "cm_12", "kind": "mcq", "text": "The most common cause of mitral stenosis is:", "options": ["Left atrial myxoma", "SLE", "Congenital", "Rheumatic fever"], "correctIndex": 3, "sources": ["Cardio Mid Bank #12"], "tag": "Cardio Mid", "tag_cls": "pill-muted", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_all"], "num": 206}, {"uid": "cm_13", "kind": "mcq", "text": "The principal symptom of mitral stenosis is:", "options": ["Syncope", "Abdominal discomfort", "Fluttering in the neck", "Exertional dyspnea"], "correctIndex": 3, "sources": ["Cardio Mid Bank #13"], "tag": "Cardio Mid", "tag_cls": "pill-muted", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_all"], "num": 207}, {"uid": "cm_14", "kind": "mcq", "text": "The murmur of mitral regurgitation is best heard at the apex and radiates to the:", "options": ["Carotids", "Axilla", "Back", "Neck veins"], "correctIndex": 1, "sources": ["Cardio Mid Bank #14"], "tag": "Cardio Mid", "tag_cls": "pill-muted", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_all"], "num": 208}, {"uid": "cm_15", "kind": "mcq", "text": "The most common cause of aortic stenosis in old age is:", "options": ["Calcific stenosis", "Supravalvular membrane", "Rheumatic", "Syphilis"], "correctIndex": 0, "sources": ["Cardio Mid Bank #15"], "tag": "Cardio Mid", "tag_cls": "pill-muted", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_all"], "num": 209}, {"uid": "cm_16", "kind": "mcq", "text": "Water hammer pulse is a sign of:", "options": ["Aortic stenosis", "Tricuspid stenosis", "Aortic regurgitation", "Mitral stenosis"], "correctIndex": 2, "sources": ["Cardio Mid Bank #16"], "tag": "Cardio Mid", "tag_cls": "pill-muted", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_all"], "num": 210}, {"uid": "cm_17", "kind": "mcq", "text": "A fluttering sensation in the neck is a symptom of:", "options": ["Coronary artery disease", "Tricuspid stenosis", "Mitral regurgitation", "Pericarditis"], "correctIndex": 1, "sources": ["Cardio Mid Bank #17"], "tag": "Cardio Mid", "tag_cls": "pill-muted", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_all"], "num": 211}, {"uid": "cm_18", "kind": "mcq", "text": "Phase I of cardiac rehabilitation relates to:", "options": ["Long-term maintenance", "The period of hospitalization after an acute cardiac event", "Exercise in a leisure center", "The immediate post-discharge period"], "correctIndex": 1, "sources": ["Cardio Mid Bank #18"], "tag": "Cardio Mid", "tag_cls": "pill-muted", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_all"], "num": 212}, {"uid": "cm_19", "kind": "mcq", "text": "Which is an ABSOLUTE contraindication to exercise?", "options": ["Moderate stenotic valvular heart disease", "High-degree AV block", "Electrolyte abnormalities", "Unstable angina"], "correctIndex": 3, "sources": ["Cardio Mid Bank #19"], "tag": "Cardio Mid", "tag_cls": "pill-muted", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_all"], "num": 213}, {"uid": "cm_20", "kind": "mcq", "text": "The duration of phase III of cardiac rehabilitation is:", "options": ["2 days", "1 year", "6–12 weeks", "1 week"], "correctIndex": 2, "sources": ["Cardio Mid Bank #20"], "tag": "Cardio Mid", "tag_cls": "pill-muted", "cat": "cardio", "hook": "", "correction": "", "filters": ["cardio_all"], "num": 214}], "written": [], "predicted": null, "trueList": [], "tfStats": {"total": 0, "true": 0, "false": 0, "truePct": 0, "falsePct": 0}, "summaries": [{"tag": "Chest 1", "tag_cls": "pill-hot", "title": "Bronchial Asthma", "bullets": ["Reversible airway inflammation, hyperresponsiveness, mucus, predominant Eosinophils & ↑ IgE (NOT IgG).", "Extrinsic = atopic, family history, ↑ IgE · Intrinsic = non-atopic older, persistent, ↑ IgA.", "Sputum: Curschmann’s spirals · Diagnosis: Methacholine challenge test & Spirometry.", "Fatal attack: Raised PaCO2, silent chest, O2 sat < 92%.", "Controller: ICS (#1 preventer); LABA ONLY combined with ICS; Montelukast NOT for acute attack."]}, {"tag": "Chest 2", "tag_cls": "pill-hot", "title": "COPD (Chronic Bronchitis & Emphysema)", "bullets": ["Chronic Bronchitis (Type B, Blue Bloater, hypertrophic mucosa/mucus) + Emphysema (Type A, Pink Puffer, alveolar wall destruction).", "Most common cause: Smoking · Genetic: Alpha-1 antitrypsin deficiency → Emphysema.", "Diagnosis: Spirometry (FEV1/FVC < 0.70) · COPD alone does NOT cause finger clubbing.", "Greatest mortality reduction: Smoking cessation (#1) · Advanced: Pulmonary rehab + surgery."]}, {"tag": "Chest 3", "tag_cls": "pill-hot", "title": "Pulmonary Tuberculosis (TB)", "bullets": ["Mycobacterium tuberculosis (Human & Bovine), acid-fast bacilli, airborne transmission.", "Caseating necrosis (Type IV hypersensitivity) · Primary complex = Ghon focus + lymphangitis + lymphadenitis · Heals by Fibrosis.", "Primary sites: Lung, intestine, skin (NOT kidney) · Hematogenous spread → Miliary TB.", "Diagnosis: QuantiFERON, Sputum AFB (Petroff’s) · Vaccine: BCG.", "Drugs: RIPE + Streptomycin (AVOID in pregnancy!); Pyrazinamide acts in acidic pH; PAS = 2nd-line."]}, {"tag": "Chest 4", "tag_cls": "pill-hot", "title": "Lung Cancer, Bronchiectasis & Abscess", "bullets": ["Lung Cancer: Old males; risk factors = smoking, pneumoconiosis, bronchial adenoma. SCLC ~20% (SIADH), Large cell least common.", "Central = bronchoscope visible, hemoptysis, wheeze (NOT pleural effusion) · Peripheral (Adeno) → Pleura.", "Bronchiectasis: cup of foul purulent sputum daily + clubbing + basal coarse crackles.", "Lung Abscess: Aspiration → Anaerobic bacteria → irregular cavity with air-fluid level → Clindamycin.", "High pleural amylase: Pancreatitis, esophageal rupture, lung cancer (NOT sarcoidosis)."]}, {"tag": "Cardio 1", "tag_cls": "pill-new", "title": "Anatomy, Physiology & CHD (Dr. Ahmed El-Morsi)", "bullets": ["Heart enclosed in Pericardium; weighs < 1 lb; valves: Tricuspid/Pulmonary (R), Mitral/Aortic (L).", "Cyanotic CHD: Tetralogy of Fallot (VSD, PS, overriding aorta, RVH) · Acyanotic: ASD, VSD, PDA.", "All 120 official Cardio MCQs (100 Final Bank + 20 Mid Bank) are merged directly in the Cardio tabs."]}, {"tag": "Cardio 2", "tag_cls": "pill-new", "title": "CAD, VHDs & Cardiac Rehab", "bullets": ["Immediate drug for angina: Sublingual nitroglycerin. Typical angina = squeezing/compressing (NOT stitching).", "Most common cause of Aortic Stenosis in elderly: Calcific aortic valve.", "Direct complications of IHD: HF, arrhythmias, ACS (NOT infective endocarditis). Rehab CI: Acute aortic dissection."]}], "blueprintHtml": "", "flashcards": [{"uid": "cm1", "cat": "Asthma & COPD", "q": "الخلايا والـ Ig الأساسي في الربو الشعبي؟", "ans": ["Eosinophils + ↑ IgE (NOT IgG)", "Curschmann’s spirals in sputum"], "note": "Intrinsic asthma: ↑ IgA في الكبار."}, {"uid": "cm2", "cat": "Asthma & COPD", "q": "أهم دواء وقائي في الربو وقاعدة LABA؟", "ans": ["ICS = #1 preventer", "LABA ONLY with ICS"], "note": "Montelukast مش للأزمة الحادة."}, {"uid": "cm3", "cat": "Asthma & COPD", "q": "اختبار تشخيص الربو وعلامة الأزمة القاتلة؟", "ans": ["Methacholine challenge test", "Fatal asthma: Raised PaCO2"], "note": "Chest Bank #16 · #41."}, {"uid": "cm4", "cat": "Asthma & COPD", "q": "هل COPD لوحده يعمل Finger clubbing؟", "ans": ["NO! COPD is NOT a cause of clubbing"], "note": "Empyema, Lung CA, CF تعمل."}, {"uid": "cm5", "cat": "Asthma & COPD", "q": "Blue Bloater مقابل Pink Puffer؟", "ans": ["Blue Bloater = Type B Chronic Bronchitis", "Pink Puffer = Type A Emphysema"], "note": "Alpha-1 antitrypsin → Emphysema."}, {"uid": "cm6", "cat": "Asthma & COPD", "q": "أقوى تدخل يقلل وفيات COPD؟", "ans": ["Smoking cessation (#1)"], "note": "التشخيص بالـ Spirometry."}, {"uid": "cm7", "cat": "TB", "q": "مكونات Primary Complex ونوع الـ Necrosis؟", "ans": ["Ghon focus + Lymphangitis + Lymphadenitis", "Caseating necrosis (Type IV HS)"], "note": "Heals by Fibrosis."}, {"uid": "cm8", "cat": "TB", "q": "دواء وسط حمضي وممنوع الحمل والـ 2nd-line؟", "ans": ["Acidic pH = Pyrazinamide", "Avoid in pregnancy = Streptomycin", "2nd line = PAS"], "note": "Chest Bank #37 · #38 · #81."}, {"uid": "cm9", "cat": "TB", "q": "QuantiFERON · BCG · Miliary TB؟", "ans": ["QuantiFERON = diagnosis", "BCG = vaccine", "Miliary = drains into pulmonary blood vessel"], "note": "Kidney NOT a primary site."}, {"uid": "cm10", "cat": "Cancer & Abscess", "q": "أقل نوع سرطان رئة شيوعاً ونسبة Small cell؟", "ans": ["Least common = Large cell", "Small cell = 20% (SIADH)"], "note": "Adeno → Pleura."}, {"uid": "cm11", "cat": "Cancer & Abscess", "q": "Central vs Peripheral lung cancer؟", "ans": ["Central: visible by bronchoscope, NOT pleural effusion", "Peripheral (Adeno): spreads to pleura"], "note": "Commonest SMS cause = Bronchogenic CA."}, {"uid": "cm12", "cat": "Cancer & Abscess", "q": "خراج الرئة: السبب، البكتيريا، الأشعة، المضاد؟", "ans": ["Aspiration · Anaerobic bacteria", "Irregular cavity w/ air-fluid level", "Best antibiotic: Clindamycin"], "note": "Chest Bank PT9 #77–80."}, {"uid": "cm13", "cat": "Cancer & Abscess", "q": "كوب بلغم صديدي يومياً + Clubbing + Basal crackles؟", "ans": ["Bronchiectasis"], "note": "Chest Bank #80."}, {"uid": "cm14", "cat": "Cancer & Abscess", "q": "High amylase في Pleural Effusion (كلهم ماعدا؟)", "ans": ["EXCEPT: Sarcoidosis"], "note": "Pancreatitis, esophageal rupture, lung CA."}, {"uid": "cm15", "cat": "Cardio", "q": "دواء إنقاذ الذبحة وأشهر سبب AS في الكبار؟", "ans": ["Sublingual nitroglycerin", "Calcific aortic valve"], "note": "PT11 Midterm recall."}, {"uid": "cm16", "cat": "Cardio", "q": "Cyanotic CHD ومضاعفات IHD المباشرة؟", "ans": ["Tetralogy of Fallot", "HF, Arrhythmia, ACS (NOT IE)"], "note": "Rehab CI: Acute aortic dissection."}, {"uid": "cm17", "cat": "General", "q": "أنواع Wheezes وUpper airway obstruction؟", "ans": ["Sibilant & Sonorous", "Laryngeal edema"], "note": "Occupational: Asbestosis & Silicosis."}, {"uid": "cm18", "cat": "General", "q": "جهاز قياس سعات الرئة ومكان تبادل الغازات؟", "ans": ["Spirometer", "Alveoli"], "note": "Chest Bank #35 · PT9 #72."}], "cardCats": ["all", "Asthma & COPD", "TB", "Cancer & Abscess", "Cardio", "General"]}</script>
+  <script>
+    (function () {
+      const DATA = JSON.parse(document.getElementById('payload').textContent);
+      const STORE_KEY = DATA.storeKey;
+      let state = { saved: {}, quiz: {}, wrongFirst: {}, mode: 'cram', filter: DATA.defaultFilter || 'all', q: '' };
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') state.saved = parsed.saved || {};
+        }
+      } catch (e) {}
+
+      const expandedOpts = {};
+      const flippedCard = {};
+      const wrRevealed = {};
+      let wrRecallMode = false;
+      let cardCat = 'all';
+      let cardView = 'deck';
+      let cardIdx = 0;
+      let cardOrder = DATA.flashcards.map((_, i) => i);
+      const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+      function persist() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify({ saved: state.saved })); } catch (e) {}
+      }
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function updateProgress() {
+        let done = 0;
+        for (const it of DATA.items) if (state.saved[it.uid]) done++;
+        const total = DATA.items.length;
+        document.getElementById('savedCounter').textContent = `حفظت ${done} / ${total}`;
+        document.getElementById('progFill').style.width = `${total ? Math.round((done / total) * 100) : 0}%`;
+      }
+      function renderItemCard(it, displayNum) {
+        const isSaved = !!state.saved[it.uid];
+        const rightText = it.options[it.correctIndex];
+        const kindLabel = it.kind === 'tf' ? 'T / F' : 'MCQ';
+        let bodyHtml = '';
+        if (state.mode === 'cram') {
+          const showOpts = !!expandedOpts[it.uid];
+          const optsHtml = showOpts && it.options.length > 2
+            ? `<div class="mini-opts">${it.options.map((o, i) => `<span class="mini-opt${i === it.correctIndex ? ' is-right' : ''}">${LETTERS[i]}. ${esc(o)}</span>`).join('')}</div>`
+            : '';
+          const toggleBtn = it.options.length > 2
+            ? `<button class="show-opts-btn" type="button" data-exp="${it.uid}">${showOpts ? 'إخفاء الاختيارات' : 'عرض باقي الاختيارات'}</button>`
+            : '';
+          bodyHtml = `<div class="cram-ans"><span>✓</span><span>${esc(rightText)}</span></div>${toggleBtn}${optsHtml}`;
+          if (it.hook) bodyHtml += `<div class="hook"><b>ملحوظة:</b> ${esc(it.hook)}</div>`;
+          if (it.correction) bodyHtml += `<div class="fix-note">${esc(it.correction)}</div>`;
+        } else {
+          const picked = state.quiz[it.uid];
+          const answered = picked !== undefined;
+          bodyHtml = `<div class="quiz-opts">${it.options.map((o, i) => {
+            const cls = ['quiz-opt'];
+            if (answered) {
+              if (i === it.correctIndex) cls.push('is-correct');
+              else if (i === picked) cls.push('is-wrong');
+            }
+            return `<button type="button" class="${cls.join(' ')}" data-pick="${it.uid}:${i}"><span class="ltr">${LETTERS[i]}</span><span>${esc(o)}</span></button>`;
+          }).join('')}</div>`;
+          if (answered && it.hook) bodyHtml += `<div class="hook"><b>ملحوظة:</b> ${esc(it.hook)}</div>`;
+          if (answered && it.correction) bodyHtml += `<div class="fix-note">${esc(it.correction)}</div>`;
+        }
+        return `
+          <article class="q-card${isSaved ? ' is-saved' : ''}">
+            <div class="q-head">
+              <div class="badges">
+                <span class="num-pill" dir="ltr">#${displayNum}</span>
+                ${it.tag ? `<span class="pill ${esc(it.tag_cls || 'pill-amber')}">${esc(it.tag)}</span>` : ''}
+                <span class="pill pill-muted">${kindLabel}</span>
+                ${it.correction ? '<span class="pill pill-fix">تعديل / تنبيه</span>' : ''}
+              </div>
+              <button class="save-btn${isSaved ? ' is-saved' : ''}" type="button" data-save="${it.uid}">${isSaved ? '✓ حفظته' : 'احفظه'}</button>
+            </div>
+            <div class="src-line">${esc((it.sources || []).join(' · '))}</div>
+            <div class="q-text">${esc(it.text)}</div>
+            ${bodyHtml}
+          </article>
+        `;
+      }
+      function renderWrittenCard(w, displayLabel) {
+        const hidden = wrRecallMode && !wrRevealed[w.id];
+        const tierLabel = w.tier === 'tier1' ? 'أولوية قصوى' : (w.tier === 'tier2' ? 'مرشّح بقوة' : 'تكملة');
+        const tierCls = w.tier === 'tier1' ? 'pill-hot' : (w.tier === 'tier2' ? 'pill-amber' : 'pill-muted');
+        return `
+          <article class="wr-card">
+            <div class="wr-head">
+              <h3 class="wr-title">${displayLabel ? `<span class="num-pill" style="margin-right:6px;">${displayLabel}</span>` : ''}${esc(w.title)}</h3>
+              <div class="badges">
+                <span class="pill ${tierCls}">${tierLabel}</span>
+                ${w.past_tag ? `<span class="pill pill-new">${esc(w.past_tag)}</span>` : ''}
+              </div>
+            </div>
+            ${hidden
+              ? `<button type="button" class="wr-hide-btn" data-wrrev="${w.id}">اكشف التحشيشة والإجابة ↓</button>`
+              : `${w.mnemonic ? `<div class="wr-mnem">التحشيشة: ${esc(w.mnemonic)}</div>` : ''}
+                 <div class="wr-body">${w.html}</div>
+                 ${w.tip ? `<div class="wr-tip">${esc(w.tip)}</div>` : ''}`
+            }
+          </article>
+        `;
+      }
+      function renderPredicted() {
+        const p = DATA.predicted;
+        if (!p) return '<div class="empty">لا يوجد نموذج متوقع.</div>';
+        const q = state.q.trim().toLowerCase();
+        const mPool = (p.mcq_uids || []).map(id => DATA.items.find(x => x.uid === id)).filter(Boolean);
+        const tPool = (p.tf_uids || []).map(id => DATA.items.find(x => x.uid === id)).filter(Boolean);
+        const wPool = (p.written_ids || []).map(id => DATA.written.find(x => x.id === id)).filter(Boolean);
+        const allObj = mPool.concat(tPool);
+        const out = [
+          `<div class="panel-box" style="border-color:rgba(142,197,252,0.44);background:linear-gradient(135deg, rgba(142,197,252,0.12), rgba(34,32,28,0.96));">
+            <div class="panel-title" style="color:var(--blue);">${esc(p.title)}</div>
+            <p class="panel-sub" style="margin:0;">${p.sub_html}</p>
+          </div>`
+        ];
+        if (state.mode === 'quiz' && allObj.length) {
+          let ans = 0, right = 0;
+          for (const it of allObj) { const pk = state.quiz[it.uid]; if (pk !== undefined) { ans++; if (pk === it.correctIndex) right++; } }
+          out.push(`<div class="quiz-bar"><span class="quiz-score">نتيجة النموذج المتوقع: ${right} صح من ${ans} (إجمالي ${allObj.length})</span><button type="button" class="quiz-reset-btn" data-quizreset="1">↻ إعادة الاختبار</button></div>`);
+        }
+        if (mPool.length) {
+          out.push(`<div class="sec-banner"><h2>Part I — Multiple Choice Questions (MCQ)</h2><span class="pill pill-new" dir="ltr">${mPool.length} MCQ</span></div>`);
+          mPool.forEach((it, idx) => {
+            if (q && !(`${it.text} ${it.options.join(' ')} ${it.hook} ${it.correction}`).toLowerCase().includes(q)) return;
+            out.push(renderItemCard(it, idx + 1));
+          });
+        }
+        if (tPool.length) {
+          out.push(`<div class="sec-banner"><h2>Part II — True or False</h2><span class="pill pill-new" dir="ltr">${tPool.length} T/F</span></div>`);
+          tPool.forEach((it, idx) => {
+            if (q && !(`${it.text} ${it.hook} ${it.correction}`).toLowerCase().includes(q)) return;
+            out.push(renderItemCard(it, mPool.length + idx + 1));
+          });
+        }
+        if (wPool.length) {
+          out.push(`<div class="sec-banner"><h2>Part III — Short Note / Written Questions</h2><button type="button" class="m-act-btn" id="toggleWrRecall">${wrRecallMode ? 'إظهار كل الإجابات' : 'اختبر نفسك (اخفِ الإجابات)'}</button></div>`);
+          wPool.forEach((w, idx) => {
+            if (q && !(`${w.title} ${w.mnemonic} ${w.html} ${w.tip}`).toLowerCase().includes(q)) return;
+            out.push(renderWrittenCard(w, `Q${idx + 1}`));
+          });
+        }
+        return out.join('');
+      }
+      function renderWritten(f) {
+        const q = state.q.trim().toLowerCase();
+        const pool = DATA.written.filter(w => f === 'written_all' || (w.filters || []).includes(f));
+        const out = [
+          `<div class="panel-box" style="border-color:rgba(234,184,108,0.44);background:var(--amber-bg);">
+            <div class="q-head" style="margin-bottom:4px;">
+              <div class="panel-title" style="color:var(--amber);margin:0;">أسئلة الريتن والمقالي القصير (${pool.length} سؤال)</div>
+              <button type="button" class="m-act-btn" id="toggleWrRecall">${wrRecallMode ? 'إظهار كل الإجابات' : 'اختبر نفسك (اخفِ الإجابات)'}</button>
+            </div>
+            <p class="panel-sub" style="margin:0;">مرتبة من الأهم للأقل مع تحشيشة بالمصري وزرار لإخفاء الإجابات للمراجعة.</p>
+          </div>`
+        ];
+        for (const w of pool) {
+          if (q && !(`${w.title} ${w.past_tag} ${w.mnemonic} ${w.html} ${w.tip}`).toLowerCase().includes(q)) continue;
+          out.push(renderWrittenCard(w, `#${w.rank}`));
+        }
+        return out.length > 1 ? out.join('') : out[0] + '<div class="empty">مفيش أسئلة مطابقة.</div>';
+      }
+      function renderTrueOnly() {
+        const q = state.q.trim().toLowerCase();
+        const s = DATA.tfStats;
+        const out = [
+          `<div class="true-rule-box">
+            <div style="font-size:14px;font-weight:800;color:var(--green);margin-bottom:4px;">جمل True بس في الصح والغلط (${DATA.trueList.length} جملة)</div>
+            <p style="font-size:12.2px;color:#e2d9cb;margin:0;line-height:1.6;">
+              من <b>${s.total}</b> سؤال صح وغلط: <b>${s.true}</b> إجابتهم <b>True</b> (${s.truePct}%) و<b>${s.false}</b> إجابتهم <b>False</b> (${s.falsePct}%). احفظ جمل الـ True دي كويس وأي تغيير رقم أو كلمة معاكسة بيبقى False.
+            </p>
+          </div>`
+        ];
+        for (const t of DATA.trueList) {
+          if (q && !(`t${t.num} ${t.text} ${t.hook} ${t.sources}`).toLowerCase().includes(q)) continue;
+          const isSaved = !!state.saved[t.uid];
+          out.push(`
+            <article class="q-card${isSaved ? ' is-saved' : ''}">
+              <div class="q-head">
+                <div class="badges"><span class="num-pill" dir="ltr">T${t.num}</span><span class="true-pill">TRUE ✓</span></div>
+                <button class="save-btn${isSaved ? ' is-saved' : ''}" type="button" data-save="${t.uid}">${isSaved ? '✓ حفظته' : 'احفظه'}</button>
+              </div>
+              <div class="src-line">${esc(t.sources)}</div>
+              <div class="q-text">${esc(t.text)}</div>
+              ${t.hook ? `<div class="hook">${esc(t.hook)}</div>` : ''}
+            </article>
+          `);
+        }
+        return out.join('');
+      }
+      function renderSummary() {
+        const q = state.q.trim().toLowerCase();
+        const cards = DATA.summaries.filter(s => !q || (`${s.tag} ${s.title} ${s.bullets.join(' ')}`).toLowerCase().includes(q)).map(s => `
+          <div class="sum-card">
+            <h3><span class="pill ${esc(s.tag_cls || 'pill-new')}">${esc(s.tag)}</span><span>${esc(s.title)}</span></h3>
+            <ul class="sum-bullets">${s.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
+          </div>
+        `).join('');
+        return `<div class="sum-grid">${cards || '<div class="empty">مفيش ملخص مطابق.</div>'}</div>`;
+      }
+      function renderCards() {
+        const q = state.q.trim().toLowerCase();
+        const ordered = cardOrder.map(i => DATA.flashcards[i]);
+        const pool = ordered.filter(c => (cardCat === 'all' || c.cat === cardCat) && (!q || (`${c.cat} ${c.q} ${c.ans.join(' ')} ${c.note}`).toLowerCase().includes(q)));
+        if (cardIdx >= pool.length) cardIdx = 0;
+        const headHtml = `
+          <div class="mc-toolbar">
+            <div class="mc-head-row">
+              <span class="mc-title">كاردات سريعة (${pool.length})</span>
+              <div class="mc-view-btns">
+                <button type="button" class="mc-sub${cardView === 'deck' ? ' is-active' : ''}" data-cview="deck">كارت واحد</button>
+                <button type="button" class="mc-sub${cardView === 'grid' ? ' is-active' : ''}" data-cview="grid">عرض الكل</button>
+                <button type="button" class="mc-sub" data-cshuffle="1">خلط</button>
+              </div>
+            </div>
+            <div class="mc-subpills">${DATA.cardCats.map(cat => `<button type="button" class="mc-sub${cardCat === cat ? ' is-active' : ''}" data-ccat="${esc(cat)}">${cat === 'all' ? 'الكل' : esc(cat)}</button>`).join('')}</div>
+          </div>
+        `;
+        function cardHtml(c, iLabel) {
+          const isFlip = !!flippedCard[c.uid];
+          return `
+            <div class="mc-scene" data-cflip="${c.uid}" role="button" tabindex="0">
+              <div class="mc-card-3d${isFlip ? ' is-flipped' : ''}">
+                <div class="mc-face mc-front">
+                  <div class="mc-face-top"><span class="num-pill">${iLabel}</span><span class="pill pill-amber">${esc(c.cat)}</span></div>
+                  <div class="mc-face-q">${esc(c.q)}</div>
+                  <div class="mc-hint">اضغط عشان الكارت يلف ↻</div>
+                </div>
+                <div class="mc-face mc-back">
+                  <div class="mc-face-top"><span class="num-pill">${iLabel}</span><span class="pill pill-new">الإجابة</span></div>
+                  <div class="mc-face-a">${c.ans.map(a => `<div class="mc-ans-bullet">${esc(a)}</div>`).join('')}${c.note ? `<div class="mc-note">${esc(c.note)}</div>` : ''}</div>
+                  <div class="mc-hint">اضغط تاني عشان ترجع ↺</div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        if (!pool.length) return headHtml + '<div class="empty">مفيش كاردات مطابقة.</div>';
+        if (cardView === 'deck') {
+          const cur = pool[cardIdx];
+          return headHtml + `
+            <div class="mc-deck-wrap">
+              <div style="font-size:12px;color:var(--muted);font-weight:700;">كارت ${cardIdx + 1} من ${pool.length}</div>
+              ${cardHtml(cur, `C${cardIdx + 1}`)}
+              <div class="mc-nav-row">
+                <button type="button" class="mc-btn" data-cnav="-1">→ السابق</button>
+                <button type="button" class="mc-btn mc-btn-primary" data-cflip="${cur.uid}">↻ اقلب الكارت</button>
+                <button type="button" class="mc-btn" data-cnav="1">التالي ←</button>
+              </div>
+            </div>
+          `;
+        }
+        return headHtml + `<div class="mc-grid">${pool.map((c, idx) => cardHtml(c, `C${idx + 1}`)).join('')}</div>`;
+      }
+      function renderList(f) {
+        const q = state.q.trim().toLowerCase();
+        const pool = DATA.items.filter(it => {
+          if (f === 'unsaved') { if (state.saved[it.uid]) return false; }
+          else if (f === 'mcq') { if (it.kind !== 'mcq') return false; }
+          else if (f === 'tf') { if (it.kind !== 'tf') return false; }
+          else if (f === 'fixes') { if (!it.correction) return false; }
+          else if (f !== 'all' && f !== 'mcq_all' && !(it.filters || []).includes(f)) return false;
+          if (!q) return true;
+          return (`#${it.num} ${it.cat || ''} ${it.text} ${it.options.join(' ')} ${it.hook || ''} ${it.correction || ''} ${(it.sources || []).join(' ')}`).toLowerCase().includes(q);
+        });
+        const out = [];
+        if (state.mode === 'quiz') {
+          let ans = 0, right = 0;
+          for (const it of pool) { const pk = state.quiz[it.uid]; if (pk !== undefined) { ans++; if (pk === it.correctIndex) right++; } }
+          out.push(`<div class="quiz-bar"><span class="quiz-score">نتيجتك: ${right} صح من ${ans} (إجمالي ${pool.length})</span><button type="button" class="quiz-reset-btn" data-quizreset="1">↻ إعادة الاختبار</button></div>`);
+        }
+        for (const it of pool) out.push(renderItemCard(it, it.num));
+        return out.length ? out.join('') : '<div class="empty">مفيش أسئلة مطابقة للفلتر أو البحث ده.</div>';
+      }
+
+      function render() {
+        const list = document.getElementById('qList');
+        const f = state.filter;
+        if (f === 'predicted') list.innerHTML = renderPredicted();
+        else if (f.startsWith('written_')) list.innerHTML = renderWritten(f);
+        else if (f === 'trueonly') list.innerHTML = renderTrueOnly();
+        else if (f === 'summary') list.innerHTML = renderSummary();
+        else if (f === 'blueprint') list.innerHTML = DATA.blueprintHtml || '<div class="empty">لا يوجد.</div>';
+        else if (f === 'cards') list.innerHTML = renderCards();
+        else list.innerHTML = renderList(f);
+        updateProgress();
+      }
+      function setDrawer(open) {
+        document.getElementById('filtersStrip').classList.toggle('is-open', open);
+        document.getElementById('drawerScrim').classList.toggle('is-open', open);
+      }
+      function selectFilter(f) {
+        document.querySelectorAll('.sb-item').forEach(c => c.classList.toggle('is-active', c.dataset.filter === f));
+        state.filter = f; setDrawer(false); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.getElementById('modeCram').addEventListener('click', () => {
+        state.mode = 'cram'; document.getElementById('modeCram').classList.add('is-active'); document.getElementById('modeQuiz').classList.remove('is-active'); render();
+      });
+      document.getElementById('modeQuiz').addEventListener('click', () => {
+        state.mode = 'quiz'; document.getElementById('modeQuiz').classList.add('is-active'); document.getElementById('modeCram').classList.remove('is-active'); render();
+      });
+      document.getElementById('searchInput').addEventListener('input', (e) => { state.q = e.target.value; render(); });
+      document.getElementById('openDrawer').addEventListener('click', () => setDrawer(true));
+      document.getElementById('closeDrawer').addEventListener('click', () => setDrawer(false));
+      document.getElementById('drawerScrim').addEventListener('click', () => setDrawer(false));
+      document.getElementById('filtersStrip').addEventListener('click', (e) => {
+        const btn = e.target.closest('.sb-item'); if (btn) selectFilter(btn.dataset.filter);
+      });
+      document.querySelectorAll('[data-jump]').forEach(btn => btn.addEventListener('click', () => selectFilter(btn.dataset.jump)));
+      document.getElementById('scrollTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      document.getElementById('resetSaved').addEventListener('click', () => {
+        if (!confirm('متأكد تمسح كل علامات الحفظ؟')) return;
+        state.saved = {}; state.quiz = {}; state.wrongFirst = {}; persist(); render();
+      });
+
+      document.getElementById('qList').addEventListener('click', (e) => {
+        const wrTog = e.target.closest('#toggleWrRecall');
+        if (wrTog) { wrRecallMode = !wrRecallMode; Object.keys(wrRevealed).forEach(k => delete wrRevealed[k]); render(); return; }
+        const wrRev = e.target.closest('[data-wrrev]');
+        if (wrRev) { wrRevealed[wrRev.dataset.wrrev] = true; render(); return; }
+
+        const save = e.target.closest('[data-save]');
+        if (save) { const id = save.dataset.save; if (state.saved[id]) delete state.saved[id]; else state.saved[id] = 1; persist(); render(); return; }
+        const exp = e.target.closest('[data-exp]');
+        if (exp) { expandedOpts[exp.dataset.exp] = !expandedOpts[exp.dataset.exp]; render(); return; }
+        const pick = e.target.closest('[data-pick]');
+        if (pick) {
+          const [id, idxStr] = pick.dataset.pick.split(':');
+          const idx = Number(idxStr);
+          const item = DATA.items.find(x => x.uid === id);
+          const isFirst = state.quiz[id] === undefined && !state.wrongFirst[id];
+          state.quiz[id] = idx;
+          if (item) {
+            if (idx === item.correctIndex && isFirst) { state.saved[id] = 1; persist(); }
+            else if (idx !== item.correctIndex && isFirst) { state.wrongFirst[id] = 1; }
+          }
+          render(); return;
+        }
+        const qreset = e.target.closest('[data-quizreset]');
+        if (qreset) { state.quiz = {}; state.wrongFirst = {}; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+
+        const cview = e.target.closest('[data-cview]');
+        if (cview) { cardView = cview.dataset.cview; render(); return; }
+        const ccat = e.target.closest('[data-ccat]');
+        if (ccat) { cardCat = ccat.dataset.ccat; cardIdx = 0; render(); return; }
+        const cshuf = e.target.closest('[data-cshuffle]');
+        if (cshuf) {
+          for (let i = cardOrder.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = cardOrder[i]; cardOrder[i] = cardOrder[j]; cardOrder[j] = t; }
+          cardIdx = 0; render(); return;
+        }
+        const cnav = e.target.closest('[data-cnav]');
+        if (cnav) {
+          const q = state.q.trim().toLowerCase();
+          const poolLen = DATA.flashcards.filter(c => (cardCat === 'all' || c.cat === cardCat) && (!q || (`${c.cat} ${c.q} ${c.ans.join(' ')} ${c.note}`).toLowerCase().includes(q))).length || 1;
+          cardIdx = (cardIdx + Number(cnav.dataset.cnav) + poolLen) % poolLen; render(); return;
+        }
+        const cflip = e.target.closest('[data-cflip]');
+        if (cflip) { flippedCard[cflip.dataset.cflip] = !flippedCard[cflip.dataset.cflip]; render(); }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

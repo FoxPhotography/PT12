@@ -377,6 +377,14 @@ export const COURSE_CATALOG: CourseCatalogItem[] = [
     name: 'Immunology',
     exams: [
       {
+        route: '/year-3/immunology/final',
+        dataId: 'year-3__immunology__final',
+        type: 'fin',
+        label: 'الفاينل الشامل (Lec 1–9)',
+        note: 'نظام 50 سؤال MCQ & T/F · أسئلة PT8 والبنك وPT11 + ملخص ما بعد الميد وكبسولة True',
+        standalone: true,
+      },
+      {
         route: '/year-3/immunology/midterm',
         dataId: 'year-3__immunology__midterm',
         type: 'mid',
@@ -393,6 +401,14 @@ export const COURSE_CATALOG: CourseCatalogItem[] = [
     name: 'Cardiovascular Pulmonary Medicine',
     shortTag: 'CVP — ميديسن',
     exams: [
+      {
+        route: '/year-3/cvp-medicine/final',
+        dataId: 'year-3__cvp-medicine__final',
+        type: 'fin',
+        label: 'الفاينل الشامل (Cardio + Chest)',
+        note: '94 سؤال Chest (Asthma · COPD · TB · Cancer · Abscess) + 120 Cardio د. المرسي + ملخصات وكاردات',
+        standalone: true,
+      },
       {
         route: '/year-3/cvp-medicine/midterm',
         dataId: 'year-3__cvp-medicine__midterm',
@@ -434,6 +450,14 @@ export const COURSE_CATALOG: CourseCatalogItem[] = [
     name: 'Radiology and Imaging',
     shortTag: 'أشعة',
     exams: [
+      {
+        route: '/year-3/radiology/final',
+        dataId: 'year-3__radiology__final',
+        type: 'fin',
+        label: 'الفاينل الشامل (Neuro · MSK · Cardiac)',
+        note: 'بنوك Neuroimaging وMSK وCardiac + PT11/PT12 Mid + ملخصات وتعديلات PT10',
+        standalone: true,
+      },
       {
         route: '/year-3/radiology/midterm',
         dataId: 'year-3__radiology__midterm',
@@ -602,6 +626,14 @@ export const COURSE_CATALOG: CourseCatalogItem[] = [
     shortTag: 'تغذية',
     exams: [
       {
+        route: '/year-3/nutrition/final',
+        dataId: 'year-3__nutrition__final',
+        type: 'fin',
+        label: 'الفاينل المتوقع والبنك (80 درجة)',
+        note: 'نموذج 5 ريتن + 15 MCQ + 10 T/F · 18 سؤال ريتن بالتحشيشة + بنك الامتحانات + تحديدات الكتاب',
+        standalone: true,
+      },
+      {
         route: '/year-3/nutrition/mid-compilation',
         dataId: 'year-3__nutrition__mid-compilation',
         type: 'mid',
@@ -626,6 +658,14 @@ export const COURSE_CATALOG: CourseCatalogItem[] = [
     name: 'Quality Principles',
     shortTag: 'اختياري',
     exams: [
+      {
+        route: '/year-3/quality/final',
+        dataId: 'year-3__quality__final',
+        type: 'fin',
+        label: 'الفاينل الشامل (بنك + PT8–PT10)',
+        note: 'الـ 7 أسئلة المتكررة PT9/PT10 + بنك الكواليتي + ملخص Accreditation/Leader/Customer/PT',
+        standalone: true,
+      },
       {
         route: '/year-3/quality/midterm',
         dataId: 'year-3__quality__midterm',

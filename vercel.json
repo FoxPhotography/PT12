@@ -262,6 +262,46 @@
       "destination": "/year-3/cvp/final.html"
     },
     {
+      "source": "/year-3/cvp-medicine/final",
+      "destination": "/year-3/cvp-medicine/final.html"
+    },
+    {
+      "source": "/year-3/cvp-medicine/final/",
+      "destination": "/year-3/cvp-medicine/final.html"
+    },
+    {
+      "source": "/year-3/immunology/final",
+      "destination": "/year-3/immunology/final.html"
+    },
+    {
+      "source": "/year-3/immunology/final/",
+      "destination": "/year-3/immunology/final.html"
+    },
+    {
+      "source": "/year-3/radiology/final",
+      "destination": "/year-3/radiology/final.html"
+    },
+    {
+      "source": "/year-3/radiology/final/",
+      "destination": "/year-3/radiology/final.html"
+    },
+    {
+      "source": "/year-3/quality/final",
+      "destination": "/year-3/quality/final.html"
+    },
+    {
+      "source": "/year-3/quality/final/",
+      "destination": "/year-3/quality/final.html"
+    },
+    {
+      "source": "/year-3/nutrition/final",
+      "destination": "/year-3/nutrition/final.html"
+    },
+    {
+      "source": "/year-3/nutrition/final/",
+      "destination": "/year-3/nutrition/final.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
