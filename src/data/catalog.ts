@@ -341,8 +341,7 @@ export const COURSE_CATALOG: CourseCatalogItem[] = [
         dataId: 'year-3__cvp__final',
         type: 'fin',
         label: 'الفاينل المتوقع وبنك د. لبيب',
-        note: 'تحليل امتحانات د. لبيب + نموذج متوقع (30 MCQ + 5 ريتن) + 28 سؤال ريتن بتحشيشات مصرية + بنك PT10/PT11 + تحديدات 61 نقطة',
-        standalone: true,
+        note: 'تحديث 31 ديسمبر: خطة الساعتين (53 سؤال د. لبيب بالزتونة) + نظام 80 MCQ (30 درجة) و2 Cases (20 درجة)',
       },
       {
         route: '/year-3/cvp/oral',

@@ -1,13 +1,16 @@
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { Route, Routes, useLocation, useNavigate, useSearchParams, Navigate, Link } from 'react-router-dom';
-import { Home, Search, BookOpen, FileText, Layers, Plus } from 'lucide-react';
+import { Home, Search, BookOpen, FileText, Layers, Plus, ClipboardCheck, Brain } from 'lucide-react';
 import HomePage from './pages/HomePage';
 import ExamPage from './pages/ExamPage';
+import type { CvpMainTab } from './pages/CvpFinalRescuePage';
 import PivotBrand from './components/pt/PivotBrand';
 import StaggeredMenu from './components/rb/StaggeredMenu';
 import { BottomBar, type BottomBarItem } from './components/db/MotionPrimitives';
 import { CommandSearchModal } from './components/pt/CommandSearchModal';
 import { CURRENT_YEAR, findExamByRoute } from './data/catalog';
+
+const CvpFinalRescuePage = lazy(() => import('./pages/CvpFinalRescuePage'));
 
 function HtmlStripRedirect() {
   const { pathname, search } = useLocation();
@@ -29,6 +32,7 @@ export default function App() {
   const [cmdOpen, setCmdOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [examMode, setExamMode] = useState<'summary' | 'practice' | 'cards'>('practice');
+  const [cvpTab, setCvpTab] = useState<CvpMainTab>('labib53');
   const [examModesAvail, setExamModesAvail] = useState<{ summary: boolean; practice: boolean; cards: boolean }>({
     summary: true,
     practice: true,
@@ -36,7 +40,8 @@ export default function App() {
   });
 
   const examMatch = useMemo(() => findExamByRoute(pathname), [pathname]);
-  const isExamRoute = !!examMatch;
+  const isCvpFinal = pathname === '/year-3/cvp/final' || pathname === '/year-3/cvp/final/';
+  const isExamRoute = !!examMatch && !isCvpFinal;
 
   const activeYear: 1 | 2 | 3 | 4 | 5 = useMemo(() => {
     if (examMatch) return examMatch.course.year;
@@ -64,25 +69,33 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  const dockItems: BottomBarItem[] = isExamRoute
+  const dockItems: BottomBarItem[] = isCvpFinal
     ? [
         { id: 'menu', label: 'المواد', Icon: Home, onClick: () => setMenuOpen(true) },
-        ...(examModesAvail.summary
-          ? [{ id: 'summary', label: 'الملخص', Icon: BookOpen, onClick: () => setExamMode('summary') }]
-          : []),
-        ...(examModesAvail.practice
-          ? [{ id: 'practice', label: 'الأسئلة', Icon: FileText, onClick: () => setExamMode('practice') }]
-          : []),
-        ...(examModesAvail.cards
-          ? [{ id: 'cards', label: 'كروت', Icon: Layers, onClick: () => setExamMode('cards') }]
-          : []),
-        { id: 'search', label: 'بحث', Icon: Search, onClick: () => setCmdOpen(true) },
+        { id: 'labib53', label: '53 سؤال', Icon: BookOpen, onClick: () => setCvpTab('labib53') },
+        { id: 'predicted', label: '80+2', Icon: ClipboardCheck, onClick: () => setCvpTab('predicted') },
+        { id: 'mcq', label: 'MCQ', Icon: FileText, onClick: () => setCvpTab('mcq') },
+        { id: 'hub', label: 'التحليل', Icon: Brain, onClick: () => setCvpTab('hub') },
       ]
-    : [
-        { id: 'home', label: 'الرئيسية', Icon: Home, onClick: () => navigate('/') },
-        { id: 'menu', label: 'فهرس المواد', Icon: Layers, onClick: () => setMenuOpen(true) },
-        { id: 'search', label: 'بحث', Icon: Search, onClick: () => setCmdOpen(true) },
-      ];
+    : isExamRoute
+      ? [
+          { id: 'menu', label: 'المواد', Icon: Home, onClick: () => setMenuOpen(true) },
+          ...(examModesAvail.summary
+            ? [{ id: 'summary', label: 'الملخص', Icon: BookOpen, onClick: () => setExamMode('summary') }]
+            : []),
+          ...(examModesAvail.practice
+            ? [{ id: 'practice', label: 'الأسئلة', Icon: FileText, onClick: () => setExamMode('practice') }]
+            : []),
+          ...(examModesAvail.cards
+            ? [{ id: 'cards', label: 'كروت', Icon: Layers, onClick: () => setExamMode('cards') }]
+            : []),
+          { id: 'search', label: 'بحث', Icon: Search, onClick: () => setCmdOpen(true) },
+        ]
+      : [
+          { id: 'home', label: 'الرئيسية', Icon: Home, onClick: () => navigate('/') },
+          { id: 'menu', label: 'فهرس المواد', Icon: Layers, onClick: () => setMenuOpen(true) },
+          { id: 'search', label: 'بحث', Icon: Search, onClick: () => setCmdOpen(true) },
+        ];
 
   return (
     <>
@@ -148,6 +161,14 @@ export default function App() {
             element={<StandaloneRedirect to="/year-3/therapeutic-exercise/final.html" />}
           />
           <Route
+            path="/year-3/cvp/final"
+            element={
+              <Suspense fallback={<div style={{ padding: 32, textAlign: 'center', color: 'var(--muted)' }}>جاري التحميل...</div>}>
+                <CvpFinalRescuePage externalTab={cvpTab} onSyncTab={setCvpTab} />
+              </Suspense>
+            }
+          />
+          <Route
             path="/year-3/therapeutic-exercise/final-pt11"
             element={<StandaloneRedirect to="/year-3/therapeutic-exercise/final-pt11.html" />}
           />
@@ -172,7 +193,7 @@ export default function App() {
       {/* Mobile-only Bottom Dock (Hidden >= 1024px via CSS) */}
       <BottomBar
         items={dockItems}
-        activeId={isExamRoute ? examMode : menuOpen ? 'menu' : 'home'}
+        activeId={isCvpFinal ? cvpTab : isExamRoute ? examMode : menuOpen ? 'menu' : 'home'}
         onSelect={id => {
           if (id === 'home') navigate('/');
         }}

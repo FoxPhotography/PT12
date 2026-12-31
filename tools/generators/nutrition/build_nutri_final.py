@@ -431,152 +431,277 @@ def load_mid_water_healthy():
 
 # ---------------------------------------------------------------------------
 # 5. 18 PRIORITY-RANKED WRITTEN / SHORT-NOTE QUESTIONS (5×7 = 35 MARKS!)
+#    Structured Egyptian-vibe mnemonics matching CVP PT (`data_cvp_final.py`).
 # ---------------------------------------------------------------------------
+def _m(phrase, items, label=''):
+    return {
+        'label': label.strip(),
+        'phrase': phrase.strip(),
+        'items': [{'ar': ar.strip(), 'en': en.strip()} for ar, en in items],
+    }
+
+
+def _nw(wid, rank, tier, past_tag, title, mnemonics, html, tip, filters):
+    return {
+        'id': wid,
+        'rank': rank,
+        'tier': tier,
+        'past_tag': past_tag,
+        'title': title,
+        'mnemonics': list(mnemonics),
+        'mnemonic': ' | '.join(m['phrase'] for m in mnemonics),
+        'html': html.strip(),
+        'tip': tip.strip(),
+        'filters': list(filters),
+    }
+
+
 WRITTEN = [
-    {
-        'id': 'nw1', 'rank': 1, 'tier': 't1', 'past_tag': 'PT11 + PT10 Written',
-        'title': 'Nutrients in a Balanced Diet (6 Essential Classes)',
-        'mnemonic': 'كل فيل بيحب فيتامينات ومية ودهون = C · F · P · V · M · W',
-        'html': '<ul><li><b>Macronutrients (energy-yielding):</b> Carbohydrates (primary fuel), Fats / Lipids (most efficient energy), Proteins (tissue building &amp; repair).</li><li><b>Micronutrients:</b> Vitamins (fat-soluble ADEK, water-soluble B &amp; C), Minerals (macro &amp; micro/trace).</li><li><b>Water:</b> Essential solvent, transport, thermoregulation (~60% of body weight).</li></ul>',
-        'tip': 'جه في PT10 و PT11 ورا بعض — أضمن 7 درجات لو كتبت التقسيمة دي واضحة.',
-        'filters': ['written_t1', 'written_past'],
-    },
-    {
-        'id': 'nw2', 'rank': 2, 'tier': 't1', 'past_tag': 'PT11 Written',
-        'title': 'Basic Functions of Food',
-        'mnemonic': 'طاقة · بناء · تنظيم = E · B · R',
-        'html': '<ol><li><b>Provide energy (heat &amp; fuel):</b> Carbohydrates (primary source), Fats (most concentrated), Proteins (backup).</li><li><b>Build &amp; repair body tissues:</b> Proteins, Calcium/Phosphorus (bones/teeth), Iron (blood), Water.</li><li><b>Regulate metabolic processes:</b> Vitamins, Minerals, Water, Fiber, Antioxidants.</li></ol>',
-        'tip': 'سؤال متكرر MCQ و Written — اكتبه بـ 3 نقط + مثال واحد لكل نقطة.',
-        'filters': ['written_t1', 'written_past'],
-    },
-    {
-        'id': 'nw3', 'rank': 3, 'tier': 't1', 'past_tag': 'PT11 Written',
-        'title': 'Water Intake Recommendations During Exercise',
-        'mnemonic': 'نص قبلها (4 س) · كل ربع ساعة · 3 كوبايات لكل رطل',
-        'html': '<ul><li><b>Before exercise (4 hrs):</b> ~<b>0.5 L</b> (2 cups).</li><li><b>During exercise (every 15–20 min):</b> <b>0.2–0.4 L</b> (plain water if ≤60 min; sports drink with carbs/Na if &gt;60 min).</li><li><b>After exercise:</b> <b>2–3 cups</b> for every pound (0.5 kg) of body weight lost.</li><li><b>Warning:</b> Losing <b>2–3%</b> body weight impairs physical &amp; cognitive performance; plain water only after heavy sweating risks <b>hyponatremia</b>.</li></ul>',
-        'tip': 'الأرقام هنا حرفية من الكتاب و PT8 #15 — لازم تحفظ 0.5 L · 0.2–0.4 L · 15–20 min · 2–3 cups/lb.',
-        'filters': ['written_t1', 'written_past'],
-    },
-    {
-        'id': 'nw4', 'rank': 4, 'tier': 't1', 'past_tag': 'PT11 Written',
-        'title': 'WHO Recommendations for a Healthy Diet',
-        'mnemonic': 'خضار · سكر &lt;10% · ملح يودي · دهون غير مشبعة · توازن طاقة',
-        'html': '<ul><li>Achieve <b>energy balance</b> &amp; healthy body weight.</li><li>Limit energy from total fats; shift from <b>saturated &amp; trans fats → unsaturated fats</b>.</li><li>Increase <b>fruits, vegetables</b>, legumes, whole grains &amp; nuts (low intake = 2.7M deaths/yr).</li><li>Limit <b>free/simple sugars to &lt;10%</b> of total intake.</li><li>Limit <b>salt (sodium)</b> &amp; ensure salt is <b>iodized</b>.</li></ul>',
-        'tip': 'جه نصاً في PT11 — اكتب الـ 5 نقاط واضحة بالأرقام (<10% sugar).',
-        'filters': ['written_t1', 'written_past'],
-    },
-    {
-        'id': 'nw5', 'rank': 5, 'tier': 't1', 'past_tag': 'PT10 Written',
-        'title': 'Nutritional Status (4 Categories)',
-        'mnemonic': 'أفضل · سوء · زيادة · نقص = Optimal · Mal · Over · Under',
-        'html': '<ul><li><b>Optimal nutrition:</b> Balanced intake — ideal weight, good muscle, smooth skin, bright eyes.</li><li><b>Malnutrition:</b> Any imbalance (excess or deficiency) impairing health.</li><li><b>Undernutrition:</b> Depleted reserves, insufficient intake/stress (hospitalized &amp; vulnerable).</li><li><b>Overnutrition:</b> Excess intake/calories → obesity &amp; chronic diseases (CVD, DM, HTN).</li></ul>',
-        'tip': 'جه نصاً في PT10 — سؤال سهل جداً وغالباً بيرجع يتكرر.',
-        'filters': ['written_t1', 'written_past'],
-    },
-    {
-        'id': 'nw6', 'rank': 6, 'tier': 't1', 'past_tag': 'High Yield',
-        'title': 'Functions of Water in the Human Body',
-        'mnemonic': 'نقل · حرارة · تفاعلات · مفاصل · هيكل',
-        'html': '<ul><li>Transports nutrients &amp; oxygen; removes waste (urine/feces).</li><li>Regulates body temperature (sweat evaporation, vasodilation).</li><li>Medium for chemical reactions (hydrolysis).</li><li>Lubricates joints &amp; cushions organs/tissues.</li><li>Provides structural integrity to cells (~60% body weight).</li></ul>',
-        'tip': 'البديل الأول لو الدكتور بدّل Water during exercise.',
-        'filters': ['written_t1'],
-    },
-    {
-        'id': 'nw7', 'rank': 7, 'tier': 't1', 'past_tag': 'High Yield',
-        'title': 'Lifestyle Modifications to Control Blood Pressure (DASH & JNC)',
-        'mnemonic': 'DASH · خسارة وزن (1 كجم = 1 ملم) · رياضة · قلل ملح',
-        'html': '<ul><li><b>DASH eating plan:</b> 6–8 grains, 4–5 veggies, 4–5 fruits, low-fat dairy, nuts/legumes (rich in K+, Mg2+, Ca2+).</li><li><b>Weight reduction:</b> ~1 kg loss ≈ 1 mmHg SBP/DBP drop (10 kg ≈ 5–20 mmHg).</li><li><b>Sodium reduction:</b> limit salt intake (&lt;2.3 g Na).</li><li><b>Physical activity:</b> regular aerobic exercise; limit alcohol &amp; stop smoking.</li></ul>',
-        'tip': 'مربوط مباشرة بـ PT8 #17–#20.',
-        'filters': ['written_t1'],
-    },
-    {
-        'id': 'nw8', 'rank': 8, 'tier': 't2', 'past_tag': 'Predicted',
-        'title': 'Dietary Strategies to Lower LDL Cholesterol & Prevent CHD',
-        'mnemonic': 'ستيرول 2 جم · فايبر 5–10 · كوليسترول &lt;200 · ابعد عن Trans',
-        'html': '<ul><li><b>Plant sterols/esters (2 g/day):</b> competes for absorption → <b>6–15% LDL reduction</b>.</li><li><b>Viscous/soluble fiber (5–10 g/day):</b> oats, pectin, guar, legumes.</li><li><b>Dietary cholesterol &lt;200 mg/day</b>; minimize <b>saturated &amp; trans fats</b>.</li><li>Replace with <b>MUFA/PUFA (Omega-3)</b>; weight control &amp; exercise (raises HDL).</li></ul>',
-        'tip': 'أهم رقمين: Plant sterol 2 g/d و Cholesterol <200 mg/d.',
-        'filters': ['written_t2'],
-    },
-    {
-        'id': 'nw9', 'rank': 9, 'tier': 't2', 'past_tag': 'Predicted',
-        'title': 'Fat-Soluble Vitamins (A, D, E, K): Functions & Deficiency',
-        'mnemonic': 'A نظر · D عظم · E مضاد أكسدة · K تجلط',
-        'html': '<table><tr><th>Vitamin</th><th>Key Role</th><th>Deficiency</th></tr><tr><td><b>A</b></td><td>Vision, epithelium (carotenoids safe; retinoids toxic)</td><td>Night blindness, xerophthalmia</td></tr><tr><td><b>D</b></td><td>Ca2+ absorption, bone</td><td>Rickets, osteomalacia, osteoporosis</td></tr><tr><td><b>E</b></td><td>Main fat-soluble antioxidant (LDL, heavy metals)</td><td>Hemolysis, neuropathy</td></tr><tr><td><b>K</b></td><td>Clotting factors / prothrombin</td><td>Hemorrhagic disease of newborn</td></tr></table>',
-        'tip': 'جدول واحد يضمنلك Short note + 4 أسئلة MCQ.',
-        'filters': ['written_t2'],
-    },
-    {
-        'id': 'nw10', 'rank': 10, 'tier': 't2', 'past_tag': 'Predicted',
-        'title': 'Key Water-Soluble Vitamin Deficiencies (B1, B2, B3, C, Folate)',
-        'mnemonic': 'B1 اكتئاب وبري · B2 شفايف · B3 نياثين · C نزيف لثة · Folate أنبوب عصبي',
-        'html': '<ul><li><b>B1 (Thiamine):</b> Beri-Beri; earliest = depression &amp; weakness.</li><li><b>B2 (Riboflavin):</b> Ariboflavinosis (mouth/lip cracks, light sensitivity, nose/ear dermatitis).</li><li><b>B3 (Niacin/Nicotinic acid):</b> Pellagra; excess = flushing, tingling, liver damage.</li><li><b>Vitamin C:</b> Scurvy (poor wound healing, bleeding gums, loose teeth, bone fractures).</li><li><b>Folate (B9):</b> Neural tube defects in pregnancy.</li></ul>',
-        'tip': 'ملاحظة PT8: أعراض Scurvy = None of the above لو Vit C مش مكتوب!',
-        'filters': ['written_t2'],
-    },
-    {
-        'id': 'nw11', 'rank': 11, 'tier': 't2', 'past_tag': 'Predicted',
-        'title': 'Key Trace Minerals (Zn, Se, Cu, Cr, I)',
-        'mnemonic': 'Zn نمو ومناعة · Se مضاد أكسدة · Cr سكر · I غدة · Cu نحاس',
-        'html': '<ul><li><b>Zinc:</b> 90% in bone/muscle; deficiency = growth retardation, hypogonadism, anemia, acrodermatitis enteropathica.</li><li><b>Selenium:</b> Antioxidant with Vit E; deficiency = Keshan disease.</li><li><b>Chromium:</b> Normal insulin function; deficiency = DM-like symptoms.</li><li><b>Iodine:</b> Seaweed/seafood; deficiency = goiter, hypothyroidism.</li><li><b>Copper:</b> Mentioned with Wilson &amp; Menkes in course text.</li></ul>',
-        'tip': 'احفظ الجدول ده سريعاً لـ MCQ و Short Note.',
-        'filters': ['written_t2'],
-    },
-    {
-        'id': 'nw12', 'rank': 12, 'tier': 't2', 'past_tag': 'Predicted',
-        'title': 'Overall Goals & Dietary Therapy for Diabetes Mellitus',
-        'mnemonic': 'جلوكوز + LDL + ضغط · فايبر لزجة · 1 كجم = 16%',
-        'html': '<ul><li><b>Overall goal:</b> Normalize metabolism — emphasis on <b>blood glucose, LDL cholesterol, and blood pressure</b>.</li><li><b>Type 1 DM:</b> Match insulin to lifestyle &amp; carb intake.</li><li><b>Type 2 DM:</b> Weight loss (<b>1 kg = 16% risk drop</b>), viscous fibers (guar, pectin, legumes) reduce postprandial glucose.</li><li><b>Note:</b> Eating sugar alone does NOT directly cause diabetes.</li></ul>',
-        'tip': 'السطر الأول جه حرفي في PT8 و PT10.',
-        'filters': ['written_t2'],
-    },
-    {
-        'id': 'nw13', 'rank': 13, 'tier': 't2', 'past_tag': 'Predicted',
-        'title': 'Causes of Gallstones & Prevention of Urinary Calcium Stones',
-        'mnemonic': 'صيام + خسارة وزن سريعة · كالسيوم عادي + قلل بروتين وملح',
-        'html': '<ul><li><b>Gallstones causes:</b> Rapid weight loss (↑ cholesterol secretion), fasting (poor GB contraction), low fluid intake.</li><li><b>Prevention of urinary Ca stones:</b> Normal calcium + <b>low protein + low salt</b> (↓ urinary Ca &amp; oxalate). High cereal fiber also ↓ urinary Ca stones (p.155).</li></ul>',
-        'tip': 'ركز في فرق gallstones vs urinary calcium stones.',
-        'filters': ['written_t2'],
-    },
-    {
-        'id': 'nw14', 'rank': 14, 'tier': 't2', 'past_tag': 'Dr. Doaa / PT11',
-        'title': 'Popular Dietary Supplements & Antioxidants (High-Yield List)',
-        'mnemonic': 'EGCG شاي · Curcumin التهاب · Ginkgo مخ · CoQ10 قلب · MSM مفاصل · Mg شد',
-        'html': '<ul><li><b>EGCG:</b> Most abundant catechin in green tea (p.99).</li><li><b>Lutein:</b> Carotenoid antioxidant in colorful vegetables (p.87).</li><li><b>Curcumin (turmeric) &amp; Proteolytic enzymes:</b> Anti-inflammatory / ↓ muscle soreness (p.107, 111).</li><li><b>Ginkgo biloba:</b> ↑ blood flow to brain (cognitive function).</li><li><b>CoQ10:</b> Cellular energy / heart health. <b>Alpha-lipoic acid:</b> water+fat soluble neuroprotective.</li><li><b>Cu + Zn:</b> ↓ AMD risk. <b>MSM:</b> ↓ joint inflammation. <b>Mg:</b> prevents muscle cramp.</li></ul>',
-        'tip': 'دي حصة د. دعاء و PT11 اللي اتكرر منها 6 أسئلة!',
-        'filters': ['written_t2'],
-    },
-    {
-        'id': 'nw15', 'rank': 15, 'tier': 't2', 'past_tag': 'Predicted',
-        'title': 'Nutrition & Food Safety in Pregnancy',
-        'mnemonic': 'فوليت وحديد الضعف · ابعد عن ليستریا وني · ريتينويك ممنوع فوق 10 آلاف',
-        'html': '<ul><li><b>Doubled RDIs (only 2):</b> <b>Folate</b> (prevents neural tube defects) &amp; <b>Iron</b> (not 6 nutrients!).</li><li><b>Food safety:</b> Avoid soft cheeses, unpasteurized milk, raw eggs (<i>Listeria, Salmonella</i>); thoroughly reheat pre-cooked foods.</li><li><b>Avoid excess Retinoic acid (&gt;10,000 IU):</b> teratogenic (head, heart, brain, spinal cord defects).</li><li><b>Calcium absorption:</b> becomes MORE efficient during pregnancy.</li></ul>',
-        'tip': 'خلي بالك من الثلاثة: Folate/Iron · Reheat · Retinoic acid.',
-        'filters': ['written_t2'],
-    },
-    {
-        'id': 'nw16', 'rank': 16, 'tier': 't2', 'past_tag': 'Predicted',
-        'title': 'Benefits of Breastfeeding (vs Bottle Feeding)',
-        'mnemonic': 'عدوى · ليمفوما · حساسية · سكر نوع 1 · معيار الرضاعة',
-        'html': '<ul><li>Breast milk is the <b>standard</b> against which infant formulas are judged.</li><li>Provides anti-infective components (macrophages, lymphocytes) &amp; mother-child bonding.</li><li>Reduces risk of GI &amp; respiratory infections, <b>otitis media, meningitis, UTI</b>, childhood lymphomas, early allergies, and <b>Type 1 DM</b>.</li></ul>',
-        'tip': 'جه في PT8 و PT10.',
-        'filters': ['written_t2'],
-    },
-    {
-        'id': 'nw17', 'rank': 17, 'tier': 't2', 'past_tag': 'Predicted',
-        'title': 'Carcinogens & Protective Foods in Cancer Prevention',
-        'mnemonic': 'نيتروسامين مملح · أفلاتوكسين معفن · قمح وصويا للصدر',
-        'html': '<ul><li><b>Mutagens / Carcinogens:</b> <b>Nitrosamine</b> (salted fish, bacon, pickles, leftovers) · <b>Aflatoxin</b> (moldy food).</li><li><b>Protective foods:</b> <b>Wheat fiber &amp; soya</b> ↓ postmenopausal breast cancer risk (binds estrogen — does NOT ↑ reabsorption).</li><li><b>Wheat bran + low fat:</b> prevents colon polyp development (Vit E ineffective).</li></ul>',
-        'tip': 'أشهر سؤالين T/F و MCQ في محاضرة الكانسر.',
-        'filters': ['written_t2'],
-    },
-    {
-        'id': 'nw18', 'rank': 18, 'tier': 't2', 'past_tag': 'Mid/Final',
-        'title': 'Food Guide Pyramid & Harvard Healthy Eating Principles',
-        'mnemonic': '6–11 نشويات · 3–5 خضار · 2–4 فاكهة · 2–3 لبن/لحم',
-        'html': '<ul><li><b>Bread/cereal/rice/pasta (base):</b> <b>6–11</b> servings (1 slice, ½ cup cooked).</li><li><b>Vegetables:</b> <b>3–5</b> servings (½ cup cooked, 1 cup raw leafy, ¾ cup juice).</li><li><b>Fruits:</b> <b>2–4</b> servings (1 whole, ¾ cup juice, ¼ cup dried).</li><li><b>Milk &amp; Meat groups:</b> <b>2–3</b> servings each. <b>Fats/sweets:</b> sparingly.</li></ul>',
-        'tip': 'الأرقام دي مهمة جداً في T/F والـ MCQ.',
-        'filters': ['written_t2'],
-    },
+    _nw('nw1', 1, 't1', 'PT11 + PT10 Written',
+        'Nutrients in a Balanced Diet (6 Essential Classes)',
+        [_m('كريم فطر بفتيك في مطعم وحيد', [
+            ('ك', 'Carbohydrates (primary fuel, RDA 130 g/d)'),
+            ('ف', 'Fats / Lipids (most efficient energy)'),
+            ('ب', 'Proteins (tissue building & repair)'),
+            ('ف', 'Vitamins (ADEK fat-sol · B & C water-sol)'),
+            ('م', 'Minerals (macro & micro/trace)'),
+            ('و', 'Water (~60% body weight; solvent/temp)'),
+        ])],
+        '<p><b>Macronutrients:</b> Carbs (primary fuel) · Fats (most efficient) · Proteins (tissue building).</p><p><b>Micronutrients &amp; Water:</b> Vitamins (ADEK, B, C) · Minerals (macro/trace) · Water (~60% body wt, solvent/temp).</p>',
+        'جه في PT10 وPT11 ورا بعض — أضمن 7 درجات لو كتبت التقسيمة دي واضحة.',
+        ['written_t1', 'written_past']),
+
+    _nw('nw2', 2, 't1', 'PT11 Written',
+        'Basic Functions of Food',
+        [_m('إسلام بنى روف', [
+            ('إ', 'Energy provision (Carbs primary, Fat most efficient)'),
+            ('ب', 'Build & repair tissues (Proteins, Ca/P, Iron)'),
+            ('ر', 'Regulate metabolic processes (Vitamins, Minerals, Water, Fiber)'),
+        ])],
+        '<p><b>1. Energy:</b> Carbs (primary), Fat (most efficient) · <b>2. Build/repair tissues:</b> Proteins, Ca/P, Iron.</p><p><b>3. Regulate metabolism:</b> Vitamins, Minerals, Water, Fiber, Antioxidants.</p>',
+        'سؤال متكرر MCQ وWritten — 3 كلمات مفتاحية ومثال لكل واحدة.',
+        ['written_t1', 'written_past']),
+
+    _nw('nw3', 3, 't1', 'PT11 Written',
+        'Water Intake Recommendations During Exercise',
+        [_m('باسم دخل بيت سمر أكل هريسة', [
+            ('ب', 'Before exercise (4h): ~0.5 L (2 cups)'),
+            ('د', 'During exercise (q15–20 min): 0.2–0.4 L'),
+            ('ب', 'Plain water adequate if ≤60 min'),
+            ('س', 'Sports drink (carbs + Na) if >60 min'),
+            ('أ', 'After exercise: 2–3 cups/lb (0.5 kg) lost'),
+            ('هـ', 'Hyponatremia (plain water after heavy sweat) & 2–3% loss impairs performance'),
+        ])],
+        '<p><b>Before (4h):</b> 0.5 L (2 cups) · <b>During (q15–20 min):</b> 0.2–0.4 L (plain ≤60 min; sports drink &gt;60 min).</p><p><b>After:</b> 2–3 cups/lb lost · <b>Warning:</b> 2–3% loss impairs performance; plain water only → hyponatremia.</p>',
+        'الأرقام حرفية من الكتاب وPT8 #15 — احفظ 0.5 L · 0.2–0.4 L · 15–20 min · 2–3 cups/lb.',
+        ['written_t1', 'written_past']),
+
+    _nw('nw4', 4, 't1', 'PT11 Written',
+        'WHO Recommendations for a Healthy Diet',
+        [_m('فادي ساب إسكندرية بدري أوي', [
+            ('ف', 'Fruits, veg, legumes & whole grains (low = 2.7M deaths/yr)'),
+            ('س', 'Simple/free sugars <10% of intake'),
+            ('إ', 'Iodized limited salt (Na control)'),
+            ('ب', 'Balance energy & healthy body weight'),
+            ('أ', 'Unsaturated fats instead of sat/trans fats'),
+        ])],
+        '<p><b>Energy balance</b> &amp; healthy weight · Shift sat/trans → <b>unsaturated fats</b> · ↑ <b>fruits, veg, legumes, whole grains</b> (low = 2.7M deaths/yr).</p><p>Limit <b>simple sugars &lt;10%</b> · Limit <b>salt</b> and ensure it is <b>iodized</b>.</p>',
+        'جه نصاً في PT11 — اكتب الـ 5 نقاط بالأرقام (<10% sugar).',
+        ['written_t1', 'written_past']),
+
+    _nw('nw5', 5, 't1', 'PT10 Written',
+        'Nutritional Status (4 Categories)',
+        [_m('أحمد مشى أوبر أخيراً', [
+            ('أ', 'Optimal nutrition (ideal weight, smooth skin, bright eyes)'),
+            ('م', 'Malnutrition (any imbalance impairing health)'),
+            ('أ', 'Undernutrition (depleted reserves; hospitals/vulnerable)'),
+            ('أ', 'Overnutrition (excess calories → obesity & chronic diseases)'),
+        ])],
+        '<p><b>Optimal:</b> ideal weight, good muscle, smooth skin · <b>Malnutrition:</b> any imbalance impairing health.</p><p><b>Undernutrition:</b> depleted reserves (hospitals) · <b>Overnutrition:</b> excess calories → obesity/CVD/DM/HTN.</p>',
+        'جه نصاً في PT10 — سؤال سهل جداً وغالباً بيرجع يتكرر.',
+        ['written_t1', 'written_past']),
+
+    _nw('nw6', 6, 't1', 'High Yield',
+        'Functions of Water in the Human Body',
+        [_m('تامر ركب كورولا لونها سيلفر', [
+            ('ت', 'Transport nutrients/O2 & remove waste'),
+            ('ر', 'Regulate body temperature (sweat, vasodilation)'),
+            ('ك', 'Chemical reactions (hydrolysis medium)'),
+            ('ل', 'Lubricates joints & cushions organs'),
+            ('س', 'Structure of cells (~60% body weight)'),
+        ])],
+        '<p><b>Transport</b> nutrients/waste · <b>Regulate temp</b> (sweat) · <b>Chemical reactions</b> (hydrolysis).</p><p><b>Lubricate</b> joints &amp; cushion organs · <b>Structural</b> cell integrity (~60% body wt).</p>',
+        'البديل الأول لو الدكتور بدّل Water during exercise.',
+        ['written_t1']),
+
+    _nw('nw7', 7, 't1', 'High Yield',
+        'Lifestyle Modifications to Control Blood Pressure (DASH & JNC)',
+        [_m('وليد دخل سينما بدري', [
+            ('و', 'Weight loss (1 kg ≈ 1 mmHg; 10 kg ≈ 5–20 mmHg)'),
+            ('د', 'DASH plan (6–8 grains, 4–5 veg/fruit, ↑ K+/Mg/Ca)'),
+            ('س', 'Sodium reduction (<2.3 g Na)'),
+            ('ب', 'Physical activity (aerobic) & stop smoking'),
+        ])],
+        '<p><b>DASH</b> (6–8 grains, 4–5 veg/fruit, ↑ K+/Mg/Ca) · <b>Weight loss</b> (1 kg = 1 mmHg; 10 kg = 5–20 mmHg).</p><p><b>Sodium ↓</b> (&lt;2.3 g Na) · <b>Physical activity</b> (aerobic) + no smoking.</p>',
+        'مربوط مباشرة بـ PT8 #17–#20.',
+        ['written_t1']),
+
+    _nw('nw8', 8, 't2', 'Predicted',
+        'Dietary Strategies to Lower LDL Cholesterol & Prevent CHD',
+        [_m('سامي مسك كورة في بيته', [
+            ('س', 'Saturated & Trans fats avoided (downregulate LDL receptors)'),
+            ('م', 'MUFA / PUFA (Omega-3) + Exercise (↑ HDL)'),
+            ('ك', 'Cholesterol <200 mg/day'),
+            ('ف', 'Viscous soluble fiber 5–10 g/day (oats, pectin, guar)'),
+            ('ب', 'Plant sterols/esters 2 g/day (↓ LDL 6–15%)'),
+        ])],
+        '<p><b>Plant sterols 2 g/d</b> (↓ LDL 6–15%) · <b>Viscous fiber 5–10 g/d</b> (oats/pectin/guar) · <b>Cholesterol &lt;200 mg/d</b>.</p><p>Minimize <b>sat &amp; trans fats</b> · Replace with <b>MUFA/PUFA (Omega-3)</b> + exercise (↑ HDL).</p>',
+        'أهم رقمين: Plant sterol 2 g/d وCholesterol <200 mg/d.',
+        ['written_t2']),
+
+    _nw('nw9', 9, 't2', 'Predicted',
+        'Fat-Soluble Vitamins (A, D, E, K): Functions & Deficiency',
+        [_m('أحمد دخل إسكندرية كسبان', [
+            ('أ', 'Vit A: Vision (def: night blindness, xerophthalmia; retinoids toxic)'),
+            ('د', 'Vit D (+Ca): Bone (def: rickets, osteomalacia, osteoporosis)'),
+            ('إ', 'Vit E: Fat-soluble antioxidant (LDL & heavy metals)'),
+            ('ك', 'Vit K: Clotting / prothrombin (def: newborn bleeding)'),
+        ])],
+        '<div class="tbl-wrap"><table><tr><th>Vitamin</th><th>Key Role</th><th>Deficiency</th></tr><tr><td><b>A</b></td><td>Vision (carotenoids safe; retinoids toxic)</td><td>Night blindness, xerophthalmia</td></tr><tr><td><b>D</b></td><td>Ca2+ absorption, bone</td><td>Rickets, osteomalacia, osteoporosis</td></tr><tr><td><b>E</b></td><td>Main fat-sol antioxidant (LDL, heavy metals)</td><td>Hemolysis, neuropathy</td></tr><tr><td><b>K</b></td><td>Clotting / prothrombin</td><td>Newborn bleeding</td></tr></table></div>',
+        'جدول واحد يضمنلك Short note + 4 أسئلة MCQ.',
+        ['written_t2']),
+
+    _nw('nw10', 10, 't2', 'Predicted',
+        'Key Water-Soluble Vitamin Deficiencies (B1, B2, B3, C, Folate)',
+        [_m('تامر راح نادي في سويسرا', [
+            ('ت', 'Thiamine (B1): Beri-Beri; earliest = depression & weakness'),
+            ('ر', 'Riboflavin (B2): Ariboflavinosis (mouth cracks, photophobia)'),
+            ('ن', 'Niacin / Nicotinic acid (B3): Pellagra (excess = flushing/liver)'),
+            ('ف', 'Folate (B9): Neural tube defects in newborns'),
+            ('س', 'Scurvy (Vit C): Bleeding gums, poor healing, loose teeth'),
+        ])],
+        '<p><b>B1:</b> depression/weakness, Beri-Beri · <b>B2:</b> Ariboflavinosis (mouth cracks) · <b>B3 (Nicotinic acid):</b> Pellagra (excess = flushing/liver).</p><p><b>Folate:</b> neural tube defects · <b>Vit C (Scurvy):</b> bleeding gums, poor wound healing · <b>B12:</b> animal only.</p>',
+        'ملاحظة PT8: أعراض Scurvy = None of the above لو Vit C مش مكتوب!',
+        ['written_t2']),
+
+    _nw('nw11', 11, 't2', 'Predicted',
+        'Key Trace Minerals (Zn, Se, Cu, Cr, I)',
+        [_m('زياد سافر كندا أكل كباب', [
+            ('ز', 'Zinc (90% bone/muscle; growth retard., hypogonadism, anemia, acrodermatitis)'),
+            ('س', 'Selenium (antioxidant w/ Vit E; Keshan disease)'),
+            ('ك', 'Chromium (normal insulin function; def = DM-like)'),
+            ('أ', 'Iodine (seafood; def = goiter, hypothyroidism)'),
+            ('ك', 'Copper (Wilson & Menkes in course text)'),
+        ])],
+        '<p><b>Zn:</b> growth retard., hypogonadism, anemia, acrodermatitis · <b>Se:</b> antioxidant (Vit E), Keshan · <b>Cr:</b> insulin function.</p><p><b>Iodine:</b> seafood, def = goiter/hypothyroidism · <b>Copper:</b> Wilson &amp; Menkes (course key).</p>',
+        'احفظها سريعاً لـ MCQ وShort Note.',
+        ['written_t2']),
+
+    _nw('nw12', 12, 't2', 'Predicted',
+        'Overall Goals & Dietary Therapy for Diabetes Mellitus',
+        [_m('وليد نزل سوق فاكهة إمبارح', [
+            ('و', 'Weight loss (T2DM: 1 kg = 16% risk reduction)'),
+            ('ن', 'Normalize metabolism: blood glucose, LDL & BP'),
+            ('س', 'Sugar alone does NOT directly cause DM'),
+            ('ف', 'Viscous fibers (guar, pectin, legumes) ↓ postprandial glucose'),
+            ('إ', 'Insulin matching to lifestyle/carbs (T1DM)'),
+        ])],
+        '<p><b>Goal:</b> Normalize glucose, LDL &amp; BP · <b>T1DM:</b> match insulin to lifestyle · <b>T2DM:</b> weight loss (1 kg = 16% ↓ risk).</p><p><b>Viscous fibers</b> (guar/pectin/legumes) ↓ postprandial glucose · Eating sugar alone does NOT cause DM.</p>',
+        'السطر الأول جه حرفي في PT8 وPT10.',
+        ['written_t2']),
+
+    _nw('nw13', 13, 't2', 'Predicted',
+        'Causes of Gallstones & Prevention of Urinary Calcium Stones',
+        [
+            _m('رامي فطر لبن', [
+                ('ر', 'Rapid weight loss (↑ cholesterol secretion)'),
+                ('ف', 'Fasting (poor gallbladder contraction)'),
+                ('ل', 'Low fluid intake'),
+            ], label='أسباب Gallstones'),
+            _m('نادر لبس لونه كحلي', [
+                ('ن', 'Normal calcium intake'),
+                ('ل', 'Low protein diet'),
+                ('ل', 'Low salt diet (↓ urinary Ca & oxalate)'),
+                ('ك', 'Cereal fiber high (↓ urinary Ca stones, p.155)'),
+            ], label='الوقاية من Urinary Ca Stones'),
+        ],
+        '<p><b>Gallstones causes:</b> Rapid weight loss (↑ cholesterol), fasting (poor GB contraction), low fluid.</p><p><b>Urinary Ca stones prevention:</b> Normal Ca + low protein + low salt + high cereal fiber (p.155).</p>',
+        'ركز في فرق gallstones vs urinary calcium stones.',
+        ['written_t2']),
+
+    _nw('nw14', 14, 't2', 'Dr. Doaa / PT11',
+        'Popular Dietary Supplements & Antioxidants (High-Yield List)',
+        [
+            _m('إسلام لبس كوتشي بني مريح', [
+                ('إ', 'EGCG (main catechin in green tea, p.99)'),
+                ('ل', 'Lutein (carotenoid in colorful veg, p.87)'),
+                ('ك', 'Curcumin / turmeric (anti-inflammatory, p.111)'),
+                ('ب', 'Proteolytic enzymes (anti-inflammatory, ↓ soreness, p.107)'),
+                ('م', 'MSM (↓ joint inflammation)'),
+            ], label='مضادات الأكسدة والالتهاب'),
+            _m('جمال كان أكل كباب مشوي', [
+                ('ج', 'Ginkgo biloba (↑ brain blood flow / cognition)'),
+                ('ك', 'CoQ10 (cellular energy / heart health)'),
+                ('أ', 'Alpha-lipoic acid (water+fat sol neuroprotective)'),
+                ('ك', 'Cu + Zn (↓ AMD risk)'),
+                ('م', 'Magnesium (prevents muscle cramping)'),
+            ], label='المخ والقلب والعضلات'),
+        ],
+        '<p><b>Antiox/Inflamm:</b> EGCG (green tea p.99) · Lutein (veg p.87) · Curcumin (p.111) · Proteolytic enzymes (p.107) · MSM (joints).</p><p><b>Brain/Heart/Muscle:</b> Ginkgo (brain blood flow) · CoQ10 (heart) · Alpha-lipoic acid (neuroprotective) · Cu+Zn (↓ AMD) · Mg (↓ cramps).</p>',
+        'دي حصة د. دعاء وPT11 اللي اتكرر منها 6 أسئلة!',
+        ['written_t2']),
+
+    _nw('nw15', 15, 't2', 'Predicted',
+        'Nutrition & Food Safety in Pregnancy',
+        [_m('فادي لقى ريم راكبة كابورليه', [
+            ('ف', 'Folate & Iron ONLY doubled (prevents NTD)'),
+            ('ل', 'Listeria/Salmonella risk: avoid soft cheese & raw eggs'),
+            ('ر', 'Reheat pre-cooked foods thoroughly'),
+            ('ر', 'Retinoic acid >10,000 IU teratogenic (head/heart/brain/spine)'),
+            ('ك', 'Calcium absorption becomes MORE efficient'),
+        ])],
+        '<p><b>Doubled ONLY (2):</b> Folate (prevents NTD) &amp; Iron · <b>Calcium</b> absorption becomes MORE efficient.</p><p><b>Safety:</b> Avoid soft cheese/raw eggs (<i>Listeria/Salmonella</i>) · Reheat pre-cooked food · Avoid Retinoic acid &gt;10,000 IU.</p>',
+        'خلي بالك من الثلاثة: Folate/Iron · Reheat · Retinoic acid.',
+        ['written_t2']),
+
+    _nw('nw16', 16, 't2', 'Predicted',
+        'Benefits of Breastfeeding (vs Bottle Feeding)',
+        [_m('سالم أخد أوضة لونها تركواز', [
+            ('س', 'Standard against which infant formulas are judged'),
+            ('أ', 'Anti-infective (macrophages, lymphocytes) & bonding'),
+            ('أ', 'Otitis media, GI, respiratory, meningitis & UTI ↓'),
+            ('ل', 'Lymphomas (childhood) & early allergies ↓'),
+            ('ت', 'Type 1 Diabetes risk ↓'),
+        ])],
+        '<p><b>Standard</b> for formulas + anti-infective (macrophages/lymphocytes) &amp; mother-child bonding.</p><p>↓ GI/resp infections, <b>otitis media, meningitis, UTI</b>, childhood <b>lymphoma</b>, early <b>allergies</b> &amp; <b>Type 1 DM</b>.</p>',
+        'جه في PT8 وPT10.',
+        ['written_t2']),
+
+    _nw('nw17', 17, 't2', 'Predicted',
+        'Carcinogens & Protective Foods in Cancer Prevention',
+        [_m('نادر أكل وجبة سمك بالفرن', [
+            ('ن', 'Nitrosamine mutagen (salted fish, bacon, pickles, leftovers)'),
+            ('أ', 'Aflatoxin mutagen (moldy food)'),
+            ('و', 'Wheat fiber (binds/excretes estrogen; does NOT ↑ reabsorption)'),
+            ('س', 'Soya (+ wheat fiber ↓ postmenopausal breast CA)'),
+            ('ب', 'Bran (wheat) + low fat prevents colon polyps (Vit E ineffective)'),
+        ])],
+        '<p><b>Mutagens:</b> Nitrosamine (salted/pickles/leftovers) · Aflatoxin (moldy food).</p><p><b>Protective:</b> Wheat fiber + soya ↓ breast CA (binds estrogen) · Wheat bran + low fat prevents colon polyps.</p>',
+        'أشهر سؤالين T/F وMCQ في محاضرة الكانسر.',
+        ['written_t2']),
+
+    _nw('nw18', 18, 't2', 'Mid/Final',
+        'Food Guide Pyramid & Harvard Healthy Eating Principles',
+        [_m('باسم فطر فول مع سمسم', [
+            ('ب', 'Bread/cereal/rice/pasta: 6–11 servings (1 slice, ½ cup cooked)'),
+            ('ف', 'Vegetables: 3–5 servings (½ cup cooked, 1 cup raw leafy, ¾ cup juice)'),
+            ('ف', 'Fruits: 2–4 servings (1 whole, ¾ cup juice, ¼ cup dried)'),
+            ('م', 'Milk & Meat groups: 2–3 servings each'),
+            ('س', 'Sparingly: Fats, oils & sweets (pyramid tip)'),
+        ])],
+        '<p><b>Base:</b> Bread/rice/pasta <b>6–11</b> (½ cup cooked) · <b>Veg 3–5</b> (1 cup raw leafy) · <b>Fruit 2–4</b> (¼ cup dried; ¾ cup juice).</p><p><b>Milk &amp; Meat:</b> <b>2–3</b> each · <b>Tip:</b> Fats, oils &amp; sweets sparingly.</p>',
+        'الأرقام مهمة جداً في T/F والـ MCQ.',
+        ['written_t2']),
 ]
 
 # ---------------------------------------------------------------------------
@@ -708,6 +833,13 @@ def main():
     c_true = sum(1 for x in items if x['kind'] == 'tf' and x['correctIndex'] == 0)
     c_fix = sum(1 for x in items if x['correction'])
     c_wr_past = sum(1 for w in WRITTEN if 'written_past' in w['filters'])
+
+    for w in WRITTEN:
+        ms = w.get('mnemonics') or []
+        assert len(ms) >= 1, f"Missing mnemonics on {w['id']}"
+        for m in ms:
+            assert m.get('phrase', '').strip(), f"Empty mnemonic phrase on {w['id']}"
+            assert len(m.get('items') or []) >= 3, f"Mnemonic needs >=3 mapped items on {w['id']}"
 
     render_exam_page({
         'out_path': OUT_HTML,

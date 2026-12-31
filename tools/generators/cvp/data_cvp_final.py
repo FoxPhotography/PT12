@@ -615,6 +615,97 @@ MCQ_ITEMS = [
       0, ['PT12 Mid #8'], 'chest', pt12=True,
       hook='Type II pneumocytes ← Surfactant (بيقلل الـ surface tension ويمنع انهيار الحويصلات).',
       weight=30, prob_label='ميد PT12', badge_kind='new'),
+
+    # ---- GROUP D: 15 NEW MCQs FROM DR. LABIB'S DEC 31 OFFICIAL 53-Q PDF ----
+    q('lab53_q19', 'What is a key precaution after median sternotomy (open heart surgery) for the first 6–8 weeks?',
+      ['Avoid unilateral heavy lifting, pushing/pulling through arms, and excessive arm elevation', 'Perform vigorous unilateral shoulder stretching immediately on Day 1', 'Keep the patient strictly flat in bed for 6 weeks', 'Apply heavy chest wall percussion directly over the sternum'],
+      0, ['Labib 53-Q #19'], 'surgery', pt12=True,
+      hook='Sternal precautions: ممنوع شيل تقيل أو زق/سحب بإيد واحدة لمدة 6–8 أسابيع لحماية التئام عظمة القص (sternum).',
+      weight=38, prob_label='ملف د. لبيب 53', badge_kind='new'),
+
+    q('lab53_q22', 'How does quiet expiration differ from forced expiration?',
+      ['Quiet is passive (elastic recoil); forced is active (abdominals & internal intercostals)', 'Quiet is active (diaphragm); forced is passive (elastic recoil)', 'Both quiet and forced expiration are purely passive', 'Quiet uses internal intercostals; forced uses diaphragm only'],
+      0, ['Labib 53-Q #22'], 'chest', pt12=True,
+      hook='الزفير الهادئ passive (elastic recoil) · الزفير القسري active (abdominals + internal intercostals).',
+      weight=38, prob_label='ملف د. لبيب 53', badge_kind='new'),
+
+    q('lab53_q26', 'Which pair correctly defines emphysema and bronchiectasis?',
+      ['Emphysema = alveolar wall destruction; Bronchiectasis = permanent abnormal bronchial dilation w/ pus', 'Emphysema = reversible bronchospasm; Bronchiectasis = fluid in pleural space', 'Emphysema = pleural fibrosis; Bronchiectasis = collapsed alveoli only', 'Both are purely restrictive lung diseases'],
+      0, ['Labib 53-Q #26'], 'chest', pt12=True,
+      hook='Emphysema = تدمير جدران الحويصلات + air trapping · Bronchiectasis = توسع دائم بالشعب مع بلغم صديدي غزير.',
+      weight=37, prob_label='ملف د. لبيب 53', badge_kind='new'),
+
+    q('lab53_q27', 'What spirometry profile characterizes restrictive lung disease (e.g., pulmonary fibrosis)?',
+      ['↓ TLC & ↓ VC with normal or ↑ FEV1/FVC ratio', '↑ TLC & ↑ RV with FEV1/FVC < 0.70', 'Normal TLC with reversible bronchospasm only', '↑ VC with markedly ↓ FEV1/FVC ratio'],
+      0, ['Labib 53-Q #27'], 'chest', pt12=True,
+      hook='Restrictive = الرئة مبتتمددش (↓ TLC · ↓ VC)، لكن نسبة FEV1/FVC طبيعية أو عالية (≥0.70–0.80).',
+      weight=38, prob_label='ملف د. لبيب 53', badge_kind='new'),
+
+    q('lab53_q31', 'A dull (or stony dull) percussion note over the chest suggests:',
+      ['Consolidation, pleural effusion, collapse, or lung abscess', 'Severe emphysema or pneumothorax', 'Normal air-filled lung tissue', 'Isolated hyperinflation in asthma'],
+      0, ['Labib 53-Q #31'], 'chest', pt12=True,
+      hook='Dull = حاجة صلبة/سائل مكان الهوا (consolidation, abscess, collapse, effusion) · Hyperresonant = هوا زيادة (emphysema, pneumothorax).',
+      weight=37, prob_label='ملف د. لبيب 53', badge_kind='new'),
+
+    q('lab53_q32', 'Which breath sound is normally heard over healthy peripheral lung tissue?',
+      ['Vesicular breath sounds', 'Bronchial breath sounds', 'Coarse crackles', 'Expiratory stridor'],
+      0, ['Labib 53-Q #32'], 'chest', pt12=True,
+      hook='Normal lung = Vesicular (الشهيق أطول وأوضح من الزفير) · Bronchial فوق الرئة = consolidation!',
+      weight=36, prob_label='ملف د. لبيب 53', badge_kind='new'),
+
+    q('lab53_q37', 'Which position best supports an effective cough?',
+      ['Upright or slightly forward-leaning sitting with feet supported', 'Flat supine position with legs extended', 'Trendelenburg head-down position only', 'Prone lying with head turned'],
+      0, ['Labib 53-Q #37'], 'chest', pt12=True,
+      hook='القعاد المستقيم أو المايل لقدام شوية والقدم ثابتة بيريّح الحجاب الحاجز ويقوّي عضلات البطن للكحة.',
+      weight=36, prob_label='ملف د. لبيب 53', badge_kind='new'),
+
+    q('lab53_q38', 'Huffing (Forced Expiration Technique — FET) is defined as:',
+      ['Forced expiration through an OPEN glottis to mobilize secretions without airway collapse', 'Forced expiration against a CLOSED glottis (Valsalva)', 'Slow deep inspiration followed by 10-second breath hold', 'Rapid shallow nasal breathing'],
+      0, ['Labib 53-Q #38'], 'chest', pt12=True,
+      hook='فرق الكحة عن الـ Huffing: الكحة glottis مقفول · الـ Huffing glottis مفتوح (أأمن لـ COPD).',
+      weight=38, prob_label='ملف د. لبيب 53', badge_kind='new'),
+
+    q('lab53_q41', 'What is the main physical therapy aim in restrictive lung disease?',
+      ['Increase lung expansion/volume, maintain chest wall mobility & prevent deconditioning', 'Perform aggressive postural drainage for copious purulent sputum', 'Eliminate all breathing exercises permanently', 'Focus solely on heavy isometric arm strengthening'],
+      0, ['Labib 53-Q #41'], 'chest', pt12=True,
+      hook='الهدف الأساسي في Restrictive: توسيع الرئة (deep breathing/expansion)، مرونة القفص الصدري، والحفاظ على اللياقة.',
+      weight=37, prob_label='ملف د. لبيب 53', badge_kind='new'),
+
+    q('lab53_q42', 'In intermittent claudication (PAD), what proves supervised exercise succeeded even if resting ABI is unchanged?',
+      ['Increased pain-free and maximal walking distance (PFWD/MWD) & functional capacity', 'Complete calcification of distal tibial arteries', 'Immediate rise of resting ABI above 1.50', 'Increased nocturnal forefoot rest pain'],
+      0, ['Labib 53-Q #42'], 'vascular', pt12=True,
+      hook='ممكن الـ ABI يفضل ثابت، والنجاح بيتقاس بزيادة المسافة اللي المريض يمشيها من غير ألم (PFWD/MWD) بفضل collaterals وكفاءة العضلة!',
+      weight=39, prob_label='ملف د. لبيب 53', badge_kind='new'),
+
+    q('lab53_q43', 'Why is pain alone an unsafe guide to exercise intensity in PAD with diabetic neuropathy?',
+      ['Sensory loss masks ischemic pain, risking silent ischemia, trauma, and foot ulcers', 'Diabetic neuropathy exaggerates mild discomfort into severe angina', 'It makes heart rate impossible to measure manually', 'It always normalizes the ankle-brachial index'],
+      0, ['Labib 53-Q #43'], 'vascular', pt12=True,
+      hook='مريض السكر عنده neuropathy فممكن ما يحسش بالألم → نراقب HR · BP · RPE · لون الجلد ونفحص القدم يومياً!',
+      weight=39, prob_label='ملف د. لبيب 53', badge_kind='new'),
+
+    q('lab53_q46', 'Why does PAD forefoot pain worsen at night on elevation and ease when dangling legs (dependency)?',
+      ['Elevation removes gravity (↓ perfusion); dependency uses gravity (↑ hydrostatic arterial pressure)', 'Elevation traps venous blood in the calves', 'Dependency completely blocks arterial inflow to the toes', 'Nighttime elevation compresses the phrenic nerve'],
+      0, ['Labib 53-Q #46'], 'vascular', pt12=True,
+      hook='الرفع بالليل بيشيل الجاذبية فيقل ضغط الدم الواصل للأصابع → تنزيل الرجل يستخدم الجاذبية يزوّد التروية فيرتاح!',
+      weight=39, prob_label='ملف د. لبيب 53', badge_kind='new'),
+
+    q('lab53_q48', 'In obstructive lung disease, high TLC and RV combined with LOW DLCO indicates:',
+      ['Emphysema (hyperinflation + alveolar-capillary destruction)', 'Pure bronchial asthma with intact alveoli', 'Acute pleural effusion', 'Healthy athletic lung mechanics'],
+      0, ['Labib 53-Q #48'], 'chest', pt12=True,
+      hook='↑ TLC & ↑ RV = air trapping · ↓ DLCO = تدمير الحويصلات والشعيرات = Emphysema (الربو DLCO طبيعي).',
+      weight=40, prob_label='ملف د. لبيب 53', badge_kind='new'),
+
+    q('lab53_q51', 'How is a lung abscess managed medically (first-line)?',
+      ['Prolonged broad-spectrum IV antibiotics (covering anaerobes) + postural/bronchoscopic drainage + supportive care', 'Immediate lung resection before trying antibiotics', 'Anticoagulation and bed rest only', 'Bronchodilators alone without antibiotics'],
+      0, ['Labib 53-Q #51'], 'chest', pt12=True,
+      hook='استثناء مهم جداً في ملف 53 سؤال (Q51): الدكتور سأل هنا صراحة على العلاج الطبي لـ Lung Abscess — مضادات حيوية واسعة المدى للـ anaerobes + تصريف!',
+      weight=39, prob_label='ملف د. لبيب 53', badge_kind='new'),
+
+    q('lab53_q53', 'Which postural drainage position drains the posterior segment of the RIGHT upper lobe (RUL)?',
+      ['Left 3/4 prone (on left side rotated 45° forward, pillow under R chest, flat bed)', 'Flat supine with 20° head-down Trendelenburg', 'Right side-lying with foot of bed elevated 45 cm', 'Upright sitting leaning straight backward'],
+      0, ['Labib 53-Q #53'], 'chest', pt12=True,
+      hook='Posterior segment RUL: نام على جنبه الشمال ولف 45° لقدام (Left 3/4 prone)، مخدة تحت صدره اليمين، السرير مسطح — قبل الأكل أو الصبح بدري!',
+      weight=40, prob_label='ملف د. لبيب 53', badge_kind='new'),
 ]
 
 
@@ -1378,25 +1469,400 @@ WRITTEN_QUESTIONS = [
 
 
 # =============================================================================
-# 3. PREDICTED PT12 FINAL EXAM (50 MARKS: 30 MCQs + 5 WRITTEN SHORT NOTES)
+# 3. PREDICTED PT12 FINAL EXAM (OFFICIAL DEC 31: 80 MCQs [30] + 2 CASES×5 [20] = 50)
 # =============================================================================
 PREDICTED_EXAM = {
     'mcq_uids': [
-        # 7 ECG & Pacemakers (exact mirror of PT11's 7 ECG Qs!)
-        'pt11_q14', 'pt11_q15', 'pt11_q16', 'pt11_q17', 'pt11_q18', 'pt11_q20', 'pt11_q23',
-        # 7 Chest (volumes, symptoms, sputum, COPD)
-        'pt11_q1', 'pt11_q2', 'pt11_q24', 'pt11_q25', 'pt11_q26', 'pt11_q27', 'pt11_q30',
-        # 5 Cardio symptoms / Angina / Edema
-        'pt11_q7', 'pt11_q8', 'pt11_q11', 'pt11_q13', 'pt11_q21',
-        # 3 Open Heart & Incisions
-        'pt11_q5', 'pt11_q6', 'pt11_q10',
-        # 4 Rehab / Stress Test / Karvonen / BP Limits
-        'pt11_q3', 'pt11_q4', 'pt10_q29', 'pt10_q26',
-        # 1 ICU + 3 PT12 New-Book (Arterial & Venous)
-        'pt10_q6', 'pt12_art_6ps', 'pt12_art_abi_norm', 'pt12_ven_dvt_ci',
+        # All 30 PT11 MCQs
+        'pt11_q1', 'pt11_q2', 'pt11_q3', 'pt11_q4', 'pt11_q5',
+        'pt11_q6', 'pt11_q7', 'pt11_q8', 'pt11_q9', 'pt11_q10',
+        'pt11_q11', 'pt11_q12', 'pt11_q13', 'pt11_q14', 'pt11_q15',
+        'pt11_q16', 'pt11_q17', 'pt11_q18', 'pt11_q19', 'pt11_q20',
+        'pt11_q21', 'pt11_q22', 'pt11_q23', 'pt11_q24', 'pt11_q25',
+        'pt11_q26', 'pt11_q27', 'pt11_q28', 'pt11_q29', 'pt11_q30',
+        # 35 Core PT10 MCQs (exact mirror of repeated & high-yield bank)
+        'pt10_q2', 'pt10_q4', 'pt10_q5', 'pt10_q6', 'pt10_q7',
+        'pt10_q13', 'pt10_q16', 'pt10_q18', 'pt10_q20', 'pt10_q22',
+        'pt10_q23', 'pt10_q24', 'pt10_q25', 'pt10_q26', 'pt10_q27',
+        'pt10_q28', 'pt10_q29', 'pt10_q30', 'pt10_q31', 'pt10_q32',
+        'pt10_q33', 'pt10_q35', 'pt10_q37', 'pt10_q40', 'pt10_q44',
+        'pt10_q49', 'pt10_q51', 'pt10_q53', 'pt10_q54', 'pt10_q60',
+        'pt10_q61', 'pt10_q63', 'pt10_q64', 'pt10_q65', 'pt10_q66',
+        # 15 New MCQs from Dr. Labib's Official Dec 31 53-Question PDF
+        'lab53_q19', 'lab53_q22', 'lab53_q26', 'lab53_q27', 'lab53_q31',
+        'lab53_q32', 'lab53_q37', 'lab53_q38', 'lab53_q41', 'lab53_q42',
+        'lab53_q43', 'lab53_q46', 'lab53_q48', 'lab53_q51', 'lab53_q53',
     ],
     'written_ids': ['w1', 'w3', 'w7', 'w8', 'w18'],
+    'cases': [
+        {
+            'id': 'case1',
+            'title': 'Case Study 1 — Chest (COPD + Lung Abscess / Consolidation)',
+            'badge': '10 Marks · 5 Questions',
+            'vignette': 'A 58-year-old heavy smoker presents with progressive dyspnea, barrel chest, and copious fetid sputum. Spirometry shows post-bronchodilator FEV1/FVC = 0.58 and FEV1 = 42% predicted, with ↑ TLC, ↑ RV, and ↓ DLCO. Chest exam reveals localized dullness, ↑ TVF, and bronchial breathing over the posterior right upper zone.',
+            'questions': [
+                {
+                    'id': 'c1_q1', 'marks': 2, 'ref': 'Labib #47',
+                    'q': '1. How is airflow obstruction confirmed and what is this patient’s GOLD severity grade?',
+                    'mnemonics': [],
+                    'ans_html': '<p>Confirmed by post-bronchodilator <b>FEV1/FVC &lt;0.70</b> (here 0.58). Since <b>FEV1 = 42%</b> (30–49%), grade is <b>GOLD 3 (Severe)</b>.</p>',
+                },
+                {
+                    'id': 'c1_q2', 'marks': 2, 'ref': 'Labib #48',
+                    'q': '2. What do high TLC & RV with low DLCO indicate?',
+                    'mnemonics': [],
+                    'ans_html': '<p><b>Emphysema:</b> air trapping / hyperinflation (<b>↑ TLC, ↑ RV</b>) + alveolar-capillary destruction (<b>↓ DLCO</b>).</p>',
+                },
+                {
+                    'id': 'c1_q3', 'marks': 2, 'ref': 'Labib #49',
+                    'q': '3. Write a concise problem list for this patient with COPD.',
+                    'mnemonics': [_m('كريم دايماً واقف في أول بلكونة', [
+                        ('ك', 'Cough (productive) & Chest tightness'),
+                        ('د', 'Dyspnea (progressive)'),
+                        ('و', 'Wheezing & Weight loss'),
+                        ('ف', 'Frequent infections & Fatigue'),
+                        ('أ', 'Ankle swelling (Cor pulmonale)'),
+                        ('ب', 'Barrel chest (↓ FEV1, ↑ RV/TLC)'),
+                    ])],
+                    'ans_html': '<p>Progressive dyspnea · Productive cough · Wheezing · Fatigue/weight loss · Frequent infections · Barrel chest · Ankle swelling (if cor pulmonale).</p>',
+                },
+                {
+                    'id': 'c1_q4', 'marks': 2, 'ref': 'Labib #52',
+                    'q': '4. List the four chest examination methods and expected findings over the consolidated right upper zone.',
+                    'mnemonics': [_m('إبراهيم باع برتقال أصفر', [
+                        ('إ', 'Inspection (↓ expansion / local flatness)'),
+                        ('ب', 'Palpation (↑ TVF · same-side shift if fibrosis)'),
+                        ('ب', 'Percussion (Dull note)'),
+                        ('أ', 'Auscultation (Bronchial breathing + coarse crackles)'),
+                    ])],
+                    'ans_html': '<p><b>Inspection:</b> ↓ movement · <b>Palpation:</b> ↑ TVF · <b>Percussion:</b> dull · <b>Auscultation:</b> bronchial breath sounds + coarse crackles.</p>',
+                },
+                {
+                    'id': 'c1_q5', 'marks': 2, 'ref': 'Labib #40 · #53',
+                    'q': '5. Which breathing technique eases COPD dyspnea, and how/when do you drain the posterior segment of the RUL?',
+                    'mnemonics': [_m('باسم نام بدري بعد أكل بسيط', [
+                        ('ب', 'Position: Left 3/4 prone (45° forward, pillow under R chest, flat bed)'),
+                        ('ب', 'Percussion/vibration over R scapula'),
+                        ('ب', 'Before meals / early morning (≥1–2h post-meal)'),
+                        ('ب', 'Bronchodilator given before session'),
+                    ])],
+                    'ans_html': '<p><b>COPD breathing:</b> <b>Pursed-lip breathing</b> (back-pressure prevents airway collapse &amp; air trapping). <b>RUL post. drain:</b> Left 3/4 prone (flat bed), percuss R scapula — early morning / before meals, after bronchodilator.</p>',
+                },
+            ],
+        },
+        {
+            'id': 'case2',
+            'title': 'Case Study 2 — Cardiovascular & PAD (Diabetic Smoker + Post-MI Rehab)',
+            'badge': '10 Marks · 5 Questions',
+            'vignette': 'A 62-year-old male with long-standing diabetes, prior MI (6 months ago), and heavy smoking presents with calf pain after walking 120 m (Fontaine IIb) and forefoot pain at night in bed relieved by dangling his feet. Today’s exam shows resting BP = 205/115 mmHg, ABI = 1.50, and decreased foot sensation (neuropathy).',
+            'questions': [
+                {
+                    'id': 'c2_q1', 'marks': 2, 'ref': 'Labib #45',
+                    'q': '1. How do you explain an ABI of 1.50 in this diabetic patient?',
+                    'mnemonics': [],
+                    'ans_html': '<p><b>ABI &gt;1.30 = non-compressible, calcified arteries</b> (medial sclerosis in diabetes/CKD) causing a falsely high ABI that masks PAD. Order <b>Toe-Brachial Index (TBI)</b> or Duplex US.</p>',
+                },
+                {
+                    'id': 'c2_q2', 'marks': 2, 'ref': 'Labib #46',
+                    'q': '2. Why does his forefoot pain worsen at night on elevation and ease on dependency?',
+                    'mnemonics': [],
+                    'ans_html': '<p><b>Supine/elevation</b> removes gravity → ↓ distal arterial perfusion → ischemic rest pain. <b>Dependency</b> (dangling) uses gravity → ↑ hydrostatic pressure → relief.</p>',
+                },
+                {
+                    'id': 'c2_q3', 'marks': 2, 'ref': 'Labib #44 · #11',
+                    'q': '3. Should you start exercise today? State the resting BP cutoff and key termination criteria.',
+                    'mnemonics': [_m('فادي بطّل سباق، أصله داخ إمبارح', [
+                        ('ف', 'Fatigue / request to stop'),
+                        ('ب', 'BP >220/110 (or drop >20) & Bradycardia'),
+                        ('س', 'ST shift (>3 mm / ↑≥1) & Sustained VT'),
+                        ('أ', 'Angina onset & 2°/3° AV block'),
+                        ('د', 'Dizziness, Dyspnea, Cyanosis, Nausea'),
+                        ('إ', 'Equipment failure'),
+                    ])],
+                    'ans_html': '<p><b>NO — STOP!</b> Resting BP <b>205/115 exceeds ≥200/110 mmHg</b> (Bank #31: &gt;200/100). Refer medically first; during sessions stop if angina, dizziness, ST change, or BP &gt;220/110 / drop &gt;20.</p>',
+                },
+                {
+                    'id': 'c2_q4', 'marks': 2, 'ref': 'Labib #43',
+                    'q': '4. Why is pain alone an unsafe guide to exercise intensity in this patient?',
+                    'mnemonics': [],
+                    'ans_html': '<p><b>Diabetic sensory neuropathy</b> masks ischemic pain → silent ischemia, trauma, and ulcers. Monitor <b>HR, BP, Borg RPE, skin color/temp</b> &amp; inspect feet daily.</p>',
+                },
+                {
+                    'id': 'c2_q5', 'marks': 2, 'ref': 'Labib #42',
+                    'q': '5. Once cleared, what proves supervised walking succeeded even if resting ABI stays unchanged?',
+                    'mnemonics': [],
+                    'ans_html': '<p><b>↑ Pain-free &amp; maximal walking distance (PFWD / MWD)</b>, ↑ functional capacity &amp; QoL (via collaterals + better muscle O2 extraction).</p>',
+                },
+            ],
+        },
+    ],
 }
+
+
+# =============================================================================
+# 3B. DR. MAHMOUD LABIB'S OFFICIAL DEC 31 53-QUESTION PDF (VERBATIM + ZATONAH)
+# =============================================================================
+def _l53(num, sec, sec_title, q_text, ans_html, mnemonics=None, tip='', is_new=False, is_seif_top5=False):
+    return {
+        'num': num,
+        'sec': sec,
+        'sec_title': sec_title,
+        'q': q_text.strip(),
+        'is_new': is_new,
+        'is_seif_top5': is_seif_top5,
+        'mnemonics': list(mnemonics) if mnemonics else [],
+        'ans_html': ans_html.strip(),
+        'tip': tip.strip(),
+    }
+
+
+S1 = '1. Angina and Chest Pain'
+S2 = '2. Cardiac Symptoms and Heart Failure'
+S3 = '3. ECG and Conduction'
+S4 = '4. Cardiac Surgery'
+S5 = '5. Anatomy, Muscles and Lung Volumes'
+S6 = '6. Lung Diseases'
+S7 = '7. Chest Assessment'
+S8 = '8. Cough and Physical Therapy Management'
+S9 = '9. Peripheral Arterial Disease (PAD)'
+S10 = '10. Clinical Application'
+
+LABIB_53 = [
+    # ---- Section 1: Angina and Chest Pain (Q1–5) ----
+    _l53(1, 1, S1, 'Describe anginal pain: common site and character.',
+         '<p><b>Site:</b> Retrosternal / substernal, radiates to L shoulder, jaw, medial L arm &amp; little finger. <b>Character:</b> Heavy, compressive / squeezing pressure (NOT sharp/localized).</p>'),
+    _l53(2, 1, S1, 'Which vessels are primarily at fault in angina pectoris?',
+         '<p><b>Coronary arteries</b> (partial atherosclerotic stenosis causing O2 supply–demand mismatch).</p>'),
+    _l53(3, 1, S1, 'How long does stable angina usually last, and what relieves it?',
+         '<p>Lasts <b>10–15 minutes</b> (minutes, NOT seconds). Relieved by <b>rest</b> or <b>sublingual nitrates</b>.</p>',
+         tip='جه في PT10 وPT11 MCQ.'),
+    _l53(4, 1, S1, 'How does myocardial infarction pain differ from stable angina?',
+         '<p><b>MI:</b> Complete occlusion, lasts <b>&gt;20 min (up to 6 hrs)</b>, NOT relieved by rest/nitrates, associated w/ sweating/nausea, ECG <b>ST ↑ + Q wave</b> (vs Angina ST ↓).</p>'),
+    _l53(5, 1, S1, 'Give an example of a non-cardiac cause of chest pain, and name some cardiac causes.',
+         '<p><b>Non-cardiac:</b> GERD/esophageal spasm, tracheitis, pleurisy, musculoskeletal, lung CA. <b>Cardiac:</b> Angina, MI, pericarditis (+ vascular: PE, aortic dissection).</p>',
+         mnemonics=[_m('كريم أكل تونة من بيت إسلام', [
+             ('ك', 'Carcinoma (lung CA)'),
+             ('أ', 'Angina & Aortic dissection'),
+             ('ت', 'Tracheitis'),
+             ('م', 'Myocardial infarction (MI)'),
+             ('ب', 'Pericarditis & PE'),
+             ('إ', 'Esophageal pain (GERD)'),
+         ])]),
+
+    # ---- Section 2: Cardiac Symptoms and Heart Failure (Q6–11) ----
+    _l53(6, 2, S2, 'List common symptoms of cardiac patients.',
+         '<p>Dyspnea (exertional/orthopnea/PND) · Chest pain (angina) · Palpitation · Fatigue/weakness · Bilateral LL edema · Syncope/dizziness · Hemoptysis.</p>',
+         mnemonics=[_m('دكتور باسم هياكل سمك فاضي', [
+             ('د', 'Dyspnea (orthopnea / PND)'),
+             ('ب', 'Pain (chest/angina) & Palpitation'),
+             ('هـ', 'Hemoptysis & Edema (LL)'),
+             ('س', 'Syncope / dizziness'),
+             ('ف', 'Fatigue (easy)'),
+         ])],
+         is_seif_top5=True),
+    _l53(7, 2, S2, 'Define orthopnea and paroxysmal nocturnal dyspnea (PND).',
+         '<p><b>Orthopnea:</b> Dyspnea lying flat (supine), relieved by sitting up. <b>PND:</b> Sudden waking ~<b>2 hrs</b> after sleep w/ severe dyspnea &amp; frothy sputum (relieved by standing/sitting).</p>',
+         is_seif_top5=True),
+    _l53(8, 2, S2, 'Compare left-sided and right-sided heart failure.',
+         '<p><b>Left HF (Pulmonary congestion):</b> Dyspnea, orthopnea, PND, cough, hemoptysis, frothy edema. <b>Right HF (Systemic venous congestion):</b> Bilateral pitting LL edema, tender liver (RUQ), ascites, anorexia/N&amp;V, day oliguria/night polyuria.</p>',
+         mnemonics=[_m('كريم دخل أوضة بابا هادي', [
+             ('ك', 'Cough'), ('د', 'Dyspnea'), ('أ', 'Orthopnea'), ('ب', 'PND'), ('هـ', 'Hemoptysis'),
+         ], label='Left HF'), _m('رامي جاب لبس أبيض إمبارح بالليل', [
+             ('ر', 'Renal (day oliguria)'), ('ج', 'GIT (anorexia/N&V)'), ('ل', 'Liver (RUQ tender)'),
+             ('أ', 'Ascites'), ('إ', 'Edema (LL pitting)'), ('ب', 'Brain (insomnia)'),
+         ], label='Right HF')],
+         is_seif_top5=True),
+    _l53(9, 2, S2, 'Define palpitation and list common triggers.',
+         '<p><b>Definition:</b> Uncomfortable awareness of own heartbeat (NOT palpation!). <b>Triggers:</b> Tachy/bradycardia, arrhythmia, valve stenosis, anxiety/stress, caffeine, anemia.</p>'),
+    _l53(10, 2, S2, 'What are the signs of low cardiac output?',
+         '<p><b>Brain:</b> dizziness/syncope · <b>Heart:</b> angina/claudication · <b>Kidney:</b> oliguria · <b>GIT:</b> distention/constipation · <b>Skin:</b> cold, pallor, peripheral cyanosis.</p>',
+         mnemonics=[_m('كريم جاب ساندوتش برجر هايل', [
+             ('ك', 'Kidney (oliguria)'), ('ج', 'GIT (constipation)'), ('س', 'Skin (cold/pallor/cyanosis)'),
+             ('ب', 'Brain (dizziness/syncope)'), ('هـ', 'Heart (angina/claudication)'),
+         ])]),
+    _l53(11, 2, S2, 'When should exercise be terminated in a cardiac patient?',
+         '<p>Angina · Dizziness/syncope/dyspnea/cyanosis · Fatigue · <b>BP &gt;220/110</b> or drop <b>&gt;20 mmHg</b> · HR drop <b>&gt;10 bpm</b> · ST shift <b>&gt;3 mm</b> / VT / 2°–3° AV block · Equipment failure.</p>',
+         mnemonics=[_m('فادي بطّل سباق، أصله داخ إمبارح', [
+             ('ف', 'Fatigue / request'), ('ب', 'BP >220/110 or drop >20'),
+             ('س', 'ST shift / VT / LBBB'), ('أ', 'Angina & AV block'),
+             ('د', 'Dizziness, Dyspnea, Cyanosis'), ('إ', 'Equipment failure'),
+         ])]),
+
+    # ---- Section 3: ECG and Conduction (Q12–16) ----
+    _l53(12, 3, S3, 'State the firing rates of the SA and AV nodes. Which is the primary pacemaker?',
+         '<p><b>SA node = 60–100 bpm (Primary pacemaker)</b> · AV node = 40–60 bpm · Ventricular (Purkinje) = 20–45 bpm.</p>',
+         tip='فخ PT10 وPT11 بيعكس أرقام SA وAV!'),
+    _l53(13, 3, S3, 'What do the P wave, QRS complex and T wave represent?',
+         '<p><b>P:</b> Atrial depolarization (contraction) · <b>QRS:</b> Ventricular depol (0.06–0.10s) · <b>T:</b> Ventricular repolarization (relaxation).</p>',
+         mnemonics=[_m('باسم قفل تليفونه', [
+             ('ب', 'P = Atrial contraction'), ('ق', 'QRS = Ventricular contraction'), ('ت', 'T = Ventricular relaxation'),
+         ])]),
+    _l53(14, 3, S3, 'Define the PR and QT intervals.',
+         '<p><b>PR interval:</b> AV conduction delay (<b>0.12–0.20s</b>; prolonged = heart block). <b>QT interval:</b> Total ventricular contraction + relaxation (varies w/ HR).</p>'),
+    _l53(15, 3, S3, 'How do you recognize a regular rhythm and calculate its heart rate?',
+         '<p><b>Regular:</b> Equal R–R intervals across strip. <b>HR = 300 ÷ large boxes</b> between R–R (or <b>1500 ÷ small boxes</b>).</p>'),
+    _l53(16, 3, S3, 'Where is chest electrode V1 placed?',
+         '<p><b>4th intercostal space (ICS)</b>, just <b>right</b> of the sternum (V2 = 4th ICS left; V4 = 5th ICS left MCL).</p>'),
+
+    # ---- Section 4: Cardiac Surgery (Q17–19) ----
+    _l53(17, 4, S4, 'Compare median sternotomy and thoracotomy.',
+         '<p><b>Median sternotomy:</b> Vertical midline split of sternum (CABG, valve replacement, open heart). <b>Posterolateral thoracotomy:</b> Side incision (lung, esophagus).</p>'),
+    _l53(18, 4, S4, 'Name a common pulmonary and a possible cardiac complication after open heart surgery.',
+         '<p><b>Pulmonary:</b> Atelectasis, pleural effusion, pneumonia, diaphragmatic paralysis (phrenic/cardioplegic). <b>Cardiac:</b> Arrhythmias, post-pulmonary pump dysfunction, MI.</p>'),
+    _l53(19, 4, S4, 'What is a key precaution after median sternotomy?',
+         '<p><b>Sternal precautions (6–8 wks):</b> No unilateral heavy lifting, no pushing/pulling through arms, hug a pillow when coughing (splinting).</p>',
+         is_new=True),
+
+    # ---- Section 5: Anatomy, Muscles and Lung Volumes (Q20–24) ----
+    _l53(20, 5, S5, 'How many lobes are in the right lung?',
+         '<p><b>3 lobes</b> (superior, middle, inferior). Left lung = 2 lobes (cardiac notch + lingula).</p>'),
+    _l53(21, 5, S5, 'Name the main and accessory muscles of inspiration. Which diameter does the diaphragm increase?',
+         '<p><b>Main:</b> <b>Diaphragm</b> (↑ <b>Vertical</b> diameter, 75–80%) &amp; Ext. intercostals (↑ AP/transverse). <b>Accessory:</b> SCM, scalenes, upper trap, pecs, serratus ant., lat dorsi.</p>',
+         mnemonics=[_m('سالم لبس بدلة دكتور إسلام أخيراً', [
+             ('س', 'SCM, Scalenes & Serratus ant.'), ('ل', 'Latissimus dorsi'),
+             ('ب', 'Pecs major & minor'), ('د', 'Diaphragm (↑ vertical)'),
+             ('إ', 'External intercostals'), ('أ', 'Upper trapezius'),
+         ])],
+         is_seif_top5=True),
+    _l53(22, 5, S5, 'How does quiet expiration differ from forced expiration?',
+         '<p><b>Quiet:</b> Passive (elastic recoil of lungs/chest wall). <b>Forced:</b> Active (<b>abdominal muscles</b> + <b>internal intercostals</b>).</p>',
+         is_new=True, is_seif_top5=True),
+    _l53(23, 5, S5, 'Define tidal volume and residual volume.',
+         '<p><b>TV:</b> Air inspired/expired in a normal quiet breath (~500 mL). <b>RV:</b> Air remaining after maximal expiration (unmeasurable by simple spirometry).</p>',
+         is_seif_top5=True),
+    _l53(24, 5, S5, 'Write the equations for vital capacity and total lung capacity.',
+         '<p><b>VC = TV + IRV + ERV</b> &nbsp;|&nbsp; <b>TLC = VC + RV = TV + IRV + ERV + RV</b>.</p>',
+         is_seif_top5=True),
+
+    # ---- Section 6: Lung Diseases (Q25–28) ----
+    _l53(25, 6, S6, 'Define COPD and state its most common cause and hallmark feature.',
+         '<p>Chronic, progressive, poorly reversible airflow limitation. <b>Main cause:</b> Smoking. <b>Hallmark:</b> Post-BD <b>FEV1/FVC &lt;0.70</b> + persistent dyspnea/air trapping.</p>',
+         is_seif_top5=True),
+    _l53(26, 6, S6, 'Define emphysema and bronchiectasis.',
+         '<p><b>Emphysema:</b> Permanent destruction of alveolar walls distal to terminal bronchioles (loss of recoil, ↑ RV). <b>Bronchiectasis:</b> Permanent abnormal dilation of bronchi w/ chronic purulent sputum.</p>',
+         is_new=True),
+    _l53(27, 6, S6, 'What characterizes restrictive lung disease? Give an example.',
+         '<p>Impaired lung expansion → <b>↓ TLC &amp; ↓ VC</b> with <b>normal/↑ FEV1/FVC</b>. <b>Examples:</b> Pulmonary fibrosis, kyphoscoliosis, pleural effusion, neuromuscular weakness.</p>',
+         is_new=True),
+    _l53(28, 6, S6, 'What is the main problem in suppurative lung disease? List its causes.',
+         '<p><b>Main problem:</b> Destructive lung/bronchial infection with <b>chronic pus formation</b> &amp; copious fetid sputum. <b>Causes/examples:</b> Suppurative pneumonia, lung abscess, saccular bronchiectasis, cystic fibrosis.</p>',
+         mnemonics=[_m('باسم لبس بدلة ميري', [
+             ('ب', 'Pneumonia (suppurative)'), ('ل', 'Lung abscess'),
+             ('ب', 'Bronchiectasis (saccular)'), ('م', 'Mucoviscidosis (CF)'),
+         ])]),
+
+    # ---- Section 7: Chest Assessment (Q29–34) ----
+    _l53(29, 7, S7, 'What is assessed by inspection and by palpation of the chest?',
+         '<p><b>Inspection:</b> Chest shape/deformities, breathing pattern/rate, accessory muscles, scars, cyanosis/clubbing. <b>Palpation:</b> Tracheal position, chest expansion symmetry, <b>TVF</b>, tenderness.</p>',
+         mnemonics=[_m('شريف بات سليم، طلع تريند', [
+             ('ش', 'Shape & Scars'), ('ب', 'Breathing pattern'),
+             ('ت', 'Tracheal position & Tenderness'), ('ت', 'TVF & Thoracic expansion'),
+         ])],
+         is_new=True),
+    _l53(30, 7, S7, 'Describe the chest shape and percussion note in emphysema.',
+         '<p><b>Shape:</b> <b>Barrel chest</b> (↑ AP diameter, horizontal ribs). <b>Percussion:</b> <b>Hyperresonant</b> (air trapping).</p>'),
+    _l53(31, 7, S7, 'What does a dull percussion note suggest?',
+         '<p>Solid or fluid replacing air: <b>consolidation</b>, <b>pleural effusion</b> (stony dull), <b>lung abscess</b>, or <b>collapse/atelectasis</b>.</p>',
+         is_new=True),
+    _l53(32, 7, S7, 'Which breath sounds are heard over normal lung tissue?',
+         '<p><b>Vesicular breath sounds</b> (soft, low-pitched; inspiration longer than expiration). Bronchial over periphery = consolidation.</p>',
+         is_new=True),
+    _l53(33, 7, S7, 'What do yellow and rusty sputum suggest?',
+         '<p><b>Yellow/green:</b> Infection (pus/neutrophils). <b>Rusty:</b> Pneumococcal <b>Pneumonia</b> (pink frothy = LVF edema).</p>'),
+    _l53(34, 7, S7, 'Define haemoptysis.',
+         '<p>Expectoration/coughing up of blood originating from <b>below the vocal cords</b> (lower respiratory tract) — vs hematemesis (GI) &amp; epistaxis (nose).</p>'),
+
+    # ---- Section 8: Cough and Physical Therapy Management (Q35–41) ----
+    _l53(35, 8, S8, 'List the four phases of cough in order. What is the first step?',
+         '<p>(1) <b>Irritation</b> → (2) <b>Inspiration</b> (deep breath — <b>1st MCQ step!</b>) → (3) <b>Compression</b> (closed glottis) → (4) <b>Expulsion</b> (glottis opens).</p>',
+         mnemonics=[_m('إسلام شرب كركديه إمبارح', [
+             ('إ', 'Irritation (vagal/receptor trigger)'),
+             ('ش', 'Inspiration (deep breath — MCQ 1st step!)'),
+             ('ك', 'Compression (glottis closes, ↑ pressure)'),
+             ('إ', 'Expulsion (glottis opens, forced airflow)'),
+         ])],
+         is_new=True),
+    _l53(36, 8, S8, 'What can suppress or weaken a cough?',
+         '<p><b>Voluntary:</b> Pain (post-op), fear, anxiety. <b>Involuntary:</b> <b>Quadriplegia</b>, coma, neuromuscular weakness, sedatives, ETT.</p>'),
+    _l53(37, 8, S8, 'Which position supports an effective cough?',
+         '<p><b>Upright / slightly forward-leaning sitting</b> with feet flat on floor (optimizes diaphragm &amp; abdominal pressure).</p>',
+         is_new=True),
+    _l53(38, 8, S8, 'What is huffing?',
+         '<p>Forced Expiration Technique (<b>FET</b>): forceful "ha" expiration with an <b>OPEN glottis</b> to mobilize secretions without airway collapse.</p>',
+         is_new=True),
+    _l53(39, 8, S8, 'Give an example of an airway clearance technique.',
+         '<p><b>Postural drainage</b>, percussion/vibration/shaking, <b>ACBT</b> (huffing/FET), autogenic drainage, PEP/Flutter.</p>'),
+    _l53(40, 8, S8, 'Which breathing technique helps COPD patients, and why?',
+         '<p><b>Pursed-lip breathing</b> (+ forward lean) — creates gentle positive back-pressure keeping small airways open, <b>↓ air trapping</b> &amp; dyspnea.</p>',
+         is_seif_top5=True),
+    _l53(41, 8, S8, 'What is the main physical therapy aim in restrictive lung disease?',
+         '<p><b>Increase lung expansion/volume</b> (deep/segmental breathing, IS), maintain <b>chest wall mobility</b>, and prevent deconditioning.</p>',
+         is_new=True),
+
+    # ---- Section 9: Peripheral Arterial Disease — PAD (Q42–46) ----
+    _l53(42, 9, S9, 'What shows that supervised exercise succeeded in intermittent claudication if resting ABI is unchanged?',
+         '<p><b>↑ Pain-free walking distance (PFWD) &amp; maximal walking distance (MWD)</b>, ↑ functional capacity &amp; QoL (via collaterals &amp; muscle O2 extraction).</p>',
+         is_new=True),
+    _l53(43, 9, S9, 'Why is pain alone an unsafe guide to exercise in PAD with diabetic neuropathy?',
+         '<p><b>Sensory loss masks ischemic pain</b> → risk of silent ischemia, foot trauma &amp; ulcers. Monitor <b>HR, BP, RPE, skin color/temp</b> &amp; daily foot checks.</p>',
+         is_new=True),
+    _l53(44, 9, S9, 'What resting blood pressure should stop you from starting exercise?',
+         '<p>Resting BP <b>≥200/110 mmHg</b> (note: Bank #31 also lists <b>&gt;200/100 mmHg</b>) — do NOT start; refer medically first.</p>',
+         is_new=True),
+    _l53(45, 9, S9, 'How do you explain an ABI of 1.50 in long-standing diabetes?',
+         '<p><b>ABI &gt;1.30 = non-compressible, calcified arteries</b> (medial sclerosis in DM/CKD) → falsely high ABI hiding PAD. Use <b>TBI</b> or Duplex US.</p>',
+         is_new=True),
+    _l53(46, 9, S9, 'Why does PAD forefoot pain worsen at night on elevation and ease on dependency?',
+         '<p><b>Elevation/supine</b> removes gravity → ↓ distal arterial perfusion → pain. <b>Dependency</b> (dangling feet) uses gravity → ↑ hydrostatic pressure → relief.</p>',
+         is_new=True),
+
+    # ---- Section 10: Clinical Application (Q47–53) ----
+    _l53(47, 10, S10, 'How is airflow obstruction confirmed and its severity graded (GOLD)?',
+         '<p>Post-BD <b>FEV1/FVC &lt;0.70</b> confirms obstruction. <b>GOLD:</b> 1 (≥80%) · 2 (50–79%) · 3 (30–49%) · 4 (&lt;30%).</p>',
+         is_new=True, is_seif_top5=True),
+    _l53(48, 10, S10, 'What do high TLC and RV with low DLCO indicate in obstructive disease?',
+         '<p><b>Emphysema</b> — hyperinflation/air trapping (<b>↑ TLC, ↑ RV</b>) + alveolar-capillary destruction (<b>↓ DLCO</b>).</p>',
+         is_new=True),
+    _l53(49, 10, S10, 'Write a problem list for a patient with COPD.',
+         '<p>Progressive dyspnea · Chronic productive cough · Wheezing · Chest tightness · Recurrent infections · Fatigue/weight loss · <b>Barrel chest</b> · Ankle swelling (cor pulmonale).</p>',
+         mnemonics=[_m('كريم دايماً واقف في أول بلكونة', [
+             ('ك', 'Cough & Chest tightness'), ('د', 'Dyspnea'), ('و', 'Wheezing & Weight loss'),
+             ('ف', 'Frequent infections & Fatigue'), ('أ', 'Ankle swelling'), ('ب', 'Barrel chest'),
+         ])],
+         is_new=True, is_seif_top5=True),
+    _l53(50, 10, S10, 'What are the features of lung abscess?',
+         '<p>High spiking <b>fever/rigors</b>, night sweats, <b>copious fetid postural sputum</b> (layered), pleuritic pain, weight loss/anemia, clubbing, <b>↑ TVF</b> &amp; dullness.</p>',
+         mnemonics=[_m('كريم دايماً بينام في أوضة نضيفة', [
+             ('ك', 'Copious fetid cough/sputum'), ('د', 'Dyspnea'), ('ب', 'Pleuritic pain'),
+             ('ف', 'Fever & rigors / Fatigue'), ('أ', 'Anemia & weight loss'), ('ن', 'Night sweats'),
+         ])],
+         is_new=True),
+    _l53(51, 10, S10, 'How is lung abscess managed medically?',
+         '<p><b>Antibiotics</b> (prolonged broad-spectrum IV covering anaerobes + aerobes → oral), <b>drainage</b> (postural/bronchoscopic), <b>supportive care</b> (hydration/nutrition); surgery only if failed.</p>',
+         mnemonics=[_m('أحمد دخل سيرك', [
+             ('أ', 'Antibiotics (broad-spectrum IV → oral)'),
+             ('د', 'Drainage (postural / bronchoscopic)'),
+             ('س', 'Supportive care (± surgery if refractory)'),
+         ])],
+         tip='استثناء مهم: سؤال Q51 في ملف د. لبيب بيسأل صراحة عن العلاج الطبي!',
+         is_new=True),
+    _l53(52, 10, S10, 'Describe the four chest examination methods and the expected findings over a lung abscess or consolidated area.',
+         '<p><b>Inspection:</b> ↓ movement/flatness · <b>Palpation:</b> <b>↑ TVF</b> (trachea central or same-side if fibrosis) · <b>Percussion:</b> <b>Dull</b> · <b>Auscultation:</b> <b>Bronchial breathing</b> + coarse crackles.</p>',
+         mnemonics=[_m('إبراهيم باع برتقال أصفر', [
+             ('إ', 'Inspection (↓ movement)'), ('ب', 'Palpation (↑ TVF)'),
+             ('ب', 'Percussion (Dull)'), ('أ', 'Auscultation (Bronchial + creps)'),
+         ])],
+         is_new=True),
+    _l53(53, 10, S10, 'How and when would you drain the posterior segment of the right upper lobe?',
+         '<p><b>How:</b> <b>Left 3/4 prone</b> (lie on left side, rotate 45° forward onto stomach, pillow under R chest, <b>flat bed</b>) + percuss/vibrate R scapula. <b>When:</b> Early morning, <b>before meals</b> (≥1–2h post-meal), after bronchodilator.</p>',
+         mnemonics=[_m('باسم نام بدري بعد أكل بسيط', [
+             ('ب', 'Position: Left 3/4 prone (45° forward, flat bed)'),
+             ('ب', 'Percussion/vibration over R scapula'),
+             ('ب', 'Before meals / early morning (≥1–2h post-meal)'),
+             ('ب', 'Bronchodilator first'),
+         ])],
+         is_new=True),
+]
 
 
 # =============================================================================
