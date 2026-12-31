@@ -320,15 +320,50 @@
     }
     .wr-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .wr-title { direction: ltr; text-align: left; font-family: 'Inter', system-ui, sans-serif; font-size: 13.8px; font-weight: 700; color: var(--cream); margin: 0; flex: 1; min-width: 190px; }
+    .wr-mnems-wrap { display: flex; flex-direction: column; gap: 8px; }
     .wr-mnem {
-      background: rgba(138, 42, 31, 0.22); border: 1px solid rgba(217, 83, 79, 0.42);
-      color: #ffd7d0; border-radius: 10px; padding: 7px 10px; font-size: 12.2px; font-weight: 700; line-height: 1.55;
+      background: linear-gradient(135deg, rgba(138, 42, 31, 0.24), rgba(44, 41, 36, 0.92));
+      border: 1px solid rgba(234, 184, 108, 0.36);
+      border-right: 3px solid var(--amber);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
-    .wr-body { direction: ltr; text-align: left; font-family: 'Inter', system-ui, sans-serif; font-size: 12.7px; color: var(--text); line-height: 1.55; }
-    .wr-body ul, .wr-body ol { margin: 5px 0; padding-left: 19px; }
-    .wr-body li { margin-bottom: 4px; }
-    .wr-body p { margin: 5px 0; }
-    .wr-body table { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 12px; display: block; overflow-x: auto; }
+    .mnem-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .mnem-tag {
+      font-size: 10.8px; font-weight: 800; color: var(--amber);
+      background: rgba(234, 184, 108, 0.14); border: 1px solid rgba(234, 184, 108, 0.32);
+      padding: 2px 8px; border-radius: 99px;
+    }
+    .mnem-phrase {
+      font-size: 14.5px; font-weight: 800; color: #fff2de; line-height: 1.65;
+    }
+    .mnem-map { display: flex; flex-wrap: wrap; gap: 6px; direction: rtl; }
+    .mnem-chip {
+      display: inline-flex; align-items: center; gap: 6px; direction: rtl;
+      background: rgba(25, 24, 21, 0.72); border: 1px solid rgba(251, 230, 206, 0.16);
+      border-radius: 9px; padding: 4px 8px; max-width: 100%;
+    }
+    .mnem-ar {
+      min-width: 22px; height: 22px; padding: 0 5px; border-radius: 6px;
+      display: inline-grid; place-items: center; flex-shrink: 0;
+      background: rgba(234, 184, 108, 0.22); border: 1px solid rgba(234, 184, 108, 0.45);
+      color: #ffe3ab; font-size: 12px; font-weight: 800; line-height: 1;
+    }
+    .mnem-en {
+      direction: ltr; unicode-bidi: isolate; text-align: left;
+      font-family: 'Inter', system-ui, sans-serif; font-size: 12px; font-weight: 600;
+      color: #f4ece0; line-height: 1.38; overflow-wrap: anywhere;
+    }
+    .wr-body { direction: ltr; text-align: left; font-family: 'Inter', system-ui, sans-serif; font-size: 12.8px; color: var(--text); line-height: 1.58; overflow-wrap: anywhere; }
+    .wr-body b { color: var(--cream); }
+    .wr-body ul, .wr-body ol { margin: 4px 0; padding-left: 19px; }
+    .wr-body li { margin-bottom: 3px; }
+    .wr-body p { margin: 4px 0; }
+    .tbl-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border-soft); border-radius: 10px; margin: 5px 0; -webkit-overflow-scrolling: touch; }
+    .wr-body table { width: 100%; display: table; border-collapse: collapse; margin: 0; font-size: 12.2px; min-width: 400px; }
     .wr-body th, .wr-body td { border: 1px solid var(--border-soft); padding: 6px 8px; text-align: left; vertical-align: top; }
     .wr-body th { background: rgba(255,255,255,0.06); color: var(--cream); font-weight: 700; }
     .wr-tip { font-size: 11.8px; color: var(--muted); border-right: 3px solid var(--amber); background: rgba(234,184,108,0.08); border-radius: 6px; padding: 5px 9px; }
@@ -514,10 +549,30 @@
           </article>
         `;
       }
+      function renderMnemonics(w) {
+        const mnems = w.mnemonics || [];
+        if (mnems.length) {
+          return `<div class="wr-mnems-wrap">${mnems.map(m => `
+            <div class="wr-mnem">
+              <div class="mnem-top">
+                <span class="mnem-tag">مفتاح الحفظ${m.label ? ` · ${esc(m.label)}` : ''}</span>
+              </div>
+              <div class="mnem-phrase">«${esc(m.phrase)}»</div>
+              <div class="mnem-map">
+                ${(m.items || []).map(p => `<div class="mnem-chip"><span class="mnem-ar">${esc(p.ar)}</span><bdi class="mnem-en" dir="ltr">${esc(p.en)}</bdi></div>`).join('')}
+              </div>
+            </div>
+          `).join('')}</div>`;
+        }
+        return w.mnemonic ? `<div class="wr-mnem"><div class="mnem-phrase">مفتاح الحفظ: ${esc(w.mnemonic)}</div></div>` : '';
+      }
+      function mnemSearchText(w) {
+        return `${w.mnemonic || ''} ${(w.mnemonics || []).map(m => `${m.phrase || ''} ${(m.items || []).map(p => `${p.ar} ${p.en}`).join(' ')}`).join(' ')}`;
+      }
       function renderWrittenCard(w, displayLabel) {
         const hidden = wrRecallMode && !wrRevealed[w.id];
-        const tierLabel = w.tier === 'tier1' ? 'أولوية قصوى' : (w.tier === 'tier2' ? 'مرشّح بقوة' : 'تكملة');
-        const tierCls = w.tier === 'tier1' ? 'pill-hot' : (w.tier === 'tier2' ? 'pill-amber' : 'pill-muted');
+        const tierLabel = (w.tier === 'tier1' || w.tier === 't1') ? 'أولوية قصوى' : ((w.tier === 'tier2' || w.tier === 't2') ? 'مرشّح بقوة' : 'تكملة');
+        const tierCls = (w.tier === 'tier1' || w.tier === 't1') ? 'pill-hot' : ((w.tier === 'tier2' || w.tier === 't2') ? 'pill-amber' : 'pill-muted');
         return `
           <article class="wr-card">
             <div class="wr-head">
@@ -528,8 +583,8 @@
               </div>
             </div>
             ${hidden
-              ? `<button type="button" class="wr-hide-btn" data-wrrev="${w.id}">اكشف التحشيشة والإجابة ↓</button>`
-              : `${w.mnemonic ? `<div class="wr-mnem">التحشيشة: ${esc(w.mnemonic)}</div>` : ''}
+              ? `<button type="button" class="wr-hide-btn" data-wrrev="${w.id}">اكشف مفتاح الحفظ والإجابة ↓</button>`
+              : `${renderMnemonics(w)}
                  <div class="wr-body">${w.html}</div>
                  ${w.tip ? `<div class="wr-tip">${esc(w.tip)}</div>` : ''}`
             }
@@ -572,7 +627,7 @@
         if (wPool.length) {
           out.push(`<div class="sec-banner"><h2>Part III — Short Note / Written Questions</h2><button type="button" class="m-act-btn" id="toggleWrRecall">${wrRecallMode ? 'إظهار كل الإجابات' : 'اختبر نفسك (اخفِ الإجابات)'}</button></div>`);
           wPool.forEach((w, idx) => {
-            if (q && !(`${w.title} ${w.mnemonic} ${w.html} ${w.tip}`).toLowerCase().includes(q)) return;
+            if (q && !(`${w.title} ${mnemSearchText(w)} ${w.html} ${w.tip}`).toLowerCase().includes(q)) return;
             out.push(renderWrittenCard(w, `Q${idx + 1}`));
           });
         }
@@ -587,11 +642,11 @@
               <div class="panel-title" style="color:var(--amber);margin:0;">أسئلة الريتن والمقالي القصير (${pool.length} سؤال)</div>
               <button type="button" class="m-act-btn" id="toggleWrRecall">${wrRecallMode ? 'إظهار كل الإجابات' : 'اختبر نفسك (اخفِ الإجابات)'}</button>
             </div>
-            <p class="panel-sub" style="margin:0;">مرتبة من الأهم للأقل مع تحشيشة بالمصري وزرار لإخفاء الإجابات للمراجعة.</p>
+            <p class="panel-sub" style="margin:0;">مرتبة من الأهم للأقل بمفاتيح حفظ سريعة وزرار لإخفاء الإجابات للمراجعة.</p>
           </div>`
         ];
         for (const w of pool) {
-          if (q && !(`${w.title} ${w.past_tag} ${w.mnemonic} ${w.html} ${w.tip}`).toLowerCase().includes(q)) continue;
+          if (q && !(`${w.title} ${w.past_tag} ${mnemSearchText(w)} ${w.html} ${w.tip}`).toLowerCase().includes(q)) continue;
           out.push(renderWrittenCard(w, `#${w.rank}`));
         }
         return out.length > 1 ? out.join('') : out[0] + '<div class="empty">مفيش أسئلة مطابقة.</div>';

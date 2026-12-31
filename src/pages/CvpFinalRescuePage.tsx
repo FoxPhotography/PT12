@@ -170,7 +170,7 @@ function MnemonicBlocks({ mnems }: { mnems?: MnemBlock[] }) {
       {mnems.map((m, idx) => (
         <div key={idx} className="cvpr-mnem">
           <span className="cvpr-mnem-tag">
-            التحشيشة{m.label ? ` · ${m.label}` : ''}
+            مفتاح الحفظ{m.label ? ` · ${m.label}` : ''}
           </span>
           <div className="cvpr-mnem-phrase">«{m.phrase}»</div>
           <div className="cvpr-mnem-map">
@@ -619,7 +619,7 @@ export default function CvpFinalRescuePage({
 
           <p className="cvpr-hero-sub">
             مبني على إعلان <span className="cvpr-en">31 Dec</span> الرسمي + ملف الـ{' '}
-            <span className="cvpr-en">53</span> سؤال كامل بالزتونة والتحشيشة المصرية +{' '}
+            <span className="cvpr-en">53</span> سؤال كامل بالزتونة ومفاتيح الحفظ +{' '}
             <span className="cvpr-en">105 MCQ</span> من <span className="cvpr-en">PT10 · PT11 · PT12</span>.
             معاد الامتحان: <b>الأحد 3 يناير · 10–12 ظ</b>.
           </p>
@@ -717,7 +717,7 @@ export default function CvpFinalRescuePage({
           items={[
             { id: 'labib53', label: 'ملف د. لبيب (53)' },
             { id: 'predicted', label: 'الامتحان المتوقع (80+2)' },
-            { id: 'written', label: 'المقالي بالتحشيشة (28)' },
+            { id: 'written', label: 'المقالي بمفاتيح الحفظ (28)' },
             { id: 'mcq', label: 'بنك الـ MCQ (105)' },
             { id: 'hub', label: 'التحليل والكاردات' },
           ]}
@@ -889,7 +889,7 @@ export default function CvpFinalRescuePage({
                             setRevealed(p => ({ ...p, [`l_${item.num}`]: true }))
                           }
                         >
-                          اكشف التحشيشة والزتونة ↓
+                          اكشف مفتاح الحفظ والزتونة ↓
                         </button>
                       ) : (
                         <>
@@ -1007,7 +1007,7 @@ export default function CvpFinalRescuePage({
                             className="cvpr-reveal-btn"
                             onClick={() => setRevealed(p => ({ ...p, [cq.id]: true }))}
                           >
-                            اكشف الإجابة والتحشيشة ↓
+                            اكشف الإجابة ومفتاح الحفظ ↓
                           </button>
                         ) : (
                           <>
@@ -1080,7 +1080,7 @@ export default function CvpFinalRescuePage({
                     className="cvpr-reveal-btn"
                     onClick={() => setRevealed(p => ({ ...p, [w.id]: true }))}
                   >
-                    اكشف التحشيشة والإجابة ↓
+                    اكشف مفتاح الحفظ والإجابة ↓
                   </button>
                 ) : (
                   <>
@@ -1169,7 +1169,7 @@ export default function CvpFinalRescuePage({
                   </li>
                   <li>
                     <b>المبدأ الذهبي («العدد القليل اللي فيه بركة»):</b> بدل ما تغرق في 95 صفحة كتاب، ابدأ بالـ{' '}
-                    <b>53 سؤال بتوع د. لبيب</b> (متجاوبين هنا بالزتونة والتحشيشة)، وبعدها لف على الـ{' '}
+                    <b>53 سؤال بتوع د. لبيب</b> (متجاوبين هنا بالزتونة ومفاتيح الحفظ)، وبعدها لف على الـ{' '}
                     <b>80 MCQ</b> والـ <b>2 Cases</b> — دول مغطيين <span className="cvpr-en">PT10 + PT11 + PAD</span>!
                   </li>
                   <li>

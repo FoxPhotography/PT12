@@ -629,7 +629,7 @@ export const COURSE_CATALOG: CourseCatalogItem[] = [
         dataId: 'year-3__nutrition__final',
         type: 'fin',
         label: 'الفاينل المتوقع والبنك (80 درجة)',
-        note: 'نموذج 5 ريتن + 15 MCQ + 10 T/F · 18 سؤال ريتن بالتحشيشة + بنك الامتحانات + تحديدات الكتاب',
+        note: 'نموذج 5 ريتن + 15 MCQ + 10 T/F · 18 سؤال ريتن بمفاتيح الحفظ + بنك الامتحانات + تحديدات الكتاب',
         standalone: true,
       },
       {

@@ -45,7 +45,7 @@ def update_search_index(stats):
         'year': 3,
         'kind': 'exam',
         'title': f"باطنة علاج طبيعي — خطة الساعتين: {stats['labib53']} سؤال د. لبيب + نظام 80 MCQ و2 Cases",
-        'snippet': 'خطة الساعتين: 53 سؤال د. لبيب بالزتونة + نظام 80 MCQ (30 درجة) و2 Cases (20 درجة) + 28 ريتن بالتحشيشة',
+        'snippet': 'خطة الساعتين: 53 سؤال د. لبيب بالزتونة + نظام 80 MCQ (30 درجة) و2 Cases (20 درجة) + 28 ريتن بمفاتيح الحفظ',
     }
     assert 'تحليل دماغ' not in json.dumps(new_entry, ensure_ascii=False), 'Forbidden phrase found in search entry!'
 

@@ -382,7 +382,7 @@ __TEASERS__
           return `<div class="wr-mnems-wrap">${mnems.map(m => `
             <div class="wr-mnem">
               <div class="mnem-top">
-                <span class="mnem-tag">التحشيشة${m.label ? ` · ${esc(m.label)}` : ''}</span>
+                <span class="mnem-tag">مفتاح الحفظ${m.label ? ` · ${esc(m.label)}` : ''}</span>
               </div>
               <div class="mnem-phrase">«${esc(m.phrase)}»</div>
               <div class="mnem-map">
@@ -391,7 +391,7 @@ __TEASERS__
             </div>
           `).join('')}</div>`;
         }
-        return w.mnemonic ? `<div class="wr-mnem"><div class="mnem-phrase">التحشيشة: ${esc(w.mnemonic)}</div></div>` : '';
+        return w.mnemonic ? `<div class="wr-mnem"><div class="mnem-phrase">مفتاح الحفظ: ${esc(w.mnemonic)}</div></div>` : '';
       }
       function mnemSearchText(w) {
         return `${w.mnemonic || ''} ${(w.mnemonics || []).map(m => `${m.phrase || ''} ${(m.items || []).map(p => `${p.ar} ${p.en}`).join(' ')}`).join(' ')}`;
@@ -410,7 +410,7 @@ __TEASERS__
               </div>
             </div>
             ${hidden
-              ? `<button type="button" class="wr-hide-btn" data-wrrev="${w.id}">اكشف التحشيشة والإجابة ↓</button>`
+              ? `<button type="button" class="wr-hide-btn" data-wrrev="${w.id}">اكشف مفتاح الحفظ والإجابة ↓</button>`
               : `${renderMnemonics(w)}
                  <div class="wr-body">${w.html}</div>
                  ${w.tip ? `<div class="wr-tip">${esc(w.tip)}</div>` : ''}`
@@ -469,7 +469,7 @@ __TEASERS__
               <div class="panel-title" style="color:var(--amber);margin:0;">أسئلة الريتن والمقالي القصير (${pool.length} سؤال)</div>
               <button type="button" class="m-act-btn" id="toggleWrRecall">${wrRecallMode ? 'إظهار كل الإجابات' : 'اختبر نفسك (اخفِ الإجابات)'}</button>
             </div>
-            <p class="panel-sub" style="margin:0;">مرتبة من الأهم للأقل مع تحشيشة بالمصري وزرار لإخفاء الإجابات للمراجعة.</p>
+            <p class="panel-sub" style="margin:0;">مرتبة من الأهم للأقل بمفاتيح حفظ سريعة وزرار لإخفاء الإجابات للمراجعة.</p>
           </div>`
         ];
         for (const w of pool) {
