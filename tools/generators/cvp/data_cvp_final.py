@@ -32,7 +32,16 @@ def q(uid, text, options, correct, sources, topic, pt11=False, pt10=False, pt12=
     }
 
 
-def _w(wid, rank, tier, title, past_tag, tags, mnemonic, html, tip, in_pt12_book=False, in_past_written=False):
+def _m(phrase, items, label=''):
+    return {
+        'label': label.strip(),
+        'phrase': phrase.strip(),
+        'items': [{'ar': ar.strip(), 'en': en.strip()} for ar, en in items],
+    }
+
+
+def _w(wid, rank, tier, title, past_tag, tags, mnemonics, html, tip, in_pt12_book=False, in_past_written=False):
+    m_list = list(mnemonics) if isinstance(mnemonics, (list, tuple)) else []
     return {
         'id': wid,
         'rank': rank,
@@ -40,7 +49,8 @@ def _w(wid, rank, tier, title, past_tag, tags, mnemonic, html, tip, in_pt12_book
         'title': title,
         'past_tag': past_tag,
         'tags': list(tags),
-        'mnemonic': mnemonic,
+        'mnemonics': m_list,
+        'mnemonic': ' | '.join(m['phrase'] for m in m_list),
         'html': html.strip(),
         'tip': tip.strip(),
         'in_pt12_book': in_pt12_book,
@@ -616,21 +626,21 @@ WRITTEN_QUESTIONS = [
        'Contraindications for Entry into Inpatient & Outpatient Exercise Programs (+ Stress Test Absolute/Relative CI)',
        'PT10 · PT11 (سنتين ورا بعض)',
        ['PT10 Written #1', 'PT11 Written #5', 'PT12 Book p.71', 'Written Bank #12/#31'],
-       '«غير مستقر (Unstable angina) · قلب فاشل (Decompensated CHF) · ضغط فوق 200/100 (أو 110) · أرِذميا/3° AV block · ضيق أورطي شديد · التهاب قلب/غشاء · جلطة رئة/DVT · سكر غير مسيطر عليه»',
+       [
+           _m('بلاش تنزل سباق، ماجد ده أصلاً اتعور', [
+               ('ب', 'BP >200/100 (or 110) / drop >20'),
+               ('ت', 'Thrombophlebitis / recent Embolism (DVT/PE)'),
+               ('س', 'Sinus tachycardia >120 & ST shift >3 mm'),
+               ('م', 'Myocarditis / Pericarditis & Acute MI (<2d)'),
+               ('د', 'Decompensated CHF & uncontrolled Diabetes'),
+               ('أ', 'Unstable angina, Aortic stenosis, Arrhythmia & 3° AV block'),
+               ('ا', 'Orthopedic / physical limitations'),
+           ]),
+       ],
        '''
-       <p><b>A. Entry into Inpatient &amp; Outpatient Exercise Programs (Bank #31):</b></p>
-       <ul>
-         <li>Unstable angina · Uncontrolled / decompensated CHF</li>
-         <li>Resting BP <b>&gt;200/100 mmHg</b> (Book p.71 Stress Test: <b>&gt;200/110 mmHg</b>) · Orthostatic BP drop <b>&gt;20 mmHg</b></li>
-         <li>Moderate-to-severe aortic stenosis · Uncontrolled arrhythmias · Sinus tachycardia <b>&gt;120 bpm</b></li>
-         <li><b>3° AV block</b> · Active pericarditis / myocarditis · Resting ST displacement <b>&gt;3 mm</b></li>
-         <li>Recent embolism / thrombophlebitis · Uncontrolled diabetes · Orthopedic limitations</li>
-       </ul>
-       <p><b>B. Exercise Stress Test Absolute vs Relative CI (PT12 Book p.71):</b></p>
-       <ul>
-         <li><b>Absolute (9):</b> Acute MI (&lt;2 days), unstable angina, uncontrolled symptomatic arrhythmia, symptomatic severe AS, decompensated HF, acute PE/infarction/DVT, acute myocarditis/pericarditis, acute aortic dissection, physical impairment preventing safe test.</li>
-         <li><b>Relative (10):</b> Left main stenosis, moderate–severe AS, uncontrolled tachyarrhythmia, high-degree AV block, HCM, recent stroke/TIA, mental impairment, resting HTN &gt;200/110, uncorrected anemia/electrolytes/thyrotoxicosis.</li>
-       </ul>
+       <p><b>Entry CI (Bank #31):</b> Unstable angina · Decompensated CHF · Resting BP <b>&gt;200/100</b> (Stress: <b>&gt;200/110</b>) · Orthostatic drop <b>&gt;20 mmHg</b> · Mod–severe AS · Arrhythmias · Sinus tachy <b>&gt;120 bpm</b> · <b>3° AV block</b> · Active myocarditis/pericarditis · ST shift <b>&gt;3 mm</b> · Recent PE/DVT · Uncontrolled DM · Orthopedic limits.</p>
+       <p><b>Stress Test Absolute (Book p.71):</b> Acute MI (&lt;2d), unstable angina, uncontrolled arrhythmia, symptomatic severe AS, decompensated HF, acute PE/DVT, myocarditis/pericarditis, aortic dissection.</p>
+       <p><b>Stress Test Relative:</b> Left main stenosis, mod–severe AS, high-degree AV block, HCM, recent stroke/TIA, resting HTN &gt;200/110, uncorrected anemia/electrolytes/thyrotoxicosis.</p>
        ''',
        'أعلى سؤال احتمال يتكرر للمرة التالتة على التوالي — جه في PT10 وجه في PT11 وموجود نصاً في كتاب PT12 ص71!',
        in_pt12_book=True, in_past_written=True),
@@ -639,17 +649,19 @@ WRITTEN_QUESTIONS = [
        'Criteria for Terminating an Exercise Session (Inpatient & Stress Test Stop Criteria)',
        'بنك الريتن #30 · كتاب PT12 ص75–76',
        ['Written Bank #30', 'PT12 Book p.75–76', 'PT10 MCQ #25/#26/#61'],
-       '«تعب/جهاز عطلان · أعراض (دوخة، تشوش، زرقة، نهجان، غثيان، ذبحة) · ECG (ST فوق 3mm، VT، LBBB جديد، 2°/3° block) · ضغط (وقع فوق 20 أو طار فوق 220/110) · نبض هبط فوق 10»',
+       [
+           _m('فادي بطّل سباق، أصله داخ إمبارح', [
+               ('ف', 'Fatigue (patient fatigue / request)'),
+               ('ب', 'BP (>220/110 or drop >20) & Bradycardia (HR drop >10)'),
+               ('س', 'ST shift (>3 mm / ↑ ≥1 mm) & Sustained VT / LBBB'),
+               ('أ', 'Angina onset & 2°/3° AV block'),
+               ('د', 'Dizziness, Dyspnea, Confusion, Cyanosis, Nausea'),
+               ('إ', 'Equipment / monitoring failure'),
+           ]),
+       ],
        '''
-       <p><b>Inpatient Exercise Termination (Bank #30):</b></p>
-       <ul>
-         <li><b>General:</b> Patient fatigue · Equipment failure</li>
-         <li><b>Symptoms:</b> Light-headedness, confusion, cyanosis, excessive dyspnea, nausea, onset of angina</li>
-         <li><b>ECG:</b> ST displacement <b>&gt;3 mm</b> · Ventricular tachycardia · New LBBB · <b>2° / 3° AV block</b></li>
-         <li><b>Blood Pressure:</b> Drop <b>&gt;20 mmHg</b> · Excessive rise <b>&gt;220/110 mmHg</b></li>
-         <li><b>Heart Rate:</b> Inappropriate bradycardia (drop <b>&gt;10 bpm</b> with ↑ or steady workload)</li>
-       </ul>
-       <p><b>Stress Test Absolute Stop (Book p.75):</b> SBP drop &gt;10 mmHg + ischemia · mod-severe angina · CNS symptoms (ataxia, dizziness, near-syncope) · poor perfusion (cyanosis/pallor) · sustained VT · ST elevation ≥1 mm · monitoring failure · patient request.</p>
+       <p><b>Inpatient Stop (Bank #30):</b> Fatigue · Equipment failure · Symptoms (dizziness, confusion, cyanosis, dyspnea, nausea, angina) · ECG (ST <b>&gt;3 mm</b>, VT, new LBBB, <b>2°/3° AV block</b>) · BP drop <b>&gt;20</b> or rise <b>&gt;220/110 mmHg</b> · HR drop <b>&gt;10 bpm</b>.</p>
+       <p><b>Stress Test Absolute Stop (p.75):</b> SBP drop <b>&gt;10 mmHg</b> + ischemia · mod–severe angina · CNS symptoms (ataxia/near-syncope) · cyanosis/pallor · sustained VT · ST ↑ <b>≥1 mm</b> · monitoring failure · patient request.</p>
        ''',
        'اربطه بسؤال PT10 #25 (Diastole >110) و#26 (Systole >220) عشان تضمن الاتنين ريتن وMCQ.',
        in_pt12_book=True, in_past_written=False),
@@ -658,21 +670,27 @@ WRITTEN_QUESTIONS = [
        'Clinical Problems & Physical Therapy Management of COPD',
        'PT10 · PT11 (سنتين ورا بعض)',
        ['PT10 Written #2', 'PT11 Written #2', 'تحديدات #7', 'Written Bank #16'],
-       '«7 مشاكل: نهجان بيزيد، كحة ببلغم مزمنة، صفير، ضيق صدر، عدوى متكررة، هبوط طاقة/وزن، ورم كاحل (Cor pulmonale) + Barrel chest و↓VC / ↑TLC»',
+       [
+           _m('كريم دايماً واقف في أول بلكونة', [
+               ('ك', 'Cough (chronic productive) & Chest tightness'),
+               ('د', 'Dyspnea (progressive)'),
+               ('و', 'Wheezing & Weight loss'),
+               ('ف', 'Frequent infections & Fatigue'),
+               ('أ', 'Ankle swelling (Cor pulmonale)'),
+               ('ب', 'Barrel chest (↓ VC/FEV1, ↑ RV/TLC)'),
+           ], label='المشاكل الإكلينيكية'),
+           _m('أحمد دايماً بيصحى هادي رايق', [
+               ('أ', 'Aerobic graded training (walking/cycling)'),
+               ('د', 'Diaphragmatic & lower costal breathing'),
+               ('ب', 'Pursed-lip breathing & Postural drainage / Percussion'),
+               ('هـ', 'Huffing (FET) & controlled cough'),
+               ('ر', 'Relaxation positions (forward lean) & energy conservation'),
+           ], label='العلاج الطبيعي'),
+       ],
        '''
-       <p><b>Clinical Problems:</b></p>
-       <ul>
-         <li>Progressive dyspnea (esp. with exertion) · Chronic productive cough · Wheezing · Chest tightness</li>
-         <li>Frequent respiratory infections · Lack of energy · Weight loss (late) · Ankle swelling (Cor pulmonale / RVF)</li>
-         <li><b>Deformity &amp; Volumes:</b> Barrel chest (↑ AP diameter) · <b>↓ VC, ↓ FEV1 (&lt;0.70 ratio), ↑ RV &amp; ↑ TLC</b> (air trapping)</li>
-       </ul>
-       <p><b>Causes (PT10 asked):</b> Cigarette smoking (leading), occupational dusts/chemicals, air pollution, α1-antitrypsin deficiency, recurrent childhood infections.</p>
-       <p><b>Physical Therapy Treatment (remember: NO drugs/medical tx!):</b></p>
-       <ul>
-         <li><b>Breathing exercises:</b> Pursed-lip breathing (prevents airway collapse) · Diaphragmatic breathing · Lower costal expansion</li>
-         <li><b>Secretion clearance:</b> Postural drainage + Percussion/Vibration/Shaking · Huffing/FET · Controlled cough</li>
-         <li><b>Conditioning &amp; Posture:</b> Graded aerobic training (walking/cycling) · Upper/lower limb endurance · Forward-leaning relaxation positions · Energy conservation &amp; pacing</li>
-       </ul>
+       <p><b>Problems:</b> Progressive dyspnea · Chronic productive cough · Wheezing · Chest tightness · Recurrent infections · Fatigue &amp; weight loss · Ankle swelling (Cor pulmonale) · <b>Barrel chest</b> (↓ VC, <b>FEV1/FVC &lt;0.70</b>, ↑ RV &amp; TLC).</p>
+       <p><b>Causes (PT10):</b> Smoking (main), occupational dust/pollution, α1-antitrypsin deficiency, recurrent childhood infections.</p>
+       <p><b>PT (NO drugs):</b> Pursed-lip &amp; diaphragmatic breathing · Postural drainage + percussion/vibration + huffing/FET · Graded aerobic training · Forward-lean relaxation &amp; pacing.</p>
        ''',
        'جه في PT10 (أسباب وعلاج طبيعي) وجه في PT11 (مشاكل إكلينيكية) — لو طلب علاج افتكر إن الأدوية ملغية من د. لبيب!',
        in_pt12_book=False, in_past_written=True),
@@ -681,20 +699,18 @@ WRITTEN_QUESTIONS = [
        'Clinical Problems & Physical Therapy Management of Bronchial Asthma',
        'PT11 Written #1',
        ['PT11 Written #1', 'تحديدات #6', 'Written Bank #15'],
-       '«أزمة هوائية: نهجان زفيري · ضيق صدر · صفير (Wheezing) · كحة جافة لبلغم لزج آخر الأزمة · أعراض ليلية بتسوء بالفيروسات»',
+       [
+           _m('سامي كح شوية وقت نومه', [
+               ('س', 'Shortness of breath (expiratory dyspnea)'),
+               ('ك', 'Cough (dry → viscid sputum at end)'),
+               ('ش', 'Chest tightness or pain'),
+               ('و', 'Wheezing (expiratory)'),
+               ('ن', 'Nighttime / early-morning symptoms (viruses, allergens, cold, ex.)'),
+           ]),
+       ],
        '''
-       <p><b>Clinical Problems:</b></p>
-       <ul>
-         <li>Shortness of breath (mainly expiratory dyspnea) · Chest tightness or pain</li>
-         <li>Wheezing (expiratory) · Cough (dry initially, viscid/mucoid sputum at end of attack)</li>
-         <li>Nighttime / early-morning symptoms worsened by respiratory viruses, allergens, cold air, or exercise</li>
-       </ul>
-       <p><b>Physical Therapy Management (between attacks / controlled):</b></p>
-       <ul>
-         <li>Relaxation positions (lean forward) &amp; control of panic during mild breathlessness</li>
-         <li>Pursed-lip breathing &amp; diaphragmatic breathing (↓ work of breathing)</li>
-         <li>Bronchial hygiene ONLY if secretions exist · Graded aerobic conditioning (with warm-up &amp; avoiding triggers)</li>
-       </ul>
+       <p><b>Problems (PT11 #1):</b> Expiratory dyspnea · Chest tightness/pain · Expiratory wheezing · Dry cough → viscid/mucoid sputum at end · Nocturnal/early-morning worsening (viruses, allergens, cold, exercise).</p>
+       <p><b>PT (between attacks):</b> Forward-lean relaxation &amp; panic control · Pursed-lip &amp; diaphragmatic breathing · Secretion clearance ONLY if present · Graded aerobic conditioning (with warm-up &amp; avoiding triggers).</p>
        ''',
        'جه في PT11 بالنص كسؤال 1 في الريتن — خليه قصير وواضح ومقسم نقط.',
        in_pt12_book=False, in_past_written=True),
@@ -703,17 +719,18 @@ WRITTEN_QUESTIONS = [
        'Clinical Problems of Pleural Effusion (+ Key PT Precaution)',
        'PT11 Written #3',
        ['PT11 Written #3', 'تحديدات الشفوي #9', 'Written Bank #17'],
-       '«جنب مية: ألم جنبي (Pleuritic) · نهجان · كحة ناشفة · سخونية · انتفاخ جهة واحدة + ممنوع Postural Drainage!»',
+       [
+           _m('دكتور باسم كشف في أوضته', [
+               ('د', 'Dyspnea (proportional to fluid)'),
+               ('ب', 'Pleuritic chest pain (sharp, worse w/ cough/insp.)'),
+               ('ك', 'Cough (dry, non-productive)'),
+               ('ف', 'Fever (exudative/infective)'),
+               ('أ', 'Unilateral chest bulging & Opposite tracheal shift'),
+           ]),
+       ],
        '''
-       <p><b>Clinical Problems (5 points):</b></p>
-       <ol>
-         <li><b>Pleuritic chest pain</b> (sharp, worsens with cough or deep inspiration)</li>
-         <li><b>Dyspnea</b> (proportional to fluid amount)</li>
-         <li><b>Dry, usually non-productive cough</b></li>
-         <li><b>Fever</b> (especially if exudative/infective)</li>
-         <li><b>Unilateral chest bulging</b> (plus ↓ expansion, stony dullness, ↓ breath sounds, ↓ TVF, trachea shifted to OPPOSITE side!)</li>
-       </ol>
-       <p><b>Key PT Note:</b> Postural Drainage is <b>CONTRAINDICATED</b> in pleural effusion &amp; pneumothorax (fluid is outside the airways — drained via chest tube / aspiration).</p>
+       <p><b>Problems (PT11 #3):</b> (1) Pleuritic chest pain · (2) Dyspnea · (3) Dry non-productive cough · (4) Fever · (5) Unilateral chest bulging (stony dullness, ↓ breath sounds, ↓ TVF, <b>trachea shifted to OPPOSITE side</b>).</p>
+       <p><b>PT Precaution:</b> Postural Drainage is <b>CONTRAINDICATED</b> (fluid is outside airways — drained via chest tube/aspiration).</p>
        ''',
        'ملاحظة الـ OPPOSITE tracheal shift وكون الـ PD ممنوع فيها بتتكرر كتير في أسئلة د. لبيب.',
        in_pt12_book=False, in_past_written=True),
@@ -722,19 +739,25 @@ WRITTEN_QUESTIONS = [
        'Clinical Problems of Pneumonia & Lung Abscess (+ Suppurative Syndrome)',
        'PT11 Written #4',
        ['PT11 Written #4', 'تحديدات الشفوي #10–11', 'Written Bank #18–19'],
-       '«صديد وحمى: حرارة ورعشة، عرق ليلي، كحة (Rusty في pneumonia / منتنة كتيرة في abscess)، نهجان، ألم صدر، أنيميا وفقدان وزن»',
+       [
+           _m('كريم دايماً بينام في أوضة نضيفة', [
+               ('ك', 'Cough & sputum (Rusty in pneumonia / copious fetid in abscess)'),
+               ('د', 'Dyspnea'),
+               ('ب', 'Pleuritic chest pain'),
+               ('ف', 'Fever & rigors (39–40°C) & Fatigue'),
+               ('أ', 'Anemia & weight loss (chronic toxemia)'),
+               ('ن', 'Night sweats'),
+           ], label='المشاكل الإكلينيكية'),
+           _m('باسم لبس بدلة ميري', [
+               ('ب', 'Pneumonia (suppurative)'),
+               ('ل', 'Lung abscess'),
+               ('ب', 'Bronchiectasis (saccular)'),
+               ('م', 'Mucoviscidosis (cystic fibrosis)'),
+           ], label='أمثلة الـ SLS'),
+       ],
        '''
-       <p><b>Clinical Problems (Bank #18):</b></p>
-       <ul>
-         <li><b>Fever &amp; rigors/chills</b> (very high 39–40°C in acute pneumonia) · <b>Night sweats</b></li>
-         <li><b>Cough &amp; sputum:</b> <b>Rusty sputum</b> in pneumonia · copious fetid purulent sputum (related to posture) in lung abscess</li>
-         <li><b>Dyspnea</b> · <b>Chest pain</b> (pleuritic) · <b>Weight loss, fatigue &amp; anemia</b> (chronic toxemia in abscess)</li>
-       </ul>
-       <p><b>Suppurative Lung Syndrome (SLS — Bank #19):</b></p>
-       <ul>
-         <li><b>Definition:</b> Acute or chronic destructive lung/bronchial infections with pus formation.</li>
-         <li><b>Examples:</b> Pneumonia (suppurative), <b>Lung abscess</b>, <b>Saccular bronchiectasis</b>, Mucoviscidosis (cystic fibrosis).</li>
-       </ul>
+       <p><b>Problems (PT11 #4):</b> High fever &amp; rigors (39–40°C) · Night sweats · Cough (<b>rusty sputum</b> in pneumonia; copious fetid postural sputum in abscess) · Dyspnea · Pleuritic chest pain · Weight loss, fatigue &amp; anemia.</p>
+       <p><b>Suppurative Lung Syndrome (SLS):</b> Destructive lung/bronchial infection with pus formation — <b>Examples:</b> Suppurative pneumonia, lung abscess, saccular bronchiectasis, mucoviscidosis (CF).</p>
        ''',
        'اربط بين Rusty sputum (جه في PT10 وPT11 MCQ) وبين SLS عشان تلم كل أسئلة الـ supuration سوا.',
        in_pt12_book=False, in_past_written=True),
@@ -743,19 +766,35 @@ WRITTEN_QUESTIONS = [
        'Stable Angina vs. Myocardial Infarction (+ First Aid & Exercise Precautions)',
        'كتاب PT12 ص51–58 · بنك #29',
        ['Written Bank #29', 'تحديدات الشفوي #20', 'PT12 Book p.55–58'],
-       '«أنجينا: انسداد جزئي، 10–15 دقيقة، بترتاح بالنيتريت، ST تحت | جلطة MI: انسداد كامل، >20 دقيقة–6 ساعات، مابتروحش بالنيتريت، ST فوق»',
+       [
+           _m('أحمد سافر دبي رايح إيطاليا', [
+               ('أ', 'Occlusion (Partial vs Complete)'),
+               ('س', 'Site & radiation (Retrosternal → L shoulder/jaw/medial arm)'),
+               ('د', 'Duration (10–15 min vs >20 min–6 hrs)'),
+               ('ر', 'Relief (Rest & nitrates vs NOT relieved)'),
+               ('إ', 'ECG (ST ↓ vs ST ↑ + Q wave)'),
+           ], label='المقارنة'),
+           _m('كريم نام لحد ساعة أربعة', [
+               ('ك', 'Call EMS if pain >15 min'),
+               ('ن', 'Nitroglycerin sublingual (q5 min × 3)'),
+               ('ل', 'Loosen tight clothes'),
+               ('س', 'Stop activity & sit/lie comfortably'),
+               ('أ', 'Aspirin chew 300 mg'),
+           ], label='الإسعاف الأولي'),
+       ],
        '''
-       <table>
+       <div class="tbl-wrap"><table>
          <thead><tr><th>Feature</th><th>Stable Angina</th><th>Myocardial Infarction (MI)</th></tr></thead>
          <tbody>
-           <tr><td><b>Occlusion</b></td><td>Partial coronary stenosis</td><td>Complete occlusion</td></tr>
-           <tr><td><b>Site / Radiation</b></td><td colspan="2">Retrosternal compressive → L shoulder, jaw, medial L arm, L little finger</td></tr>
-           <tr><td><b>Duration</b></td><td>10–15 minutes</td><td>&gt;20 min (up to 6 hours)</td></tr>
-           <tr><td><b>Relief</b></td><td>Rest &amp; sublingual nitrates</td><td>NOT relieved by rest/nitrates (needs urgent EMS/PCI)</td></tr>
-           <tr><td><b>ECG</b></td><td>Transient <b>ST depression</b> / T inversion ("W")</td><td><b>ST elevation</b>, hyperacute T → Q waves ("M")</td></tr>
+           <tr><td><b>Occlusion</b></td><td>Partial stenosis</td><td>Complete occlusion</td></tr>
+           <tr><td><b>Site / Radiation</b></td><td colspan="2">Retrosternal compressive → L shoulder, jaw, medial L arm, little finger</td></tr>
+           <tr><td><b>Duration</b></td><td>10–15 min</td><td>&gt;20 min (up to 6 hrs)</td></tr>
+           <tr><td><b>Relief</b></td><td>Rest &amp; nitrates</td><td>NOT relieved (urgent EMS/PCI)</td></tr>
+           <tr><td><b>ECG</b></td><td><b>ST ↓</b> / T inv. ("W")</td><td><b>ST ↑</b> → Q waves ("M")</td></tr>
          </tbody>
-       </table>
-       <p><b>First Aid Red Flag (Book p.55):</b> Stop activity, sit/lie comfortably, loosen clothes, sublingual nitroglycerin (q5 min, up to 3 doses), chew aspirin 300 mg if available, call EMS if pain <b>&gt;15 min</b>. <b>Exercise Precaution:</b> avoid extreme temperatures, heavy meals, and isometric/Valsalva exercises.</p>
+       </table></div>
+       <p><b>First Aid:</b> Stop &amp; sit · Loosen clothes · SL nitro (q5 min ×3) · Chew aspirin 300 mg · EMS if <b>&gt;15 min</b>.</p>
+       <p><b>Ex. Precaution:</b> Avoid extreme temps, heavy meals, isometric/Valsalva.</p>
        ''',
        'تحديد أساسي موجود نصاً في كتاب PT12 الجديد + جه منه سؤالين في PT11 MCQ.',
        in_pt12_book=True, in_past_written=False),
@@ -764,17 +803,27 @@ WRITTEN_QUESTIONS = [
        'Cardiac Rehabilitation Phases (I–III), Day 2/3/6 Milestones, Intensity & Outcomes',
        'تحديدات 6 نقاط · PT10 · كتاب PT12',
        ['تحديدات Cardiac Rehab (6 pts)', 'PT10 #29/#30/#31/#37/#65', 'PT12 Book p.58–60'],
-       '«المراحل: I مستشفى (7–14 يوم) · II بره متابعة (6–12 أسبوع) · III مدى الحياة | الأيام: 2 قعاد · 3 مشي 50 قدم · 6 سلم | كارفونين = RHR + %(MHR−RHR)»',
+       [
+           _m('كريم سافر مصر بدري في إجازته', [
+               ('ك', 'Karvonen: RHR + % × (MHR − RHR)'),
+               ('س', 'Supervised Outpatient Phase II (6–12 wks, ECG telemetry)'),
+               ('م', 'Maintenance Phase III (lifelong · 75–80% RTW, 40d sooner)'),
+               ('ب', 'Borg RPE scale (6–20)'),
+               ('ف', 'Functional capacity ↑ (METs) & ↓ LDL / mortality'),
+               ('إ', 'Inpatient Phase I (7–14d · Day 2 Sit · 3 Walk 50ft · 6 Stairs)'),
+           ]),
+       ],
        '''
-       <table>
-         <thead><tr><th>Phase</th><th>Setting &amp; Duration</th><th>Main Aims &amp; Key Details</th></tr></thead>
+       <div class="tbl-wrap"><table>
+         <thead><tr><th>Phase</th><th>Setting / Duration</th><th>Key Aims &amp; Milestones</th></tr></thead>
          <tbody>
-           <tr><td><b>Phase I</b></td><td>Inpatient (<b>7–14 days</b>)</td><td>Prevent deconditioning, early mobilization, breathing/ROM, education. <b>Day 2:</b> sitting · <b>Day 3:</b> walking 50 ft · <b>Day 6:</b> down stairs.</td></tr>
-           <tr><td><b>Phase II</b></td><td>Outpatient supervised (6–12 wks)</td><td>Monitored aerobic exercise (warm-up + training + cool-down), ECG telemetry for high-risk, gradual progressive resistance (no heavy isometric/Valsalva).</td></tr>
-           <tr><td><b>Phase III</b></td><td>Maintenance / community (long-term)</td><td>Independent exercise, lifelong risk-factor control, psychosocial support &amp; return to work (<b>75–80%</b> return 8–10 wks; <b>40 days sooner</b> with rehab!).</td></tr>
+           <tr><td><b>Phase I</b></td><td>Inpatient (<b>7–14d</b>)</td><td>Early mobilization, breathing/ROM · <b>Day 2</b> sit · <b>Day 3</b> walk 50 ft · <b>Day 6</b> stairs</td></tr>
+           <tr><td><b>Phase II</b></td><td>Outpatient (6–12 wks)</td><td>Monitored aerobic (warm-up/training/cool-down), ECG telemetry, light resistance (no Valsalva)</td></tr>
+           <tr><td><b>Phase III</b></td><td>Maintenance (lifelong)</td><td>Independent exercise, risk control · <b>75–80%</b> RTW 8–10 wks (<b>40d sooner</b>)</td></tr>
          </tbody>
-       </table>
-       <p><b>Intensity Formula (Karvonen):</b> <code>Target HR = RHR + % × (MHR − RHR)</code> (remember PT10 case: 80 + 0.6×100 = <b>140 bpm</b>!). Use <b>Borg RPE (6–20)</b> alongside HR (esp. on beta-blockers). <b>Outcomes:</b> ↑ functional capacity (METs), ↓ LDL/cholesterol, ↓ mortality/readmission, ↑ return to work.</p>
+       </table></div>
+       <p><b>Karvonen:</b> <code>RHR + % × (MHR − RHR)</code> (PT10: 80 + 0.6×100 = <b>140 bpm</b>) · <b>Borg RPE:</b> 6–20 (esp. beta-blockers).</p>
+       <p><b>Outcomes:</b> ↑ METs · ↓ LDL/cholesterol · ↓ mortality/readmission · faster return to work.</p>
        ''',
        'أهم جزء بييجي عليه مسائل وحفظ أرقام (Day 2/3/6 · 7–14 يوم · 40 يوم بدري · Karvonen).',
        in_pt12_book=True, in_past_written=False),
@@ -783,23 +832,25 @@ WRITTEN_QUESTIONS = [
        'Exercise Stress Test — Indications & Protocols (Treadmill, Cycle & 6MWT)',
        'تحديدات · كتاب PT12 ص69–74',
        ['تحديدات Cardio #1–2', 'PT12 Book p.69–74', 'PT11 #3–4', 'Written Bank #10–11'],
-       '«بروتوكولات: Incremental مرضى (كل 3 د) · Ramp رياضيين (كل 3 ث) · Constant ثابت | تريدميل: Bruce ثقيل · Mod Bruce & Naughton للمرضى · 6MWT مشي 6 دقايق»',
+       [
+           _m('دكتور باسم فاهم', [
+               ('د', 'Diagnostic (uncertain chest pain / CAD / arrhythmias)'),
+               ('ب', 'Prognostic / Risk stratification (post-MI/CABG, pre-rehab)'),
+               ('ف', 'Functional (peak METs/VO2, target HR, RTW)'),
+           ], label='الدواعي (Indications)'),
+           _m('كريم سافر بدري، نزل مطار إسكندرية رايق', [
+               ('ك', 'Constant (fixed workload)'),
+               ('س', 'Six-Minute Walk Test (6MWT — submaximal)'),
+               ('ب', 'Bruce (3-min, heavy 2–3 MET jumps)'),
+               ('ن', 'Naughton (2-min, gentle ~1 MET — HF/MI)'),
+               ('م', 'Modified Bruce (+2 warm-up stages 0% & 5%)'),
+               ('إ', 'Incremental (cardiac patients, q3 min)'),
+               ('ر', 'Ramping (athletes / CPET, q3 sec)'),
+           ], label='البروتوكولات'),
+       ],
        '''
-       <p><b>Indications (3 groups — Book pp.69–70):</b></p>
-       <ul>
-         <li><b>Diagnostic:</b> Chest pain of uncertain origin (CAD), exercise-induced arrhythmias/HTN/symptoms.</li>
-         <li><b>Prognostic / Risk stratification:</b> Post-MI, PCI, CABG, pre-entry before cardiac rehab, prognosis in stable CAD/HF.</li>
-         <li><b>Functional:</b> Peak METs/VO2peak, safe target HR/workload, evaluate treatment/rehab efficacy, return-to-work.</li>
-       </ul>
-       <p><b>Major Protocols:</b></p>
-       <ul>
-         <li><b>Incremental:</b> Cardiac patients — workload ↑ every <b>3 min</b> (or 25 W/2 min on cycle).</li>
-         <li><b>Ramping:</b> Athletes / CPET — smooth continuous ↑ (every <b>3 sec</b>). · <b>Constant:</b> fixed workload.</li>
-         <li><b>Bruce:</b> 3-min stages (2.7 km/h, 10% start, large ~2–3 MET jumps — often too hard early!).</li>
-         <li><b>Modified Bruce:</b> adds 2 warm-up stages (1.7 mph @ 0% &amp; 5%) — preferred early post-event.</li>
-         <li><b>Naughton:</b> 2-min stages (~1 MET increments) — very gradual (HF, post-MI/CABG).</li>
-         <li><b>6MWT (submaximal field test):</b> distance walked in 6 min on flat corridor (repeated q4–6 wks).</li>
-       </ul>
+       <p><b>Indications (Book pp.69–70):</b> <b>Diagnostic</b> (CAD, exercise arrhythmias/HTN) · <b>Prognostic</b> (post-MI/PCI/CABG, pre-rehab) · <b>Functional</b> (VO2peak/METs, target HR, RTW).</p>
+       <p><b>Protocols:</b> <b>Incremental</b> (cardiac, ↑ q3 min) · <b>Ramp</b> (athletes, ↑ q3 sec) · <b>Constant</b> (fixed) · <b>Bruce</b> (3-min, 2–3 METs, hard) · <b>Mod Bruce</b> (+2 warm-up stages) · <b>Naughton</b> (2-min, 1 MET, HF/MI) · <b>6MWT</b> (6-min flat corridor).</p>
        ''',
        'جه منها سؤالين في PT11 وسؤالين في PT10 — ومشروحة بتوسع في كتاب PT12 ص69–74.',
        in_pt12_book=True, in_past_written=False),
@@ -808,22 +859,32 @@ WRITTEN_QUESTIONS = [
        'ECG Waves, Intervals, Paper Grid & Clinical Relevance in Cardiac Rehab',
        'تحديدات 8 نقاط · 7 أسئلة PT11',
        ['تحديدات ECG (8 pts)', 'PT12 Book p.61–65', 'PT11 #14–20 & #23'],
-       '«P أذين · PR توصيل (0.12–0.20) · QRS بطين (0.06–0.10) · ST هضبة (تحت=ischemia / فوق=MI) · T ارتخاء · QT انقباض+ارتخاء · RR نبضتين (300/المربعات)»',
+       [
+           _m('باسم بعت كلام، سافر تايلاند قبل رمضان', [
+               ('ب', 'P wave (Atrial depol/contraction)'),
+               ('ب', 'PR interval (AV delay, 0.12–0.20s)'),
+               ('ك', 'QRS complex (Ventricular depol, 0.06–0.10s)'),
+               ('س', 'ST segment (↓ ≥1mm Ischemia · ↑ ≥1mm MI)'),
+               ('ت', 'T wave (Ventricular repol/relaxation)'),
+               ('ق', 'QT interval (Total ventricular contraction + relaxation)'),
+               ('ر', 'RR interval (2 beats · HR = 300 ÷ large boxes)'),
+           ]),
+       ],
        '''
-       <table>
-         <thead><tr><th>Component</th><th>Represents</th><th>Normal / Key Clinical Meaning</th></tr></thead>
+       <div class="tbl-wrap"><table>
+         <thead><tr><th>Component</th><th>Meaning</th><th>Key Value / Trap</th></tr></thead>
          <tbody>
-           <tr><td><b>P wave</b></td><td>Atrial depolarization (contraction)</td><td>Small, rounded, upright in Lead II (clearest P wave).</td></tr>
-           <tr><td><b>PR interval</b></td><td>Atrial → ventricular (AV) conduction</td><td><b>0.12–0.20 sec</b>. Prolonged = <b>Heart block</b> (pathological AV delay).</td></tr>
-           <tr><td><b>QRS complex</b></td><td>Ventricular depolarization (contraction)</td><td><b>0.06–0.10 sec</b> (notes: 0.04–0.12). Wide = BBB / PVC.</td></tr>
-           <tr><td><b>ST segment</b></td><td>Early ventricular repolarization (plateau)</td><td>Normally isoelectric. <b>↓ ≥1 mm = Ischemia</b> · <b>↑ ≥1 mm = MI</b>.</td></tr>
-           <tr><td><b>T wave</b></td><td>Ventricular repolarization (relaxation)</td><td>Upright; inversion suggests ischemia.</td></tr>
-           <tr><td><b>QT interval</b></td><td>Total ventricular depolarization + repolarization</td><td>Varies with HR (QTc); contraction + relaxation.</td></tr>
-           <tr><td><b>RR interval</b></td><td>Time between 2 successive heartbeats</td><td>Regular HR = <b>300 ÷ large boxes</b> (or 1500 ÷ small boxes).</td></tr>
-           <tr><td><b>P–QRS–T</b></td><td>One complete cardiac cycle</td><td>Paper: small box = <b>0.04 s / 0.1 mV</b> · large box = <b>0.2 s / 0.5 mV</b>.</td></tr>
+           <tr><td><b>P wave</b></td><td>Atrial depol (contraction)</td><td>Clearest in Lead II</td></tr>
+           <tr><td><b>PR interval</b></td><td>AV conduction delay</td><td><b>0.12–0.20s</b> · prolonged = Heart block</td></tr>
+           <tr><td><b>QRS</b></td><td>Ventricular depol (contraction)</td><td><b>0.06–0.10s</b> · wide = BBB / PVC</td></tr>
+           <tr><td><b>ST segment</b></td><td>Plateau (early repol)</td><td><b>↓ ≥1 mm</b> Ischemia · <b>↑ ≥1 mm</b> MI</td></tr>
+           <tr><td><b>T wave</b></td><td>Ventricular repol (relaxation)</td><td>Inverted = ischemia</td></tr>
+           <tr><td><b>QT interval</b></td><td>Vent. contraction + relaxation</td><td>Varies w/ HR (QTc)</td></tr>
+           <tr><td><b>RR interval</b></td><td>Time between 2 beats</td><td>HR = <b>300 ÷ large boxes</b> (1500 ÷ small)</td></tr>
+           <tr><td><b>P–QRS–T</b></td><td>One cardiac cycle</td><td>NOT QT interval!</td></tr>
          </tbody>
-       </table>
-       <p><b>Pacemakers:</b> SA node <b>60–100</b> · AV node <b>40–60</b> · Ventricular (Purkinje) <b>20–45 bpm</b>. <b>Chest leads:</b> V1 = 4th ICS R sternal · V4 = 5th ICS L MCL.</p>
+       </table></div>
+       <p><b>Pacemakers:</b> SA <b>60–100</b> · AV <b>40–60</b> · Ventricular <b>20–45 bpm</b> | <b>Paper/Leads:</b> Small 0.04s/0.1mV · Large 0.2s/0.5mV · V1 4th ICS R · V4 5th ICS L MCL.</p>
        ''',
        'محاضرة الـ ECG عليها لوحدها 7 أسئلة MCQ في PT11 و8 نقط كاملة في تحديدات د. لبيب!',
        in_pt12_book=True, in_past_written=False),
@@ -833,19 +894,28 @@ WRITTEN_QUESTIONS = [
        'Differential Diagnosis: Cardiac Asthma vs. Bronchial Asthma',
        'تحديدات الشفوي #1 · بنك #1',
        ['Written Bank #1', 'تحديدات الشفوي #1'],
-       '«قلبي (كبير، ليلي بعد ساعة، دقائق، شهيقي، رغوي وردي، مورفين ينفع وأدرينالين ممنوع) | شعبي (صغير، الفجر، ساعات، زفيري، بلغم لزج، سالبيوتامول وأدرينالين ينفع ومورفين ممنوع)»',
+       [
+           _m('كريم أخد دواء سحري هدى معدته', [
+               ('ك', 'Cause (LVF congestion vs Allergic bronchospasm)'),
+               ('أ', 'Age & Time (Old, nocturnal ~1h vs Young, early morning)'),
+               ('د', 'Duration & Dyspnea (Minutes/Inspiratory vs Hours/Expiratory)'),
+               ('س', 'Sputum & Picture (Frothy pink vs Wheeze + dry→viscid)'),
+               ('هـ', 'Heart findings (LVF, gallop, MI vs Normal)'),
+               ('م', 'Medication (Morphine DOC vs Salbutamol/Adrenaline DOC)'),
+           ]),
+       ],
        '''
-       <table>
+       <div class="tbl-wrap"><table>
          <thead><tr><th>Feature</th><th>Cardiac Asthma</th><th>Bronchial Asthma</th></tr></thead>
          <tbody>
-           <tr><td><b>Cause</b></td><td>Pulmonary congestion (LVF / mitral stenosis)</td><td>Allergic bronchospasm</td></tr>
-           <tr><td><b>Age / Time</b></td><td>Usually old · Nocturnal (~1 hr after sleep)</td><td>Usually young · Anytime (often early morning)</td></tr>
-           <tr><td><b>Duration / Dyspnea</b></td><td>Short (minutes) · Mainly <b>inspiratory</b></td><td>Variable (hours) · Mainly <b>expiratory</b></td></tr>
-           <tr><td><b>Picture &amp; Sputum</b></td><td>Severe dyspnea, cyanosis, sweating, frothy blood-tinged sputum</td><td>Wheezy chest, dry cough → viscid sputum at end</td></tr>
-           <tr><td><b>Cardiac Findings</b></td><td>LVF, gallop rhythm, MI</td><td>Heart normal (may have RVE/COPD)</td></tr>
-           <tr><td><b>Drug Response</b></td><td>Salbutamol no relief · <b>Morphine DOC</b> · Adrenaline CI</td><td><b>Salbutamol relieves</b> · Morphine CI · Adrenaline DOC</td></tr>
+           <tr><td><b>Cause</b></td><td>Pulm. congestion (LVF / MS)</td><td>Allergic bronchospasm</td></tr>
+           <tr><td><b>Age / Time</b></td><td>Old · Nocturnal (~1h sleep)</td><td>Young · Early morning</td></tr>
+           <tr><td><b>Duration / Type</b></td><td>Minutes · <b>Inspiratory</b></td><td>Hours · <b>Expiratory</b></td></tr>
+           <tr><td><b>Sputum</b></td><td>Frothy blood-tinged, cyanosis</td><td>Wheeze · dry → viscid</td></tr>
+           <tr><td><b>Heart</b></td><td>LVF, gallop, MI</td><td>Normal (may have RVE/COPD)</td></tr>
+           <tr><td><b>Drugs</b></td><td><b>Morphine DOC</b> · Adrenaline CI</td><td><b>Salbutamol/Adren. DOC</b> · Morphine CI</td></tr>
          </tbody>
-       </table>
+       </table></div>
        ''',
        'جدول مقارنة كلاسيكي رقم 1 في بنك الريتن (ملحوظة: احفظ الجدول عشان تفهم الفرق الإكلينيكي حتى لو الأدوية ملغية).'),
 
@@ -853,12 +923,35 @@ WRITTEN_QUESTIONS = [
        'Pulmonary Congestion vs. Systemic Venous Congestion vs. Low Cardiac Output',
        'تحديدات الكارديو #5–6 والشفوي #2/#5',
        ['Written Bank #2/#3/#6', 'PT11 #11/#13/#19/#22'],
-       '«شمال (رئة): Orthopnea + PND + Hemoptysis | يمين (وريدي): كبد RUQ + معدة + مخ + ورم رجلين + استسقاء + بوال ليلي | Low COP: مخ (دوخة) + قلب (ذبحة) + كلى + برد وشحوب»',
+       [
+           _m('كريم دخل أوضة بابا هادي', [
+               ('ك', 'Cough'),
+               ('د', 'Dyspnea'),
+               ('أ', 'Orthopnea (worse flat)'),
+               ('ب', 'PND (~2h after sleep + frothy sputum)'),
+               ('هـ', 'Hemoptysis (& pulmonary edema)'),
+           ], label='احتقان الرئة — Left HF'),
+           _m('رامي جاب لبس أبيض إمبارح بالليل', [
+               ('ر', 'Renal (day oliguria, night polyuria)'),
+               ('ج', 'GIT (anorexia, N/V, dyspepsia)'),
+               ('ل', 'Liver (RUQ pain, enlarged tender)'),
+               ('أ', 'Ascites (after edema; precox in tricuspid)'),
+               ('إ', 'Edema (bilateral pitting LL)'),
+               ('ب', 'Brain (insomnia, irritability)'),
+           ], label='احتقان الأوردة — Right HF'),
+           _m('كريم جاب ساندوتش برجر هايل', [
+               ('ك', 'Kidney (oliguria)'),
+               ('ج', 'GIT (distention, constipation)'),
+               ('س', 'Skin (pallor, cold, peripheral cyanosis)'),
+               ('ب', 'Brain (headache, dizziness, syncope)'),
+               ('هـ', 'Heart (angina, claudication)'),
+           ], label='Low C.O.P.'),
+       ],
        '''
        <ul>
-         <li><b>Pulmonary Congestion (Left HF):</b> Dyspnea, <b>Orthopnea</b> (flat → relieved sitting/standing), <b>PND</b> (~2 hrs after sleep + frothy/blood-tinged sputum), cough, hemoptysis, pulmonary edema.</li>
-         <li><b>Systemic Venous Congestion (Right HF — 6 organs):</b> (1) Liver: RUQ pain, enlarged tender liver · (2) GIT: anorexia, nausea, vomiting, dyspepsia · (3) Brain: insomnia, irritability · (4) Lower-limb bilateral pitting edema · (5) Ascites (after edema; <i>ascites precox</i> in tricuspid disease) · (6) Renal: daytime oliguria, nighttime polyuria.</li>
-         <li><b>Low C.O.P.:</b> Brain (headache, dizziness, blurring vision, syncope) · Heart (angina, claudication) · Kidney (oliguria) · GIT (distention, constipation) · Skin (pallor, coldness, peripheral cyanosis, underbuilt if chronic).</li>
+         <li><b>Pulmonary Congestion (Left HF):</b> Dyspnea · <b>Orthopnea</b> (flat) · <b>PND</b> (~2h sleep + frothy sputum) · cough · hemoptysis · edema.</li>
+         <li><b>Systemic Congestion (Right HF):</b> Liver (RUQ tender) · GIT (anorexia/N/V) · Brain (insomnia) · Bilateral pitting LL edema · Ascites (<i>precox</i> in tricuspid) · Renal (day oliguria / night polyuria).</li>
+         <li><b>Low C.O.P.:</b> Brain (dizziness/syncope) · Heart (angina/claudication) · Kidney (oliguria) · GIT (constipation) · Skin (cold, pallor, cyanosis).</li>
        </ul>
        ''',
        'التلاتة دول هما أساس أسئلة الـ HF والـ Symptoms في PT10 وPT11.'),
@@ -867,10 +960,25 @@ WRITTEN_QUESTIONS = [
        'Cardiac Edema — Features, Aetiology & Pathogenesis',
        'تحديدات الشفوي #6 و#12 · PT9',
        ['Written Bank #7/#20', 'PT9 Recall', 'PT10 #18/#20'],
-       '«مواصفات: Bilateral · Symmetrical · Pitting · Dependent · بتزيد آخر اليوم · بتقل برفع الرجلين | أسباب: RHF + Pericardial + Low COP + Ostial stenosis»',
+       [
+           _m('سالم لبس بدلة بيضا دافية إمبارح', [
+               ('س', 'Symmetrical'),
+               ('ل', 'Leg elevation decreases it'),
+               ('ب', 'Bilateral'),
+               ('ب', 'Pitting'),
+               ('د', 'Dependent / gravitational'),
+               ('إ', 'Evening (increases late in day)'),
+           ], label='المواصفات'),
+           _m('رامي لبس كوتشي بني', [
+               ('ر', 'Right Heart Failure (most common)'),
+               ('ل', 'Low Cardiac Output'),
+               ('ك', 'Coronary ostial stenosis'),
+               ('ب', 'Pericardial disease (effusion / constrictive)'),
+           ], label='الأسباب'),
+       ],
        '''
-       <p><b>Features (6):</b> Bilateral · Symmetrical · Pitting · Dependent / gravitational · Increases as day progresses (evening) · Decreases with leg elevation (sign of CHF).</p>
-       <p><b>Aetiology:</b> (1) Right Heart Failure (most common) · (2) Pericardial diseases (effusion, constrictive pericarditis) · (3) Low Cardiac Output · (4) Coronary ostial stenosis.</p>
+       <p><b>Features (6):</b> Bilateral · Symmetrical · Pitting · Dependent · ↑ evening · <b>↓ with leg elevation</b> (CHF sign).</p>
+       <p><b>Aetiology (4):</b> Right HF (main) · Pericardial disease (effusion/constrictive) · Low COP · Coronary ostial stenosis.</p>
        ''',
        'اتكرر سؤال تقليل الـ cardiac edema بالـ elevation في PT10 #18!'),
 
@@ -878,20 +986,36 @@ WRITTEN_QUESTIONS = [
        'Types of Chest Incisions/Scars, Open Heart Mechanism & Complications',
        'تحديدات الشفوي #7/#8/#21 · PT11 #5–6/#9–10/#12',
        ['Written Bank #8/#9', 'PT11 #5/#6/#9/#10/#12', 'PT9 Recall'],
-       '«قص في النص (CABG/Valve) · تحت الترقوة (Pacemaker) · إبط (Sympathectomy) · أمامي جانبي (minimally invasive valve) · خلفي جانبي (رئة/مريء)»',
+       [
+           _m('إبراهيم لقى محفظة أحمد بين أوراقه', [
+               ('إ', 'Infraclavicular (Pacemaker / ICD)'),
+               ('ل', 'Left mid-axillary (S-ICD)'),
+               ('م', 'Midline sternotomy (CABG / Valves)'),
+               ('أ', 'Anterolateral 4th/5th ICS (minimally invasive valve)'),
+               ('ب', 'Posterolateral thoracotomy (Lung / esophagus)'),
+               ('أ', 'Axillary (Sympathectomy / 1st rib)'),
+           ], label='الجروح والفتحات'),
+           _m('كريم دايماً بيصحى ساعة أربعة', [
+               ('ك', 'Chest infection'),
+               ('د', 'Diaphragmatic paralysis (Cardioplegic → phrenic)'),
+               ('ب', 'Post-pulmonary pump dysfunction & Pleural effusion'),
+               ('س', 'Sternotomy pain / instability'),
+               ('أ', 'Atelectasis & Arrhythmias'),
+           ], label='مضاعفات القلب المفتوح'),
+       ],
        '''
-       <table>
-         <thead><tr><th>Scar / Incision</th><th>Procedure</th></tr></thead>
+       <div class="tbl-wrap"><table>
+         <thead><tr><th>Incision / Scar</th><th>Procedure</th></tr></thead>
          <tbody>
-           <tr><td><b>Midline sternotomy</b></td><td>CABG, valve replacement (open heart surgery)</td></tr>
-           <tr><td><b>Posterolateral thoracotomy</b></td><td>Lung surgery, esophageal &amp; posterior mediastinal surgery</td></tr>
-           <tr><td><b>Anterolateral (4th/5th ICS)</b></td><td>Minimally invasive cardiac valve surgery</td></tr>
-           <tr><td><b>Infraclavicular</b></td><td>Pacemaker / ICD implantation</td></tr>
-           <tr><td><b>Axillary</b></td><td>Thoracic sympathectomy, 1st rib resection, pulmonary resections</td></tr>
+           <tr><td><b>Midline sternotomy</b></td><td>CABG, valve replacement (open heart)</td></tr>
+           <tr><td><b>Posterolateral</b></td><td>Lung, esophagus, post. mediastinum</td></tr>
+           <tr><td><b>Anterolateral (4th/5th ICS)</b></td><td>Minimally invasive valve</td></tr>
+           <tr><td><b>Infraclavicular</b></td><td>Pacemaker / ICD</td></tr>
+           <tr><td><b>Axillary</b></td><td>Sympathectomy, 1st rib resection</td></tr>
            <tr><td><b>Left mid-axillary</b></td><td>Subcutaneous ICD (S-ICD)</td></tr>
          </tbody>
-       </table>
-       <p><b>Key Open Heart Complications:</b> Cardiopulmonary bypass (<b>post-pulmonary pump dysfunction</b>) · <b>Cardioplegic solution</b> → phrenic nerve cold injury → diaphragmatic paralysis · Atelectasis &amp; chest infection · Sternotomy pain/instability · Arrhythmias · Pleural effusion.</p>
+       </table></div>
+       <p><b>Complications:</b> <b>Post-pulmonary pump dysfunction</b> (CPB) · <b>Cardioplegic</b> → phrenic → diaphragmatic paralysis · Atelectasis · Chest infection · Sternotomy pain · Arrhythmias · Pleural effusion.</p>
        ''',
        'القلب المفتوح والجروح جه منها 5 أسئلة MCQ في PT11!'),
 
@@ -899,14 +1023,32 @@ WRITTEN_QUESTIONS = [
        'Lung Volumes, Capacities & Muscles of Respiration',
        'تحديدات الشست #1–2 · PT11 #25–27',
        ['Written Bank #13/#14', 'PT11 #25/#26/#27', 'PT12 Mid #4–5/#11–12'],
-       '«4 أحجام: TV, IRV, ERV, RV | 4 سعات: IC=TV+IRV · FRC=ERV+RV · VC=TV+IRV+ERV · TLC=VC+RV | أساسي: Diaphragm + Ext intercostals»',
+       [
+           _m('رامي أكل تفاح إمبارح', [
+               ('ر', 'RV (remains after max exp.; NOT by simple spirometry)'),
+               ('أ', 'ERV (max exp. after normal exp.)'),
+               ('ت', 'TV (normal breath)'),
+               ('إ', 'IRV (max insp. after normal insp.)'),
+           ], label='الأحجام (4 Volumes)'),
+           _m('فادي فتح توكيل إلكترونيات', [
+               ('ف', 'FRC = ERV + RV'),
+               ('ف', 'VC = TV + IRV + ERV'),
+               ('ت', 'TLC = VC + RV'),
+               ('إ', 'IC = TV + IRV'),
+           ], label='السعات (4 Capacities)'),
+           _m('سالم لبس بدلة دكتور إسلام أخيراً', [
+               ('س', 'SCM, Scalenes & Serratus anterior'),
+               ('ل', 'Latissimus dorsi'),
+               ('ب', 'Pectoralis major & minor'),
+               ('د', 'Diaphragm (primary, 75–80%, ↑ vertical)'),
+               ('إ', 'External intercostals (primary, ↑ AP & transverse)'),
+               ('أ', 'Upper trapezius'),
+           ], label='عضلات التنفس'),
+       ],
        '''
-       <ul>
-         <li><b>Volumes (4):</b> TV (normal breath) · IRV (max inhaled after normal insp.) · ERV (max exhaled after normal exp.) · <b>RV</b> (remains after max exp. — cannot be measured by simple spirometry!).</li>
-         <li><b>Capacities (4):</b> <b>IC</b> = TV + IRV · <b>FRC</b> = ERV + RV · <b>VC</b> = TV + IRV + ERV (IC + ERV) · <b>TLC</b> = VC + RV.</li>
-         <li><b>Obstructive vs Restrictive:</b> Obstructive (↓ FEV1/FVC &lt;0.70, ↓ VC, ↑ RV, ↑ TLC in COPD) · Restrictive (↓ TLC/TV/VC/IRV; RV/ERV/FEV1 preserved).</li>
-         <li><b>Primary inspiratory muscles:</b> <b>Diaphragm</b> (75–80% insp., ↑ vertical; loses 70% ability after 48–72h on MV) &amp; <b>External intercostals</b> (bucket-handle, ↑ AP &amp; transverse). <b>Accessory:</b> SCM, scalenes, upper trap, pec major/minor, serratus anterior, lat dorsi.</li>
-       </ul>
+       <p><b>Volumes / Capacities:</b> TV, IRV, ERV, <b>RV</b> (unmeasurable by simple spirometry) · IC=TV+IRV · FRC=ERV+RV · VC=TV+IRV+ERV · <b>TLC=VC+RV</b>.</p>
+       <p><b>Patterns:</b> Obstructive (<b>FEV1/FVC &lt;0.70</b>, ↓ VC, ↑ RV/TLC) · Restrictive (↓ TLC/VC/TV/IRV; RV/FEV1 ratio preserved).</p>
+       <p><b>Muscles:</b> Primary = <b>Diaphragm</b> (75–80%, ↑ vertical; loses 70% after 48–72h MV) &amp; <b>Ext. intercostals</b> (↑ AP/transverse). Accessory = SCM, scalenes, upper trap, pecs, serratus ant., lat dorsi.</p>
        ''',
        'معادلات TLC وRV والـ Diaphragm مضمونة في كل امتحان.'),
 
@@ -914,14 +1056,28 @@ WRITTEN_QUESTIONS = [
        'Postural Drainage, Breathing Exercises (Indications/CI) & Cough Stimulation',
        'تحديدات الشست #9–11',
        ['تحديدات Chest #9–11', 'PT10 Notes'],
-       '«PD ممنوع في: Pleural effusion · Pneumothorax · نزيف · ارتفاع ضغط مخ | تسريع الكحة: Percussion · Vibration · Shaking · Huffing · Humidification»',
+       [
+           _m('سالم هيروح إسكندرية بعد أسبوع', [
+               ('س', 'Spinal / esophageal recent surgery'),
+               ('هـ', 'Hemoptysis (active)'),
+               ('إ', 'ICP ↑ / recent head trauma'),
+               ('ب', 'Pleural effusion, Pneumothorax & Pulmonary edema'),
+               ('أ', 'Unstable cardiovascular status'),
+           ], label='موانع الـ Postural Drainage'),
+           _m('تامر دايماً بيشرب شاي في مطعم هادي', [
+               ('ت', 'Tracheal tickle (ICU)'),
+               ('د', 'Deep inspiration'),
+               ('ب', 'Positioning (forward lean) & Percussion'),
+               ('ش', 'Shaking'),
+               ('ف', 'Vibration'),
+               ('م', 'Manual assisted cough'),
+               ('هـ', 'Huffing (FET) & Humidification'),
+           ], label='تحفيز الكحة'),
+       ],
        '''
-       <ul>
-         <li><b>Postural Drainage Indications:</b> Retained secretions &gt;30 mL/day, bronchiectasis, lung abscess, cystic fibrosis, atelectasis, pneumonia with mucus plugging.</li>
-         <li><b>Postural Drainage CI:</b> <b>Pleural effusion &amp; Pneumothorax</b> (classic exam point!), active hemoptysis, unstable cardiovascular status, ↑ ICP / recent head trauma, recent spinal/esophageal surgery, pulmonary edema.</li>
-         <li><b>Breathing Exercises:</b> Indications: COPD, asthma, restrictive disease, post-op thoracic/abdominal, weaning from MV. CI: unstable hemodynamic/cardiac status, acute respiratory failure requiring intubation, undrained pneumothorax.</li>
-         <li><b>PT Modalities to Increase Cough:</b> Positioning (sitting/leaning forward) · Deep inspiration · Percussion, vibration &amp; shaking · Huffing / FET · Manual assisted cough · Humidification / hydration · Tracheal tickle (ICU).</li>
-       </ul>
+       <p><b>PD:</b> <i>Indications:</i> secretions &gt;30 mL/d, bronchiectasis, abscess, CF, atelectasis. <i>CI:</i> <b>Pleural effusion &amp; pneumothorax</b>, active hemoptysis, unstable CV, ↑ ICP, recent spinal/esophageal surgery, pulmonary edema.</p>
+       <p><b>Breathing Ex.:</b> <i>Indications:</i> COPD, asthma, restrictive, post-op, MV weaning. <i>CI:</i> unstable CV, acute RF needing intubation, undrained pneumothorax.</p>
+       <p><b>Cough Stimulation:</b> Forward-lean positioning · Deep insp. · Percussion/Vibration/Shaking · Huffing/FET · Manual assisted cough · Humidification · Tracheal tickle.</p>
        ''',
        'د. لبيب مأكد على منع PD في Pleural effusion وPneumothorax في نوتس PT10.'),
 
@@ -929,13 +1085,24 @@ WRITTEN_QUESTIONS = [
        'Physiology of Cough & ICU Suction (Steps & Complications)',
        'تحديدات ICU #2/#6 · PT11 #2 · PT10 #6',
        ['Written Bank #23', 'PT11 #2', 'PT10 #4/#6'],
-       '«الكحة: شهيق ← قفل ← طرد (Medulla: V, IX, X ← Recurrent laryngeal + Spinal) | الساكشن: 10–15 ثانية + أكسجين قبل وبعد + مضاعفاته Bradycardia + Hypotension»',
+       [
+           _m('رامي أكل بيتزا إمبارح', [
+               ('ر', 'Re-oxygenate & monitor HR/SpO2'),
+               ('أ', 'Aseptic sterile catheter (NO suction while inserting)'),
+               ('ب', 'Pre-oxygenate (100% O2)'),
+               ('إ', 'Intermittent suction rotating out (≤10–15 sec)'),
+           ], label='خطوات الساكشن'),
+           _m('باسم هيسافر ألمانيا مع إسلام', [
+               ('ب', 'Bradycardia (vagal!) & Bronchospasm'),
+               ('هـ', 'Hypotension (vagal!) & Hypoxia'),
+               ('أ', 'Arrhythmia & Atelectasis'),
+               ('م', 'Mucosal trauma / bleeding'),
+               ('إ', 'ICP ↑ & Infection'),
+           ], label='مضاعفات الساكشن'),
+       ],
        '''
-       <ul>
-         <li><b>Cough Physiology:</b> (1) Inspiratory phase (deep breath) → (2) Compressive phase (forced exp. against closed glottis) → (3) Expulsive phase (sudden opening expels mucus). <b>Center:</b> Medulla oblongata. <b>Afferents:</b> CN V, IX, X. <b>Efferents:</b> Recurrent laryngeal nerve + spinal nerves (expiratory muscles).</li>
-         <li><b>Suction Steps:</b> Pre-oxygenate (100% O2) · Aseptic sterile catheter (no suction while inserting!) · Apply intermittent suction while withdrawing rotating gently (<b>≤10–15 sec</b>) · Re-oxygenate &amp; monitor HR/SpO2.</li>
-         <li><b>Suction Complications:</b> <b>Bradycardia + Hypotension</b> (vagal stimulation — PT10 #6!), hypoxia, arrhythmia, mucosal trauma/bleeding, bronchospasm, atelectasis, ↑ ICP, infection.</li>
-       </ul>
+       <p><b>Cough (ICE):</b> (1) <b>I</b>nspiratory (deep breath) → (2) <b>C</b>ompressive (closed glottis) → (3) <b>E</b>xpulsive (glottis opens). Center: <b>Medulla</b> · Afferent: CN V, IX, X · Efferent: Recurrent laryngeal + spinal nerves.</p>
+       <p><b>Suction:</b> Pre-O2 (100%) → sterile insert (no suction) → intermittent rotating suction <b>≤10–15 sec</b> → re-O2 &amp; monitor. <b>Key Complication:</b> <b>Bradycardia + Hypotension</b> (vagal), hypoxia, arrhythmia, trauma, bronchospasm, atelectasis, ↑ ICP, infection.</p>
        ''',
        'الساكشن + الكحة جه فيهم سؤالين مباشرين في PT10 وسؤال في PT11.'),
 
@@ -943,15 +1110,21 @@ WRITTEN_QUESTIONS = [
        'Arterial Disease (PAD) — 6 Ps, Fontaine Stages, ABI & Supervised Walking PT Program',
        'كتاب PT12 الجديد ص78–89 + د. دعاء 8 ديسمبر',
        ['PT12 Book pp.78–89', 'Dr. Doaa Dec 8'],
-       '«6 Ps: Pain · Pallor · Pulselessness · Paresthesia · Paralysis · Poikilothermia | المشي الذهبي: لألم 3/4 ← راحة ← كمل، 3×/أسبوع، ≥12 أسبوع»',
+       [
+           _m('تامر ساب بيته في إسكندرية أصلاً', [
+               ('ت', 'Treadmill walking (3–4/4 pain, rest, resume · 3×/wk ≥12w)'),
+               ('س', 'Smoking cessation & daily foot care'),
+               ('ب', '6 Ps emergency & Buerger’s disease (young smokers)'),
+               ('ف', 'Fontaine stages (I, IIa >200m, IIb <200m, III rest, IV ulcer)'),
+               ('إ', 'Intermittent claudication (hallmark)'),
+               ('أ', 'ABI (1.00–1.30 normal; >1.30 calcified; ≤0.40 severe) & Atherosclerosis'),
+           ]),
+       ],
        '''
-       <ul>
-         <li><b>Hallmark &amp; Etiology:</b> <b>Intermittent claudication</b> (pain with walking, relieved by rest). Main cause: Atherosclerosis (&gt;90% PAD) · Buerger’s (young smokers) · Raynaud’s (cold/stress vasospasm).</li>
-         <li><b>Acute Limb Ischemia ("6 Ps" emergency):</b> Pain, Pallor, Pulselessness, Paresthesia, Paralysis, Poikilothermia → immediate vascular referral!</li>
-         <li><b>Fontaine Stages:</b> I Asymptomatic · IIa Mild (&gt;200 m) · IIb Mod–severe (&lt;200 m) · III Rest pain · IV Ulcer/gangrene.</li>
-         <li><b>ABI Table:</b> &gt;1.30 Non-compressible/calcified · <b>1.00–1.30 Normal</b> · 0.91–0.99 Borderline · 0.41–0.90 Mild–Mod PAD · 0.00–0.40 Severe/critical.</li>
-         <li><b>Supervised Walking PT Program (Gold Standard):</b> Treadmill walking to <b>3–4/4 claudication pain</b>, rest, resume · <b>3×/week (30–60 min)</b> · minimum <b>12 weeks</b> + warm-up/cool-down 5–10 min + smoking cessation &amp; daily foot care.</li>
-       </ul>
+       <p><b>Hallmark &amp; Causes:</b> <b>Intermittent claudication</b> (walk→pain, rest→relief). Causes: Atherosclerosis (&gt;90%), Buerger’s (young smokers), Raynaud’s (cold vasospasm).</p>
+       <p><b>Acute Emergency (6 Ps):</b> <b>Pain · Pallor · Pulselessness · Paresthesia · Paralysis · Poikilothermia</b> → urgent vascular referral.</p>
+       <p><b>Fontaine &amp; ABI:</b> I Asymp · IIa &gt;200m · IIb &lt;200m · III Rest pain · IV Ulcer/gangrene | <b>ABI:</b> &gt;1.30 calcified · <b>1.00–1.30 normal</b> · 0.91–0.99 borderline · 0.41–0.90 PAD · ≤0.40 severe.</p>
+       <p><b>Gold-Standard PT:</b> Supervised treadmill to <b>3–4/4 pain</b>, rest, resume · <b>3×/wk (30–60 min) ≥12 weeks</b> + warm-up/cool-down + smoking cessation &amp; foot care.</p>
        ''',
        'شابتر جديد مضاف بالكامل في كتاب PT12 ص78–89 ود. دعاء نزلت السلايد بتاعته كآخر محاضرة!',
        in_pt12_book=True, in_past_written=False),
@@ -960,13 +1133,25 @@ WRITTEN_QUESTIONS = [
        'Venous Disorders (Varicose Veins, CVI, DVT) — Tests, Compression & PT Management',
        'كتاب PT12 الجديد ص90–95',
        ['PT12 Book pp.90–95'],
-       '«قرحة وريدية: عند الـ medial malleolus + لون بني | فحوصات: Homan · Trendelenburg · Perthes · Duplex | علاج: شراب 18–40 + ضخ كاحل + رفع الرجل (ممنوع مع Acute DVT!)»',
+       [
+           _m('تامر دخل بيت هشام أخيراً', [
+               ('ت', 'Trendelenburg test (superficial vs deep valves)'),
+               ('د', 'Duplex US (first-line imaging)'),
+               ('ب', 'Perthes test (deep patency w/ tourniquet)'),
+               ('هـ', 'Homan’s sign (calf pain, low specificity)'),
+               ('أ', 'ABPI (rule out arterial disease before compression)'),
+           ], label='الفحوصات'),
+           _m('كريم أكل مانجا إمبارح', [
+               ('ك', 'Compression stockings 18–40 mmHg / IPC (CI in Acute DVT!)'),
+               ('أ', 'Ankle pumping & calf strengthening'),
+               ('م', 'MLD / gentle effleurage (CI in Acute DVT!)'),
+               ('إ', 'Elevation of limb above heart'),
+           ], label='العلاج الطبيعي'),
+       ],
        '''
-       <ul>
-         <li><b>Classic CVI Features:</b> Leg aching/heaviness (worse standing), dilated tortuous veins, evening edema, itching, <b>brownish hemosiderin staining</b>, lipodermatosclerosis, ulcers over <b>medial malleolus</b>.</li>
-         <li><b>Clinical Tests &amp; Investigations:</b> Homan’s sign (calf pain, low specificity) · <b>Trendelenburg</b> (superficial vs deep valve competence) · <b>Perthes</b> (deep patency while walking w/ tourniquet) · First-line imaging: <b>Duplex US</b> · ABPI to rule out arterial disease before compression!</li>
-         <li><b>PT Management (ONLY after excluding acute DVT!):</b> Graduated compression stockings (<b>18–40 mmHg</b>) / IPC · Active ankle pumping &amp; calf strengthening · Limb elevation above heart · MLD / gentle effleurage (CI in acute DVT/infection!).</li>
-       </ul>
+       <p><b>CVI Picture:</b> Aching/heaviness (worse standing), varicose veins, evening edema, <b>brown hemosiderin staining</b>, lipodermatosclerosis, ulcers over <b>medial malleolus</b>.</p>
+       <p><b>Tests:</b> <b>Perthes</b> (deep patency) · <b>Trendelenburg</b> (valve competence) · Homan’s (low specificity) · First-line: <b>Duplex US</b> · Check <b>ABPI</b> before compression.</p>
+       <p><b>PT (ONLY after excluding Acute DVT!):</b> Compression <b>18–40 mmHg</b> / IPC · Ankle pumping &amp; calf exercise · Limb elevation · MLD (<b>Acute DVT: NO compression/massage/vigorous ex!</b>).</p>
        ''',
        'آخر شابتر في كتاب د. محمود لبيب (ص90–95) — لو جاب حاجة جديدة في PT12 هتكون من ده أو Arterial.',
        in_pt12_book=True, in_past_written=False),
@@ -975,14 +1160,27 @@ WRITTEN_QUESTIONS = [
        'Differential Diagnosis of Retrosternal Pain & Chest Pain Analysis',
        'تحديدات الكارديو #3 والشفوي #15',
        ['Written Bank #24', 'تحديدات الشفوي #15'],
-       '«قلب (Angina/MI · Pericarditis) · أوعية (PE · Aortic dissection) · صدر ومريء (Tracheitis · GERD · Bronchogenic CA)»',
+       [
+           _m('كريم أكل تونة من بيت إسلام', [
+               ('ك', 'Carcinoma (Bronchogenic CA invading mediastinum)'),
+               ('أ', 'Angina pectoris & Aortic aneurysm/dissection'),
+               ('ت', 'Tracheitis'),
+               ('م', 'Myocardial infarction (MI)'),
+               ('ب', 'Pericarditis & Pulmonary embolism (PE)'),
+               ('إ', 'Esophageal pain (GERD, spasm)'),
+           ], label='أسباب الألم'),
+           _m('سامي كسب فلوس، راح دبي أخيراً', [
+               ('س', 'Site'),
+               ('ك', 'Character / shape & Causes'),
+               ('ف', 'Factors ↑ and ↓'),
+               ('ر', 'Radiation / referred pain'),
+               ('د', 'Duration'),
+               ('أ', 'Associated symptoms'),
+           ], label='تحليل ألم الصدر'),
+       ],
        '''
-       <ul>
-         <li><b>Cardiac:</b> Angina pectoris (10–15 min, relieved rest/nitrates) · Myocardial infarction (&gt;20 min, NOT relieved) · Pericarditis.</li>
-         <li><b>Vascular:</b> Pulmonary embolism (PE) · Aortic aneurysm / dissection (tearing pain radiating to back).</li>
-         <li><b>Pulmonary / Mediastinal / GI:</b> Tracheitis · Bronchogenic carcinoma (mediastinal invasion) · Esophageal pain (GERD, spasm).</li>
-       </ul>
-       <p><b>Chest Pain Analysis (Lecture points):</b> Site · Character/shape · Radiation/referred pain · Factors increasing &amp; decreasing · Duration · Associated symptoms · Causes.</p>
+       <p><b>DD Retrosternal Pain:</b> <i>Cardiac:</i> Angina, MI, Pericarditis · <i>Vascular:</i> PE, Aortic dissection (tearing→back) · <i>Pulmonary/GI:</i> Tracheitis, Bronchogenic CA, Esophageal (GERD/spasm).</p>
+       <p><b>Analysis (7 points):</b> Site · Character/shape · Radiation · Factors ↑/↓ · Duration · Associated symptoms · Causes.</p>
        ''',
        'د. لبيب مأكد في تحديدات PT9 إن Chest Pain يتذاكر من المحاضرة.',
        in_pt12_book=False, in_past_written=False),
@@ -991,12 +1189,27 @@ WRITTEN_QUESTIONS = [
        'Causes of Hemoptysis (False vs True) & Respiratory Causes of Dyspnea',
        'تحديدات الشفوي #13 · بنك #21–22',
        ['Written Bank #21/#22', 'PT11 #1'],
-       '«Hemoptysis كاذب: Epistaxis | حقيقي: التهاب (TB/Bronchiectasis/Pneumonia) + أورام (Lung CA) + قلب (MS/LVF/PE) + دم/صدمة»',
+       [
+           _m('نادر جاب كتاب إنجليزي تاني', [
+               ('ن', 'Neoplastic (Lung CA, bronchial adenoma)'),
+               ('ج', 'General (trauma, bleeding disorders)'),
+               ('ك', 'Cardiac (Mitral stenosis, LVF, PE)'),
+               ('إ', 'Epistaxis (False — above vocal cords)'),
+               ('ت', 'TB & Inflammatory (bronchiectasis, bronchitis, pneumonia)'),
+           ], label='أسباب Hemoptysis'),
+           _m('تامر شاف كلب بيجري في بيت دينا', [
+               ('ت', 'Tumors'),
+               ('ش', 'Chest wall (obesity, kyphoscoliosis, diaphragm paralysis)'),
+               ('ك', 'CAD'),
+               ('ب', 'Pleuropulmonary (consolidation, collapse, pneumothorax)'),
+               ('ف', 'Ventilatory (obstructive / restrictive)'),
+               ('ب', 'Perfusion (PE, V/Q mismatch)'),
+               ('د', 'Diffusion (ILD, fibrosis, sarcoidosis)'),
+           ], label='أسباب Dyspnea'),
+       ],
        '''
-       <ul>
-         <li><b>Hemoptysis — False (above vocal cords):</b> Epistaxis. <b>True (below vocal cords):</b> Inflammatory (TB, bronchiectasis, chronic bronchitis, pneumonia) · Neoplastic (lung CA, bronchial adenoma) · Cardiac (mitral stenosis, LVF, PE) · General (trauma, bleeding disorders).</li>
-         <li><b>Respiratory Causes of Dyspnea (7):</b> (1) Ventilatory (obstructive/restrictive) · (2) Pleuropulmonary (consolidation, collapse, pneumothorax, infarction) · (3) Chest wall (obesity, kyphoscoliosis, diaphragmatic paralysis) · (4) Diffusion (ILD, fibrosis, sarcoidosis, pneumoconiosis) · (5) Perfusion (PE, V/Q mismatch) · (6) Tumors · (7) CAD.</li>
-       </ul>
+       <p><b>Hemoptysis:</b> <i>False (above vocal cords):</i> Epistaxis. <i>True (below):</i> Inflammatory (TB, bronchiectasis, pneumonia) · Neoplastic (Lung CA) · Cardiac (MS, LVF, PE) · General (trauma, bleeding disorders).</p>
+       <p><b>Respiratory Dyspnea (7):</b> Ventilatory · Pleuropulmonary · Chest wall · Diffusion (ILD/fibrosis) · Perfusion (PE) · Tumors · CAD.</p>
        ''',
        'اربط تعريف Hemoptysis هنا مع سؤال 1 في PT10 وPT11.'),
 
@@ -1004,55 +1217,161 @@ WRITTEN_QUESTIONS = [
        'Respiratory Causes of Clubbing & Lower Limb Edema in Chest Patients',
        'تحديدات الشفوي #16–17 · بنك #25–26',
        ['Written Bank #25/#26'],
-       '«Clubbing ناحية واحدة (Cervical rib/Pancoast/Axillary LN) · ناحيتين (SLS/Lung CA/Asbestosis/TB/Cor pulmonale/Fibrosis) | Edema: PE (ناحية) · Cor pulmonale/Hypoprotein/Amyloid (ناحيتين)»',
+       [
+           _m('كريم سافر لندن، أكل فطار هايل', [
+               ('ك', 'Cryptogenic fibrosing alveolitis'),
+               ('س', 'SLS (Suppurative Lung Syndrome)'),
+               ('ل', 'Lung malignancy w/ osteoarthropathy'),
+               ('أ', 'Asbestosis'),
+               ('ف', 'Fibroid TB'),
+               ('هـ', 'Hypoxic cor pulmonale'),
+           ], label='Clubbing (ناحيتين)'),
+           _m('أحمد باع كوتشي', [
+               ('أ', 'Axillary LN enlargement'),
+               ('ب', 'Pancoast tumor'),
+               ('ك', 'Cervical rib'),
+           ], label='Clubbing (ناحية واحدة)'),
+           _m('مروان راح بيت كريم، أكل هريسة', [
+               ('م', 'Massive pleural aspiration (>2L)'),
+               ('ر', 'Respiratory acidosis (severe → water retention)'),
+               ('ب', 'Pulmonary Embolism (Unilateral + tender calf)'),
+               ('ك', 'Cor pulmonale (RVF)'),
+               ('أ', 'Amyloidosis (chronic toxemia in SLS)'),
+               ('هـ', 'Hypoproteinemia (chronic pus loss)'),
+           ], label='ورم الرجلين (LL Edema)'),
+       ],
        '''
-       <ul>
-         <li><b>Clubbing — Unilateral:</b> Cervical rib, Pancoast tumor, axillary lymph node enlargement. <b>Bilateral:</b> Suppurative Lung Syndrome (SLS), lung malignancy w/ osteoarthropathy, asbestosis, fibroid TB, hypoxic cor pulmonale, cryptogenic fibrosing alveolitis.</li>
-         <li><b>LL Edema in Chest Patient — Unilateral (+ tender calf + dyspnea):</b> Pulmonary Embolism (DVT origin). <b>Bilateral:</b> (1) Cor pulmonale (RVF) · (2) Hypoproteinemia (chronic pus loss) · (3) Amyloidosis (chronic toxemia in SLS) · (4) Massive pleural aspiration (&gt;2L) · (5) Severe respiratory acidosis (NaHCO3/water retention).</li>
-       </ul>
+       <p><b>Clubbing:</b> <i>Unilateral:</i> Cervical rib, Pancoast tumor, axillary LN. <i>Bilateral:</i> SLS, lung malignancy, asbestosis, fibroid TB, hypoxic cor pulmonale, cryptogenic fibrosing alveolitis.</p>
+       <p><b>LL Edema (Chest):</b> <i>Unilateral (+ tender calf + dyspnea):</i> <b>PE (DVT)</b>. <i>Bilateral:</i> Cor pulmonale · Hypoproteinemia · Amyloidosis (SLS) · Massive pleural aspiration (&gt;2L) · Severe respiratory acidosis.</p>
        ''',
        'سؤال مهم في التفريق بين Unilateral وBilateral في الامتحان.'),
 
     # ---- TIER 3: COMPLETION / SAFETY NET (#23–#28) ----
     _w('w23', 23, 'tier3', 'Palpitation Analysis', 'تحديدات الشفوي #3',
-       ['Written Bank #4', 'PT11 #8', 'PT10 #36'], '',
-       '<ul><li><b>Definition:</b> Uncomfortable awareness of one’s own heartbeat (NOT palpation!).</li><li><b>Ask about:</b> Rate (rapid/slow) · Rhythm (regular/irregular) · Relation to effort · Onset/offset &amp; duration.</li><li><b>Causes:</b> Tachycardia, bradycardia, arrhythmia, neurosis/anxiety, valve stenosis, forcible contractions (anemia).</li></ul>',
+       ['Written Bank #4', 'PT11 #8', 'PT10 #36'],
+       [
+           _m('نادر باع فيلا تامر في أكتوبر', [
+               ('ن', 'Neurosis / psychological anxiety'),
+               ('ب', 'Bradycardia'),
+               ('ف', 'Valve stenosis'),
+               ('ت', 'Tachycardia'),
+               ('ف', 'Forcible contractions (anemia)'),
+               ('أ', 'Arrhythmia'),
+           ], label='الأسباب'),
+       ],
+       '''
+       <p><b>Definition:</b> Uncomfortable awareness of own heartbeat (NOT palpation!). <b>Ask:</b> Rate · Rhythm · Effort relation · Onset/offset &amp; duration.</p>
+       <p><b>Causes:</b> Tachycardia, bradycardia, arrhythmia, neurosis/anxiety, valve stenosis, forcible contractions (anemia).</p>
+       ''',
        'اربطه بسؤال PT11 #8 (awareness of heart beats).'),
 
     _w('w24', 24, 'tier3', 'Symptoms of Congenital Heart Disease', 'تحديدات الشفوي #4',
-       ['Written Bank #5'], '',
-       '<ul><li>Underbuilt / failure to thrive · Repeated winter bronchitis · Easy fatigability</li><li><b>Squatting position</b> (increases systemic vascular resistance) · Cyanotic spells · Dyspnea</li></ul>',
+       ['Written Bank #5'],
+       [
+           _m('كريم سافر دبي، رجع فرحان أوي', [
+               ('ك', 'Cyanotic spells'),
+               ('س', 'Squatting position (↑ SVR)'),
+               ('د', 'Dyspnea'),
+               ('ر', 'Repeated winter bronchitis'),
+               ('ف', 'Fatigability (easy)'),
+               ('أ', 'Underbuilt / failure to thrive'),
+           ]),
+       ],
+       '''
+       <p><b>6 Key Symptoms:</b> Underbuilt / failure to thrive · Repeated winter bronchitis · Easy fatigability · <b>Squatting position</b> (↑ SVR) · Cyanotic spells · Dyspnea.</p>
+       ''',
        'خليه محفوظ كـ 6 كلمات مفتاحية.'),
 
     _w('w25', 25, 'tier3', 'Causes of Tachypnea & Shallow Breathing', 'تحديدات الشفوي #18–19',
-       ['Written Bank #27/#28'], '',
-       '<ul><li><b>Tachypnea:</b> Pneumonia, Pulmonary Embolism, Hysteria, Bronchial Asthma.</li><li><b>Shallow Breathing:</b> Painful conditions (pleurisy, rib fracture), Barbiturate poisoning (CNS depression), Pneumonia, Pulmonary Embolism.</li></ul>',
+       ['Written Bank #27/#28'],
+       [
+           _m('أحمد باع هدية إسلام', [
+               ('أ', 'Asthma (Bronchial)'),
+               ('ب', 'Pneumonia'),
+               ('هـ', 'Hysteria'),
+               ('إ', 'Embolism (Pulmonary Embolism — PE)'),
+           ], label='Tachypnea'),
+           _m('رامي باع بيته إمبارح', [
+               ('ر', 'Rib fracture / pleurisy (Painful conditions)'),
+               ('ب', 'Barbiturate poisoning (CNS depression)'),
+               ('ب', 'Pneumonia'),
+               ('إ', 'Embolism (Pulmonary Embolism — PE)'),
+           ], label='Shallow Breathing'),
+       ],
+       '''
+       <p><b>Tachypnea (4):</b> Pneumonia · PE · Hysteria · Bronchial asthma.</p>
+       <p><b>Shallow Breathing (4):</b> Painful conditions (pleurisy, rib fracture) · Barbiturate poisoning · Pneumonia · PE.</p>
+       ''',
        'لاحظ إن Pneumonia وPE مشتركين في الاتنين.'),
 
     _w('w26', 26, 'tier3', 'Chest Deformities & Expectoration / Sputum Types', 'تحديدات الشست #4–5 · PT11 #24/#29–30',
-       ['تحديدات Chest #4–5', 'PT11 #24/#29/#30'], '',
-       '<ul><li><b>Deformities:</b> <b>Barrel</b> (COPD/emphysema, ↑ AP) · <b>Pigeon / Pectus carinatum</b> (protruding sternum) · <b>Funnel / Pectus excavatum</b> (depressed sternum) · Flat chest · Kyphoscoliosis · Rickety rosary.</li><li><b>Sputum:</b> <b>Yellow/green</b> = infection · <b>Rusty</b> = pneumonia · <b>Pink frothy</b> = pulmonary edema (LVF) · <b>Copious layered fetid</b> = bronchiectasis / lung abscess · <b>White viscid</b> = bronchial asthma.</li></ul>',
+       ['تحديدات Chest #4–5', 'PT11 #24/#29/#30'],
+       [
+           _m('كريم راكب فراري بيضا في بلده', [
+               ('ك', 'Kyphoscoliosis'),
+               ('ر', 'Rickety rosary'),
+               ('ف', 'Funnel chest (Pectus excavatum — depressed)'),
+               ('ب', 'Barrel chest (COPD — ↑ AP)'),
+               ('ف', 'Flat chest'),
+               ('ب', 'Pigeon chest (Pectus carinatum — protruding)'),
+           ], label='تشوهات الصدر'),
+           _m('يوسف راح بيت وليد فجأة', [
+               ('ي', 'Yellow / green = Infection'),
+               ('ر', 'Rusty = Pneumonia'),
+               ('ب', 'Pink frothy = Pulmonary edema (LVF)'),
+               ('و', 'White viscid = Bronchial asthma'),
+               ('ف', 'Fetid copious layered = Bronchiectasis / Abscess'),
+           ], label='ألوان البلغم'),
+       ],
+       '''
+       <p><b>Deformities:</b> <b>Barrel</b> (COPD, ↑ AP) · <b>Pigeon</b>/carinatum (out) · <b>Funnel</b>/excavatum (in) · Flat · Kyphoscoliosis · Rickety rosary.</p>
+       <p><b>Sputum:</b> <b>Yellow/green</b> = infection · <b>Rusty</b> = pneumonia · <b>Pink frothy</b> = LVF edema · <b>Copious fetid</b> = bronchiectasis/abscess · <b>White viscid</b> = asthma.</p>
+       ''',
        '3 أسئلة MCQ في PT11 جم من الجزئية دي وحدها!'),
 
     _w('w27', 27, 'tier3', 'ICU Physical Therapy Complete (Mucociliary, Bagging/Lavage, Tubes & Cough Suppression)', 'تحديدات ICU #1–8',
-       ['تحديدات ICU (8 pts)', 'PT10 #4/#5/#7'], '',
-       '<ul><li><b>Mucociliary action:</b> Beating cilia propel mucus toward pharynx (impaired by smoking, high O2, dry air, ETT, infection).</li><li><b>Tubes in ICU:</b> Endotracheal tube (mechanical ventilation) · Tracheostomy · Oropharyngeal airway (unconscious patients ONLY) · Nasopharyngeal · Chest tube / underwater seal.</li><li><b>Bagging &amp; Lavage:</b> Manual hyperinflation (AMBU bag) ± sterile saline instillation to loosen thick secretions prior to suctioning.</li><li><b>Cough Suppression:</b> Voluntary (pain, fear, anxiety) vs Involuntary (<b>quadriplegia</b>, coma, neuromuscular weakness — PT10 #4!).</li><li><b>Modified PD:</b> Omit head-down Trendelenburg when unstable, ↑ ICP, GERD, or hemodynamic compromise.</li></ul>',
+       ['تحديدات ICU (8 pts)', 'PT10 #4/#5/#7'],
+       [
+           _m('تامر لبس بدلة بني مع ساعته', [
+               ('ت', 'Tubes (ETT, Tracheostomy, Oropharyngeal, Nasopharyngeal, Chest)'),
+               ('ل', 'Lavage (sterile saline to loosen secretions)'),
+               ('ب', 'Bagging (AMBU manual hyperinflation)'),
+               ('ب', 'PD modified (omit head-down if unstable / ↑ ICP / GERD)'),
+               ('م', 'Mucociliary action (impaired by smoking, ↑ O2, dry air, ETT)'),
+               ('س', 'Suppression of cough (Voluntary vs Involuntary)'),
+           ]),
+       ],
+       '''
+       <p><b>Mucociliary:</b> Cilia propel mucus to pharynx (impaired by smoking, ↑ O2, dry air, ETT, infection). <b>Bagging &amp; Lavage:</b> AMBU hyperinflation ± saline before suction.</p>
+       <p><b>Tubes:</b> ETT (MV) · Tracheostomy · <b>Oropharyngeal (unconscious ONLY)</b> · Nasopharyngeal · Chest tube.</p>
+       <p><b>Cough Suppression &amp; Mod PD:</b> Voluntary (pain, fear, anxiety) vs Involuntary (<b>quadriplegia</b>, coma) · Modified PD omits Trendelenburg if unstable / ↑ ICP / GERD.</p>
+       ''',
        'تغطي كل الـ 8 نقط بتوع تحديدات الـ ICU.'),
 
     _w('w28', 28, 'tier3', 'Chest Cases Quick Differentiation Table (Cases.pdf)', 'ملف Cases.pdf',
-       ['Cases.pdf'], '',
+       ['Cases.pdf'],
+       [
+           _m('شريف لبس بدلة بيضا في تخرجه', [
+               ('ش', 'Shape of chest (Bulge · Barrel · Normal · Flat)'),
+               ('ل', 'Lung volumes (↑ TLC in COPD · Reversible ↓ FEV1 in Asthma)'),
+               ('ب', 'Breath sounds (↓/absent · ↓ vesicular · Wheeze · Bronchial/creps)'),
+               ('ب', 'Percussion (Stony dull · Hyperresonant · Normal · Dull)'),
+               ('ف', 'Fremitus — TVF (↑ ONLY in Abscess/consolidation)'),
+               ('ت', 'Tracheal shift (Opposite effusion · Same abscess · Central COPD/Asthma)'),
+           ]),
+       ],
        '''
-       <table>
+       <div class="tbl-wrap"><table>
          <thead><tr><th>Finding</th><th>Pleural Effusion</th><th>COPD</th><th>Asthma</th><th>Lung Abscess</th></tr></thead>
          <tbody>
-           <tr><td><b>Tracheal shift</b></td><td>Opposite side</td><td>Central</td><td>Central</td><td>Same side (later fibrosis)</td></tr>
-           <tr><td><b>Percussion</b></td><td>Stony dull</td><td>Hyperresonant</td><td>Normal / hyperresonant</td><td>Dullness</td></tr>
-           <tr><td><b>Breath sound</b></td><td>↓ / Absent</td><td>↓ vesicular, prolonged exp.</td><td>Wheezing (exp.)</td><td>Crepitations / bronchial</td></tr>
-           <tr><td><b>TVF</b></td><td>Decreased</td><td>Decreased</td><td>Normal / ↓</td><td><b>Increased</b> (consolidation)</td></tr>
-           <tr><td><b>VC / TLC / FEV1</b></td><td>↓ VC · ↓ TLC</td><td>↓ VC · <b>↑ TLC</b> · ↓ FEV1</td><td>Reversible ↓ FEV1</td><td>↓ VC · ↓ TLC</td></tr>
-           <tr><td><b>Chest shape</b></td><td>Unilateral bulge</td><td>Barrel chest</td><td>Normal / hyperinflated</td><td>Localized flatness</td></tr>
+           <tr><td><b>Tracheal shift</b></td><td>Opposite side</td><td>Central</td><td>Central</td><td>Same side (fibrosis)</td></tr>
+           <tr><td><b>Percussion</b></td><td>Stony dull</td><td>Hyperresonant</td><td>Normal / hyper.</td><td>Dullness</td></tr>
+           <tr><td><b>Breath sound</b></td><td>↓ / Absent</td><td>↓ vesicular, prol. exp.</td><td>Exp. wheeze</td><td>Creps / bronchial</td></tr>
+           <tr><td><b>TVF</b></td><td>↓</td><td>↓</td><td>Normal / ↓</td><td><b>↑</b> (consolidation)</td></tr>
+           <tr><td><b>Volumes</b></td><td>↓ VC · ↓ TLC</td><td>↓ VC · <b>↑ TLC</b> · ↓ FEV1</td><td>Rev. ↓ FEV1</td><td>↓ VC · ↓ TLC</td></tr>
+           <tr><td><b>Shape</b></td><td>Unilat. bulge</td><td>Barrel chest</td><td>Normal / hyper.</td><td>Local flatness</td></tr>
          </tbody>
-       </table>
+       </table></div>
        ''',
        'ملخص Cases.pdf كامل في جدول واحد — مهم جداً لأي Case أو سؤال مقارنة!'),
 ]

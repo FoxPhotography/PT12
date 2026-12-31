@@ -59,24 +59,107 @@ def render_html(mcqs, written, stats, css):
 
     extra_css = """
     @media (min-width: 680px) { .teaser-row-3 { grid-template-columns: repeat(3, 1fr); } }
+    /* BiDi & Inline Code Polish */
+    .en-run {
+      unicode-bidi: isolate; direction: ltr; display: inline;
+      font-family: 'Inter', system-ui, sans-serif; font-size: 0.94em; font-weight: 600;
+      font-variant-numeric: tabular-nums; letter-spacing: 0.01em;
+    }
+    .ar-run {
+      unicode-bidi: isolate; direction: rtl; display: inline;
+      font-family: 'Cairo', system-ui, sans-serif; font-weight: 700; color: var(--amber);
+    }
+    code {
+      direction: ltr; unicode-bidi: isolate; display: inline-block;
+      font-family: 'Inter', ui-monospace, SFMono-Regular, monospace;
+      font-size: 0.88em; font-weight: 600;
+      background: rgba(251, 230, 206, 0.09); border: 1px solid rgba(251, 230, 206, 0.18);
+      color: var(--cream); padding: 1px 6px; border-radius: 6px; line-height: 1.45;
+    }
+    .num-pill, .sb-count, .stat-num, .counter-pill {
+      font-variant-numeric: tabular-nums; unicode-bidi: isolate;
+    }
+    .hook, .fix-note {
+      font-size: 12.6px; line-height: 1.72; padding: 8px 11px; overflow-wrap: anywhere;
+    }
+    .q-text, .cram-ans, .quiz-opt { overflow-wrap: anywhere; line-height: 1.55; }
+    .bp-list li { line-height: 1.78; margin-bottom: 6px; }
+    .intro-sub { line-height: 1.72; }
+    .panel-sub { line-height: 1.72; }
+
+    /* Written Cards & Structured Mnemonics */
     .wr-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 13px 14px; display: flex; flex-direction: column; gap: 8px;
+      padding: 14px 15px; display: flex; flex-direction: column; gap: 10px;
     }
-    .wr-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .wr-title { direction: ltr; text-align: left; font-family: 'Inter', system-ui, sans-serif; font-size: 13.8px; font-weight: 700; color: var(--cream); margin: 0; flex: 1; min-width: 190px; }
+    .wr-head { display: flex; flex-direction: column; gap: 7px; }
+    .wr-title {
+      direction: ltr; text-align: left; font-family: 'Inter', system-ui, sans-serif;
+      font-size: 14.5px; font-weight: 700; color: var(--cream); margin: 0; line-height: 1.45;
+      min-width: 0; overflow-wrap: anywhere;
+    }
+    .wr-mnems-wrap { display: flex; flex-direction: column; gap: 8px; }
     .wr-mnem {
-      background: rgba(138, 42, 31, 0.22); border: 1px solid rgba(217, 83, 79, 0.42);
-      color: #ffd7d0; border-radius: 10px; padding: 7px 10px; font-size: 12.2px; font-weight: 700; line-height: 1.55;
+      background: linear-gradient(135deg, rgba(138, 42, 31, 0.24), rgba(44, 41, 36, 0.92));
+      border: 1px solid rgba(234, 184, 108, 0.36);
+      border-right: 3px solid var(--amber);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
-    .wr-body { direction: ltr; text-align: left; font-family: 'Inter', system-ui, sans-serif; font-size: 12.7px; color: var(--text); line-height: 1.55; }
+    .mnem-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .mnem-tag {
+      font-size: 10.8px; font-weight: 800; color: var(--amber);
+      background: rgba(234, 184, 108, 0.14); border: 1px solid rgba(234, 184, 108, 0.32);
+      padding: 2px 8px; border-radius: 99px;
+    }
+    .mnem-phrase {
+      font-size: 14.5px; font-weight: 800; color: #fff2de; line-height: 1.65;
+    }
+    .mnem-map { display: flex; flex-wrap: wrap; gap: 6px; direction: rtl; }
+    .mnem-chip {
+      display: inline-flex; align-items: center; gap: 6px; direction: rtl;
+      background: rgba(25, 24, 21, 0.72); border: 1px solid rgba(251, 230, 206, 0.16);
+      border-radius: 9px; padding: 4px 8px; max-width: 100%;
+    }
+    .mnem-ar {
+      min-width: 22px; height: 22px; padding: 0 5px; border-radius: 6px;
+      display: inline-grid; place-items: center; flex-shrink: 0;
+      background: rgba(234, 184, 108, 0.22); border: 1px solid rgba(234, 184, 108, 0.45);
+      color: #ffe3ab; font-size: 12px; font-weight: 800; line-height: 1;
+    }
+    .mnem-en {
+      direction: ltr; unicode-bidi: isolate; text-align: left;
+      font-family: 'Inter', system-ui, sans-serif; font-size: 12px; font-weight: 600;
+      color: #f4ece0; line-height: 1.38; overflow-wrap: anywhere;
+    }
+    .wr-body {
+      direction: ltr; text-align: left; font-family: 'Inter', system-ui, sans-serif;
+      font-size: 13.4px; color: var(--text); line-height: 1.65; overflow-wrap: anywhere;
+    }
+    .wr-body b { color: var(--cream); }
     .wr-body ul, .wr-body ol { margin: 5px 0; padding-left: 19px; }
     .wr-body li { margin-bottom: 4px; }
     .wr-body p { margin: 5px 0; }
-    .wr-body table { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 12px; display: block; overflow-x: auto; }
-    .wr-body th, .wr-body td { border: 1px solid var(--border-soft); padding: 6px 8px; text-align: left; vertical-align: top; }
+    .tbl-wrap {
+      width: 100%; overflow-x: auto; border: 1px solid var(--border-soft);
+      border-radius: 10px; margin: 6px 0; -webkit-overflow-scrolling: touch;
+    }
+    .wr-body table {
+      width: 100%; display: table; border-collapse: collapse; margin: 0;
+      font-size: 12.4px; min-width: 420px;
+    }
+    .wr-body th, .wr-body td {
+      border: 1px solid var(--border-soft); padding: 6px 8px; text-align: left; vertical-align: top;
+    }
     .wr-body th { background: rgba(255,255,255,0.06); color: var(--cream); font-weight: 700; }
-    .wr-tip { font-size: 11.8px; color: var(--muted); border-right: 3px solid var(--amber); background: rgba(234,184,108,0.08); border-radius: 6px; padding: 5px 9px; }
+    .wr-tip {
+      font-size: 12.3px; color: #ece3d4; line-height: 1.7;
+      border-right: 3px solid var(--amber); background: rgba(234,184,108,0.08);
+      border-radius: 6px; padding: 7px 10px; overflow-wrap: anywhere;
+    }
     .wr-hide-btn {
       border: 1px dashed rgba(251, 230, 206, 0.34); background: rgba(255,255,255,0.03); color: var(--cream);
       font-family: inherit; font-size: 12px; font-weight: 700; padding: 9px 12px; border-radius: 10px; cursor: pointer; text-align: center;
@@ -87,7 +170,10 @@ def render_html(mcqs, written, stats, css):
       background: linear-gradient(135deg, rgba(138,42,31,0.28), rgba(34,32,28,0.96));
       border: 1px solid rgba(251,230,206,0.22); border-radius: 12px; padding: 10px 13px; margin-top: 6px;
     }
-    .sec-banner h2 { margin: 0; font-size: 14px; font-weight: 800; color: var(--cream); }
+    .sec-banner h2 {
+      margin: 0; direction: ltr; text-align: left;
+      font-family: 'Inter', system-ui, sans-serif; font-size: 13.8px; font-weight: 800; color: var(--cream);
+    }
     .chk-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
     @media (min-width: 720px) { .chk-grid { grid-template-columns: repeat(2, 1fr); } }
     .chk-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 13px; }
@@ -95,7 +181,7 @@ def render_html(mcqs, written, stats, css):
     .chk-item {
       display: flex; align-items: flex-start; gap: 8px; width: 100%; text-align: left; direction: ltr;
       background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 4px 6px;
-      color: var(--text); font-family: 'Inter', system-ui, sans-serif; font-size: 12.2px; cursor: pointer; line-height: 1.45;
+      color: var(--text); font-family: 'Inter', system-ui, sans-serif; font-size: 12.2px; cursor: pointer; line-height: 1.5;
     }
     .chk-item:hover { background: rgba(255,255,255,0.04); }
     .chk-box { width: 16px; height: 16px; border-radius: 4px; border: 1px solid rgba(251,230,206,0.35); display: grid; place-items: center; font-size: 11px; flex-shrink: 0; margin-top: 2px; }
@@ -103,8 +189,17 @@ def render_html(mcqs, written, stats, css):
     .chk-item.is-done .chk-box { background: var(--green); border-color: var(--green); color: #191815; font-weight: 900; }
     .karv-box {
       background: rgba(142,197,252,0.1); border: 1px solid rgba(142,197,252,0.35);
-      border-radius: 11px; padding: 9px 12px; font-size: 12.4px; color: var(--cream); line-height: 1.6;
+      border-radius: 11px; padding: 10px 13px; font-size: 12.6px; color: var(--cream); line-height: 1.78;
     }
+    /* Fix 3D Flashcard Overlap (CSS Grid Stacking) */
+    .mc-scene { min-height: 0; }
+    .mc-card-3d { display: grid; grid-template-columns: 1fr; min-height: 225px; }
+    .mc-face { grid-area: 1 / 1; position: relative; inset: auto; min-height: 225px; height: auto; }
+    .mc-grid .mc-scene { min-height: 0; }
+    .mc-grid .mc-card-3d, .mc-grid .mc-face { min-height: 195px; height: auto; }
+    .mc-face-q { line-height: 1.65; }
+    .mc-q-inner { display: block; width: 100%; text-align: center; }
+    .mc-note { font-size: 12px; line-height: 1.65; }
     """
 
     template = """<!DOCTYPE html>
@@ -113,7 +208,7 @@ def render_html(mcqs, written, stats, css):
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>باطنة علاج طبيعي — الفاينل المتوقع وبنك د. لبيب | pivot</title>
-  <meta name="description" content="تحليل دقيق لامتحانات د. محمود لبيب (PT9 · PT10 · PT11 · PT12)، نموذج امتحان متوقع 50 درجة (30 MCQ + 5 ريتن)، __WRITTEN__ سؤال ريتن مرتب بالأولوية، بنك __MCQS__ سؤال MCQ، وتحديدات الـ 61 نقطة." />
+  <meta name="description" content="تحليل امتحانات د. محمود لبيب (PT9 · PT10 · PT11 · PT12)، نموذج امتحان متوقع 50 درجة (30 MCQ + 5 ريتن)، __WRITTEN__ سؤال ريتن بتحشيشات مصرية، بنك __MCQS__ سؤال MCQ، وتحديدات الـ 61 نقطة." />
   <meta property="og:title" content="باطنة علاج طبيعي — الفاينل المتوقع وبنك د. لبيب | pivot" />
   <meta property="og:description" content="نموذج متوقع 50 درجة + __WRITTEN__ سؤال ريتن بالتحشيشة + __MCQS__ MCQ من PT10 وPT11 وكتاب PT12." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -135,7 +230,7 @@ def render_html(mcqs, written, stats, css):
           <a class="back-pill" href="/year-3/cvp/oral">العملي والشفوي</a>
           <a class="back-pill" href="/year-3/cvp/midterm">الميد</a>
           <a class="back-pill" href="/">الرئيسية</a>
-          <span class="counter-pill" id="savedCounter">حفظت 0 / __MCQS__</span>
+          <span class="counter-pill" id="savedCounter">حفظت <bdi dir="ltr" class="en-run">0 / __MCQS__</bdi></span>
         </div>
       </div>
       <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
@@ -161,9 +256,9 @@ def render_html(mcqs, written, stats, css):
       </div>
 
       <div class="sb-group">
-        <div class="sb-kicker">الامتحان وتحليل الدكتور</div>
+        <div class="sb-kicker">الامتحان وتحليل الامتحانات</div>
         <button class="sb-item is-active" data-filter="predicted" type="button"><span>النموذج المتوقع (50 درجة)</span><span class="sb-count" dir="ltr">30+5</span></button>
-        <button class="sb-item sb-item-blue" data-filter="blueprint" type="button"><span>تحليل دماغ د. لبيب</span><span class="sb-count">تحليل</span></button>
+        <button class="sb-item sb-item-blue" data-filter="blueprint" type="button"><span>تحليل امتحانات د. لبيب</span><span class="sb-count">تحليل</span></button>
       </div>
 
       <div class="sb-divider"></div>
@@ -201,8 +296,8 @@ def render_html(mcqs, written, stats, css):
       <section class="intro-card">
         <div class="intro-title">باطنة علاج طبيعي (د. محمود لبيب) — النموذج المتوقع والريتن المرتب</div>
         <p class="intro-sub">
-          مقارنة فعلية بين <b>PT9 · PT10 · PT11 · كتاب PT12</b>: في فاينل PT11 كل الـ <b>30 MCQ</b> تقريباً اتنسخوا بالحرف من PT10، والـ <b>5 أسئلة ريتن</b> جم كلهم من بنك الـ 31 سؤال.
-          هنا النموذج المتوقع (<b>50 درجة</b>) + <b>__WRITTEN__ سؤال ريتن</b> مرتبين من الأقوى للأقل + <b>__MCQS__ MCQ</b> متراجعين ومتصححين.
+          مقارنة فعلية بين <bdi dir="ltr" class="en-run">PT9 · PT10 · PT11</bdi> وكتاب <bdi dir="ltr" class="en-run">PT12</bdi>: في فاينل <bdi dir="ltr" class="en-run">PT11</bdi> كل الـ <bdi dir="ltr" class="en-run">30 MCQ</bdi> تقريباً اتكرروا بالنص من <bdi dir="ltr" class="en-run">PT10</bdi>، والـ <b>5 أسئلة ريتن</b> جم كلهم من بنك الـ <bdi dir="ltr" class="en-run">31</bdi> سؤال.
+          هنا النموذج المتوقع (<b>50 درجة</b>) + <b>__WRITTEN__ سؤال ريتن</b> مرتبين من الأقوى للأقل بتحشيشات مصرية + <bdi dir="ltr" class="en-run">__MCQS__ MCQ</bdi> متراجعين ومتصححين.
         </p>
         <div class="stat-grid">
           <div class="stat-box"><div class="stat-num" dir="ltr">30 + 5</div><div class="stat-lbl">النموذج المتوقع</div></div>
@@ -210,12 +305,12 @@ def render_html(mcqs, written, stats, css):
           <div class="stat-box"><div class="stat-num">__MCQS__</div><div class="stat-lbl">سؤال MCQ</div></div>
           <div class="stat-box"><div class="stat-num">61</div><div class="stat-lbl">تحديدات رسمية</div></div>
         </div>
-        <div class="fix-note" style="margin-top:10px;border-right-color:var(--amber);background:var(--amber-bg);color:var(--cream);line-height:1.75;">
-          <b>تنبيه مهم لـ PT12:</b> <span dir="ltr">Medical treatment · Chest X-ray</span> (الأدوية والأشعة) <b>ملغيين</b>، وتحديدات دفعتنا الرسمية لسه مانزلتش على الجروب (لحد 30 ديسمبر 5 م) — أول ما تنزل هنعدّل الترتيب عليها فوراً. وخد آلة حاسبة معاك عشان مسألة <b>Karvonen</b> (<span dir="ltr"><code>RHR + % × (MHR − RHR)</code></span>).
+        <div class="fix-note" style="margin-top:10px;border-right-color:var(--amber);background:var(--amber-bg);color:var(--cream);line-height:1.78;">
+          <b>تنبيه مهم لـ <bdi dir="ltr" class="en-run">PT12</bdi>:</b> <bdi dir="ltr" class="en-run">Medical treatment · Chest X-ray</bdi> (الأدوية والأشعة) <b>ملغيين</b>، وتحديدات دفعتنا الرسمية لسه مانزلتش على الجروب (لحد 30 ديسمبر <bdi dir="ltr" class="en-run">5</bdi> م) — أول ما تنزل هنعدّل الترتيب عليها فوراً. وخد آلة حاسبة معاك عشان مسألة <bdi dir="ltr" class="en-run">Karvonen</bdi> (<code>RHR + % × (MHR − RHR)</code>).
         </div>
         <div class="teaser-row teaser-row-3">
           <button class="teaser-btn t-blue" id="openBlueprint" type="button">
-            <span>تحليل دماغ د. لبيب (PT9–PT12)</span><span>افتحه ←</span>
+            <span>تحليل امتحانات د. لبيب (<bdi dir="ltr" class="en-run">PT9–PT12</bdi>)</span><span>افتحه ←</span>
           </button>
           <button class="teaser-btn t-amber" id="openWrittenT1" type="button">
             <span>أهم __WT1__ أسئلة ريتن بالتحشيشة</span><span>افتحهم ←</span>
@@ -268,11 +363,72 @@ def render_html(mcqs, written, stats, css):
       function esc(s) {
         return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
+      function bidiEsc(s) {
+        const str = String(s || '');
+        const re = /[A-Za-z0-9<>≤≥±↑↓#%+αβ][A-Za-z0-9\\s.,/:;+\\-–—−×÷=%°'’"()<>≤≥±↑↓→#&αβ]*/g;
+        let out = '';
+        let last = 0;
+        let m;
+        while ((m = re.exec(str)) !== null) {
+          let seg = m[0];
+          let start = m.index;
+          let prev = null;
+          while (seg !== prev) {
+            prev = seg;
+            seg = seg.replace(/[\\s.,;:!؟،/÷×=→+\\-–—−]+$/, '');
+            while (seg.endsWith(')')) {
+              const opens = (seg.match(/\\(/g) || []).length;
+              const closes = (seg.match(/\\)/g) || []).length;
+              if (closes > opens) seg = seg.slice(0, -1);
+              else break;
+            }
+            while (seg.endsWith('(')) {
+              const opens = (seg.match(/\\(/g) || []).length;
+              const closes = (seg.match(/\\)/g) || []).length;
+              if (opens > closes) seg = seg.slice(0, -1);
+              else break;
+            }
+            while (seg.startsWith('(')) {
+              const opens = (seg.match(/\\(/g) || []).length;
+              const closes = (seg.match(/\\)/g) || []).length;
+              if (opens > closes) { seg = seg.slice(1); start++; }
+              else break;
+            }
+            while (seg.startsWith(')')) {
+              const opens = (seg.match(/\\(/g) || []).length;
+              const closes = (seg.match(/\\)/g) || []).length;
+              if (closes > opens) { seg = seg.slice(1); start++; }
+              else break;
+            }
+          }
+          if (!seg || !/[A-Za-z0-9]/.test(seg)) continue;
+          out += esc(str.slice(last, start));
+          out += `<bdi dir="ltr" class="en-run">${esc(seg)}</bdi>`;
+          last = start + seg.length;
+        }
+        out += esc(str.slice(last));
+        return out;
+      }
+      function wrapArabicInLtr(s) {
+        const str = String(s || '');
+        const re = /[\\u0600-\\u06FF][\\u0600-\\u06FF\\s0-9،؛؟!.\\-–—]*/g;
+        let out = '';
+        let last = 0;
+        let m;
+        while ((m = re.exec(str)) !== null) {
+          const seg = m[0].replace(/\\s+$/, '');
+          out += esc(str.slice(last, m.index));
+          out += `<bdi dir="rtl" class="ar-run">${esc(seg)}</bdi>`;
+          last = m.index + seg.length;
+        }
+        out += esc(str.slice(last));
+        return out;
+      }
       function updateProgress() {
         let done = 0;
         for (const it of DATA.mcqs) if (state.saved[it.uid]) done++;
         const total = DATA.mcqs.length;
-        document.getElementById('savedCounter').textContent = `حفظت ${done} / ${total}`;
+        document.getElementById('savedCounter').innerHTML = `حفظت <bdi dir="ltr" class="en-run">${done} / ${total}</bdi>`;
         document.getElementById('progFill').style.width = `${Math.round((done / total) * 100)}%`;
       }
       function badgeClass(k) {
@@ -285,50 +441,50 @@ def render_html(mcqs, written, stats, css):
       function renderBlueprint() {
         return `
           <div class="panel-box" style="border-color:rgba(234,184,108,0.48);background:linear-gradient(135deg, rgba(234,184,108,0.14), rgba(34,32,28,0.96));">
-            <h2 class="panel-title" style="color:var(--amber);">خلاصة تحليل دماغ د. محمود لبيب (بالدليل من الورق)</h2>
+            <h2 class="panel-title" style="color:var(--amber);">تحليل نمط امتحانات د. محمود لبيب (<bdi dir="ltr" class="en-run">PT9–PT12</bdi>)</h2>
             <ul class="bp-list">
-              <li><b>نسخ حرفي للـ MCQ (إثبات من PT10 ← PT11):</b> تقريباً كل أسئلة <b>PT11 (30 MCQ)</b> اتنسخت بالحرف من <b>PT10</b> — حتى بنفس الأخطاء المطبعية (<code>Burrell</code> · <code>Pigon</code> · <code>theractomy</code> · ونفس اختيار الحشو <code>Cardioplegic solution</code>!).</li>
-              <li><b>توزيع الـ 30 MCQ في PT11:</b> <b>7</b> ECG &amp; Pacemakers · <b>7</b> Chest (volumes/symptoms/sputum/COPD) · <b>5</b> Cardio symptoms/Angina/Edema · <b>4</b> Open heart &amp; incisions · <b>4</b> Rehab/Stress test · <b>1</b> Haemoptysis + <b>1</b> Cough + <b>1</b> Pulmonary pump.</li>
-              <li><b>الريتن جاي مباشرة من بنك الـ 31 سؤال:</b> في PT11 جاب <b>5 أسئلة بـ 20 درجة</b> (4 درجات للسؤال) — الـ 5 كلهم جُم بالنص من <code>CVP Written Questions.pdf</code> (Asthma · COPD · Pleural effusion · Pneumonia &amp; Abscess · Exercise CI)، واتنين منهم (COPD · Exercise CI) هما نفس السؤالين اللي جم في PT10!</li>
-              <li><b>مقالب متعمدة في كل امتحان:</b> بيعكس أرقام SA وAV في سؤال <code>Pacemakers of the heart</code> (الصح <code>C: Ventricular 20–45</code>)، ويحط أسئلة حسابية/أرقام من المحاضرات زي <code>Karvonen</code> و<code>Day 2/3/6</code> و<code>BP &gt;220/110</code>.</li>
-              <li><b>أبرز فرق في PT12:</b> كتاب PT12 الجديد فيه شابترين كاملين جداد (<b>Arterial Disease ص78–89</b> + <b>Venous Disorders ص90–95</b>) ود. دعاء نزلت سلايد Arterial كآخر محاضرة — فلازم تتوقع منهم سؤال MCQ أو ريتن!</li>
+              <li><b>تكرار كبير للـ <bdi dir="ltr" class="en-run">MCQ</bdi> بين الدفعات (<bdi dir="ltr" class="en-run">PT10</bdi> و<bdi dir="ltr" class="en-run">PT11</bdi>):</b> تقريباً كل أسئلة <bdi dir="ltr" class="en-run">PT11 (30 MCQ)</bdi> اتكررت بالنص من <bdi dir="ltr" class="en-run">PT10</bdi> — حتى بنفس الأخطاء المطبعية (<code>Burrell</code> · <code>Pigon</code> · <code>theractomy</code> · ونفس الاختيار المتكرر <code>Cardioplegic solution</code>).</li>
+              <li><b>توزيع الـ <bdi dir="ltr" class="en-run">30 MCQ</bdi> في <bdi dir="ltr" class="en-run">PT11</bdi>:</b> <b>7</b> <bdi dir="ltr" class="en-run">ECG &amp; Pacemakers</bdi> · <b>7</b> <bdi dir="ltr" class="en-run">Chest</bdi> (أحجام/أعراض/بلغم/<bdi dir="ltr" class="en-run">COPD</bdi>) · <b>5</b> <bdi dir="ltr" class="en-run">Cardio symptoms / Angina / Edema</bdi> · <b>4</b> <bdi dir="ltr" class="en-run">Open heart &amp; incisions</bdi> · <b>4</b> <bdi dir="ltr" class="en-run">Rehab / Stress test</bdi> · <b>1</b> <bdi dir="ltr" class="en-run">Haemoptysis</bdi> + <b>1</b> <bdi dir="ltr" class="en-run">Cough</bdi> + <b>1</b> <bdi dir="ltr" class="en-run">Pulmonary pump</bdi>.</li>
+              <li><b>الريتن جاي مباشرة من بنك الـ <bdi dir="ltr" class="en-run">31</bdi> سؤال:</b> في <bdi dir="ltr" class="en-run">PT11</bdi> جاب <b>5 أسئلة بـ 20 درجة</b> (4 درجات للسؤال) — الـ 5 كلهم جُم بالنص من <code>CVP Written Questions.pdf</code> (<bdi dir="ltr" class="en-run">Asthma · COPD · Pleural effusion · Pneumonia &amp; Abscess · Exercise CI</bdi>)، واتنين منهم (<bdi dir="ltr" class="en-run">COPD · Exercise CI</bdi>) هما نفس السؤالين اللي جم في <bdi dir="ltr" class="en-run">PT10</bdi>.</li>
+              <li><b>نقاط وفخاخ متكررة في الامتحانات:</b> بيعكس أرقام <bdi dir="ltr" class="en-run">SA</bdi> و<bdi dir="ltr" class="en-run">AV</bdi> في سؤال <code>Pacemakers of the heart</code> (الصح <code>C: Ventricular 20–45</code>)، ويحط أسئلة حسابية/أرقام من المحاضرات زي <code>Karvonen</code> و<code>Day 2/3/6</code> و<code>BP &gt;220/110</code>.</li>
+              <li><b>أبرز فرق في <bdi dir="ltr" class="en-run">PT12</bdi>:</b> كتاب <bdi dir="ltr" class="en-run">PT12</bdi> الجديد فيه شابترين كاملين جداد (<bdi dir="ltr" class="en-run">Arterial Disease</bdi> ص78–89 + <bdi dir="ltr" class="en-run">Venous Disorders</bdi> ص90–95) ود. دعاء نزلت سلايد <bdi dir="ltr" class="en-run">Arterial</bdi> كآخر محاضرة — فلازم تتوقع منهم سؤال <bdi dir="ltr" class="en-run">MCQ</bdi> أو ريتن.</li>
             </ul>
           </div>
 
           <div class="panel-box">
-            <h2 class="panel-title">مقارنة الامتحانات السابقة (PT7 → PT12)</h2>
+            <h2 class="panel-title">مقارنة الامتحانات السابقة (<bdi dir="ltr" class="en-run">PT7 → PT12</bdi>)</h2>
             <div class="bp-table-wrap">
               <table class="bp-table">
                 <thead><tr><th>الدفعة</th><th>الشكل والدرجات</th><th>أهم الملاحظات</th></tr></thead>
                 <tbody>
-                  <tr><td><b>PT7 / PT8</b></td><td dir="ltr" style="text-align:right;">100 Objective (MCQ + T/F)</td><td>موقعة <code>Best wishes Dr. Mahmoud Labib</code></td></tr>
-                  <tr><td><b>PT9</b></td><td dir="ltr" style="text-align:right;">MCQ + T/F (من التحديدات)</td><td>نزل <b>61 نقطة تحديدات</b> — الطلاب أكدوا الامتحان مخرجش منها</td></tr>
-                  <tr><td><b>PT10 (5/1/2025)</b></td><td dir="ltr" style="text-align:right;">75 MCQ + 2 Written</td><td>الريتن: Exercise CI · COPD (causes + PT) + مسألة Karvonen</td></tr>
-                  <tr style="background:rgba(194,208,159,0.14);"><td><b>PT11 (17/1/2026)</b></td><td dir="ltr" style="text-align:right;">30 MCQ (30) + 5 Written (20)</td><td><b>50 درجة:</b> نفس PT10 بالحرف + 5 ريتن من بنك الـ 31 سؤال</td></tr>
-                  <tr style="background:rgba(142,197,252,0.12);"><td><b>PT12 (متوقع)</b></td><td dir="ltr" style="text-align:right;">30 MCQ + 5 Short Notes</td><td>الـ Medical tx وX-ray ملغيين · مضاف Arterial · Venous في الكتاب</td></tr>
+                  <tr><td><b><bdi dir="ltr" class="en-run">PT7 / PT8</bdi></b></td><td><bdi dir="ltr" class="en-run">100 Objective (MCQ + T/F)</bdi></td><td>موقعة <code>Best wishes Dr. Mahmoud Labib</code></td></tr>
+                  <tr><td><b><bdi dir="ltr" class="en-run">PT9</bdi></b></td><td><bdi dir="ltr" class="en-run">MCQ + T/F</bdi> (من التحديدات)</td><td>نزل <b>61 نقطة تحديدات</b> — الطلاب أكدوا الامتحان مخرجش منها</td></tr>
+                  <tr><td><b><bdi dir="ltr" class="en-run">PT10 (5/1/2025)</bdi></b></td><td><bdi dir="ltr" class="en-run">75 MCQ + 2 Written</bdi></td><td>الريتن: <bdi dir="ltr" class="en-run">Exercise CI · COPD (causes + PT)</bdi> + مسألة <bdi dir="ltr" class="en-run">Karvonen</bdi></td></tr>
+                  <tr style="background:rgba(194,208,159,0.14);"><td><b><bdi dir="ltr" class="en-run">PT11 (17/1/2026)</bdi></b></td><td><bdi dir="ltr" class="en-run">30 MCQ (30) + 5 Written (20)</bdi></td><td><b>50 درجة:</b> نفس <bdi dir="ltr" class="en-run">PT10</bdi> بالنص + 5 ريتن من بنك الـ 31 سؤال</td></tr>
+                  <tr style="background:rgba(142,197,252,0.12);"><td><b><bdi dir="ltr" class="en-run">PT12</bdi> (متوقع)</b></td><td><bdi dir="ltr" class="en-run">30 MCQ + 5 Short Notes</bdi></td><td>الـ <bdi dir="ltr" class="en-run">Medical tx</bdi> و<bdi dir="ltr" class="en-run">X-ray</bdi> ملغيين · مضاف <bdi dir="ltr" class="en-run">Arterial · Venous</bdi> في الكتاب</td></tr>
                 </tbody>
               </table>
             </div>
           </div>
 
           <div class="panel-box">
-            <h2 class="panel-title">أخطاء كانت في ورق طلاب PT10 (اتصلّحت هنا)</h2>
+            <h2 class="panel-title">أخطاء كانت في ورق طلاب <bdi dir="ltr" class="en-run">PT10</bdi> (اتصلّحت هنا)</h2>
             <ul class="bp-list">
-              <li><code>P-QRS-T</code> = <b>One cardiac cycle</b> (مش QT interval!).</li>
-              <li><code>RR interval</code> = <b>Time between two successive heart beats</b> (مش AV delay — ده PR interval!).</li>
-              <li><code>Benefits of exercise</code> = <b>↓ LDL and cholesterol</b> (مش None of them).</li>
-              <li><code>Cardiac edema decreased by</code> = <b>Elevation</b> (مش None of them).</li>
-              <li><code>Excessive BP rise</code>: Diastole <b>&gt;110</b> (#25=D) · Systole <b>&gt;220</b> (#26=C).</li>
-              <li><code>Avoid for cardiac patient</code> = <b>Isometric</b> (مش Aerobic!).</li>
-              <li><code>Walk stairs day</code> = <b>6th day</b> (Day 2 sitting · Day 3 walking 50 ft · Day 6 stairs).</li>
-              <li><code>Mitral valve replacement</code> = <b>Median sternotomy</b> · <code>Pulmonary valve</code> = <b>Rt side heart</b>.</li>
+              <li><code>P-QRS-T</code> = <bdi dir="ltr" class="en-run">One cardiac cycle</bdi> (مش <bdi dir="ltr" class="en-run">QT interval</bdi>).</li>
+              <li><code>RR interval</code> = <bdi dir="ltr" class="en-run">Time between two successive heart beats</bdi> (مش <bdi dir="ltr" class="en-run">AV delay</bdi> — ده <bdi dir="ltr" class="en-run">PR interval</bdi>).</li>
+              <li><code>Benefits of exercise</code> = <bdi dir="ltr" class="en-run">↓ LDL and cholesterol</bdi> (مش <bdi dir="ltr" class="en-run">None of them</bdi>).</li>
+              <li><code>Cardiac edema decreased by</code> = <bdi dir="ltr" class="en-run">Elevation</bdi> (مش <bdi dir="ltr" class="en-run">None of them</bdi>).</li>
+              <li><code>Excessive BP rise</code>: <bdi dir="ltr" class="en-run">Diastole &gt;110 (#25=D)</bdi> · <bdi dir="ltr" class="en-run">Systole &gt;220 (#26=C)</bdi>.</li>
+              <li><code>Avoid for cardiac patient</code> = <bdi dir="ltr" class="en-run">Isometric</bdi> (مش <bdi dir="ltr" class="en-run">Aerobic</bdi>).</li>
+              <li><code>Walk stairs day</code> = <bdi dir="ltr" class="en-run">6th day</bdi> (<bdi dir="ltr" class="en-run">Day 2 sitting · Day 3 walking 50 ft · Day 6 stairs</bdi>).</li>
+              <li><code>Mitral valve replacement</code> = <bdi dir="ltr" class="en-run">Median sternotomy</bdi> · <code>Pulmonary valve</code> = <bdi dir="ltr" class="en-run">Rt side heart</bdi>.</li>
             </ul>
           </div>
 
           <div class="karv-box">
-            <b>ملخص حساب Karvonen السريع (جه في PT10 كمسألة):</b><br/>
-            <code dir="ltr">Target HR = RHR + (% Intensity) × (MHR − RHR)</code><br/>
-            مثال PT10: <span dir="ltr">RHR = 80 · MHR = 180 · 60% → 80 + 0.60 × 100 = <b>140 bpm</b></span> (لو الرقم مش في الاختيارات اختار <b>None of the above</b>).
+            <b>ملخص حساب <bdi dir="ltr" class="en-run">Karvonen</bdi> السريع (جه في <bdi dir="ltr" class="en-run">PT10</bdi> كمسألة):</b><br/>
+            <code>Target HR = RHR + (% Intensity) × (MHR − RHR)</code><br/>
+            مثال <bdi dir="ltr" class="en-run">PT10</bdi>: <bdi dir="ltr" class="en-run">RHR = 80 · MHR = 180 · 60% → 80 + 0.60 × 100 = <b>140 bpm</b></bdi> (لو الرقم مش في الاختيارات اختار <bdi dir="ltr" class="en-run"><b>None of the above</b></bdi>).
           </div>
         `;
       }
@@ -343,8 +499,8 @@ def render_html(mcqs, written, stats, css):
             ? `<div class="mini-opts">${it.options.map((o, i) => `<span class="mini-opt${i === it.correctIndex ? ' is-right' : ''}">${LETTERS[i]}. ${esc(o)}</span>`).join('')}</div>`
             : '';
           bodyHtml = `<div class="cram-ans"><span>✓</span><span>${esc(rightText)}</span></div><button class="show-opts-btn" type="button" data-exp="${it.uid}">${showOpts ? 'إخفاء الاختيارات' : 'عرض باقي الاختيارات'}</button>${optsHtml}`;
-          if (it.hook) bodyHtml += `<div class="hook"><b>ملحوظة:</b> ${esc(it.hook)}</div>`;
-          if (it.correction) bodyHtml += `<div class="fix-note">${esc(it.correction)}</div>`;
+          if (it.hook) bodyHtml += `<div class="hook"><b>ملحوظة:</b> ${bidiEsc(it.hook)}</div>`;
+          if (it.correction) bodyHtml += `<div class="fix-note">${bidiEsc(it.correction)}</div>`;
         } else {
           const picked = state.quiz[it.uid];
           const answered = picked !== undefined;
@@ -356,15 +512,15 @@ def render_html(mcqs, written, stats, css):
             }
             return `<button type="button" class="${cls.join(' ')}" data-pick="${it.uid}:${i}"><span class="ltr">${LETTERS[i]}</span><span>${esc(o)}</span></button>`;
           }).join('')}</div>`;
-          if (answered && it.hook) bodyHtml += `<div class="hook"><b>ملحوظة:</b> ${esc(it.hook)}</div>`;
-          if (answered && it.correction) bodyHtml += `<div class="fix-note">${esc(it.correction)}</div>`;
+          if (answered && it.hook) bodyHtml += `<div class="hook"><b>ملحوظة:</b> ${bidiEsc(it.hook)}</div>`;
+          if (answered && it.correction) bodyHtml += `<div class="fix-note">${bidiEsc(it.correction)}</div>`;
         }
         return `
           <article class="q-card${isSaved ? ' is-saved' : ''}">
             <div class="q-head">
               <div class="badges">
                 <span class="num-pill" dir="ltr">#${displayNum}</span>
-                <span class="pill ${badgeClass(it.badge_kind)}">${esc(it.prob_label)}</span>
+                <span class="pill ${badgeClass(it.badge_kind)}">${bidiEsc(it.prob_label)}</span>
                 ${it.correction ? '<span class="pill pill-fix">تعديل</span>' : ''}
               </div>
               <button class="save-btn${isSaved ? ' is-saved' : ''}" type="button" data-save="${it.uid}">${isSaved ? '✓ حفظته' : 'احفظه'}</button>
@@ -376,6 +532,21 @@ def render_html(mcqs, written, stats, css):
         `;
       }
 
+      function renderMnemonics(mnems) {
+        if (!mnems || !mnems.length) return '';
+        return `<div class="wr-mnems-wrap">${mnems.map(m => `
+          <div class="wr-mnem">
+            <div class="mnem-top">
+              <span class="mnem-tag">التحشيشة${m.label ? ` · ${bidiEsc(m.label)}` : ''}</span>
+            </div>
+            <div class="mnem-phrase">«${esc(m.phrase)}»</div>
+            <div class="mnem-map">
+              ${(m.items || []).map(p => `<div class="mnem-chip"><span class="mnem-ar">${esc(p.ar)}</span><bdi class="mnem-en" dir="ltr">${esc(p.en)}</bdi></div>`).join('')}
+            </div>
+          </div>
+        `).join('')}</div>`;
+      }
+
       function renderWrittenCard(w, displayLabel) {
         const hidden = wrRecallMode && !wrRevealed[w.id];
         const tierLabel = w.tier === 'tier1' ? 'أولوية قصوى' : (w.tier === 'tier2' ? 'مرشّح بقوة' : 'تكملة');
@@ -383,17 +554,18 @@ def render_html(mcqs, written, stats, css):
         return `
           <article class="wr-card">
             <div class="wr-head">
-              <h3 class="wr-title">${displayLabel ? `<span class="num-pill" style="margin-right:6px;">${displayLabel}</span>` : ''}${esc(w.title)}</h3>
               <div class="badges">
+                ${displayLabel ? `<span class="num-pill" dir="ltr">${esc(displayLabel)}</span>` : ''}
                 <span class="pill ${tierCls}">${tierLabel}</span>
-                <span class="pill pill-new">${esc(w.past_tag)}</span>
+                <span class="pill pill-new">${bidiEsc(w.past_tag)}</span>
               </div>
+              <h3 class="wr-title">${esc(w.title)}</h3>
             </div>
             ${hidden
               ? `<button type="button" class="wr-hide-btn" data-wrrev="${w.id}">اكشف التحشيشة والإجابة ↓</button>`
-              : `${w.mnemonic ? `<div class="wr-mnem">التحشيشة: ${esc(w.mnemonic)}</div>` : ''}
+              : `${renderMnemonics(w.mnemonics)}
                  <div class="wr-body">${w.html}</div>
-                 ${w.tip ? `<div class="wr-tip">${esc(w.tip)}</div>` : ''}`
+                 ${w.tip ? `<div class="wr-tip">${bidiEsc(w.tip)}</div>` : ''}`
             }
           </article>
         `;
@@ -415,7 +587,7 @@ def render_html(mcqs, written, stats, css):
             const pk = state.quiz[it.uid];
             if (pk !== undefined) { ans++; if (pk === it.correctIndex) right++; }
           }
-          out.push(`<div class="quiz-bar"><span class="quiz-score">نتيجة النموذج المتوقع (Part I): ${right} / 30 (مجاب ${ans})</span><button type="button" class="quiz-reset-btn" data-quizreset="1">↻ إعادة الاختبار</button></div>`);
+          out.push(`<div class="quiz-bar"><span class="quiz-score">نتيجة النموذج المتوقع (<bdi dir="ltr" class="en-run">Part I</bdi>): <bdi dir="ltr" class="en-run">${right} / 30</bdi> (مجاب <bdi dir="ltr" class="en-run">${ans}</bdi>)</span><button type="button" class="quiz-reset-btn" data-quizreset="1">↻ إعادة الاختبار</button></div>`);
         }
         out.push(`<div class="sec-banner"><h2>Part I — Choose the Correct Answer (30 Marks)</h2><span class="pill pill-new" dir="ltr">30 MCQs</span></div>`);
         predMcqs.forEach((it, idx) => {
@@ -429,7 +601,8 @@ def render_html(mcqs, written, stats, css):
           </div>
         `);
         predWr.forEach((w, idx) => {
-          if (q && !(`${w.title} ${w.mnemonic} ${w.html} ${w.tip}`).toLowerCase().includes(q)) return;
+          const mText = (w.mnemonics || []).map(m => `${m.phrase} ${(m.items || []).map(p => p.en).join(' ')}`).join(' ');
+          if (q && !(`${w.title} ${mText} ${w.html} ${w.tip}`).toLowerCase().includes(q)) return;
           out.push(renderWrittenCard(w, `Q${idx + 1}`));
         });
         return out.join('');
@@ -438,21 +611,22 @@ def render_html(mcqs, written, stats, css):
       function renderWrittenTab(mode) {
         const q = state.q.trim().toLowerCase();
         let pool = DATA.written;
-        let heading = `كل أسئلة الريتن المرتبة بالأهمية (${DATA.written.length} سؤال)`;
-        if (mode === 'written_t1') { pool = pool.filter(w => w.tier === 'tier1'); heading = `الأولوية القصوى — شبه مؤكد ييجي منهم (${pool.length} أسئلة)`; }
-        if (mode === 'written_past') { pool = pool.filter(w => w.in_past_written); heading = `الأسئلة اللي جت فعلاً ريتن في PT10 · PT11 (${pool.length} أسئلة)`; }
-        if (mode === 'written_pt12') { pool = pool.filter(w => w.in_pt12_book); heading = `الريتن المغطى في كتاب PT12 الجديد (${pool.length} أسئلة)`; }
+        let heading = `كل أسئلة الريتن المرتبة بالأهمية (<bdi dir="ltr" class="en-run">${DATA.written.length}</bdi> سؤال)`;
+        if (mode === 'written_t1') { pool = pool.filter(w => w.tier === 'tier1'); heading = `الأولوية القصوى — شبه مؤكد ييجي منهم (<bdi dir="ltr" class="en-run">${pool.length}</bdi> أسئلة)`; }
+        if (mode === 'written_past') { pool = pool.filter(w => w.in_past_written); heading = `الأسئلة اللي جت فعلاً ريتن في <bdi dir="ltr" class="en-run">PT10 · PT11</bdi> (<bdi dir="ltr" class="en-run">${pool.length}</bdi> أسئلة)`; }
+        if (mode === 'written_pt12') { pool = pool.filter(w => w.in_pt12_book); heading = `الريتن المغطى في كتاب <bdi dir="ltr" class="en-run">PT12</bdi> الجديد (<bdi dir="ltr" class="en-run">${pool.length}</bdi> أسئلة)`; }
         const out = [
           `<div class="panel-box" style="border-color:rgba(234,184,108,0.44);background:var(--amber-bg);">
             <div class="q-head" style="margin-bottom:4px;">
               <div class="panel-title" style="color:var(--amber);margin:0;">${heading}</div>
               <button type="button" class="m-act-btn" id="toggleWrRecall">${wrRecallMode ? 'إظهار كل الإجابات' : 'اختبر نفسك (اخفِ الإجابات)'}</button>
             </div>
-            <p class="panel-sub" style="margin:0;">مرتبين من #1 للأقل احتمالاً مع تحشيشة بالمصري جاهزة للبصمجة (الأدوية · <span dir="ltr">X-ray</span> متشالين حسب كلام د. لبيب).</p>
+            <p class="panel-sub" style="margin:0;">مرتبين من <bdi dir="ltr" class="en-run">#1</bdi> للأقل احتمالاً بتحشيشة مصرية وتوزيع كل حرف قصاد المصطلح الإنجليزي وزتونة جاهزة للحفظ السريع (الأدوية · <bdi dir="ltr" class="en-run">X-ray</bdi> متشالين حسب كلام د. لبيب).</p>
           </div>`
         ];
         for (const w of pool) {
-          if (q && !(`${w.title} ${w.past_tag} ${w.mnemonic} ${w.html} ${w.tip}`).toLowerCase().includes(q)) continue;
+          const mText = (w.mnemonics || []).map(m => `${m.phrase} ${(m.items || []).map(p => p.en).join(' ')}`).join(' ');
+          if (q && !(`${w.title} ${w.past_tag} ${mText} ${w.html} ${w.tip}`).toLowerCase().includes(q)) continue;
           out.push(renderWrittenCard(w, `#${w.rank}`));
         }
         return out.length > 1 ? out.join('') : out[0] + '<div class="empty">مفيش أسئلة مطابقة للبحث.</div>';
@@ -474,7 +648,7 @@ def render_html(mcqs, written, stats, css):
             const pk = state.quiz[it.uid];
             if (pk !== undefined) { ans++; if (pk === it.correctIndex) right++; }
           }
-          out.push(`<div class="quiz-bar"><span class="quiz-score">نتيجتك: ${right} صح من ${ans} (إجمالي ${pool.length})</span><button type="button" class="quiz-reset-btn" data-quizreset="1">↻ إعادة الاختبار</button></div>`);
+          out.push(`<div class="quiz-bar"><span class="quiz-score">نتيجتك: <bdi dir="ltr" class="en-run">${right}</bdi> صح من <bdi dir="ltr" class="en-run">${ans}</bdi> (إجمالي <bdi dir="ltr" class="en-run">${pool.length}</bdi>)</span><button type="button" class="quiz-reset-btn" data-quizreset="1">↻ إعادة الاختبار</button></div>`);
         }
         pool.forEach((it, idx) => {
           if (q && !(`${it.num} ${it.topic} ${it.text} ${it.options.join(' ')} ${it.hook} ${it.correction} ${it.sources.join(' ')}`).toLowerCase().includes(q)) return;
@@ -491,9 +665,9 @@ def render_html(mcqs, written, stats, css):
             const key = `${gi}_${ii}`;
             const isDone = !!state.chk[key];
             if (isDone) done++;
-            return `<button type="button" class="chk-item${isDone ? ' is-done' : ''}" data-chk="${key}"><span class="chk-box">${isDone ? '✓' : ''}</span><span>${esc(txt)}</span></button>`;
+            return `<button type="button" class="chk-item${isDone ? ' is-done' : ''}" data-chk="${key}"><span class="chk-box">${isDone ? '✓' : ''}</span><span>${wrapArabicInLtr(txt)}</span></button>`;
           }).join('');
-          return `<div class="chk-card"><h3>${esc(g.group)}</h3>${itemsHtml}</div>`;
+          return `<div class="chk-card"><h3>${bidiEsc(g.group)}</h3>${itemsHtml}</div>`;
         }).join('');
 
         const tbl = DATA.casesTable;
@@ -550,13 +724,13 @@ def render_html(mcqs, written, stats, css):
             <div class="mc-scene" data-cflip="${c.uid}" role="button" tabindex="0">
               <div class="mc-card-3d${isFlip ? ' is-flipped' : ''}">
                 <div class="mc-face mc-front">
-                  <div class="mc-face-top"><span class="num-pill">${iLabel}</span><span class="pill pill-amber">${esc(c.cat)}</span></div>
-                  <div class="mc-face-q">${esc(c.q)}</div>
+                  <div class="mc-face-top"><span class="num-pill" dir="ltr">${iLabel}</span><span class="pill pill-amber">${bidiEsc(c.cat)}</span></div>
+                  <div class="mc-face-q"><span class="mc-q-inner">${bidiEsc(c.q)}</span></div>
                   <div class="mc-hint">اضغط عشان الكارت يلف ↻</div>
                 </div>
                 <div class="mc-face mc-back">
-                  <div class="mc-face-top"><span class="num-pill">${iLabel}</span><span class="pill pill-new">الإجابة</span></div>
-                  <div class="mc-face-a">${c.ans.map(a => `<div class="mc-ans-bullet">${esc(a)}</div>`).join('')}${c.note ? `<div class="mc-note">${esc(c.note)}</div>` : ''}</div>
+                  <div class="mc-face-top"><span class="num-pill" dir="ltr">${iLabel}</span><span class="pill pill-new">الإجابة</span></div>
+                  <div class="mc-face-a">${c.ans.map(a => `<div class="mc-ans-bullet">${esc(a)}</div>`).join('')}${c.note ? `<div class="mc-note">${bidiEsc(c.note)}</div>` : ''}</div>
                   <div class="mc-hint">اضغط تاني عشان ترجع ↺</div>
                 </div>
               </div>
@@ -745,8 +919,9 @@ def update_search_index(stats):
         'year': 3,
         'kind': 'exam',
         'title': f"باطنة علاج طبيعي — الفاينل المتوقع وبنك د. لبيب ({stats['mcqs']} MCQ + {stats['written']} ريتن)",
-        'snippet': 'تحليل دماغ د. محمود لبيب + نموذج متوقع 50 درجة (30 MCQ + 5 ريتن) + 28 ريتن مرتب بالأولوية + تحديدات 61 نقطة',
+        'snippet': 'تحليل امتحانات د. محمود لبيب + نموذج متوقع 50 درجة (30 MCQ + 5 ريتن) + 28 سؤال ريتن بتحشيشات مصرية + تحديدات 61 نقطة',
     }
+    assert 'تحليل دماغ' not in json.dumps(new_entry, ensure_ascii=False), 'Forbidden phrase found in search entry!'
 
     entries = [e for e in entries if e.get('id') != target_id]
     insert_at = len(entries)
@@ -804,8 +979,17 @@ def main():
     }
     assert stats['pt11'] == 30, f"Expected 30 PT11 MCQs, got {stats['pt11']}"
 
+    # Validate structured mnemonics for every written question
+    for w in WRITTEN_QUESTIONS:
+        ms = w.get('mnemonics') or []
+        assert len(ms) >= 1, f"Missing mnemonics on {w['id']}"
+        for m in ms:
+            assert m.get('phrase', '').strip(), f"Empty mnemonic phrase on {w['id']}"
+            assert len(m.get('items') or []) >= 3, f"Mnemonic needs >=3 mapped items on {w['id']}"
+
     css = extract_css()
     html = render_html(mcqs, WRITTEN_QUESTIONS, stats, css)
+    assert 'تحليل دماغ' not in html, 'Forbidden phrase found in generated HTML!'
     os.makedirs(os.path.dirname(OUT_HTML), exist_ok=True)
     with open(OUT_HTML, 'w', encoding='utf-8') as f:
         f.write(html)
