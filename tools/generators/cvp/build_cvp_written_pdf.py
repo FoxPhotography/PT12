@@ -336,26 +336,33 @@ def build_html(data):
     padding: 2px 6px; border-radius: 3px;
   }}
 
-  /* Case Studies (Part III) */
+  /* Case Studies (Part III) — tuned so each full Case fits cleanly on 1 A4 page */
   .case-card {{
     border: 1.2px solid #590907; border-radius: 8px;
-    padding: 8px 10px; margin-bottom: 10px; background: #FFFFFF;
+    padding: 6.5px 8.5px; margin-bottom: 8px; background: #FFFFFF;
     break-inside: avoid; page-break-inside: avoid;
   }}
+  .case-card .mnem-box {{ padding: 3px 6px; margin: 2.5px 0; }}
+  .case-card .mnem-top {{ margin-bottom: 2px; }}
+  .case-card .mnem-phrase {{ font-size: 8.3pt; }}
+  .case-card .m-chip {{ padding: 1px 4px; }}
+  .case-card .m-en {{ font-size: 6.6pt; }}
+  .case-card .ans-body {{ font-size: 7.7pt; line-height: 1.35; }}
+  .case-card .q-text {{ font-size: 8.3pt; line-height: 1.28; }}
   .case-hdr {{
     display: flex; align-items: center; justify-content: space-between;
-    font-family: 'Inter', sans-serif; font-size: 9.8pt; font-weight: 800; color: #590907;
-    padding-bottom: 4px; border-bottom: 1px solid #E2D6C8; margin-bottom: 5px;
+    font-family: 'Inter', sans-serif; font-size: 9.4pt; font-weight: 800; color: #590907;
+    padding-bottom: 3px; border-bottom: 1px solid #E2D6C8; margin-bottom: 4px;
     direction: ltr;
   }}
   .case-vig {{
     direction: ltr; text-align: left;
-    font-family: 'Inter', sans-serif; font-size: 8.1pt; line-height: 1.42;
-    background: #FAF7F2; border: 1px solid #DDD2C3; border-radius: 6px;
-    padding: 5px 8px; margin-bottom: 6px; color: #22231E;
+    font-family: 'Inter', sans-serif; font-size: 7.6pt; line-height: 1.35;
+    background: #FAF7F2; border: 1px solid #DDD2C3; border-radius: 5px;
+    padding: 4px 7px; margin-bottom: 4px; color: #22231E;
   }}
   .case-q {{
-    border-top: 1px dashed #DFD4C6; padding-top: 4.5px; margin-top: 4.5px;
+    border-top: 1px dashed #DFD4C6; padding-top: 3.5px; margin-top: 3.5px;
     break-inside: avoid; page-break-inside: avoid;
   }}
 
@@ -419,7 +426,7 @@ def build_html(data):
       <span>محاكاة النظام الجديد</span>
     </div>
     <div class="note-box">
-      <b>تنبيه مهم:</b> أسئلة الـ <b>Cases</b> الرسمية من د. محمود لبيب هتنزل مساء يوم 1 يناير. النموذجان التاليان للتدريب على نفس نظام الامتحان (2 Cases × 5 أسئلة) بالاعتماد على الأسئلة <b>Q42–Q53</b> من ملف الدكتور الرسمي.
+      <b>تنبيه مهم:</b> أسئلة الـ <b>Cases</b> الرسمية من د. محمود لبيب لسه ما نزلتش. النموذجان التاليان متحدثين لتغطية <b>كل المتوقع فعلاً</b> بدون أي ثغرة: 100% من ريتن <b>PT10 &amp; PT11</b> + أولويات د. لبيب الـ 5 (Muscles/Volumes/COPD/L&amp;R HF) + <b>Angina vs MI</b> + كبسولة <b>PAD (Q42–46)</b>.
     </div>
     {''.join(p3_parts)}
   </div>
