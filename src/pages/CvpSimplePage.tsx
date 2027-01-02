@@ -363,7 +363,7 @@ export default function CvpSimplePage() {
             options={[
               { id: 'cases', label: 'الحالات (16)' },
               { id: 'labib', label: 'الـ 53 سؤال' },
-              { id: 'mcq', label: 'الـ 80 MCQ' },
+              { id: 'mcq', label: 'الـ 115 MCQ' },
             ]}
           />
 
@@ -713,7 +713,7 @@ export default function CvpSimplePage() {
           </div>
         )}
 
-        {/* =================== SECTION 3: 80 MCQs =================== */}
+        {/* =================== SECTION 3: 115 MCQs =================== */}
         {section === 'mcq' && (
           <div className="cvpsim-stream">
             <div className="cvpsim-stream-bar">

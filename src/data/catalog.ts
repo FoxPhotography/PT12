@@ -348,7 +348,7 @@ export const COURSE_CATALOG: CourseCatalogItem[] = [
         dataId: 'year-3__cvp__simple',
         type: 'fin',
         label: 'النسخة المبسّطة (قراءة هادية)',
-        note: '16 Case + 53 سؤال + 80 MCQ بإجابات مختصرة تضمن الدرجة الكاملة وشرح عربي اختياري',
+        note: '16 Case + 53 سؤال + 115 MCQ بإجابات مختصرة تضمن الدرجة الكاملة وشرح عربي اختياري',
       },
       {
         route: '/year-3/cvp/oral',

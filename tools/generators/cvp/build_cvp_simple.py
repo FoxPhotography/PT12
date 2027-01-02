@@ -6,7 +6,7 @@ Generates ultra-clean, mobile-first simplified dataset for /year-3/cvp/simple:
 Design guarantees enforced by assertions:
   - 16 priority-ranked cases (70 questions total)
   - 53 Dr. Labib questions (numbered 1..53)
-  - 80 predicted MCQs (numbered 1..80)
+  - 115 MCQs (80 predicted priority first + remaining 35 = all 115 numbered 1..115)
   - ZERO parentheses '(' or ')' inside ANY simplified `answers` bullet line!
   - Full-mark medical accuracy preserved on every single question (all cutoffs, numbers, arteries, phases).
   - Calm plain Arabic explanation (`ar`) per question, shown ONLY when toggled by the student.
@@ -914,10 +914,11 @@ def main():
             'ar': clean_text(ar_exp),
         })
 
-    # 3. Build clean 80 Predicted MCQs
+    # 3. Build ALL 115 MCQs (80 predicted priority order first, then remaining 35)
     mcq_map = {m['uid']: m for m in src['mcqs']}
+    ordered_uids = list(dict.fromkeys(list(src['predicted']['mcq_uids']) + [m['uid'] for m in src['mcqs']]))
     mcqs_out = []
-    for idx, uid in enumerate(src['predicted']['mcq_uids'], 1):
+    for idx, uid in enumerate(ordered_uids, 1):
         m = mcq_map[uid]
         notes = [clean_text(m.get('hook', '')), clean_text(m.get('correction', ''))]
         ar_note = ' · '.join(n for n in notes if n)
@@ -931,7 +932,7 @@ def main():
         })
 
     payload = {
-        'updatedAt': '2027-01-02T14:12:00+02:00',
+        'updatedAt': '2027-01-02T14:18:00+02:00',
         'cases': cases_out,
         'labib53': labib_out,
         'mcqs': mcqs_out,
@@ -945,7 +946,7 @@ def main():
     assert len(cases_out) == 16, f'Expected 16 cases, got {len(cases_out)}'
     assert total_case_qs == 70, f'Expected 70 case questions, got {total_case_qs}'
     assert len(labib_out) == 53, f'Expected 53 Labib questions, got {len(labib_out)}'
-    assert len(mcqs_out) == 80, f'Expected 80 predicted MCQs, got {len(mcqs_out)}'
+    assert len(mcqs_out) == 115, f'Expected 115 MCQs, got {len(mcqs_out)}'
 
     for c in cases_out:
         for q in c['questions']:
@@ -970,7 +971,7 @@ def main():
         f.write(raw)
 
     print(f'Wrote {OUT_JSON} ({len(raw)} bytes)')
-    print(f'Verified: 16 cases / {total_case_qs} Qs / 53 Labib / 80 MCQs / 0 parentheses in answers / 0 forbidden terms')
+    print(f'Verified: 16 cases / {total_case_qs} Qs / 53 Labib / 115 MCQs / 0 parentheses in answers / 0 forbidden terms')
 
 
 if __name__ == '__main__':
