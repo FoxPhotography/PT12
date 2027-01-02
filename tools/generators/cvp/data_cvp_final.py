@@ -2036,75 +2036,75 @@ _L53_AR_HOOKS = {
 }
 
 _L53_PHONETIC = {
-    5: _m('جيرد وتراكيا وCA ← أنجاينا وMI وبيري وPE!', [
-        ('جيرد / إيسوفيجس', 'Esophageal pain (GERD)'), ('تراكيا / CA', 'Tracheitis & Lung CA'),
-        ('أنجاينا / أوورتيك', 'Angina & Aortic dissection'), ('MI (إم-آي)', 'Myocardial infarction (MI)'),
-        ('بيري / PE', 'Pericarditis & Pulmonary embolism'),
+    5: _m('جِرد وكِركِت وكسر، وأنجي وأورتة وMI وبَرد وجلطة رئة!', [
+        ('جِرد ومريء', 'Esophageal pain (GERD)'), ('كِركِت وورم', 'Tracheitis & Lung CA'),
+        ('أنجي وأورتة', 'Angina & Aortic dissection'), ('جلطة (MI)', 'Myocardial infarction (MI)'),
+        ('تامور وجلطة رئة', 'Pericarditis & Pulmonary embolism'),
     ], label='الرابط الصوتي'),
-    6: _m('ديسنيا ← بين وبَلبيتيشن ← هيموب وإيديما ← سينكوبي وفاتيج!', [
-        ('ديسنيا', 'Dyspnea (orthopnea / PND)'), ('بين وبَلبيتيشن', 'Chest pain & Palpitation'),
-        ('هيموب وإيديما', 'Hemoptysis & LL Edema'), ('سينكوبي', 'Syncope / dizziness'),
-        ('فاتيج', 'Fatigue (easy)'),
+    6: _m('داس ناي، وجع ودَقّة، همّ وورم رجل، دايخ وتعبان!', [
+        ('داس ناي', 'Dyspnea (orthopnea / PND)'), ('وجع ودَقّة', 'Chest pain & Palpitation'),
+        ('همّ وورم رجل', 'Hemoptysis & LL Edema'), ('دايخ', 'Syncope / dizziness'),
+        ('تعبان', 'Fatigue (easy)'),
     ], label='الرابط الصوتي'),
-    8: _m('ليفت = لانج (كفّ/ديسنيا/أورثو/PND/هيموب) ← رايت = رينال/ليفر/أسيتس/إيديما!', [
-        ('كفّ وديسنيا', 'Cough & Dyspnea'), ('أورثو و PND', 'Orthopnea & PND (~2h)'),
-        ('هيموب (رئة)', 'Hemoptysis / frothy sputum'),
-    ], label='Left HF — صوتي'),
-    10: _m('كيدني (أوليج) ← جي-آي (إمساك) ← سكين (بارد) ← برين (دوخة) ← هارت (أنجاينا)!', [
-        ('كيدني', 'Kidney (oliguria)'), ('جي-آي (GIT)', 'GIT (constipation/distention)'),
-        ('سكين (بارد)', 'Skin (cold, pallor, cyanosis)'), ('برين (دوخة)', 'Brain (dizziness/syncope)'),
-        ('هارت (أنجاينا)', 'Heart (angina/claudication)'),
+    8: _m('الشمال = الرئة: كحة ونفس، نايم وقاعد، وهمّ برغوة!', [
+        ('كحة ونفس', 'Cough & Dyspnea'), ('نايم وقاعد (2 س)', 'Orthopnea & PND (~2h)'),
+        ('همّ برغوة', 'Hemoptysis / frothy sputum'),
+    ], label='Left HF — رابط صوتي'),
+    10: _m('كِلية ناشفة، بطن مكركبة، جلد متلّج، مخ دايخ، وقلب واجع!', [
+        ('كِلية ناشفة', 'Kidney (oliguria)'), ('بطن مكركبة', 'GIT (constipation/distention)'),
+        ('جلد متلّج', 'Skin (cold, pallor, cyanosis)'), ('مخ دايخ', 'Brain (dizziness/syncope)'),
+        ('قلب واجع', 'Heart (angina/claudication)'),
     ], label='الرابط الصوتي'),
-    11: _m('فاتيج ← BP >220–250 / دروب >10–20 ← ST↓≥2/VT ← أنجاينا ← ديزي/SpO2!', [
-        ('فاتيج / ريكويست', 'Fatigue / request'), ('BP / دروب', 'BP >220–250/110–120 or drop >10–20'),
-        ('ST↓≥2 / VT', 'ST ↓ ≥2 mm / VT / LBBB'), ('أنجاينا / بلوك', 'Angina & AV block'),
-        ('ديزي / SpO2', 'Dizziness, Dyspnea, Cyanosis, SpO2↓'), ('إيكويبمنت', 'Equipment failure'),
+    11: _m('تعب وطلب، ضغط طالع (>220–250) أو واقع، شخط (≥2) وقلب شاذ، أنجي، دوخة وأكسجين، أو عُطل!', [
+        ('تعب وطلب', 'Fatigue / request'), ('ضغط طالع / واقع', 'BP >220–250/110–120 or drop >10–20'),
+        ('شخط (≥2) وشاذ', 'ST ↓ ≥2 mm / VT / LBBB'), ('أنجي وبلوك', 'Angina & AV block'),
+        ('دوخة وأكسجين↓', 'Dizziness, Dyspnea, Cyanosis, SpO2↓'), ('عُطل جهاز', 'Equipment failure'),
     ], label='الرابط الصوتي'),
-    13: _m('بي = أتريال ← كيو-آر-إس = فينت-كونتراكت ← تي = فينت-ريلاكس!', [
-        ('P = أتريال', 'P = Atrial contraction'), ('QRS = كونتراكت', 'QRS = Ventricular contraction'),
-        ('T = ريلاكس', 'T = Ventricular relaxation'),
+    13: _m('الـ P فوق (أُذين)، الـ QRS شدّ تحت (بُطين)، والـ T ريّح!', [
+        ('P = فوق (أُذين)', 'P = Atrial contraction'), ('QRS = شدّ بُطين', 'QRS = Ventricular contraction'),
+        ('T = ريّح بُطين', 'T = Ventricular relaxation'),
     ], label='الرابط الصوتي'),
-    21: _m('ديافرام (70% فيرتيكال) + إكسترنال ← SCM وسكالين ← أبر-تراب وبيكس ← سيراتوس ولات!', [
-        ('ديافرام 70%', 'Diaphragm (↑ vertical)'), ('إكسترنال', 'External intercostals'),
-        ('SCM وسكالين', 'SCM & Scalenes'), ('تراب وبيكس', 'Upper trap & Pecs major/minor'),
-        ('سيراتوس ولات', 'Serratus anterior & Lat dorsi'),
+    21: _m('دَفّة القطر (70% لفوق وتحت) + شباك برّه، وحبة رقبة، وترابيس وصدر، ومنشار وظهر!', [
+        ('دَفّة القطر (70%)', 'Diaphragm (↑ vertical)'), ('شباك برّه', 'External intercostals'),
+        ('رقبة وشَدّاد', 'SCM & Scalenes'), ('ترابيس وصدر', 'Upper trap & Pecs major/minor'),
+        ('منشار وظهر', 'Serratus anterior & Lat dorsi'),
     ], label='الرابط الصوتي'),
-    28: _m('نيومونيا (صديد) ← لَنج-أبسِس ← برونكييكتاسيس ← CF (ميوكو)!', [
-        ('نيومونيا', 'Suppurative pneumonia'), ('لَنج-أبسِس', 'Lung abscess'),
-        ('برونكييكتاسيس', 'Saccular bronchiectasis'), ('CF (ميوكو)', 'Mucoviscidosis (CF)'),
+    28: _m('التهاب صديدي، خراج، أنابيب واسعة، ومُخاط لزج!', [
+        ('التهاب صديدي', 'Suppurative pneumonia'), ('خراج رئة', 'Lung abscess'),
+        ('أنابيب واسعة', 'Saccular bronchiectasis'), ('مُخاط لزج (CF)', 'Mucoviscidosis (CF)'),
     ], label='الرابط الصوتي'),
-    29: _m('إنسبِكت (شيب/باترن/سكار) ← بالبِيت (تراكيا/تمدد/TVF)!', [
-        ('شيب وسكار', 'Shape, deformities & scars'), ('باترن / ريت', 'Breathing pattern & rate'),
-        ('تراكيا وتندِرنس', 'Tracheal position & tenderness'), ('تمدد و TVF', 'Thoracic expansion & TVF'),
+    29: _m('نَصَب عينه (شكل ونَفَس)، وبَلّ إيده (قصبة وتمدد وفِرَم)!', [
+        ('شكل وندبات', 'Shape, deformities & scars'), ('نَفَس وسرعة', 'Breathing pattern & rate'),
+        ('قصبة ووجع', 'Tracheal position & tenderness'), ('تمدد وفِرَم', 'Thoracic expansion & TVF'),
     ], label='الرابط الصوتي'),
-    35: _m('إيريتيشن ← إنسبيريشن (ديب = الأولى MCQ!) ← كومبريشن ← إكسبَلشن!', [
-        ('إيريتيشن', 'Irritation (vagal trigger)'), ('إنسبيريشن (1st!)', 'Inspiration (deep breath)'),
-        ('كومبريشن', 'Compression (glottis closes)'), ('إكسبَلشن', 'Expulsion (glottis opens)'),
+    35: _m('قَرْصة زور ← نفس عميق (الأولى!) ← حَبسة ← طرشة صاروخ!', [
+        ('قَرْصة زور', 'Irritation (vagal trigger)'), ('نفس عميق (1st!)', 'Inspiration (deep breath)'),
+        ('حَبسة نفس', 'Compression (glottis closes)'), ('طرشة صاروخ', 'Expulsion (glottis opens)'),
     ], label='الرابط الصوتي'),
-    49: _m('ديسنيا ← كفّ ← ويز/ويت ← فريكونت/فاتيج ← أنكل ← باريل!', [
-        ('ديسنيا', 'Progressive dyspnea'), ('كفّ / تايت', 'Productive cough & chest tightness'),
-        ('ويز / ويت', 'Wheezing & weight loss'), ('فريكونت / فاتيج', 'Frequent infections & fatigue'),
-        ('أنكل (كور)', 'Ankle swelling (cor pulmonale)'), ('باريل', 'Barrel chest'),
+    49: _m('داس ناي وتَعِب، كحة وضيق، صفّارة وخسّ، عدوى وتعب، كاحل وارم وبرميل!', [
+        ('داس ناي', 'Progressive dyspnea'), ('كحة وضيق', 'Productive cough & chest tightness'),
+        ('صفّارة وخسّ', 'Wheezing & weight loss'), ('عدوى وتعب', 'Frequent infections & fatigue'),
+        ('كاحل وارم', 'Ankle swelling (cor pulmonale)'), ('صدر برميل', 'Barrel chest'),
     ], label='الرابط الصوتي'),
-    50: _m('فيفر ← فاول سبيوتم ← هيموب ← بلوريتك ← كافيتي إير-فلويد!', [
-        ('فيفر', 'High fever & rigors'), ('فاول سبيوتم', 'Copious fetid sputum'),
-        ('هيموب / أنيميا', 'Hemoptysis, anemia & weight loss'), ('بلوريتك', 'Pleuritic pain'),
-        ('كافيتي إير-فلويد', 'CXR cavity w/ air-fluid level'),
+    50: _m('فَول وفوّاحة، همّ وأنيميا، بلورة، وكهف الميه والهوا!', [
+        ('سخونية', 'High fever & rigors'), ('فَول وفوّاحة', 'Copious fetid sputum'),
+        ('همّ وأنيميا', 'Hemoptysis, anemia & weight loss'), ('بلورة واجعة', 'Pleuritic pain'),
+        ('كهف ميه وهوا', 'CXR cavity w/ air-fluid level'),
     ], label='الرابط الصوتي'),
-    51: _m('أنتي-بيوتك (لاهوائي) ← درينِج ← سابورت / سيرجري!', [
-        ('أنتي-بيوتك', 'Prolonged anaerobic antibiotics'),
-        ('درينِج', 'Drainage (postural / bronchoscopic)'),
-        ('سابورت / سيرجري', 'Supportive care (± surgery if refractory)'),
+    51: _m('الأنتيم (مضاد) درّى الميه قبل الرعاية والسَرج!', [
+        ('أنتيم (مضاد)', 'Prolonged anaerobic antibiotics'),
+        ('درّى الميه', 'Drainage (postural / bronchoscopic)'),
+        ('رعاية وسَرج', 'Supportive care (± surgery if refractory)'),
     ], label='الرابط الصوتي'),
-    52: _m('إنسبِكت (حركة ↓) ← بالبِيت (TVF ↑) ← بركاشن (دَل) ← أوسكالت (برونكيال)!', [
-        ('إنسبِكت (↓)', 'Inspection (↓ movement)'), ('بالبِيت (TVF↑)', 'Palpation (↑ TVF)'),
-        ('بركاشن (دَل)', 'Percussion (Dull)'), ('أوسكالت (برونكيال)', 'Auscultation (Bronchial + creps)'),
+    52: _m('نَصَب عينه، بَلّ إيده وفِرَم، بَرَك في الضلّ، ووسّع لبرونز!', [
+        ('نَصَب عينه (↓)', 'Inspection (↓ movement)'), ('بَلّ إيده وفِرَم', 'Palpation (↑ TVF)'),
+        ('بَرَك في الضلّ', 'Percussion (Dull)'), ('وَسّع لبرونز', 'Auscultation (Bronchial + creps)'),
     ], label='الرابط الصوتي'),
-    53: _m('سايد 45° برون (يمين فوق) ← فلات ← بعد أنتي-بيوتك ← بلاش لو هيموب!', [
-        ('سايد 45° برون', 'Side-lying 45° toward prone (R up)'),
-        ('فلات (بلاش داون)', 'Flat bed / head slightly raised'),
-        ('بعد أنتي-بيوتك', 'Start after antibiotics/stabilization'),
-        ('بلاش لو هيموب', 'Avoid perc/vib if active hemoptysis'),
+    53: _m('صاد على جنبه (45°)، مسطّح، بعد الأنتيم، وخاف من همّ الدم!', [
+        ('صاد (45° يمين فوق)', 'Side-lying 45° toward prone (R up)'),
+        ('مسطّح بلاش ميل', 'Flat bed / head slightly raised'),
+        ('بعد الأنتيم', 'Start after antibiotics/stabilization'),
+        ('خاف من همّ الدم', 'Avoid perc/vib if active hemoptysis'),
     ], label='الرابط الصوتي'),
 }
 
@@ -2114,10 +2114,10 @@ for _item in LABIB_53:
         _item['q_ar'], _item['ans_ar'] = _L53_AR_HOOKS[_n]
     if _n in _L53_PHONETIC:
         if _n == 8:
-            _item['mnemonics'] = [_L53_PHONETIC[8], _m('رينال (أوليج) ← جي-آي ← ليفر (RUQ) ← أسيتس ← إيديما!', [
-                ('رينال', 'Renal (day oliguria)'), ('جي-آي', 'GIT (anorexia/N&V)'),
-                ('ليفر (RUQ)', 'Liver (tender RUQ)'), ('أسيتس', 'Ascites'),
-                ('إيديما', 'Bilateral pitting LL edema'),
-            ], label='Right HF — صوتي')]
+            _item['mnemonics'] = [_L53_PHONETIC[8], _m('كِلية ناشفة، معدة قالبة، كبد واجع، ميه بطن، ورجلين وارمة!', [
+                ('كِلية ناشفة', 'Renal (day oliguria)'), ('معدة قالبة', 'GIT (anorexia/N&V)'),
+                ('كبد واجع', 'Liver (tender RUQ)'), ('ميه بطن', 'Ascites'),
+                ('رجلين وارمة', 'Bilateral pitting LL edema'),
+            ], label='Right HF — رابط صوتي')]
         else:
             _item['mnemonics'] = [_L53_PHONETIC[_n]]

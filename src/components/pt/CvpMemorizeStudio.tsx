@@ -1089,7 +1089,7 @@ export default function CvpMemorizeStudio({
                                     className="cvps-textarea"
                                     rows={2}
                                     dir="rtl"
-                                    placeholder="مثلاً: بريفِنت، برسيستنت، بروجرسيف، نَكَش، توباكو، إيمفيزيما..."
+                                    placeholder="مثلاً: بريء وطري، برسيم، برج راسه، نكش، طباخ، برنس وفيزا..."
                                     value={storyText}
                                     onChange={e => setStoryText(e.target.value)}
                                   />
