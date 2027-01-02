@@ -2593,3 +2593,28 @@ body {
   margin-top: 10px;
   flex-wrap: wrap;
 }
+
+/* ---------- MOBILE GPU/SCROLL OPTIMIZATION (< 1024px) ---------- */
+@media (max-width: 1023px) {
+  body {
+    background: var(--stage-grad);
+    background-attachment: scroll;
+  }
+
+  .pt-aura {
+    position: absolute;
+  }
+
+  .pivot-topbar {
+    background: #262720;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .db-bottom-bar {
+    background: #262721;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.55);
+  }
+}

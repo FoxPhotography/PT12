@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
 import {
   ChevronDown,
   ChevronLeft,
@@ -10,6 +9,7 @@ import {
   Shuffle,
   Eye,
   EyeOff,
+  Check,
   CheckCircle2,
   AlertCircle,
   XCircle,
@@ -20,10 +20,7 @@ import {
   Stethoscope,
   Lightbulb,
 } from 'lucide-react';
-import BorderGlow from '../rb/BorderGlow';
-import BlurText from '../rb/BlurText';
-import GlareHover from '../rb/GlareHover';
-import { SegmentedControl, CheckboxDoneChip } from '../db/MotionPrimitives';
+import { SegmentedControl } from '../db/MotionPrimitives';
 import {
   gradeFreeRecall,
   gradeCueByCue,
@@ -77,6 +74,34 @@ interface Props {
 
 type TierFilter = 'all' | 'top4' | 'backup4' | 'rest8' | 'lung' | 'cardiac' | 'unsaved';
 type StudyMode = 'step' | 'cards' | 'write' | 'list';
+
+function DoneChip({
+  checked,
+  labelChecked = 'حفظته',
+  labelUnchecked = 'علّم حفظته',
+  onToggle,
+}: {
+  checked: boolean;
+  labelChecked?: string;
+  labelUnchecked?: string;
+  onToggle: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      role="checkbox"
+      aria-checked={checked}
+      className={`done-toggle${checked ? ' is-done' : ''}`}
+      onClick={e => {
+        e.stopPropagation();
+        onToggle();
+      }}
+    >
+      <Check size={12} />
+      <span>{checked ? labelChecked : labelUnchecked}</span>
+    </button>
+  );
+}
 
 function tierPillClass(tier: StudioCase['tier']) {
   if (tier === 'top4') return 'cvpr-pill-hot';
@@ -414,78 +439,70 @@ export default function CvpMemorizeStudio({
             size={16}
             style={{
               transform: cheatOpen ? 'rotate(180deg)' : 'rotate(0)',
-              transition: 'transform 0.2s ease',
+              transition: 'transform 0.16s ease',
             }}
           />
         </button>
-        <AnimatePresence initial={false}>
-          {cheatOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.2 }}
-              style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column', gap: 10 }}
-            >
-              <div className="cvpr-tbl-wrap">
-                <table className="cvpr-table">
-                  <thead>
-                    <tr>
-                      {cardiacPhasesTable.headers.map((h, i) => (
-                        <th key={i}>{h}</th>
+        {cheatOpen && (
+          <div className="cvps-collapse-body cvps-fade-in">
+            <div className="cvpr-tbl-wrap">
+              <table className="cvpr-table">
+                <thead>
+                  <tr>
+                    {cardiacPhasesTable.headers.map((h, i) => (
+                      <th key={i}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {cardiacPhasesTable.rows.map((row, ri) => (
+                    <tr key={ri}>
+                      {row.map((cell, ci) => (
+                        <td
+                          key={ci}
+                          style={ci === 0 ? { fontWeight: 700, color: 'var(--beige)' } : undefined}
+                        >
+                          {cell}
+                        </td>
                       ))}
                     </tr>
-                  </thead>
-                  <tbody>
-                    {cardiacPhasesTable.rows.map((row, ri) => (
-                      <tr key={ri}>
-                        {row.map((cell, ci) => (
-                          <td
-                            key={ci}
-                            style={ci === 0 ? { fontWeight: 700, color: 'var(--beige)' } : undefined}
-                          >
-                            {cell}
-                          </td>
-                        ))}
-                      </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="cvpr-tbl-wrap">
+              <table className="cvpr-table">
+                <thead>
+                  <tr>
+                    {ecgSummaryTable.headers.map((h, i) => (
+                      <th key={i}>{h}</th>
                     ))}
-                  </tbody>
-                </table>
-              </div>
-              <div className="cvpr-tbl-wrap">
-                <table className="cvpr-table">
-                  <thead>
-                    <tr>
-                      {ecgSummaryTable.headers.map((h, i) => (
-                        <th key={i}>{h}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {ecgSummaryTable.rows.map((row, ri) => (
+                    <tr key={ri}>
+                      {row.map((cell, ci) => (
+                        <td
+                          key={ci}
+                          style={ci === 0 ? { fontWeight: 700, color: 'var(--beige)' } : undefined}
+                        >
+                          {cell}
+                        </td>
                       ))}
                     </tr>
-                  </thead>
-                  <tbody>
-                    {ecgSummaryTable.rows.map((row, ri) => (
-                      <tr key={ri}>
-                        {row.map((cell, ci) => (
-                          <td
-                            key={ci}
-                            style={ci === 0 ? { fontWeight: 700, color: 'var(--beige)' } : undefined}
-                          >
-                            {cell}
-                          </td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <div className="cvpr-tip">
-                <b>معادلات النبض السريعة:</b>{' '}
-                <span className="cvpr-en">
-                  Phase I/II = RHR + 20 · Phase III = 60–70% × (220 − age) · Phase IV = RHR + (0.70–0.85) × (MHR − RHR)
-                </span>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="cvpr-tip">
+              <b>معادلات النبض السريعة:</b>{' '}
+              <span className="cvpr-en">
+                Phase I/II = RHR + 20 · Phase III = 60–70% × (220 − age) · Phase IV = RHR + (0.70–0.85) × (MHR − RHR)
+              </span>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Mode Switcher */}
@@ -548,7 +565,7 @@ export default function CvpMemorizeStudio({
                     <div key={q.id} className={`cvpr-card${isDone ? ' is-done' : ''}`}>
                       <div className="cvpr-card-head">
                         <span className="cvpr-pill cvpr-pill-muted">{q.ref}</span>
-                        <CheckboxDoneChip
+                        <DoneChip
                           checked={isDone}
                           labelChecked="حفظته"
                           labelUnchecked="حفظته"
@@ -628,16 +645,7 @@ export default function CvpMemorizeStudio({
           {/* Main Active Memorization Stage */}
           {activeCase && activeQ && (
             <div className="cvps-stage-wrap">
-              <BorderGlow
-                className="cvps-stage-glow"
-                colors={['#8a2a1f', '#e8b878', '#c2d09f']}
-                backgroundColor="#262721"
-                borderRadius={20}
-                glowRadius={28}
-                glowIntensity={0.55}
-                fillOpacity={0.18}
-                animated
-              >
+              <div className="cvps-stage-shell">
                 <div className="cvps-stage">
                   {/* Case Header + Collapsible Bilingual Vignette */}
                   <div className="cvps-stage-head">
@@ -659,21 +667,13 @@ export default function CvpMemorizeStudio({
 
                   <div className="cvps-case-title">{activeCase.title}</div>
 
-                  <AnimatePresence initial={false}>
-                    {vignetteOpen && (
-                      <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.2 }}
-                        style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column', gap: 6 }}
-                      >
-                        <div className="cvpr-overlap-note">{activeCase.overlap_note}</div>
-                        <div className="cvpr-case-vignette">{activeCase.vignette}</div>
-                        <div className="cvps-vig-ar">{activeCase.vignette_ar}</div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  {vignetteOpen && (
+                    <div className="cvps-collapse-body cvps-fade-in">
+                      <div className="cvpr-overlap-note">{activeCase.overlap_note}</div>
+                      <div className="cvpr-case-vignette">{activeCase.vignette}</div>
+                      <div className="cvps-vig-ar">{activeCase.vignette_ar}</div>
+                    </div>
+                  )}
 
                   {/* Question Pills Strip inside active case */}
                   <div className="cvps-q-strip">
@@ -692,7 +692,7 @@ export default function CvpMemorizeStudio({
                       );
                     })}
                     <div style={{ marginRight: 'auto' }}>
-                      <CheckboxDoneChip
+                      <DoneChip
                         checked={!!mastered[activeQ.id]}
                         labelChecked="حفظته صم"
                         labelUnchecked="علّم إنه اتحفظ"
@@ -701,36 +701,20 @@ export default function CvpMemorizeStudio({
                     </div>
                   </div>
 
-                  {/* Animated Question Stage */}
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={`${activeCase.id}_${activeQ.id}_${studyMode}`}
-                      initial={{ opacity: 0, y: 12 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
-                      transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                      className="cvps-q-stage"
-                    >
-                      <div className="cvpr-badges">
-                        <span className="cvpr-pill cvpr-pill-amber">{activeQ.ref}</span>
-                        <span className="cvpr-pill cvpr-pill-muted">
-                          {points.length} {points.length === 1 ? 'نقطة' : 'نقط'}
-                        </span>
-                      </div>
+                  {/* Lightweight Question Stage */}
+                  <div
+                    key={`${activeCase.id}_${activeQ.id}_${studyMode}`}
+                    className="cvps-q-stage cvps-stage-enter"
+                  >
+                    <div className="cvpr-badges">
+                      <span className="cvpr-pill cvpr-pill-amber">{activeQ.ref}</span>
+                      <span className="cvpr-pill cvpr-pill-muted">
+                        {points.length} {points.length === 1 ? 'نقطة' : 'نقط'}
+                      </span>
+                    </div>
 
-                      <h3 className="cvps-q-en">
-                        <BlurText
-                          key={activeQ.id}
-                          text={activeQ.q}
-                          trigger="load"
-                          animateBy="words"
-                          delay={18}
-                          stepDuration={0.18}
-                          distance={10}
-                          blur={4}
-                        />
-                      </h3>
-                      <div className="cvps-q-ar">{activeQ.q_ar}</div>
+                    <h3 className="cvps-q-en">{activeQ.q}</h3>
+                    <div className="cvps-q-ar">{activeQ.q_ar}</div>
 
                       {/* ---------- SUB-STAGE A: STEP-BY-STEP ANIMATED ---------- */}
                       {studyMode === 'step' && (
@@ -823,23 +807,14 @@ export default function CvpMemorizeStudio({
                           {/* Atomic Bilingual Point Cards */}
                           <div className="cvps-pts-grid">
                             {points.slice(0, stepLimit).map((pt, idx) => (
-                              <motion.div
+                              <div
                                 key={`${activeQ.id}_pt_${idx}`}
                                 ref={el => {
                                   ptRefs.current[idx] = el;
                                 }}
-                                initial={{ opacity: 0, y: 14, scale: 0.97 }}
-                                animate={{
-                                  opacity: 1,
-                                  y: 0,
-                                  scale: activeCueIdx === idx ? 1.015 : 1,
-                                }}
-                                transition={{
-                                  duration: 0.28,
-                                  delay: stepLimit >= 99 ? idx * 0.055 : 0,
-                                  ease: [0.22, 1, 0.36, 1],
-                                }}
-                                className={`cvps-pt-card${activeCueIdx === idx ? ' is-highlight' : ''}`}
+                                className={`cvps-pt-card${activeCueIdx === idx ? ' is-highlight' : ''}${
+                                  stepLimit < 99 && idx === stepLimit - 1 ? ' cvps-fade-in' : ''
+                                }`}
                                 onClick={() => setActiveCueIdx(idx)}
                               >
                                 <div className="cvps-pt-top">
@@ -848,7 +823,7 @@ export default function CvpMemorizeStudio({
                                 </div>
                                 <div className="cvps-pt-en">{pt.en}</div>
                                 <div className="cvps-pt-ar">{pt.ar}</div>
-                              </motion.div>
+                              </div>
                             ))}
                           </div>
                         </div>
@@ -898,121 +873,105 @@ export default function CvpMemorizeStudio({
                           </div>
 
                           {cardSubMode === 'full' ? (
-                            <GlareHover
-                              mode="click"
-                              glareColor="#f6d59f"
-                              glareOpacity={0.22}
-                              borderRadius="18px"
-                              className="cvps-flip-glare"
+                            <div
+                              className="cvps-flip-scene cvps-flip-full"
+                              role="button"
+                              tabIndex={0}
+                              onClick={() => setFullFlipped(f => !f)}
+                              onKeyDown={e => {
+                                if (e.key === 'Enter' || e.key === ' ') {
+                                  e.preventDefault();
+                                  setFullFlipped(f => !f);
+                                }
+                              }}
                             >
-                              <div
-                                className="cvps-flip-scene cvps-flip-full"
-                                role="button"
-                                tabIndex={0}
-                                onClick={() => setFullFlipped(f => !f)}
-                                onKeyDown={e => {
-                                  if (e.key === 'Enter' || e.key === ' ') {
-                                    e.preventDefault();
-                                    setFullFlipped(f => !f);
-                                  }
-                                }}
-                              >
-                                <div className={`cvps-flip-inner${fullFlipped ? ' is-flipped' : ''}`}>
-                                  <div className="cvps-flip-front">
-                                    <span className="cvpr-pill cvpr-pill-amber">الوش · اضغط لتكشف الإجابة ↻</span>
-                                    <div className="cvps-flip-q-en">{activeQ.q}</div>
-                                    <div className="cvps-flip-q-ar">{activeQ.q_ar}</div>
-                                    {showCardHints && (
-                                      <div className="cvps-story-box" style={{ width: '100%' }}>
-                                        <span className="cvps-story-tag">الرابط الصوتي</span>
-                                        <div className="cvps-story-phrase">{renderCue(activeQ.story_hook)}</div>
-                                      </div>
-                                    )}
-                                  </div>
-                                  <div className="cvps-flip-back">
-                                    <span className="cvpr-pill cvpr-pill-green">الضهر · الإجابة النموذجية</span>
-                                    {activeQ.table_html && (
-                                      <div
-                                        className="cvpr-body"
-                                        style={{ width: '100%' }}
-                                        dangerouslySetInnerHTML={{ __html: activeQ.table_html }}
-                                      />
-                                    )}
-                                    <div className="cvps-pts-grid" style={{ width: '100%' }}>
-                                      {points.map((pt, idx) => (
-                                        <div key={idx} className="cvps-pt-card" style={{ padding: '8px 10px' }}>
-                                          <div className="cvps-pt-top">
-                                            <span className="cvps-pt-idx">{idx + 1}</span>
-                                            <span className="cvps-pt-cue">{renderCue(pt.cue)}</span>
-                                          </div>
-                                          <div className="cvps-pt-en">{pt.en}</div>
-                                          <div className="cvps-pt-ar">{pt.ar}</div>
-                                        </div>
-                                      ))}
+                              <div className={`cvps-flip-inner${fullFlipped ? ' is-flipped' : ''}`}>
+                                <div className="cvps-flip-front">
+                                  <span className="cvpr-pill cvpr-pill-amber">الوش · اضغط لتكشف الإجابة ↻</span>
+                                  <div className="cvps-flip-q-en">{activeQ.q}</div>
+                                  <div className="cvps-flip-q-ar">{activeQ.q_ar}</div>
+                                  {showCardHints && (
+                                    <div className="cvps-story-box" style={{ width: '100%' }}>
+                                      <span className="cvps-story-tag">الرابط الصوتي</span>
+                                      <div className="cvps-story-phrase">{renderCue(activeQ.story_hook)}</div>
                                     </div>
+                                  )}
+                                </div>
+                                <div className="cvps-flip-back">
+                                  <span className="cvpr-pill cvpr-pill-green">الضهر · الإجابة النموذجية</span>
+                                  {activeQ.table_html && (
+                                    <div
+                                      className="cvpr-body"
+                                      style={{ width: '100%' }}
+                                      dangerouslySetInnerHTML={{ __html: activeQ.table_html }}
+                                    />
+                                  )}
+                                  <div className="cvps-pts-grid" style={{ width: '100%' }}>
+                                    {points.map((pt, idx) => (
+                                      <div key={idx} className="cvps-pt-card" style={{ padding: '8px 10px' }}>
+                                        <div className="cvps-pt-top">
+                                          <span className="cvps-pt-idx">{idx + 1}</span>
+                                          <span className="cvps-pt-cue">{renderCue(pt.cue)}</span>
+                                        </div>
+                                        <div className="cvps-pt-en">{pt.en}</div>
+                                        <div className="cvps-pt-ar">{pt.ar}</div>
+                                      </div>
+                                    ))}
                                   </div>
                                 </div>
                               </div>
-                            </GlareHover>
+                            </div>
                           ) : (
                             <div className="cvps-flip-grid">
                               {points.map((pt, idx) => {
                                 const isFlip = !!flippedPts[idx];
                                 return (
-                                  <GlareHover
+                                  <div
                                     key={`${activeQ.id}_fc_${idx}`}
-                                    mode="click"
-                                    glareColor="#f6d59f"
-                                    glareOpacity={0.2}
-                                    borderRadius="16px"
-                                    className="cvps-flip-glare"
-                                  >
-                                    <div
-                                      className="cvps-flip-scene"
-                                      role="button"
-                                      tabIndex={0}
-                                      onClick={() =>
-                                        setFlippedPts(p => ({ ...p, [idx]: !p[idx] }))
+                                    className="cvps-flip-scene"
+                                    role="button"
+                                    tabIndex={0}
+                                    onClick={() =>
+                                      setFlippedPts(p => ({ ...p, [idx]: !p[idx] }))
+                                    }
+                                    onKeyDown={e => {
+                                      if (e.key === 'Enter' || e.key === ' ') {
+                                        e.preventDefault();
+                                        setFlippedPts(p => ({ ...p, [idx]: !p[idx] }));
                                       }
-                                      onKeyDown={e => {
-                                        if (e.key === 'Enter' || e.key === ' ') {
-                                          e.preventDefault();
-                                          setFlippedPts(p => ({ ...p, [idx]: !p[idx] }));
-                                        }
-                                      }}
-                                    >
-                                      <div className={`cvps-flip-inner${isFlip ? ' is-flipped' : ''}`}>
-                                        <div className="cvps-flip-front">
-                                          <div className="cvps-pt-top" style={{ width: '100%', justifyContent: 'space-between' }}>
-                                            <span className="cvps-pt-idx">{idx + 1}</span>
-                                            <span className="cvpr-pill cvpr-pill-amber">
-                                              اضغط ↻
-                                            </span>
-                                          </div>
-                                          {showCardHints ? (
-                                            <div className="cvps-flip-cue-big">{renderCue(pt.cue)}</div>
-                                          ) : (
-                                            <div className="cvps-flip-cue-big" style={{ color: 'var(--muted)' }}>
-                                              نقطة #{idx + 1} — فاكرها؟
-                                            </div>
-                                          )}
-                                          <div className="cvps-pt-ar" style={{ textAlign: 'center' }}>
-                                            {pt.ar}
-                                          </div>
+                                    }}
+                                  >
+                                    <div className={`cvps-flip-inner${isFlip ? ' is-flipped' : ''}`}>
+                                      <div className="cvps-flip-front">
+                                        <div className="cvps-pt-top" style={{ width: '100%', justifyContent: 'space-between' }}>
+                                          <span className="cvps-pt-idx">{idx + 1}</span>
+                                          <span className="cvpr-pill cvpr-pill-amber">
+                                            اضغط ↻
+                                          </span>
                                         </div>
-                                        <div className="cvps-flip-back">
-                                          <div className="cvps-pt-top" style={{ width: '100%', justifyContent: 'space-between' }}>
-                                            <span className="cvps-pt-cue">{renderCue(pt.cue)}</span>
-                                            <span className="cvpr-pill cvpr-pill-green">EN</span>
+                                        {showCardHints ? (
+                                          <div className="cvps-flip-cue-big">{renderCue(pt.cue)}</div>
+                                        ) : (
+                                          <div className="cvps-flip-cue-big" style={{ color: 'var(--muted)' }}>
+                                            نقطة #{idx + 1} — فاكرها؟
                                           </div>
-                                          <div className="cvps-flip-en-big">{pt.en}</div>
-                                          <div className="cvps-pt-ar" style={{ textAlign: 'center' }}>
-                                            {pt.ar}
-                                          </div>
+                                        )}
+                                        <div className="cvps-pt-ar" style={{ textAlign: 'center' }}>
+                                          {pt.ar}
+                                        </div>
+                                      </div>
+                                      <div className="cvps-flip-back">
+                                        <div className="cvps-pt-top" style={{ width: '100%', justifyContent: 'space-between' }}>
+                                          <span className="cvps-pt-cue">{renderCue(pt.cue)}</span>
+                                          <span className="cvpr-pill cvpr-pill-green">EN</span>
+                                        </div>
+                                        <div className="cvps-flip-en-big">{pt.en}</div>
+                                        <div className="cvps-pt-ar" style={{ textAlign: 'center' }}>
+                                          {pt.ar}
                                         </div>
                                       </div>
                                     </div>
-                                  </GlareHover>
+                                  </div>
                                 );
                               })}
                             </div>
@@ -1073,44 +1032,35 @@ export default function CvpMemorizeStudio({
                           )}
 
                           {/* Optional Step 1: Recall Phonetic Story First */}
-                          <AnimatePresence initial={false}>
-                            {storyWarmupOpen && (
-                              <motion.div
-                                initial={{ opacity: 0, height: 0 }}
-                                animate={{ opacity: 1, height: 'auto' }}
-                                exit={{ opacity: 0, height: 0 }}
-                                style={{ overflow: 'hidden' }}
-                              >
-                                <div className="cvps-write-box">
-                                  <label className="cvps-write-lbl">
-                                    الخطوة 1 (اختياري): اكتب الرابط الصوتي أو الكلمات اللي فاكرك بيها بالعربي
-                                  </label>
-                                  <textarea
-                                    className="cvps-textarea"
-                                    rows={2}
-                                    dir="rtl"
-                                    placeholder="مثلاً: بريء وطري، برسيم، برج راسه، نكش، طباخ، برنس وفيزا..."
-                                    value={storyText}
-                                    onChange={e => setStoryText(e.target.value)}
-                                  />
-                                  {storyGrade && (
-                                    <div className="cvps-cue-strip">
-                                      {points.map((pt, i) => (
-                                        <span
-                                          key={i}
-                                          className={`cvps-cue-pill${
-                                            storyGrade.matchedCues[i] ? ' is-hit' : ' is-miss'
-                                          }`}
-                                        >
-                                          {storyGrade.matchedCues[i] ? '✓' : '✗'} {renderCue(pt.cue)}
-                                        </span>
-                                      ))}
-                                    </div>
-                                  )}
+                          {storyWarmupOpen && (
+                            <div className="cvps-write-box cvps-fade-in">
+                              <label className="cvps-write-lbl">
+                                الخطوة 1 (اختياري): اكتب الرابط الصوتي أو الكلمات اللي فاكرك بيها بالعربي
+                              </label>
+                              <textarea
+                                className="cvps-textarea"
+                                rows={2}
+                                dir="rtl"
+                                placeholder="مثلاً: بريء وطري، برسيم، برج راسه، نكش، طباخ، برنس وفيزا..."
+                                value={storyText}
+                                onChange={e => setStoryText(e.target.value)}
+                              />
+                              {storyGrade && (
+                                <div className="cvps-cue-strip">
+                                  {points.map((pt, i) => (
+                                    <span
+                                      key={i}
+                                      className={`cvps-cue-pill${
+                                        storyGrade.matchedCues[i] ? ' is-hit' : ' is-miss'
+                                      }`}
+                                    >
+                                      {storyGrade.matchedCues[i] ? '✓' : '✗'} {renderCue(pt.cue)}
+                                    </span>
+                                  ))}
                                 </div>
-                              </motion.div>
-                            )}
-                          </AnimatePresence>
+                              )}
+                            </div>
+                          )}
 
                           {/* Free Recall Textarea OR Cue-by-Cue Inputs */}
                           {writeSub === 'free' ? (
@@ -1197,80 +1147,71 @@ export default function CvpMemorizeStudio({
                           </div>
 
                           {/* Instant Grading Feedback Cards */}
-                          <AnimatePresence>
-                            {gradeResult && (
-                              <motion.div
-                                initial={{ opacity: 0, y: 12, scale: 0.98 }}
-                                animate={{ opacity: 1, y: 0, scale: 1 }}
-                                exit={{ opacity: 0 }}
-                                transition={{ duration: 0.28 }}
-                                className="cvps-grade-panel"
-                              >
-                                <div className="cvps-score-header">
-                                  <div>
-                                    <div className="cvps-score-title">
-                                      نتيجتك: <span className="cvpr-en">{gradeResult.scorePct}%</span>
-                                    </div>
-                                    <div className="cvps-score-sub">
-                                      صح كامل: <b>{gradeResult.correctCount}</b> · ناقص جزء:{' '}
-                                      <b>{gradeResult.partialCount}</b> · نسيتها:{' '}
-                                      <b>
-                                        {gradeResult.total -
-                                          gradeResult.correctCount -
-                                          gradeResult.partialCount}
-                                      </b>{' '}
-                                      من {gradeResult.total}
-                                    </div>
+                          {gradeResult && (
+                            <div className="cvps-grade-panel cvps-fade-in">
+                              <div className="cvps-score-header">
+                                <div>
+                                  <div className="cvps-score-title">
+                                    نتيجتك: <span className="cvpr-en">{gradeResult.scorePct}%</span>
                                   </div>
-                                  <div className="cvps-score-ring">
-                                    <span>{gradeResult.scorePct}%</span>
+                                  <div className="cvps-score-sub">
+                                    صح كامل: <b>{gradeResult.correctCount}</b> · ناقص جزء:{' '}
+                                    <b>{gradeResult.partialCount}</b> · نسيتها:{' '}
+                                    <b>
+                                      {gradeResult.total -
+                                        gradeResult.correctCount -
+                                        gradeResult.partialCount}
+                                    </b>{' '}
+                                    من {gradeResult.total}
                                   </div>
                                 </div>
+                                <div className="cvps-score-ring">
+                                  <span>{gradeResult.scorePct}%</span>
+                                </div>
+                              </div>
 
-                                <div className="cvps-pts-grid">
-                                  {gradeResult.results.map(r => (
-                                    <div
-                                      key={r.index}
-                                      className={`cvps-grade-card is-${r.status}`}
-                                    >
-                                      <div className="cvps-pt-top" style={{ justifyContent: 'space-between' }}>
-                                        <span className="cvps-grade-badge">
-                                          {r.status === 'correct' ? (
-                                            <>
-                                              <CheckCircle2 size={14} /> صح
-                                            </>
-                                          ) : r.status === 'partial' ? (
-                                            <>
-                                              <AlertCircle size={14} /> ناقص جزء
-                                            </>
-                                          ) : (
-                                            <>
-                                              <XCircle size={14} /> نسيتها
-                                            </>
-                                          )}
-                                        </span>
-                                        <span className="cvps-pt-cue">{renderCue(r.point.cue)}</span>
-                                      </div>
-                                      <div className="cvps-pt-en">{r.point.en}</div>
-                                      <div className="cvps-pt-ar">{r.point.ar}</div>
-                                      {r.matchedTerms.length > 0 && (
-                                        <div className="cvps-matched-line">
-                                          لقطها من:{' '}
-                                          <span className="cvpr-en">
-                                            {r.matchedTerms.slice(0, 4).join(' · ')}
-                                          </span>
-                                        </div>
-                                      )}
+                              <div className="cvps-pts-grid">
+                                {gradeResult.results.map(r => (
+                                  <div
+                                    key={r.index}
+                                    className={`cvps-grade-card is-${r.status}`}
+                                  >
+                                    <div className="cvps-pt-top" style={{ justifyContent: 'space-between' }}>
+                                      <span className="cvps-grade-badge">
+                                        {r.status === 'correct' ? (
+                                          <>
+                                            <CheckCircle2 size={14} /> صح
+                                          </>
+                                        ) : r.status === 'partial' ? (
+                                          <>
+                                            <AlertCircle size={14} /> ناقص جزء
+                                          </>
+                                        ) : (
+                                          <>
+                                            <XCircle size={14} /> نسيتها
+                                          </>
+                                        )}
+                                      </span>
+                                      <span className="cvps-pt-cue">{renderCue(r.point.cue)}</span>
                                     </div>
-                                  ))}
-                                </div>
-                              </motion.div>
-                            )}
-                          </AnimatePresence>
+                                    <div className="cvps-pt-en">{r.point.en}</div>
+                                    <div className="cvps-pt-ar">{r.point.ar}</div>
+                                    {r.matchedTerms.length > 0 && (
+                                      <div className="cvps-matched-line">
+                                        لقطها من:{' '}
+                                        <span className="cvpr-en">
+                                          {r.matchedTerms.slice(0, 4).join(' · ')}
+                                        </span>
+                                      </div>
+                                    )}
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                          )}
                         </div>
                       )}
-                    </motion.div>
-                  </AnimatePresence>
+                    </div>
 
                   {/* Bottom Thumb Navigation */}
                   <div className="cvps-footer-nav">
@@ -1310,7 +1251,7 @@ export default function CvpMemorizeStudio({
                     </button>
                   </div>
                 </div>
-              </BorderGlow>
+              </div>
             </div>
           )}
         </div>

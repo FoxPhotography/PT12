@@ -1,6 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'motion/react';
 import {
   Search,
   X,
@@ -17,18 +16,13 @@ import {
   Stethoscope,
   ClipboardList,
   Download,
+  Check,
 } from 'lucide-react';
-import BorderGlow from '../components/rb/BorderGlow';
-import ShinyText from '../components/rb/ShinyText';
-import BlurText from '../components/rb/BlurText';
-import CountUp from '../components/rb/CountUp';
-import SpotlightCard from '../components/rb/SpotlightCard';
 import Stack from '../components/rb/Stack';
 import CvpMemorizeStudio, { type StudioCase } from '../components/pt/CvpMemorizeStudio';
 import {
   SegmentedControl,
   TabPillBar,
-  CheckboxDoneChip,
 } from '../components/db/MotionPrimitives';
 import '../styles/cvp-rescue.css';
 
@@ -218,6 +212,60 @@ function formatTimer(sec: number) {
   return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
 }
 
+function DoneChip({
+  checked,
+  labelChecked = 'حفظته',
+  labelUnchecked = 'علّم حفظته',
+  onToggle,
+}: {
+  checked: boolean;
+  labelChecked?: string;
+  labelUnchecked?: string;
+  onToggle: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      role="checkbox"
+      aria-checked={checked}
+      className={`done-toggle${checked ? ' is-done' : ''}`}
+      onClick={e => {
+        e.stopPropagation();
+        onToggle();
+      }}
+    >
+      <Check size={12} />
+      <span>{checked ? labelChecked : labelUnchecked}</span>
+    </button>
+  );
+}
+
+function SprintTimerButton() {
+  const [timerSec, setTimerSec] = useState(7200);
+  const [timerOn, setTimerOn] = useState(false);
+
+  useEffect(() => {
+    if (!timerOn) return;
+    const id = window.setInterval(() => {
+      setTimerSec(prev => (prev > 0 ? prev - 1 : 0));
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [timerOn]);
+
+  return (
+    <button
+      type="button"
+      className={`cvpr-timer-pill${timerOn ? ' is-running' : ''}`}
+      onClick={() => setTimerOn(t => !t)}
+      title="تايمر خطة الساعتين"
+    >
+      {timerOn ? <Pause size={13} /> : <Play size={13} />}
+      <Clock size={13} />
+      <span>{formatTimer(timerSec)}</span>
+    </button>
+  );
+}
+
 export default function CvpFinalRescuePage({
   externalTab,
   onSyncTab,
@@ -255,10 +303,8 @@ export default function CvpFinalRescuePage({
   const [mhr, setMhr] = useState(180);
   const [pct, setPct] = useState(60);
 
-  // 2-hour sprint timer
-  const [timerSec, setTimerSec] = useState(7200);
-  const [timerOn, setTimerOn] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
+  const deferredQuery = useDeferredValue(query);
 
   useEffect(() => {
     if (externalTab && externalTab !== tab) {
@@ -269,7 +315,7 @@ export default function CvpFinalRescuePage({
   const changeTab = (next: CvpMainTab) => {
     setTab(next);
     onSyncTab?.(next);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   useEffect(() => {
@@ -299,14 +345,6 @@ export default function CvpFinalRescuePage({
       // ignore
     }
   }, [store]);
-
-  useEffect(() => {
-    if (!timerOn) return;
-    const id = window.setInterval(() => {
-      setTimerSec(prev => (prev > 0 ? prev - 1 : 0));
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, [timerOn]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -383,7 +421,7 @@ export default function CvpFinalRescuePage({
   const resetQuizOnly = () => {
     setStore(prev => ({ ...prev, quiz: {}, wrongFirst: {} }));
     setOnlyWrong(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   const resetAll = () => {
@@ -393,7 +431,7 @@ export default function CvpFinalRescuePage({
     setOnlyWrong(false);
   };
 
-  const qLower = query.trim().toLowerCase();
+  const qLower = deferredQuery.trim().toLowerCase();
 
   const predMcqs = useMemo(() => {
     if (!data) return [];
@@ -416,6 +454,116 @@ export default function CvpFinalRescuePage({
     const done = c16DoneCount + l53DoneCount + mcqDoneCount;
     return total ? Math.round((done / total) * 100) : 0;
   }, [data, c16TotalQs, c16DoneCount, l53DoneCount, mcqDoneCount]);
+
+  // Filtered views memoized per active tab so switching tabs or toggling chips skips inactive work
+  const labibGrouped = useMemo(() => {
+    if (!data || tab !== 'labib53') return [] as { sec: number; title: string; items: LabibItem[] }[];
+    const filteredLabib = data.labib53.filter(x => {
+      if (l53Filter === 'priority' && !x.is_priority_top5) return false;
+      if (l53Filter === 's14' && (x.sec < 1 || x.sec > 4)) return false;
+      if (l53Filter === 's58' && (x.sec < 5 || x.sec > 8)) return false;
+      if (l53Filter === 's910' && x.sec < 9) return false;
+      if (l53Filter === 'unsaved' && store.l53[x.num]) return false;
+      if (!qLower) return true;
+      const mStr = x.mnemonics.map(m => `${m.phrase} ${m.items.map(i => i.en).join(' ')}`).join(' ');
+      return `${x.num} ${x.sec_title} ${x.q} ${x.ans_html} ${mStr} ${x.tip || ''}`
+        .toLowerCase()
+        .includes(qLower);
+    });
+    const groups: { sec: number; title: string; items: LabibItem[] }[] = [];
+    for (const item of filteredLabib) {
+      const last = groups[groups.length - 1];
+      if (last && last.sec === item.sec) last.items.push(item);
+      else groups.push({ sec: item.sec, title: item.sec_title, items: [item] });
+    }
+    return groups;
+  }, [data, tab, l53Filter, store.l53, qLower]);
+
+  const { predQuizAnswered, predQuizRight, predMarkOutOf30 } = useMemo(() => {
+    if (tab !== 'predicted') {
+      return { predQuizAnswered: 0, predQuizRight: 0, predMarkOutOf30: '0.00' };
+    }
+    let answered = 0;
+    let right = 0;
+    for (const m of predMcqs) {
+      const picked = store.quiz[m.uid];
+      if (picked !== undefined) {
+        answered++;
+        if (picked === m.correctIndex) right++;
+      }
+    }
+    return {
+      predQuizAnswered: answered,
+      predQuizRight: right,
+      predMarkOutOf30: ((right * 30) / 80).toFixed(2),
+    };
+  }, [tab, predMcqs, store.quiz]);
+
+  const visiblePredMcqs = useMemo(() => {
+    if (tab !== 'predicted') return [];
+    return predMcqs.filter(m => {
+      if (onlyWrong && store.quiz[m.uid] !== undefined && store.quiz[m.uid] === m.correctIndex) return false;
+      if (onlyWrong && store.quiz[m.uid] === undefined) return false;
+      if (!qLower) return true;
+      return `${m.text} ${m.options.join(' ')} ${m.hook} ${m.correction} ${m.sources.join(' ')}`
+        .toLowerCase()
+        .includes(qLower);
+    });
+  }, [tab, predMcqs, onlyWrong, store.quiz, qLower]);
+
+  const visibleWritten = useMemo(() => {
+    if (!data || tab !== 'written') return [];
+    return data.written.filter(w => {
+      if (wrFilter === 't1' && w.tier !== 'tier1') return false;
+      if (wrFilter === 'past' && !w.in_past_written) return false;
+      if (wrFilter === 'pt12' && !w.in_pt12_book) return false;
+      if (!qLower) return true;
+      const mStr = w.mnemonics.map(m => `${m.phrase} ${m.items.map(i => i.en).join(' ')}`).join(' ');
+      return `${w.title} ${w.past_tag} ${w.html} ${mStr} ${w.tip}`.toLowerCase().includes(qLower);
+    });
+  }, [data, tab, wrFilter, qLower]);
+
+  const visibleBankMcqs = useMemo(() => {
+    if (!data || tab !== 'mcq') return [];
+    return data.mcqs.filter(m => {
+      if (mcqFilter === 'pt11' && !m.pt11) return false;
+      if (mcqFilter === 'pt10' && !m.pt10) return false;
+      if (mcqFilter === 'pt12' && !m.pt12) return false;
+      if (mcqFilter === 'fixes' && !m.correction) return false;
+      if (mcqFilter === 'unsaved' && store.saved[m.uid]) return false;
+      if (mcqFilter === 'wrong' && !(store.quiz[m.uid] !== undefined && store.quiz[m.uid] !== m.correctIndex)) return false;
+      if (!qLower) return true;
+      return `${m.num} ${m.text} ${m.options.join(' ')} ${m.hook} ${m.correction} ${m.sources.join(' ')}`
+        .toLowerCase()
+        .includes(qLower);
+    });
+  }, [data, tab, mcqFilter, store.saved, store.quiz, qLower]);
+
+  const { bankQuizAnswered, bankQuizRight } = useMemo(() => {
+    if (tab !== 'mcq') return { bankQuizAnswered: 0, bankQuizRight: 0 };
+    let answered = 0;
+    let right = 0;
+    for (const m of visibleBankMcqs) {
+      const picked = store.quiz[m.uid];
+      if (picked !== undefined) {
+        answered++;
+        if (picked === m.correctIndex) right++;
+      }
+    }
+    return { bankQuizAnswered: answered, bankQuizRight: right };
+  }, [tab, visibleBankMcqs, store.quiz]);
+
+  const visibleCards = useMemo(() => {
+    if (!data || tab !== 'hub' || hubSub !== 'cards') return [];
+    const orderedCards = (cardOrder.length ? cardOrder : data.flashcards.map((_, i) => i)).map(
+      i => data.flashcards[i]
+    );
+    return orderedCards.filter(c => {
+      if (cardCat !== 'all' && c.cat !== cardCat) return false;
+      if (!qLower) return true;
+      return `${c.cat} ${c.q} ${c.ans.join(' ')} ${c.note}`.toLowerCase().includes(qLower);
+    });
+  }, [data, tab, hubSub, cardOrder, cardCat, qLower]);
 
   if (loadErr) {
     return (
@@ -443,12 +591,9 @@ export default function CvpFinalRescuePage({
     const showOpts = !!expandedOpts[it.uid];
 
     return (
-      <SpotlightCard
+      <article
         key={it.uid}
         className={`cvpr-card${isSaved ? ' is-done' : ''}`}
-        spotlightColor="rgba(232, 210, 181, 0.18)"
-        intensity={0.11}
-        borderGlow={0.35}
       >
         <div className="cvpr-card-head">
           <div className="cvpr-badges">
@@ -456,7 +601,7 @@ export default function CvpFinalRescuePage({
             <span className={`cvpr-pill ${badgeCls(it.badge_kind)}`}>{it.prob_label}</span>
             {it.correction && <span className="cvpr-pill cvpr-pill-hot">تعديل</span>}
           </div>
-          <CheckboxDoneChip
+          <DoneChip
             checked={isSaved}
             labelChecked="حفظته"
             labelUnchecked="احفظه"
@@ -528,105 +673,26 @@ export default function CvpFinalRescuePage({
             {answered && it.correction && <div className="cvpr-fix">{it.correction}</div>}
           </>
         )}
-      </SpotlightCard>
+      </article>
     );
   };
 
-  // Filtered views
-  const filteredLabib = data.labib53.filter(x => {
-    if (l53Filter === 'priority' && !x.is_priority_top5) return false;
-    if (l53Filter === 's14' && (x.sec < 1 || x.sec > 4)) return false;
-    if (l53Filter === 's58' && (x.sec < 5 || x.sec > 8)) return false;
-    if (l53Filter === 's910' && x.sec < 9) return false;
-    if (l53Filter === 'unsaved' && store.l53[x.num]) return false;
-    if (!qLower) return true;
-    const mStr = x.mnemonics.map(m => `${m.phrase} ${m.items.map(i => i.en).join(' ')}`).join(' ');
-    return `${x.num} ${x.sec_title} ${x.q} ${x.ans_html} ${mStr} ${x.tip || ''}`
-      .toLowerCase()
-      .includes(qLower);
-  });
-
-  const labibGrouped: { sec: number; title: string; items: LabibItem[] }[] = [];
-  for (const item of filteredLabib) {
-    const last = labibGrouped[labibGrouped.length - 1];
-    if (last && last.sec === item.sec) last.items.push(item);
-    else labibGrouped.push({ sec: item.sec, title: item.sec_title, items: [item] });
-  }
-
-  const predQuizAnswered = predMcqs.filter(m => store.quiz[m.uid] !== undefined).length;
-  const predQuizRight = predMcqs.filter(m => store.quiz[m.uid] === m.correctIndex).length;
-  const predMarkOutOf30 = ((predQuizRight * 30) / 80).toFixed(2);
-
-  const visiblePredMcqs = predMcqs.filter(m => {
-    if (onlyWrong && store.quiz[m.uid] !== undefined && store.quiz[m.uid] === m.correctIndex) return false;
-    if (onlyWrong && store.quiz[m.uid] === undefined) return false;
-    if (!qLower) return true;
-    return `${m.text} ${m.options.join(' ')} ${m.hook} ${m.correction} ${m.sources.join(' ')}`
-      .toLowerCase()
-      .includes(qLower);
-  });
-
-  const visibleWritten = data.written.filter(w => {
-    if (wrFilter === 't1' && w.tier !== 'tier1') return false;
-    if (wrFilter === 'past' && !w.in_past_written) return false;
-    if (wrFilter === 'pt12' && !w.in_pt12_book) return false;
-    if (!qLower) return true;
-    const mStr = w.mnemonics.map(m => `${m.phrase} ${m.items.map(i => i.en).join(' ')}`).join(' ');
-    return `${w.title} ${w.past_tag} ${w.html} ${mStr} ${w.tip}`.toLowerCase().includes(qLower);
-  });
-
-  const visibleBankMcqs = data.mcqs.filter(m => {
-    if (mcqFilter === 'pt11' && !m.pt11) return false;
-    if (mcqFilter === 'pt10' && !m.pt10) return false;
-    if (mcqFilter === 'pt12' && !m.pt12) return false;
-    if (mcqFilter === 'fixes' && !m.correction) return false;
-    if (mcqFilter === 'unsaved' && store.saved[m.uid]) return false;
-    if (mcqFilter === 'wrong' && !(store.quiz[m.uid] !== undefined && store.quiz[m.uid] !== m.correctIndex)) return false;
-    if (!qLower) return true;
-    return `${m.num} ${m.text} ${m.options.join(' ')} ${m.hook} ${m.correction} ${m.sources.join(' ')}`
-      .toLowerCase()
-      .includes(qLower);
-  });
-
-  const bankQuizAnswered = visibleBankMcqs.filter(m => store.quiz[m.uid] !== undefined).length;
-  const bankQuizRight = visibleBankMcqs.filter(m => store.quiz[m.uid] === m.correctIndex).length;
-
   const cardCats = ['all', 'ECG & أرقام', 'Rehab & أرقام', 'Chest & أرقام', 'Cardio & جراحة', 'ICU & تصحيحات', 'Vascular PT12'];
-  const orderedCards = (cardOrder.length ? cardOrder : data.flashcards.map((_, i) => i)).map(
-    i => data.flashcards[i]
-  );
-  const visibleCards = orderedCards.filter(c => {
-    if (cardCat !== 'all' && c.cat !== cardCat) return false;
-    if (!qLower) return true;
-    return `${c.cat} ${c.q} ${c.ans.join(' ')} ${c.note}`.toLowerCase().includes(qLower);
-  });
   const safeCardIdx = visibleCards.length ? cardIdx % visibleCards.length : 0;
 
   const karvTarget = Math.round(rhr + (pct / 100) * (mhr - rhr));
 
   return (
     <div className="cvpr-page">
-      {/* 1. REACT BITS HERO */}
-      <BorderGlow
-        className="cvpr-hero-glow"
-        colors={['#8a2a1f', '#e8b878', '#c2d09f']}
-        backgroundColor="#262721"
-        borderRadius={22}
-        glowRadius={32}
-        glowIntensity={0.65}
-        fillOpacity={0.22}
-        animated
-      >
+      {/* 1. LIGHTWEIGHT PIVOT HERO */}
+      <div className="cvpr-hero-shell">
         <section className="cvpr-hero">
           <div className="cvpr-hero-top">
             <div className="cvpr-status-pill">
               <span className="cvpr-dot" aria-hidden="true" />
-              <ShinyText
-                text="استوديو الحفظ التفاعلي · 16 Case رسمية بالعربي والإنجليزي + تسميع بالكتابة"
-                color="#e8d2b5"
-                shineColor="#fff4de"
-                speed={4}
-              />
+              <span className="cvpr-status-text">
+                استوديو الحفظ التفاعلي · 16 Case رسمية بالعربي والإنجليزي + تسميع بالكتابة
+              </span>
             </div>
             <div className="cvpr-hero-links">
               <a
@@ -647,15 +713,7 @@ export default function CvpFinalRescuePage({
           </div>
 
           <h1 className="cvpr-hero-title">
-            <BlurText
-              text="استوديو حفظ الباطنة — خطوة بخطوة + كاردات 3D + تسميع بالكتابة"
-              trigger="load"
-              animateBy="words"
-              delay={22}
-              stepDuration={0.22}
-              distance={18}
-              blur={6}
-            />
+            استوديو حفظ الباطنة — خطوة بخطوة + كاردات 3D + تسميع بالكتابة
           </h1>
 
           <p className="cvpr-hero-sub">
@@ -664,27 +722,19 @@ export default function CvpFinalRescuePage({
 
           <div className="cvpr-kpi-grid">
             <div className="cvpr-kpi">
-              <div className="cvpr-kpi-num">
-                <CountUp to={data.stats.officialCases} trigger="load" duration={0.85} />
-              </div>
+              <div className="cvpr-kpi-num">{data.stats.officialCases}</div>
               <div className="cvpr-kpi-lbl">Case رسمية مرتبة بالأهمية</div>
             </div>
             <div className="cvpr-kpi">
-              <div className="cvpr-kpi-num">
-                <CountUp to={data.stats.labib53} trigger="load" duration={0.9} />
-              </div>
+              <div className="cvpr-kpi-num">{data.stats.labib53}</div>
               <div className="cvpr-kpi-lbl">سؤال ملف د. لبيب (بالزتونة)</div>
             </div>
             <div className="cvpr-kpi">
-              <div className="cvpr-kpi-num">
-                <CountUp to={80} trigger="load" duration={0.95} />
-              </div>
+              <div className="cvpr-kpi-num">80</div>
               <div className="cvpr-kpi-lbl">MCQ بابل شيت (30 درجة)</div>
             </div>
             <div className="cvpr-kpi">
-              <div className="cvpr-kpi-num">
-                <CountUp to={overallPct} suffix="%" trigger="load" duration={0.85} />
-              </div>
+              <div className="cvpr-kpi-num">{overallPct}%</div>
               <div className="cvpr-kpi-lbl">نسبة إنجازك الإجمالية</div>
             </div>
           </div>
@@ -704,43 +754,34 @@ export default function CvpFinalRescuePage({
                 size={16}
                 style={{
                   transform: alertOpen ? 'rotate(180deg)' : 'rotate(0)',
-                  transition: 'transform 0.2s ease',
+                  transition: 'transform 0.16s ease',
                 }}
               />
             </button>
-            <AnimatePresence initial={false}>
-              {alertOpen && (
-                <motion.div
-                  className="cvpr-alert-body"
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  exit={{ opacity: 0, height: 0 }}
-                  transition={{ duration: 0.22 }}
-                  style={{ overflow: 'hidden' }}
-                >
-                  <ul>
-                    <li>
-                      <b>التأكيد الرسمي (2 يناير · 12:13 ص):</b> محمد هاني أكد إن <b>الملفين معانا</b>: ملف الـ{' '}
-                      <span className="cvpr-en"><b>53</b></span> سؤال + ملف الـ <span className="cvpr-en"><b>16 Cases</b></span> (<span className="cvpr-en">10 Lung + 6 Cardiac</span>) — والامتحان ثابت: <span className="cvpr-en"><b>80 MCQ</b></span> (30 درجة) + <span className="cvpr-en"><b>2 Cases × 5</b></span> ريتن (20 درجة).
-                    </li>
-                    <li>
-                      <b>اكتشاف التطابق القاتل:</b> <span className="cvpr-en"><b>Lung Case 1 (COPD/Emphysema)</b></span> مطابقة{' '}
-                      <b>5/5</b> لملف 31 ديسمبر (<span className="cvpr-en">Q25, Q26, Q40, Q47–49</span>)، و<span className="cvpr-en"><b>Lung Case 6 (Lung Abscess RUL)</b></span> مطابقة <b>4/4</b> لآخر <span className="cvpr-en">Section 10 (Q28, Q50–53)</span>!
-                    </li>
-                    <li>
-                      <b>أقل عدد تذاكره وتقفّل الـ 20 درجة مقالي:</b> الـ <b>4 Cases بتوع الأولوية القصوى</b> (
-                      <span className="cvpr-en">Lung 1 · Lung 6 · Lung 2 · Cardiac 1</span>) + <b>جدول الـ 4 Phases والـ ECG</b> (يحل <span className="cvpr-en">Cardiac Cases 1–4</span> في 5 دقائق!).
-                    </li>
-                    <li>
-                      <b>ملف الـ 53 سؤال بعد الفلترة:</b> <b>26 سؤالاً</b> متقاطعين مع ملف الـ <span className="cvpr-en">Cases</span> (<span className="cvpr-en">Q11, Q21–31, Q35–36, Q38–41, Q44, Q47–53</span>) و<b>27 سؤالاً</b> يتذاكروا سريع كـ <span className="cvpr-en">MCQ</span>.
-                    </li>
-                  </ul>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {alertOpen && (
+              <div className="cvpr-alert-body cvps-fade-in">
+                <ul>
+                  <li>
+                    <b>التأكيد الرسمي (2 يناير · 12:13 ص):</b> محمد هاني أكد إن <b>الملفين معانا</b>: ملف الـ{' '}
+                    <span className="cvpr-en"><b>53</b></span> سؤال + ملف الـ <span className="cvpr-en"><b>16 Cases</b></span> (<span className="cvpr-en">10 Lung + 6 Cardiac</span>) — والامتحان ثابت: <span className="cvpr-en"><b>80 MCQ</b></span> (30 درجة) + <span className="cvpr-en"><b>2 Cases × 5</b></span> ريتن (20 درجة).
+                  </li>
+                  <li>
+                    <b>اكتشاف التطابق القاتل:</b> <span className="cvpr-en"><b>Lung Case 1 (COPD/Emphysema)</b></span> مطابقة{' '}
+                    <b>5/5</b> لملف 31 ديسمبر (<span className="cvpr-en">Q25, Q26, Q40, Q47–49</span>)، و<span className="cvpr-en"><b>Lung Case 6 (Lung Abscess RUL)</b></span> مطابقة <b>4/4</b> لآخر <span className="cvpr-en">Section 10 (Q28, Q50–53)</span>!
+                  </li>
+                  <li>
+                    <b>أقل عدد تذاكره وتقفّل الـ 20 درجة مقالي:</b> الـ <b>4 Cases بتوع الأولوية القصوى</b> (
+                    <span className="cvpr-en">Lung 1 · Lung 6 · Lung 2 · Cardiac 1</span>) + <b>جدول الـ 4 Phases والـ ECG</b> (يحل <span className="cvpr-en">Cardiac Cases 1–4</span> في 5 دقائق!).
+                  </li>
+                  <li>
+                    <b>ملف الـ 53 سؤال بعد الفلترة:</b> <b>26 سؤالاً</b> متقاطعين مع ملف الـ <span className="cvpr-en">Cases</span> (<span className="cvpr-en">Q11, Q21–31, Q35–36, Q38–41, Q44, Q47–53</span>) و<b>27 سؤالاً</b> يتذاكروا سريع كـ <span className="cvpr-en">MCQ</span>.
+                  </li>
+                </ul>
+              </div>
+            )}
           </div>
         </section>
-      </BorderGlow>
+      </div>
 
       {/* 2. PRIMARY 6 TABS */}
       <div className="cvpr-nav-row">
@@ -811,16 +852,7 @@ export default function CvpFinalRescuePage({
             />
           ) : null}
 
-          <button
-            type="button"
-            className={`cvpr-timer-pill${timerOn ? ' is-running' : ''}`}
-            onClick={() => setTimerOn(t => !t)}
-            title="تايمر خطة الساعتين"
-          >
-            {timerOn ? <Pause size={13} /> : <Play size={13} />}
-            <Clock size={13} />
-            <span>{formatTimer(timerSec)}</span>
-          </button>
+          <SprintTimerButton />
 
           <button
             type="button"
@@ -843,7 +875,7 @@ export default function CvpFinalRescuePage({
           mastered={store.c16}
           onToggleMastered={toggleC16}
           onMarkMastered={markC16}
-          searchQuery={query}
+          searchQuery={deferredQuery}
         />
       )}
 
@@ -897,16 +929,9 @@ export default function CvpFinalRescuePage({
                   const done = !!store.l53[item.num];
                   const isHidden = recallMode && !revealed[`l_${item.num}`];
                   return (
-                    <SpotlightCard
+                    <article
                       key={item.num}
                       className={`cvpr-card${done ? ' is-done' : ''}`}
-                      spotlightColor={
-                        item.is_priority_top5
-                          ? 'rgba(240, 147, 127, 0.2)'
-                          : 'rgba(232, 210, 181, 0.16)'
-                      }
-                      intensity={0.11}
-                      borderGlow={0.38}
                     >
                       <div className="cvpr-card-head">
                         <div className="cvpr-badges">
@@ -918,7 +943,7 @@ export default function CvpFinalRescuePage({
                             <span className="cvpr-pill cvpr-pill-green">جديد/حرج</span>
                           )}
                         </div>
-                        <CheckboxDoneChip
+                        <DoneChip
                           checked={done}
                           labelChecked="حفظته"
                           labelUnchecked="حفظته"
@@ -950,7 +975,7 @@ export default function CvpFinalRescuePage({
                           {item.tip && <div className="cvpr-tip">{item.tip}</div>}
                         </>
                       )}
-                    </SpotlightCard>
+                    </article>
                   );
                 })}
               </div>
@@ -1110,12 +1135,9 @@ export default function CvpFinalRescuePage({
             const tierTxt =
               w.tier === 'tier1' ? 'أولوية قصوى' : w.tier === 'tier2' ? 'مرشّح بقوة' : 'تكملة';
             return (
-              <SpotlightCard
+              <article
                 key={w.id}
                 className="cvpr-card"
-                spotlightColor="rgba(232, 184, 120, 0.16)"
-                intensity={0.11}
-                borderGlow={0.35}
               >
                 <div className="cvpr-card-head">
                   <div className="cvpr-badges">
@@ -1140,7 +1162,7 @@ export default function CvpFinalRescuePage({
                     {w.tip && <div className="cvpr-tip">{w.tip}</div>}
                   </>
                 )}
-              </SpotlightCard>
+              </article>
             );
           })}
         </div>

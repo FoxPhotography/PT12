@@ -1,8 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { Route, Routes, useLocation, useNavigate, useSearchParams, Navigate, Link } from 'react-router-dom';
 import { Home, Search, BookOpen, FileText, Layers, Plus, ClipboardCheck, Brain } from 'lucide-react';
-import HomePage from './pages/HomePage';
-import ExamPage from './pages/ExamPage';
 import type { CvpMainTab } from './pages/CvpFinalRescuePage';
 import PivotBrand from './components/pt/PivotBrand';
 import StaggeredMenu from './components/rb/StaggeredMenu';
@@ -10,6 +8,8 @@ import { BottomBar, type BottomBarItem } from './components/db/MotionPrimitives'
 import { CommandSearchModal } from './components/pt/CommandSearchModal';
 import { CURRENT_YEAR, findExamByRoute } from './data/catalog';
 
+const HomePage = lazy(() => import('./pages/HomePage'));
+const ExamPage = lazy(() => import('./pages/ExamPage'));
 const CvpFinalRescuePage = lazy(() => import('./pages/CvpFinalRescuePage'));
 
 function HtmlStripRedirect() {
@@ -137,57 +137,55 @@ export default function App() {
       </header>
 
       <div className="pt-shell">
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <HomePage
-                onOpenSearch={() => setCmdOpen(true)}
-                onOpenMenu={() => setMenuOpen(true)}
-              />
-            }
-          />
-          <Route path="/index.html" element={<Navigate to="/" replace />} />
-          <Route
-            path="/year-3/ergonomics/final"
-            element={<StandaloneRedirect to="/year-3/ergonomics/final.html" />}
-          />
-          <Route
-            path="/year-3/ergonomics/final-pt11"
-            element={<StandaloneRedirect to="/year-3/ergonomics/final-pt11.html" />}
-          />
-          <Route
-            path="/year-3/therapeutic-exercise/final"
-            element={<StandaloneRedirect to="/year-3/therapeutic-exercise/final.html" />}
-          />
-          <Route
-            path="/year-3/cvp/final"
-            element={
-              <Suspense fallback={<div style={{ padding: 32, textAlign: 'center', color: 'var(--muted)' }}>جاري التحميل...</div>}>
-                <CvpFinalRescuePage externalTab={cvpTab} onSyncTab={setCvpTab} />
-              </Suspense>
-            }
-          />
-          <Route
-            path="/year-3/therapeutic-exercise/final-pt11"
-            element={<StandaloneRedirect to="/year-3/therapeutic-exercise/final-pt11.html" />}
-          />
-          <Route
-            path="*"
-            element={
-              pathname.endsWith('.html') ? (
-                <HtmlStripRedirect />
-              ) : (
-                <ExamPage
+        <Suspense fallback={<div style={{ padding: 32, textAlign: 'center', color: 'var(--muted)' }}>جاري التحميل...</div>}>
+          <Routes>
+            <Route
+              path="/"
+              element={
+                <HomePage
                   onOpenSearch={() => setCmdOpen(true)}
-                  externalMode={examMode}
-                  onSyncBottomMode={setExamMode}
-                  onReportModes={setExamModesAvail}
+                  onOpenMenu={() => setMenuOpen(true)}
                 />
-              )
-            }
-          />
-        </Routes>
+              }
+            />
+            <Route path="/index.html" element={<Navigate to="/" replace />} />
+            <Route
+              path="/year-3/ergonomics/final"
+              element={<StandaloneRedirect to="/year-3/ergonomics/final.html" />}
+            />
+            <Route
+              path="/year-3/ergonomics/final-pt11"
+              element={<StandaloneRedirect to="/year-3/ergonomics/final-pt11.html" />}
+            />
+            <Route
+              path="/year-3/therapeutic-exercise/final"
+              element={<StandaloneRedirect to="/year-3/therapeutic-exercise/final.html" />}
+            />
+            <Route
+              path="/year-3/cvp/final"
+              element={<CvpFinalRescuePage externalTab={cvpTab} onSyncTab={setCvpTab} />}
+            />
+            <Route
+              path="/year-3/therapeutic-exercise/final-pt11"
+              element={<StandaloneRedirect to="/year-3/therapeutic-exercise/final-pt11.html" />}
+            />
+            <Route
+              path="*"
+              element={
+                pathname.endsWith('.html') ? (
+                  <HtmlStripRedirect />
+                ) : (
+                  <ExamPage
+                    onOpenSearch={() => setCmdOpen(true)}
+                    externalMode={examMode}
+                    onSyncBottomMode={setExamMode}
+                    onReportModes={setExamModesAvail}
+                  />
+                )
+              }
+            />
+          </Routes>
+        </Suspense>
       </div>
 
       {/* Mobile-only Bottom Dock (Hidden >= 1024px via CSS) */}

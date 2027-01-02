@@ -41,9 +41,17 @@
   border-radius: 6px;
 }
 
-/* ---------- HERO (BorderGlow + ShinyText + BlurText + CountUp) ---------- */
-.cvpr-hero-glow {
+/* ---------- HERO (Lightweight Pivot Maroon/Gold Shell) ---------- */
+.cvpr-hero-shell {
   width: 100%;
+  border-radius: 22px;
+  background: linear-gradient(155deg, rgba(138, 42, 31, 0.24) 0%, #262721 42%, #22231e 100%);
+  border: 1px solid rgba(232, 184, 120, 0.34);
+  box-shadow: 0 12px 28px -18px rgba(0, 0, 0, 0.6);
+}
+
+.cvpr-status-text {
+  color: #f4dec0;
 }
 
 .cvpr-hero {
@@ -231,17 +239,16 @@
 .cvpr-toolbar {
   position: sticky;
   top: 56px;
-  z-index: 25;
-  background: rgba(43, 44, 38, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  z-index: 35;
+  isolation: isolate;
+  background: #262721;
   border: 1px solid var(--line);
   border-radius: 16px;
   padding: 9px 10px;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  box-shadow: 0 10px 26px -14px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.5);
 }
 
 @media (min-width: 820px) {
@@ -255,6 +262,14 @@
   .cvpr-tool-actions {
     flex-wrap: nowrap;
     flex-shrink: 0;
+  }
+  .cvpr-tool-actions .db-seg {
+    width: auto;
+    flex-shrink: 0;
+  }
+  .cvpr-tool-actions .db-seg-btn {
+    white-space: nowrap;
+    padding-inline: 12px;
   }
 }
 
@@ -517,7 +532,7 @@
   color: var(--muted);
 }
 
-/* ---------- STUDY CARDS (SpotlightCard) ---------- */
+/* ---------- STUDY CARDS (Lightweight + Offscreen Paint Skip) ---------- */
 .cvpr-list {
   display: flex;
   flex-direction: column;
@@ -525,19 +540,25 @@
 }
 
 .cvpr-card {
-  background: var(--card) !important;
-  border: 1px solid var(--line) !important;
-  border-radius: 16px !important;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
   padding: 13px 14px;
   display: flex;
   flex-direction: column;
   gap: 9px;
   min-width: 0;
   max-width: 100%;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 220px;
 }
 
 .cvpr-card.is-done {
-  border-color: rgba(194, 208, 159, 0.42) !important;
+  border-color: rgba(194, 208, 159, 0.42);
+}
+
+.cvpr-page .done-toggle:active {
+  transform: scale(0.95);
 }
 
 .cvpr-card-head {
@@ -901,6 +922,8 @@
   gap: 10px;
   min-width: 0;
   max-width: 100%;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 380px;
 }
 
 .cvpr-case-vignette {
@@ -1022,7 +1045,7 @@
   display: grid;
   grid-template-columns: 1fr;
   transform-style: preserve-3d;
-  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
   min-height: 215px;
 }
 
@@ -1334,8 +1357,46 @@
   max-width: 100%;
 }
 
-.cvps-stage-glow {
+.cvps-stage-shell {
   width: 100%;
+  border-radius: 20px;
+  background: linear-gradient(160deg, rgba(138, 42, 31, 0.18) 0%, #262721 34%, #22231e 100%);
+  border: 1px solid rgba(232, 184, 120, 0.3);
+  box-shadow: 0 10px 26px -18px rgba(0, 0, 0, 0.55);
+}
+
+.cvps-collapse-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@keyframes cvpsEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 5px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes cvpsFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.cvps-stage-enter {
+  animation: cvpsEnter 0.14s ease-out both;
+}
+
+.cvps-fade-in {
+  animation: cvpsFade 0.14s ease-out both;
 }
 
 .cvps-stage {
@@ -1658,12 +1719,6 @@
   }
 }
 
-.cvps-flip-glare {
-  display: block;
-  width: 100%;
-  height: auto !important;
-}
-
 .cvps-flip-scene {
   width: 100%;
   perspective: 1100px;
@@ -1674,7 +1729,7 @@
   display: grid;
   grid-template-columns: 1fr;
   transform-style: preserve-3d;
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .cvps-flip-inner.is-flipped {
@@ -1941,4 +1996,16 @@
   background: rgba(232, 184, 120, 0.18);
   border-color: rgba(232, 184, 120, 0.45);
   color: var(--orange);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cvps-stage-enter,
+  .cvps-fade-in {
+    animation: none;
+  }
+
+  .cvps-flip-inner,
+  .cvpr-fc-3d {
+    transition-duration: 0.08s;
+  }
 }
