@@ -47,7 +47,7 @@ export function CommandSearchModal({
     }
     setTimeout(() => inputRef.current?.focus(), 40);
     if (!cachedIndex) {
-      fetch('/data/search-index.json')
+      fetch(`/data/search-index.json?v=${__APP_BUILD_ID__}`, { cache: 'no-store' })
         .then(r => (r.ok ? r.json() : null))
         .then((data: SearchIndexItem[] | null) => {
           if (Array.isArray(data) && data.length > 0) {

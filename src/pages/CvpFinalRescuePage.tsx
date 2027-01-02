@@ -320,7 +320,7 @@ export default function CvpFinalRescuePage({
 
   useEffect(() => {
     let alive = true;
-    fetch('/data/cvp-final-rescue.json')
+    fetch(`/data/cvp-final-rescue.json?v=${__APP_BUILD_ID__}`, { cache: 'no-store' })
       .then(r => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.json();
@@ -697,7 +697,7 @@ export default function CvpFinalRescuePage({
             <div className="cvpr-hero-links">
               <a
                 className="cvpr-link-pill cvpr-link-pdf"
-                href="/downloads/Pivot_CVP_PT_Written_PT12.pdf"
+                href={`/downloads/Pivot_CVP_PT_Written_PT12.pdf?v=${__APP_BUILD_ID__}`}
                 download
               >
                 <Download size={13} />
@@ -717,7 +717,7 @@ export default function CvpFinalRescuePage({
           </h1>
 
           <p className="cvpr-hero-sub">
-            كل حالة وسؤال ونقطة مشروحة <b>بالعربي والإنجليزي</b> مع <b>الرابط الصوتي</b> القريب من نطق الكلمة الإنجليزية، وكاردات <b>3D</b> وتسميع بالكتابة يصححلك فوراً! معاد الامتحان: <b>الأحد 3 يناير · 10–12 ظ</b>.
+            كل حالة وسؤال ونقطة مشروحة <b>بالعربي والإنجليزي</b> مع <b>مفتاح حفظ مصري سهل ومباشر</b> لكل سؤال، وكاردات <b>3D</b> وتسميع بالكتابة يصححلك فوراً! معاد الامتحان: <b>الأحد 3 يناير · 10–12 ظ</b>.
           </p>
 
           <div className="cvpr-kpi-grid">

@@ -49,7 +49,7 @@ def update_search_index(stats):
         'year': 3,
         'kind': 'exam',
         'title': f"باطنة علاج طبيعي — استوديو الحفظ ({stats['officialCases']} Case) + {stats['labib53']} سؤال + 80 MCQ",
-        'snippet': 'استوديو حفظ تفاعلي بالعربي والإنجليزي والروابط الصوتية + تسميع بالكتابة + 16 Case رسمية + 53 سؤال + 115 MCQ + PDF للطباعة',
+        'snippet': 'استوديو حفظ تفاعلي بالعربي والإنجليزي ومفاتيح حفظ مصرية سهلة + تسميع بالكتابة + 16 Case رسمية + 53 سؤال + 115 MCQ + PDF للطباعة',
     }
     assert 'تحليل دماغ' not in json.dumps(new_entry, ensure_ascii=False), 'Forbidden phrase found in search entry!'
 
@@ -166,7 +166,7 @@ def main():
 
     payload = {
         'meta': {
-            'updatedAt': '2027-01-02T08:45:00+02:00',
+            'updatedAt': '2027-01-02T10:30:00+02:00',
             'examDate': 'الأحد 3 يناير 2027 · 10:00 ص – 12:00 ظ',
             'format': 'ورقي + بابل شيت · 80 MCQ (30 درجة) + 2 Case Studies × 5 أسئلة ريتن (20 درجة) = 50 درجة',
             'casesDropNote': 'نزل رسمياً ملف د. محمود لبيب (16 Case: 10 Lung + 6 Cardiac) الساعة 12:08 ص — والـ 2 Cases دول هما أعلى حالتين تطابقاً بالحرف مع Section 10 من ملف 31 ديسمبر (Lung Case 1 = 5/5 وLung Case 6 = 4/4)، ولو د. لبيب قسّمها Lung + Cardiac فـ Cardiac Case 1 (Phase I) جاهزة كأولوية قصوى في تاب ملف الـ 16 Cases.',
@@ -193,6 +193,12 @@ def main():
     assert 'fox-' not in raw_json, 'PRIVACY FAIL: fox- found in CVP public JSON!'
     assert not re.search(r'(?<![\u0600-\u06FF])سيف(?![\u0600-\u06FF])', raw_json), 'FORBIDDEN NAME سيف IN JSON!'
     assert not re.search(r'\bseif\b', raw_json, re.I), 'FORBIDDEN NAME Seif IN JSON!'
+    for bad in [
+        'داس ناي', 'أبو سطوح', 'برج راسه', 'البرنس والفيزا', 'نصب عينه',
+        'الأنتيم', 'قرطاس ضيق', 'أنجي الهوجة', 'جرد وكركت', 'رزمة فالتة',
+        'دفة القطر', 'بمت الميه', 'فول وفواحة', 'الرابط الصوتي',
+    ]:
+        assert bad not in raw_json, f'BANNED FORCED MNEMONIC PHRASE IN JSON: {bad}'
 
     os.makedirs(os.path.dirname(OUT_JSON), exist_ok=True)
     with open(OUT_JSON, 'w', encoding='utf-8') as f:

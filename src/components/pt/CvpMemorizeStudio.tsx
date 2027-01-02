@@ -576,7 +576,7 @@ export default function CvpMemorizeStudio({
                       <div className="cvps-q-ar">{q.q_ar}</div>
                       <div className="cvps-story-box">
                         <div className="cvps-story-head">
-                          <span className="cvps-story-tag">الرابط الصوتي</span>
+                          <span className="cvps-story-tag">مفتاح الحفظ</span>
                           <span className="cvps-story-phrase">{renderCue(q.story_hook)}</span>
                         </div>
                       </div>
@@ -724,7 +724,7 @@ export default function CvpMemorizeStudio({
                             <div className="cvps-story-head">
                               <span className="cvps-story-tag">
                                 <Lightbulb size={12} style={{ verticalAlign: '-2px', marginLeft: 3 }} />
-                                الرابط الصوتي
+                                مفتاح الحفظ
                               </span>
                               <span className="cvps-story-phrase">{renderCue(activeQ.story_hook)}</span>
                             </div>
@@ -851,12 +851,12 @@ export default function CvpMemorizeStudio({
                               {showCardHints ? (
                                 <>
                                   <Eye size={13} style={{ verticalAlign: '-2px', marginLeft: 4 }} />
-                                  الرابط الصوتي ظاهر
+                                  مفتاح الحفظ ظاهر
                                 </>
                               ) : (
                                 <>
                                   <EyeOff size={13} style={{ verticalAlign: '-2px', marginLeft: 4 }} />
-                                  الرابط الصوتي مخفي
+                                  مفتاح الحفظ مخفي
                                 </>
                               )}
                             </button>
@@ -892,7 +892,7 @@ export default function CvpMemorizeStudio({
                                   <div className="cvps-flip-q-ar">{activeQ.q_ar}</div>
                                   {showCardHints && (
                                     <div className="cvps-story-box" style={{ width: '100%' }}>
-                                      <span className="cvps-story-tag">الرابط الصوتي</span>
+                                      <span className="cvps-story-tag">مفتاح الحفظ</span>
                                       <div className="cvps-story-phrase">{renderCue(activeQ.story_hook)}</div>
                                     </div>
                                   )}
@@ -993,7 +993,7 @@ export default function CvpMemorizeStudio({
                               }}
                               options={[
                                 { id: 'free', label: 'سمّع حر (بأي ترتيب)' },
-                                { id: 'cues', label: 'نقطة بنقطة بالرابط الصوتي' },
+                                { id: 'cues', label: 'نقطة بنقطة بمفتاح الحفظ' },
                               ]}
                             />
                             <button
@@ -1001,7 +1001,7 @@ export default function CvpMemorizeStudio({
                               className={`cvpr-subpill${storyWarmupOpen ? ' is-active' : ''}`}
                               onClick={() => setStoryWarmupOpen(o => !o)}
                             >
-                              {storyWarmupOpen ? 'إخفاء خطوة الرابط الصوتي' : '+ اكتب الرابط الصوتي الأول'}
+                              {storyWarmupOpen ? 'إخفاء خطوة مفتاح الحفظ' : '+ اكتب مفتاح الحفظ الأول'}
                             </button>
                             {writeSub === 'cues' && (
                               <>
@@ -1011,7 +1011,7 @@ export default function CvpMemorizeStudio({
                                   onClick={handleToggleShuffleCues}
                                 >
                                   <Shuffle size={12} style={{ verticalAlign: '-2px', marginLeft: 4 }} />
-                                  خلط الروابط
+                                  خلط المفاتيح
                                 </button>
                                 <button
                                   type="button"
@@ -1035,13 +1035,13 @@ export default function CvpMemorizeStudio({
                           {storyWarmupOpen && (
                             <div className="cvps-write-box cvps-fade-in">
                               <label className="cvps-write-lbl">
-                                الخطوة 1 (اختياري): اكتب الرابط الصوتي أو الكلمات اللي فاكرك بيها بالعربي
+                                الخطوة 1 (اختياري): اكتب مفتاح الحفظ أو الكلمات اللي فاكرك بيها بالعربي
                               </label>
                               <textarea
                                 className="cvps-textarea"
                                 rows={2}
                                 dir="rtl"
-                                placeholder="مثلاً: بريء وطري، برسيم، برج راسه، نكش، طباخ، برنس وفيزا..."
+                                placeholder="مثلاً: يتعالج، أعراض مستمرة، 0.70، غازات، تدخين، التهاب وانتفاخ..."
                                 value={storyText}
                                 onChange={e => setStoryText(e.target.value)}
                               />

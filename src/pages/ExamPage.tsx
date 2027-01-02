@@ -104,7 +104,7 @@ export default function ExamPage({
     setProgress(getExamProgress(match.exam.route));
     touchLastVisited(match.exam.route);
 
-    fetch(`/data/exams/${match.exam.dataId}.json`)
+    fetch(`/data/exams/${match.exam.dataId}.json?v=${__APP_BUILD_ID__}`, { cache: 'no-store' })
       .then(r => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.json();
