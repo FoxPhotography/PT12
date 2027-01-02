@@ -340,8 +340,8 @@ export const COURSE_CATALOG: CourseCatalogItem[] = [
         route: '/year-3/cvp/final',
         dataId: 'year-3__cvp__final',
         type: 'fin',
-        label: 'الفاينل المتوقع وبنك د. لبيب',
-        note: 'تحديث 31 ديسمبر: خطة الساعتين (53 سؤال د. لبيب بالزتونة) + نظام 80 MCQ (30 درجة) و2 Cases (20 درجة)',
+        label: 'ملف الـ 16 Cases وبنك د. لبيب',
+        note: 'تحديث 2 يناير: نزل ملف د. لبيب الرسمي (16 Case مرتبة بالأولوية) + 53 سؤال بالزتونة + 80 MCQ (30 درجة) + 2 Cases (20 درجة) + PDF للطباعة',
       },
       {
         route: '/year-3/cvp/oral',

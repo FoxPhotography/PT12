@@ -28,6 +28,9 @@ from data_cvp_final import (  # noqa: E402
     LABIB_53,
     TUHDIDAT_61,
     CASES_TABLE,
+    CARDIAC_PHASES_TABLE,
+    ECG_SUMMARY_TABLE,
+    OFFICIAL_CASES_16,
     FLASHCARDS,
 )
 
@@ -41,11 +44,11 @@ def update_search_index(stats):
         'id': target_id,
         'route': '/year-3/cvp/final',
         'courseName': 'Cardiovascular Pulmonary PT',
-        'examLabel': 'الفاينل المتوقع وبنك د. لبيب',
+        'examLabel': 'ملف الـ 16 Cases وبنك د. لبيب',
         'year': 3,
         'kind': 'exam',
-        'title': f"باطنة علاج طبيعي — خطة الساعتين: {stats['labib53']} سؤال د. لبيب + نظام 80 MCQ و2 Cases",
-        'snippet': 'خطة الساعتين: 53 سؤال د. لبيب بالزتونة + نظام 80 MCQ (30 درجة) و2 Cases (20 درجة) + 28 ريتن بمفاتيح الحفظ',
+        'title': f"باطنة علاج طبيعي — ملف الـ {stats['officialCases']} Cases الرسمي + {stats['labib53']} سؤال د. لبيب + 80 MCQ",
+        'snippet': 'تحديث 2 يناير: 16 Case رسمية مرتبة بالأولوية (Lung 1 & 6 أولوية قصوى) + جداول الـ 4 Phases والـ ECG + 53 سؤال + 115 MCQ + PDF للطباعة',
     }
     assert 'تحليل دماغ' not in json.dumps(new_entry, ensure_ascii=False), 'Forbidden phrase found in search entry!'
 
@@ -72,7 +75,7 @@ def main():
     uids = [m['uid'] for m in MCQ_ITEMS]
     assert len(uids) == len(set(uids)), 'Duplicate MCQ uid!'
     assert all(m['kind'] == 'mcq' for m in MCQ_ITEMS), 'Non-MCQ found!'
-    assert len(MCQ_ITEMS) == 105, f'Expected 105 MCQs, got {len(MCQ_ITEMS)}'
+    assert len(MCQ_ITEMS) == 115, f'Expected 115 MCQs, got {len(MCQ_ITEMS)}'
 
     # Validate Labib 53-Q PDF
     assert len(LABIB_53) == 53, f'Expected 53 Labib questions, got {len(LABIB_53)}'
@@ -86,9 +89,24 @@ def main():
         assert u in uids, f'Missing predicted MCQ uid: {u}'
 
     cases = PREDICTED_EXAM.get('cases') or []
-    assert len(cases) == 2, f'Expected 2 practice case studies, got {len(cases)}'
+    assert len(cases) == 2, f'Expected 2 predicted case studies, got {len(cases)}'
     for c in cases:
         assert len(c.get('questions') or []) == 5, f"Case {c['id']} must have exactly 5 questions!"
+
+    # Validate Official Jan 2 16-Case File
+    assert len(OFFICIAL_CASES_16) == 16, f'Expected 16 official cases, got {len(OFFICIAL_CASES_16)}'
+    assert sum(1 for c in OFFICIAL_CASES_16 if c['tier'] == 'top4') == 4, 'Expected exactly 4 top4 cases!'
+    assert sum(1 for c in OFFICIAL_CASES_16 if c['tier'] == 'backup4') == 4, 'Expected exactly 4 backup4 cases!'
+    assert sum(1 for c in OFFICIAL_CASES_16 if c['tier'] == 'rest8') == 8, 'Expected exactly 8 rest8 cases!'
+    oc_ids = [c['id'] for c in OFFICIAL_CASES_16]
+    assert len(oc_ids) == len(set(oc_ids)), 'Duplicate official case id!'
+    oc_qids = [cq['id'] for c in OFFICIAL_CASES_16 for cq in c['questions']]
+    assert len(oc_qids) == len(set(oc_qids)), 'Duplicate official case question id!'
+    for c in OFFICIAL_CASES_16:
+        for cq in c['questions']:
+            for m in (cq.get('mnemonics') or []):
+                assert m.get('phrase', '').strip(), f"Empty mnemonic phrase on {cq['id']}"
+                assert len(m.get('items') or []) >= 3, f"Mnemonic needs >=3 mapped items on {cq['id']}"
 
     # Validate Written & Tuhdidat
     wids = [w['id'] for w in WRITTEN_QUESTIONS]
@@ -127,6 +145,9 @@ def main():
         'predMcq': len(PREDICTED_EXAM['mcq_uids']),
         'predCases': len(cases),
         'predCaseQs': sum(len(c['questions']) for c in cases),
+        'officialCases': len(OFFICIAL_CASES_16),
+        'officialCaseQs': len(oc_qids),
+        'top4Cases': sum(1 for c in OFFICIAL_CASES_16 if c['tier'] == 'top4'),
         'cards': len(FLASHCARDS),
         'tuhdidat': total_pts,
     }
@@ -134,12 +155,15 @@ def main():
 
     payload = {
         'meta': {
-            'updatedAt': '2026-12-31T22:45:00+02:00',
+            'updatedAt': '2027-01-02T04:30:00+02:00',
             'examDate': 'الأحد 3 يناير 2027 · 10:00 ص – 12:00 ظ',
             'format': 'ورقي + بابل شيت · 80 MCQ (30 درجة) + 2 Case Studies × 5 أسئلة ريتن (20 درجة) = 50 درجة',
-            'casesDropNote': 'د. محمود لبيب لسه هيبعت ملف الـ Cases الرسمي — الـ 2 Cases دول متحدثين لتغطية كل المتوقع فعلاً (100% من ريتن PT10 وPT11 + أولويات د. لبيب الـ 5 + Angina/MI + كبسولة PAD) عشان محدش يخاطر.',
+            'casesDropNote': 'نزل رسمياً ملف د. محمود لبيب (16 Case: 10 Lung + 6 Cardiac) الساعة 12:08 ص — والـ 2 Cases دول هما أعلى حالتين تطابقاً بالحرف مع Section 10 من ملف 31 ديسمبر (Lung Case 1 = 5/5 وLung Case 6 = 4/4)، ولو د. لبيب قسّمها Lung + Cardiac فـ Cardiac Case 1 (Phase I) جاهزة كأولوية قصوى في تاب ملف الـ 16 Cases.',
         },
         'stats': stats,
+        'officialCases16': OFFICIAL_CASES_16,
+        'cardiacPhasesTable': CARDIAC_PHASES_TABLE,
+        'ecgSummaryTable': ECG_SUMMARY_TABLE,
         'labib53': LABIB_53,
         'mcqs': mcqs,
         'written': WRITTEN_QUESTIONS,
@@ -153,6 +177,7 @@ def main():
     }
 
     raw_json = json.dumps(payload, ensure_ascii=False)
+    assert 'تحشيش' not in raw_json, 'FORBIDDEN SLANG FOUND IN JSON payload!'
     assert 'تحليل دماغ' not in raw_json, 'Forbidden phrase found in JSON payload!'
     assert 'fox-' not in raw_json, 'PRIVACY FAIL: fox- found in CVP public JSON!'
 

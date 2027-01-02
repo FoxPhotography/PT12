@@ -437,6 +437,34 @@
   color: var(--beige);
 }
 
+.cvpr-sec-banner.cvpr-sec-banner-ar h3 {
+  direction: rtl;
+  text-align: right;
+  font-family: 'Cairo', system-ui, sans-serif;
+}
+
+.cvpr-overlap-note {
+  font-size: 12px;
+  line-height: 1.65;
+  color: #e9f5c9;
+  background: rgba(194, 208, 159, 0.1);
+  border: 1px solid rgba(194, 208, 159, 0.3);
+  border-right: 3px solid var(--green);
+  border-radius: 9px;
+  padding: 6px 10px;
+  overflow-wrap: anywhere;
+}
+
+.cvpr-body .tbl-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 5px 0;
+  -webkit-overflow-scrolling: touch;
+}
+
 /* ---------- BADGES ---------- */
 .cvpr-badges {
   display: flex;
@@ -504,6 +532,8 @@
   display: flex;
   flex-direction: column;
   gap: 9px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .cvpr-card.is-done {
@@ -652,7 +682,10 @@
 }
 
 .cvpr-tbl-wrap {
+  direction: ltr;
+  text-align: left;
   width: 100%;
+  max-width: 100%;
   overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -662,6 +695,9 @@
 
 .cvpr-body table,
 .cvpr-table {
+  direction: ltr;
+  text-align: left;
+  font-family: 'Inter', system-ui, sans-serif;
   width: 100%;
   border-collapse: collapse;
   font-size: 12.2px;
@@ -863,6 +899,8 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .cvpr-case-vignette {

@@ -57,21 +57,86 @@ def render_mnems(mnems):
     return ''.join(blocks)
 
 
+def render_data_table(tbl):
+    ths = ''.join(f'<th>{esc(h)}</th>' for h in tbl['headers'])
+    rows = ''.join(
+        '<tr>' + ''.join(
+            f'<td{" class=\"tbl-key\"" if ci == 0 else ""}>{esc(c)}</td>'
+            for ci, c in enumerate(r)
+        ) + '</tr>'
+        for r in tbl['rows']
+    )
+    return f'<div class="tbl-wrap"><table><thead><tr>{ths}</tr></thead><tbody>{rows}</tbody></table></div>'
+
+
 def build_html(data):
-    # ---- Part I: Dr. Labib's 53 Official Questions grouped by Section 1..10 ----
-    p1_parts = []
+    # ---- Part I: Dr. Labib's Official Jan 2 16-Case File (Priority-Ranked) ----
+    c16_tier_meta = {
+        'top4': ('الأولوية القصوى — احفظهم صم للتقفيل (#1 – #4)', 'tag-hot'),
+        'backup4': ('خطة تانية — لو غيّر أو جاب Restrictive / Cardio (#5 – #8)', 'tag-amber'),
+        'rest8': ('باقي ملف الـ 16 Cases — للاطلاع السريع والـ MCQ (#9 – #16)', 'tag-muted'),
+    }
+    master_tables_html = (
+        f'<div class="cheat-box">'
+        f'<div class="cheat-hdr">جدول د. لبيب الجامع (<bdi dir="ltr">pp. 8–9</bdi>) — يحل <bdi dir="ltr">Cardiac Cases 1–4</bdi> في 5 دقايق</div>'
+        f'<div class="ans-body">{render_data_table(data["cardiacPhasesTable"])}'
+        f'{render_data_table(data["ecgSummaryTable"])}</div>'
+        f'<div class="tip-line"><b>معادلات النبض السريعة:</b> '
+        f'<bdi dir="ltr">Phase I/II = RHR + 20 · Phase III = 60–70% × (220 − age) · Phase IV = RHR + (0.70–0.85) × (MHR − RHR)</bdi>'
+        f'</div></div>'
+    )
+    p1_cases_parts = []
+    cur_c16_tier = None
+    tables_inserted = False
+    for cs in data['officialCases16']:
+        if cs['tier'] != cur_c16_tier:
+            if cur_c16_tier == 'top4' and not tables_inserted:
+                p1_cases_parts.append(master_tables_html)
+                tables_inserted = True
+            cur_c16_tier = cs['tier']
+            t_title, _ = c16_tier_meta[cur_c16_tier]
+            p1_cases_parts.append(f'<div class="sec-hdr sec-hdr-ar">{esc(t_title)}</div>')
+        _, t_cls = c16_tier_meta[cs['tier']]
+        qs_html = []
+        for cq in cs['questions']:
+            qs_html.append(
+                f'<div class="case-q">'
+                f'<div class="q-top"><div class="badges">'
+                f'<span class="tag-b tag-muted">{esc(cq["ref"])}</span>'
+                f'</div>'
+                f'<span class="q-text">{esc(cq["q"])}</span></div>'
+                f'{render_mnems(cq.get("mnemonics"))}'
+                f'<div class="ans-body">{cq["ans_html"]}</div>'
+                f'</div>'
+            )
+        p1_cases_parts.append(
+            f'<div class="case-card">'
+            f'<div class="case-hdr">'
+            f'<div class="case-hdr-left"><span class="num-b">#{cs["rank"]}</span> '
+            f'<span>{esc(cs["title"])}</span></div>'
+            f'<span class="tag-b {t_cls}">{esc(cs["tier_label"])}</span></div>'
+            f'<div class="overlap-line">{esc(cs["overlap_note"])}</div>'
+            f'<div class="case-vig">{esc(cs["vignette"])}</div>'
+            f'{"".join(qs_html)}'
+            f'</div>'
+        )
+    if not tables_inserted:
+        p1_cases_parts.append(master_tables_html)
+
+    # ---- Part II: Dr. Labib's 53 Official Questions grouped by Section 1..10 ----
+    p2_labib_parts = []
     cur_sec = None
     for item in data['labib53']:
         if item['sec'] != cur_sec:
             cur_sec = item['sec']
-            p1_parts.append(f'<div class="sec-hdr">{esc(item["sec_title"])}</div>')
+            p2_labib_parts.append(f'<div class="sec-hdr">{esc(item["sec_title"])}</div>')
         badges = [f'<span class="num-b">Q{item["num"]}</span>']
         if item.get('is_seif_top5'):
             badges.append('<span class="tag-b tag-hot">أولوية قصوى</span>')
         if item.get('is_new'):
             badges.append('<span class="tag-b tag-new">جديد / حرج</span>')
         tip_html = f'<div class="tip-line"><b>ملاحظة:</b> {esc(item["tip"])}</div>' if item.get('tip') else ''
-        p1_parts.append(
+        p2_labib_parts.append(
             f'<div class="q-card">'
             f'<div class="q-top"><div class="badges">{"".join(badges)}</div>'
             f'<span class="q-text">{esc(item["q"])}</span></div>'
@@ -81,22 +146,22 @@ def build_html(data):
             f'</div>'
         )
 
-    # ---- Part II: 28 Priority-Ranked Written Questions ----
+    # ---- Part III: 28 Priority-Ranked Written Questions ----
     tier_meta = {
         'tier1': ('الأولوية القصوى — أهم الأسئلة (#1 – #10)', 'tag-hot', 'أولوية قصوى'),
         'tier2': ('مرشّح بقوة — تغطية المنهج وكتاب PT12 (#11 – #22)', 'tag-amber', 'مرشّح بقوة'),
         'tier3': ('تكملة ومقارنات سريعة (#23 – #28)', 'tag-muted', 'تكملة'),
     }
-    p2_parts = []
+    p3_written_parts = []
     cur_tier = None
     for w in data['written']:
         if w['tier'] != cur_tier:
             cur_tier = w['tier']
             t_title, _, _ = tier_meta[cur_tier]
-            p2_parts.append(f'<div class="sec-hdr sec-hdr-ar">{esc(t_title)}</div>')
+            p3_written_parts.append(f'<div class="sec-hdr sec-hdr-ar">{esc(t_title)}</div>')
         _, t_cls, t_lbl = tier_meta[w['tier']]
         tip_html = f'<div class="tip-line"><b>ملاحظة:</b> {esc(w["tip"])}</div>' if w.get('tip') else ''
-        p2_parts.append(
+        p3_written_parts.append(
             f'<div class="q-card">'
             f'<div class="q-top"><div class="badges">'
             f'<span class="num-b">#{w["rank"]}</span>'
@@ -107,31 +172,6 @@ def build_html(data):
             f'{render_mnems(w.get("mnemonics"))}'
             f'<div class="ans-body">{w["html"]}</div>'
             f'{tip_html}'
-            f'</div>'
-        )
-
-    # ---- Part III: 2 Practice Case Studies (10 Qs / 20 Marks) ----
-    p3_parts = []
-    for cs in data['predicted']['cases']:
-        qs_html = []
-        for cq in cs['questions']:
-            qs_html.append(
-                f'<div class="case-q">'
-                f'<div class="q-top"><div class="badges">'
-                f'<span class="tag-b tag-new">{cq["marks"]} Marks</span>'
-                f'<span class="tag-b tag-muted">{esc(cq["ref"])}</span>'
-                f'</div>'
-                f'<span class="q-text">{esc(cq["q"])}</span></div>'
-                f'{render_mnems(cq.get("mnemonics"))}'
-                f'<div class="ans-body">{cq["ans_html"]}</div>'
-                f'</div>'
-            )
-        p3_parts.append(
-            f'<div class="case-card">'
-            f'<div class="case-hdr"><span>{esc(cs["title"])}</span>'
-            f'<span class="tag-b tag-amber">{esc(cs["badge"])}</span></div>'
-            f'<div class="case-vig">{esc(cs["vignette"])}</div>'
-            f'{"".join(qs_html)}'
             f'</div>'
         )
 
@@ -331,16 +371,17 @@ def build_html(data):
   .ans-body th {{ background: #F1EAE0; color: #3D100C; font-weight: 700; }}
 
   .tip-line {{
+    direction: rtl; text-align: right;
     margin-top: 3px; font-size: 7.3pt; color: #524B3F;
     border-right: 2.5px solid #B68A4A; background: #FDF9F2;
-    padding: 2px 6px; border-radius: 3px;
+    padding: 2.5px 7px; border-radius: 3px;
   }}
 
-  /* Case Studies (Part III) — tuned so each full Case fits cleanly on 1 A4 page */
+  /* Case Studies (Part I Official 16 Cases) — natural flow, zero orphan half-pages */
   .case-card {{
     border: 1.2px solid #590907; border-radius: 8px;
-    padding: 6.5px 8.5px; margin-bottom: 8px; background: #FFFFFF;
-    break-inside: avoid; page-break-inside: avoid;
+    padding: 6.5px 8.5px; margin-bottom: 7px; background: #FFFFFF;
+    break-inside: auto; page-break-inside: auto;
   }}
   .case-card .mnem-box {{ padding: 3px 6px; margin: 2.5px 0; }}
   .case-card .mnem-top {{ margin-bottom: 2px; }}
@@ -348,23 +389,43 @@ def build_html(data):
   .case-card .m-chip {{ padding: 1px 4px; }}
   .case-card .m-en {{ font-size: 6.6pt; }}
   .case-card .ans-body {{ font-size: 7.7pt; line-height: 1.35; }}
-  .case-card .q-text {{ font-size: 8.3pt; line-height: 1.28; }}
+  .case-card .q-text {{ font-size: 8.2pt; line-height: 1.28; }}
   .case-hdr {{
-    display: flex; align-items: center; justify-content: space-between;
-    font-family: 'Inter', sans-serif; font-size: 9.4pt; font-weight: 800; color: #590907;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    font-family: 'Inter', sans-serif; font-size: 8.9pt; font-weight: 800; color: #590907;
     padding-bottom: 3px; border-bottom: 1px solid #E2D6C8; margin-bottom: 4px;
     direction: ltr;
+    break-after: avoid; page-break-after: avoid;
+  }}
+  .case-hdr-left {{ display: flex; align-items: center; gap: 5px; flex: 1; min-width: 0; }}
+  .overlap-line {{
+    direction: rtl; text-align: right;
+    font-size: 7.2pt; font-weight: 700; color: #2D4014;
+    background: #F1F6E8; border: 1px solid #C8D6B0; border-right: 3px solid #5B6D3A;
+    border-radius: 4px; padding: 2.5px 6px; margin-bottom: 3.5px;
+    break-after: avoid; page-break-after: avoid;
   }}
   .case-vig {{
     direction: ltr; text-align: left;
-    font-family: 'Inter', sans-serif; font-size: 7.6pt; line-height: 1.35;
+    font-family: 'Inter', sans-serif; font-size: 7.5pt; line-height: 1.34;
     background: #FAF7F2; border: 1px solid #DDD2C3; border-radius: 5px;
     padding: 4px 7px; margin-bottom: 4px; color: #22231E;
+    break-after: avoid; page-break-after: avoid;
   }}
   .case-q {{
     border-top: 1px dashed #DFD4C6; padding-top: 3.5px; margin-top: 3.5px;
     break-inside: avoid; page-break-inside: avoid;
   }}
+  .cheat-box {{
+    border: 1.3px solid #3A4D1F; border-radius: 8px;
+    padding: 6.5px 8.5px; margin: 7px 0 8px; background: #FBFDF7;
+    break-inside: avoid; page-break-inside: avoid;
+  }}
+  .cheat-hdr {{
+    font-size: 8.8pt; font-weight: 800; color: #3A4D1F;
+    border-bottom: 1px solid #C8D6B0; padding-bottom: 3px; margin-bottom: 5px;
+  }}
+  .tbl-key {{ font-weight: 700; color: #3D100C; background: #FAF6F0; }}
 
   .note-box {{
     background: #FCF4E6; border: 1px solid #E1C58E; border-right: 3px solid #A86F16;
@@ -384,8 +445,8 @@ def build_html(data):
         </div>
         <span class="rights-top">© جميع الحقوق محفوظة لمنصة pivot — نسخة مجانية للدفعة</span>
       </div>
-      <h1>المرجع المطبوع للأسئلة المقالية — باطنة علاج طبيعي (د. محمود لبيب)</h1>
-      <p class="hero-sub">يشمل ملف د. لبيب الرسمي (53 سؤالاً) + الـ 28 سؤال مقالي المرتبة بالأهمية + نموذجين Case Studies بمفاتيح الحفظ</p>
+      <h1>المرجع المطبوع الشامل — باطنة علاج طبيعي (د. محمود لبيب · تحديث 2 يناير)</h1>
+      <p class="hero-sub">يشمل ملف د. لبيب الرسمي (16 Case مرتبة بالأولوية + جداول الـ 4 Phases والـ ECG) + ملف الـ 53 سؤال + الـ 28 سؤال مقالي بمفاتيح الحفظ</p>
       <div class="meta-grid">
         <div class="meta-box">
           <div class="meta-k">موعد الامتحان</div>
@@ -401,34 +462,34 @@ def build_html(data):
         </div>
       </div>
       <div class="toc-row">
-        <div class="toc-item"><b>الجزء الأول:</b> ملف د. لبيب الرسمي (53 سؤال × 10 أقسام بالزتونة)</div>
-        <div class="toc-item"><b>الجزء الثاني:</b> 28 سؤال مقالي مرتبين بالأولوية + جداول المقارنة</div>
-        <div class="toc-item"><b>الجزء الثالث:</b> 2 Case Studies تدريبية (10 أسئلة · 20 درجة)</div>
+        <div class="toc-item"><b>الجزء الأول:</b> ملف الـ 16 Cases الرسمي (مرتب بالأولوية + جداول ص8–9)</div>
+        <div class="toc-item"><b>الجزء الثاني:</b> ملف د. لبيب الرسمي (53 سؤال × 10 أقسام بالزتونة)</div>
+        <div class="toc-item"><b>الجزء الثالث:</b> 28 سؤال مقالي مرتبين بالأولوية + جداول المقارنة</div>
       </div>
     </section>
 
+    <div class="note-box">
+      <b>خطة التقفيل السريعة (20 درجة مقالي):</b> احفظ أولاً <b>الـ 4 Cases بتوع الأولوية القصوى</b> (<b>Lung 1</b> تطابق 5/5 · <b>Lung 6</b> تطابق 4/4 · <b>Lung 2</b> COPD PT · <b>Cardiac 1</b> Phase I MI) + <b>جدول الـ 4 Phases والـ ECG</b> بعدهم مباشرة. الملف الرسمي مؤكد بجانب ملف الـ 53 سؤال (محمد هاني · 2 يناير 12:13 ص).
+    </div>
     <div class="part-banner">
-      <h2>الجزء الأول — ملف د. محمود لبيب الرسمي (53 سؤال × 10 أقسام)</h2>
+      <h2>الجزء الأول — ملف د. محمود لبيب الرسمي (16 Case مرتبة بالأولوية)</h2>
+      <span>10 Lung + 6 Cardiac · تحديث 2 يناير 2027</span>
+    </div>
+    {''.join(p1_cases_parts)}
+
+    <div class="part-break"></div>
+    <div class="part-banner">
+      <h2>الجزء الثاني — ملف د. محمود لبيب الرسمي (53 سؤال × 10 أقسام)</h2>
       <span>للـ MCQ والريتين · مرتب حسب الملف الأصلي</span>
     </div>
-    {''.join(p1_parts)}
+    {''.join(p2_labib_parts)}
 
     <div class="part-break"></div>
     <div class="part-banner">
-      <h2>الجزء الثاني — أهم 28 سؤال مقالي مرتبين بالأولوية</h2>
+      <h2>الجزء الثالث — أهم 28 سؤال مقالي مرتبين بالأولوية</h2>
       <span>مع مفاتيح الحفظ والجداول</span>
     </div>
-    {''.join(p2_parts)}
-
-    <div class="part-break"></div>
-    <div class="part-banner">
-      <h2>الجزء الثالث — 2 Case Studies تدريبية (10 أسئلة × 2 = 20 درجة)</h2>
-      <span>محاكاة النظام الجديد</span>
-    </div>
-    <div class="note-box">
-      <b>تنبيه مهم:</b> أسئلة الـ <b>Cases</b> الرسمية من د. محمود لبيب لسه ما نزلتش. النموذجان التاليان متحدثين لتغطية <b>كل المتوقع فعلاً</b> بدون أي ثغرة: 100% من ريتن <b>PT10 &amp; PT11</b> + أولويات د. لبيب الـ 5 (Muscles/Volumes/COPD/L&amp;R HF) + <b>Angina vs MI</b> + كبسولة <b>PAD (Q42–46)</b>.
-    </div>
-    {''.join(p3_parts)}
+    {''.join(p3_written_parts)}
   </div>
 </body>
 </html>

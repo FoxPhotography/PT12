@@ -32,7 +32,7 @@ export default function App() {
   const [cmdOpen, setCmdOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [examMode, setExamMode] = useState<'summary' | 'practice' | 'cards'>('practice');
-  const [cvpTab, setCvpTab] = useState<CvpMainTab>('labib53');
+  const [cvpTab, setCvpTab] = useState<CvpMainTab>('cases16');
   const [examModesAvail, setExamModesAvail] = useState<{ summary: boolean; practice: boolean; cards: boolean }>({
     summary: true,
     practice: true,
@@ -72,10 +72,10 @@ export default function App() {
   const dockItems: BottomBarItem[] = isCvpFinal
     ? [
         { id: 'menu', label: 'المواد', Icon: Home, onClick: () => setMenuOpen(true) },
-        { id: 'labib53', label: '53 سؤال', Icon: BookOpen, onClick: () => setCvpTab('labib53') },
-        { id: 'predicted', label: '80+2', Icon: ClipboardCheck, onClick: () => setCvpTab('predicted') },
+        { id: 'cases16', label: 'Cases 16', Icon: BookOpen, onClick: () => setCvpTab('cases16') },
+        { id: 'labib53', label: '53 سؤال', Icon: ClipboardCheck, onClick: () => setCvpTab('labib53') },
+        { id: 'predicted', label: '80+2', Icon: Brain, onClick: () => setCvpTab('predicted') },
         { id: 'mcq', label: 'MCQ', Icon: FileText, onClick: () => setCvpTab('mcq') },
-        { id: 'hub', label: 'التحليل', Icon: Brain, onClick: () => setCvpTab('hub') },
       ]
     : isExamRoute
       ? [
