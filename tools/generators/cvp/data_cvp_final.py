@@ -1529,6 +1529,14 @@ WRITTEN_QUESTIONS = [
 ]
 
 
+from data_cvp_cases16 import (
+    CARDIAC_PHASES_TABLE,
+    ECG_SUMMARY_TABLE,
+    OFFICIAL_CASES_16,
+    build_predicted_cases_from_official,
+)
+
+
 # =============================================================================
 # 3. PREDICTED PT12 FINAL EXAM (OFFICIAL DEC 31: 80 MCQs [30] + 2 CASES×5 [20] = 50)
 # =============================================================================
@@ -1557,143 +1565,23 @@ PREDICTED_EXAM = {
         'case16_q1', 'case16_q2', 'case16_q8', 'case16_q9', 'case16_q10',
     ],
     'written_ids': ['w1', 'w3', 'w7', 'w8', 'w18'],
-    'cases': [
-        {
-            'id': 'case1',
-            'title': 'Lung Case 1 — Emphysema-Predominant COPD (تطابق 5/5 مع ملف 31 ديسمبر)',
-            'badge': '10 Marks · 5 Questions · أولوية قصوى #1',
-            'vignette': 'Mr. H, 66 y, ex-smoker (45 pack-years), 6 y progressive dyspnea (mMRC 3), minimal dry cough, weight loss. Thin, barrel chest, pursed-lip breathing, tripod posture, prolonged expiration, hyperresonance, diminished breath sounds. RR 24/min, SpO2 92%. PFTs: post-BD FEV1 1.1 L (38%), FEV1/FVC 0.41, TLC 135%, RV 180%, DLCO 40%; no reversibility.',
-            'questions': [
-                {
-                    'id': 'c1_q1', 'marks': 2, 'ref': 'Official Case 1 Q1 · Labib #25',
-                    'q': 'Q1. Define COPD.',
-                    'mnemonics': [_m('باسم باع بدلة تامر أخيراً', [
-                        ('ب', 'Preventable & treatable disease'),
-                        ('ب', 'Persistent respiratory symptoms'),
-                        ('ب', 'Progressive, not fully reversible (post-BD FEV1/FVC < 0.70)'),
-                        ('ت', 'Tobacco / noxious exposure (airway & alveolar damage)'),
-                        ('أ', 'Includes Chronic bronchitis & Emphysema'),
-                    ])],
-                    'ans_html': '<p>Preventable, treatable disease with persistent respiratory symptoms and <b>progressive, not fully reversible airflow limitation</b> (<b>post-BD FEV1/FVC &lt; 0.70</b>) due to airway/alveolar abnormalities from noxious exposure (mainly <b>tobacco</b>). Includes <b>chronic bronchitis</b> and <b>emphysema</b>.</p>',
-                },
-                {
-                    'id': 'c1_q2', 'marks': 2, 'ref': 'Official Case 1 Q2 · Labib #26',
-                    'q': 'Q2. Define emphysema.',
-                    'mnemonics': [],
-                    'ans_html': '<p><b>Permanent enlargement of airspaces</b> distal to terminal bronchioles with <b>alveolar wall destruction</b> (no obvious fibrosis). Loss of elastic recoil causes small airway collapse on expiration, <b>air trapping</b>, and <b>hyperinflation</b>.</p>',
-                },
-                {
-                    'id': 'c1_q3', 'marks': 2, 'ref': 'Official Case 1 Q3 · Labib #47 & #48',
-                    'q': 'Q3. Interpret PFTs and grade severity.',
-                    'mnemonics': [_m('أحمد لقى هاتف سريع', [
-                        ('أ', 'Obstructive: FEV1/FVC 0.41 (<0.70), irreversible'),
-                        ('ل', 'Low DLCO (40%): alveolar-capillary destruction (emphysema)'),
-                        ('هـ', 'Hyperinflation / air trapping: TLC ↑ (135%), RV ↑↑ (180%)'),
-                        ('س', 'Severity: GOLD grade 3 (severe; FEV1 30–49%)'),
-                    ])],
-                    'ans_html': '<p><b>Obstructive:</b> FEV1/FVC <b>0.41 (&lt;0.70)</b>, irreversible. <b>Hyperinflation/air trapping:</b> TLC ↑ (<b>135%</b>), RV ↑↑ (<b>180%</b>). <b>Low DLCO (40%):</b> alveolar-capillary destruction (<b>emphysema</b>). <b>Severity:</b> <b>GOLD grade 3 (severe; FEV1 30–49%)</b>.</p>',
-                },
-                {
-                    'id': 'c1_q4', 'marks': 2, 'ref': 'Official Case 1 Q4 · Labib #49 · PT11',
-                    'q': 'Q4. Problem list (COPD).',
-                    'mnemonics': [_m('دكتور هشام أكل هريسة ونام', [
-                        ('د', 'Dyspnea (exertional), ↓ tolerance & fatigue'),
-                        ('هـ', 'Hyperinflation, flattened diaphragm, ↑ WOB & accessory use'),
-                        ('أ', 'Abnormal breathing, air trapping & expiratory flow limitation'),
-                        ('هـ', 'Hypoxemia (SpO2 92%), V/Q mismatch, hypercapnia risk'),
-                        ('و', 'Weakness (resp/limb), weight loss, anxiety, poor QoL, exacerbations'),
-                    ])],
-                    'ans_html': '<p>Exertional dyspnea, ↓ exercise tolerance, fatigue · <b>Hyperinflation</b>, flattened diaphragm, ↑ WOB, accessory muscles · Abnormal breathing, <b>air trapping</b>, flow limitation · <b>Hypoxemia (SpO2 92%)</b>, V/Q mismatch, hypercapnia risk · Resp/limb weakness, weight loss, anxiety, poor ADL/QoL.</p>',
-                },
-                {
-                    'id': 'c1_q5', 'marks': 2, 'ref': 'Official Case 1 Q5 · Labib #40',
-                    'q': 'Q5. Why does pursed-lip breathing relieve dyspnea?',
-                    'mnemonics': [],
-                    'ans_html': '<p>Prolongs expiration and creates <b>positive end-expiratory pressure (PEEP)</b> to splint small airways open, <b>reducing air trapping, hyperinflation, and RR</b>.</p>',
-                },
-            ],
-        },
-        {
-            'id': 'case2',
-            'title': 'Lung Case 6 — Lung Abscess, RUL Posterior Segment (تطابق 4/4 مع Section 10)',
-            'badge': '10 Marks · 5 Questions · أولوية قصوى #2',
-            'vignette': 'Mr. K, 52 y, heavy alcohol use, seizure 2 wks ago. Fever, foul blood-streaked sputum, right pleuritic pain. Poor dentition, dullness & bronchial breathing over right upper back. CXR: cavity with air-fluid level in posterior segment of RUL. On IV antibiotics.',
-            'questions': [
-                {
-                    'id': 'c2_q1', 'marks': 2, 'ref': 'Official Case 6 Q1 · Labib #28',
-                    'q': 'Q1. Causes of suppurative lung diseases (and lung abscess / empyema).',
-                    'mnemonics': [_m('باسم جاب إزازة بيبسي ساقعة إمبارح الصبح', [
-                        ('ب', 'Post-infectious (TB, measles, pertussis, pneumonia)'),
-                        ('ج', 'Genetic (CF, PCD, AAT deficiency)'),
-                        ('إ', 'Immunodeficiency / ABPA'),
-                        ('ب', 'Bronchial obstruction (tumor, foreign body)'),
-                        ('س', 'Systemic (RA, IBD)'),
-                        ('إ', 'Idiopathic'),
-                        ('أ', 'Aspiration → Abscess (alcohol, seizure, dysphagia, poor dentition — anaerobes)'),
-                    ])],
-                    'ans_html': '<p>Post-infectious (TB, measles, pertussis, pneumonia) · Genetic (CF, PCD, AAT) · Immunodeficiency/ABPA · Obstruction (tumor, FB) · Systemic (RA, IBD) · Idiopathic. <b>Abscess:</b> <b>aspiration</b> (alcohol, seizure, dysphagia, poor dentition — <b>anaerobes</b>). <b>Empyema:</b> pneumonia complication.</p>',
-                },
-                {
-                    'id': 'c2_q2', 'marks': 2, 'ref': 'Official Case 6 Q2 · Labib #52/#29/#31',
-                    'q': 'Q2. Chest examination & expected findings here.',
-                    'mnemonics': [_m('إبراهيم باع برتقال أصفر', [
-                        ('إ', 'Inspection: pattern, rate, shape, clubbing → fever, tachypnea, ↓ R movement'),
-                        ('ب', 'Palpation: expansion, trachea, fremitus → ↓ R expansion, ↑ fremitus'),
-                        ('ب', 'Percussion: dull over R upper zone (consolidation / fluid)'),
-                        ('أ', 'Auscultation: bronchial breathing & coarse crackles (amphoric if large cavity)'),
-                    ])],
-                    'ans_html': '<p><b>Inspection:</b> fever, tachypnea, ↓ right movement · <b>Palpation:</b> ↓ right expansion, <b>↑ fremitus</b> · <b>Percussion:</b> <b>dull</b> over R upper zone · <b>Auscultation:</b> <b>bronchial breathing</b> &amp; coarse crackles (<b>amphoric</b> if large cavity).</p>',
-                },
-                {
-                    'id': 'c2_q3', 'marks': 2, 'ref': 'Official Case 6 Q3 · Labib #53',
-                    'q': 'Q3. Postural drainage position and timing for posterior segment of RUL.',
-                    'mnemonics': [_m('سالم رفع فوطة بعد أكل بسيط', [
-                        ('س', 'Side-lying turned 45° toward prone, affected (right) side UP'),
-                        ('ف', 'Flat bed or head slightly raised (NO head-down tilt)'),
-                        ('ب', 'Start AFTER antibiotics / stabilization (5–15 min + ACBT/huffing)'),
-                        ('أ', 'Avoid percussion/vibration if active hemoptysis; monitor SpO2/HR'),
-                    ])],
-                    'ans_html': '<p><b>Posterior segment RUL:</b> Side-lying turned <b>45° toward prone</b>, affected (right) side <b>up</b>, <b>flat or head slightly raised</b> (NO head-down tilt). Start <b>only after antibiotics/stabilization</b> (5–15 min + ACBT/huffing). Avoid percussion/vibration if active hemoptysis; monitor SpO2/HR.</p>',
-                },
-                {
-                    'id': 'c2_q4', 'marks': 2, 'ref': 'Official Case 6 Q4a · Labib #50',
-                    'q': 'Q4. Clinical and radiological features of lung abscess.',
-                    'mnemonics': [_m('فادي فتح هدية باسم كبير', [
-                        ('ف', 'Fever'),
-                        ('ف', 'Foul sputum'),
-                        ('هـ', 'Hemoptysis'),
-                        ('ب', 'Pleuritic pain'),
-                        ('ك', 'CXR cavity w/ air-fluid level (post. upper / sup. lower)'),
-                    ])],
-                    'ans_html': '<p><b>Fever, foul sputum, hemoptysis, pleuritic pain</b>; <b>CXR:</b> cavity with <b>air-fluid level</b> (posterior upper / superior lower segments).</p>',
-                },
-                {
-                    'id': 'c2_q5', 'marks': 2, 'ref': 'Official Case 6 Q4b · Labib #51',
-                    'q': 'Q5. Medical management of lung abscess.',
-                    'mnemonics': [_m('أحمد دخل سيرك', [
-                        ('أ', 'Antibiotics (prolonged anaerobic IV → oral)'),
-                        ('د', 'Drainage (postural / bronchoscopic)'),
-                        ('س', 'Surgery if complicated / refractory'),
-                    ])],
-                    'ans_html': '<p><b>Prolonged anaerobic antibiotics</b>, <b>drainage</b> (postural / bronchoscopic), and <b>surgery if complicated</b>.</p>',
-                },
-            ],
-        },
-    ],
+    'cases': build_predicted_cases_from_official(),
 }
 
 
 # =============================================================================
 # 3B. DR. MAHMOUD LABIB'S OFFICIAL DEC 31 53-QUESTION PDF (VERBATIM + ZATONAH)
 # =============================================================================
-def _l53(num, sec, sec_title, q_text, ans_html, mnemonics=None, tip='', is_new=False, is_seif_top5=False):
+def _l53(num, sec, sec_title, q_text, ans_html, mnemonics=None, tip='', is_new=False, is_priority_top5=False, q_ar='', ans_ar=''):
     return {
         'num': num,
         'sec': sec,
         'sec_title': sec_title,
         'q': q_text.strip(),
         'is_new': is_new,
-        'is_seif_top5': is_seif_top5,
+        'is_priority_top5': is_priority_top5,
+        'q_ar': q_ar.strip(),
+        'ans_ar': ans_ar.strip(),
         'mnemonics': list(mnemonics) if mnemonics else [],
         'ans_html': ans_html.strip(),
         'tip': tip.strip(),
@@ -1743,10 +1631,10 @@ LABIB_53 = [
              ('س', 'Syncope / dizziness'),
              ('ف', 'Fatigue (easy)'),
          ])],
-         is_seif_top5=True),
+         is_priority_top5=True),
     _l53(7, 2, S2, 'Define orthopnea and paroxysmal nocturnal dyspnea (PND).',
          '<p><b>Orthopnea:</b> Dyspnea lying flat (supine), relieved by sitting up. <b>PND:</b> Sudden waking ~<b>2 hrs</b> after sleep w/ severe dyspnea &amp; frothy sputum (relieved by standing/sitting).</p>',
-         is_seif_top5=True),
+         is_priority_top5=True),
     _l53(8, 2, S2, 'Compare left-sided and right-sided heart failure.',
          '<p><b>Left HF (Pulmonary congestion):</b> Dyspnea, orthopnea, PND, cough, hemoptysis, frothy edema. <b>Right HF (Systemic venous congestion):</b> Bilateral pitting LL edema, tender liver (RUQ), ascites, anorexia/N&amp;V, day oliguria/night polyuria.</p>',
          mnemonics=[_m('كريم دخل أوضة بابا هادي', [
@@ -1755,7 +1643,7 @@ LABIB_53 = [
              ('ر', 'Renal (day oliguria)'), ('ج', 'GIT (anorexia/N&V)'), ('ل', 'Liver (RUQ tender)'),
              ('أ', 'Ascites'), ('إ', 'Edema (LL pitting)'), ('ب', 'Brain (insomnia)'),
          ], label='Right HF')],
-         is_seif_top5=True),
+         is_priority_top5=True),
     _l53(9, 2, S2, 'Define palpitation and list common triggers.',
          '<p><b>Definition:</b> Uncomfortable awareness of own heartbeat (NOT palpation!). <b>Triggers:</b> Tachy/bradycardia, arrhythmia, valve stenosis, anxiety/stress, caffeine, anemia.</p>'),
     _l53(10, 2, S2, 'What are the signs of low cardiac output?',
@@ -1807,21 +1695,21 @@ LABIB_53 = [
              ('ب', 'Pecs major & minor'), ('د', 'Diaphragm (↑ vertical)'),
              ('إ', 'External intercostals'), ('أ', 'Upper trapezius'),
          ])],
-         is_seif_top5=True),
+         is_priority_top5=True),
     _l53(22, 5, S5, 'How does quiet expiration differ from forced expiration?',
          '<p><b>Quiet:</b> Passive (elastic recoil of lungs/chest wall). <b>Forced:</b> Active (<b>abdominal muscles</b> + <b>internal intercostals</b>).</p>',
-         is_new=True, is_seif_top5=True),
+         is_new=True, is_priority_top5=True),
     _l53(23, 5, S5, 'Define tidal volume and residual volume.',
          '<p><b>TV (~500 mL):</b> Air inspired/expired in a normal quiet breath. <b>RV (~1200 mL):</b> Air remaining after maximal expiration (unmeasurable by simple spirometry; needs plethysmography/gas dilution). (<i>IRV ~3000 · ERV ~1100 mL</i>)</p>',
-         is_seif_top5=True),
+         is_priority_top5=True),
     _l53(24, 5, S5, 'Write the equations for vital capacity and total lung capacity.',
          '<p><b>VC = TV + IRV + ERV (~4600 mL)</b> &nbsp;|&nbsp; <b>TLC = VC + RV (~5800 mL)</b>. (<i>IC = TV + IRV ~3500 · FRC = ERV + RV ~2300 mL</i>)</p>',
-         is_seif_top5=True),
+         is_priority_top5=True),
 
     # ---- Section 6: Lung Diseases (Q25–28) ----
     _l53(25, 6, S6, 'Define COPD and state its most common cause and hallmark feature.',
          '<p>Chronic, progressive, poorly reversible airflow limitation. <b>Main cause:</b> Smoking. <b>Hallmark:</b> Post-BD <b>FEV1/FVC &lt;0.70</b> + persistent dyspnea/air trapping.</p>',
-         is_seif_top5=True),
+         is_priority_top5=True),
     _l53(26, 6, S6, 'Define emphysema and bronchiectasis.',
          '<p><b>Emphysema:</b> Permanent destruction of alveolar walls distal to terminal bronchioles (loss of recoil, ↑ RV). <b>Bronchiectasis:</b> Permanent abnormal dilation of bronchi w/ chronic purulent sputum.</p>',
          is_new=True),
@@ -1878,7 +1766,7 @@ LABIB_53 = [
          '<p><b>Postural drainage</b>, percussion/vibration/shaking, <b>ACBT</b> (huffing/FET), autogenic drainage, PEP/Flutter.</p>'),
     _l53(40, 8, S8, 'Which breathing technique helps COPD patients, and why?',
          '<p><b>Pursed-lip breathing</b> (+ forward lean) — creates gentle positive back-pressure keeping small airways open, <b>↓ air trapping</b> &amp; dyspnea.</p>',
-         is_seif_top5=True),
+         is_priority_top5=True),
     _l53(41, 8, S8, 'What is the main physical therapy aim in restrictive lung disease?',
          '<p><b>Increase lung expansion/volume</b> (deep/segmental breathing, IS), maintain <b>chest wall mobility</b>, and prevent deconditioning.</p>',
          is_new=True),
@@ -1903,7 +1791,7 @@ LABIB_53 = [
     # ---- Section 10: Clinical Application (Q47–53) ----
     _l53(47, 10, S10, 'How is airflow obstruction confirmed and its severity graded (GOLD)?',
          '<p>Post-BD <b>FEV1/FVC &lt;0.70</b> confirms obstruction. <b>GOLD:</b> 1 (≥80%) · 2 (50–79%) · 3 (30–49%) · 4 (&lt;30%).</p>',
-         is_new=True, is_seif_top5=True),
+         is_new=True, is_priority_top5=True),
     _l53(48, 10, S10, 'What do high TLC and RV with low DLCO indicate in obstructive disease?',
          '<p><b>Emphysema</b> — hyperinflation/air trapping (<b>↑ TLC, ↑ RV</b>) + alveolar-capillary destruction (<b>↓ DLCO</b>).</p>',
          is_new=True),
@@ -1913,7 +1801,7 @@ LABIB_53 = [
              ('ك', 'Cough & Chest tightness'), ('د', 'Dyspnea'), ('و', 'Wheezing & Weight loss'),
              ('ف', 'Frequent infections & Fatigue'), ('أ', 'Ankle swelling'), ('ب', 'Barrel chest'),
          ])],
-         is_new=True, is_seif_top5=True),
+         is_new=True, is_priority_top5=True),
     _l53(50, 10, S10, 'What are the features of lung abscess?',
          '<p>High spiking <b>fever/rigors</b>, night sweats, <b>copious fetid postural sputum</b> (layered), pleuritic pain, weight loss/anemia, clubbing, <b>↑ TVF</b> &amp; dullness.</p>',
          mnemonics=[_m('كريم دايماً بينام في أوضة نضيفة', [
@@ -2046,441 +1934,6 @@ CASES_TABLE = {
 
 
 # =============================================================================
-# 5B. DR. LABIB'S JAN 2 OFFICIAL TABLES (4-PHASE CARDIAC REHAB & ECG SUMMARY)
-# =============================================================================
-CARDIAC_PHASES_TABLE = {
-    'headers': ['Feature', 'Phase I', 'Phase II', 'Phase III', 'Phase IV'],
-    'rows': [
-        ['Name', 'Acute, in-hospital', 'Subacute outpatient', 'Intensive outpatient', 'Maintenance'],
-        ['Duration', '2–5 days', 'Up to 6 weeks', '6–12 weeks', 'Lifelong (detraining 2 wks)'],
-        ['Frequency', '2–4 short/day', '3–5 times/wk', '3–4 times/wk', '3–4 days/wk'],
-        ['Intensity', 'Rest HR + 20; RPE < 13; 2–3 METs', 'Rest HR + 20; ≈ 4 METs', '60–70% max HR; RPE 12–13; 40–60% VO2', '60–80% VO2max; 70–85% HRR; RPE 12–15'],
-        ['Time', '5–15 min', '5–30 min (to 30)', '20–60 min', '30–60 min'],
-        ['Type', 'PROM → sit → stand → walk → stairs', 'Sit/stand, ROM, walk w/ rests', 'Treadmill, bike, circuit, light res.', 'Dancing, hill walk, resistance'],
-    ],
-}
-
-ECG_SUMMARY_TABLE = {
-    'headers': ['ECG Change', 'Clinical Meaning / Action'],
-    'rows': [
-        ['ST depression < 2 mm', 'Mild–moderate reversible ischemia (keep low workload, monitor, report)'],
-        ['ST depression ≥ 2 mm', 'High-risk ischemia → STOP test immediately'],
-        ['Peaked T → T inversion', 'Early ischemia / evolving MI'],
-        ['ST elevation > 1 mm (≥ 2 leads)', 'Acute MI (transmural injury) · II, III, aVF = Inferior (RCA) · V1–V4 = Anterior (LAD)'],
-        ['Pathological Q wave', 'Old healed infarct (dead muscle; ST/T normalized, Q persists)'],
-    ],
-}
-
-
-# =============================================================================
-# 5C. DR. LABIB'S OFFICIAL JAN 2, 2027 16-CASE FILE (PRIORITY-RANKED)
-#     Source: Cardiopulmonary_Case_Studies__Merged___Concise_.pdf (9 pages)
-#     Part I: Lung Diseases (10 Cases) | Part II: Cardiac Rehab & Testing (6 Cases)
-# =============================================================================
-def _oc(cid, rank, part, orig_label, tier, tier_label, overlap_note, title, badge, vignette, questions):
-    return {
-        'id': cid,
-        'rank': rank,
-        'part': part,  # 'lung' | 'cardiac'
-        'orig_label': orig_label,
-        'tier': tier,  # 'top4' | 'backup4' | 'rest8'
-        'tier_label': tier_label,
-        'overlap_note': overlap_note,
-        'title': title,
-        'badge': badge,
-        'vignette': vignette.strip(),
-        'questions': list(questions),
-    }
-
-
-def _ocq(qid, q_text, ref, ans_html, mnemonics=None):
-    return {
-        'id': qid,
-        'q': q_text.strip(),
-        'ref': ref,
-        'mnemonics': list(mnemonics) if mnemonics else [],
-        'ans_html': ans_html.strip(),
-    }
-
-
-OFFICIAL_CASES_16 = [
-    # ==================== TIER A: TOP 4 (احفظهم صم للتقفيل) ====================
-    _oc('lung_1', 1, 'lung', 'Lung Case 1', 'top4', 'أولوية قصوى #1',
-        'أقوى Case في الملف بالكامل: 5/5 أسئلة مطابقة بالحرف لملف 31 ديسمبر (Q25, Q26, Q40, Q47, Q48, Q49) + ريتن PT10 وPT11 + أولوية سيف #3!',
-        'Lung Case 1 — Progressive Dyspnea in an Ex-Smoker (Emphysema-Predominant COPD)',
-        'Part I · 5 Qs · تطابق 5/5',
-        'Mr. H, 66 y, ex-smoker (45 pack-years), 6 y progressive dyspnea (mMRC 3), minimal dry cough, weight loss. Thin, barrel chest, pursed-lip breathing, tripod posture, prolonged expiration, hyperresonance, diminished breath sounds. RR 24/min, SpO2 92%. PFTs: post-BD FEV1 1.1 L (38%), FEV1/FVC 0.41, TLC 135%, RV 180%, DLCO 40%; no reversibility.',
-        [
-            _ocq('l1_q1', 'Q1. Define COPD.', 'Labib 53-Q #25',
-                 '<p>Preventable, treatable disease with persistent respiratory symptoms and <b>progressive, not fully reversible airflow limitation</b> (<b>post-BD FEV1/FVC &lt; 0.70</b>) due to airway/alveolar abnormalities from noxious exposure (mainly <b>tobacco</b>). Includes chronic bronchitis and emphysema.</p>',
-                 [_m('باسم باع بدلة تامر أخيراً', [
-                     ('ب', 'Preventable & treatable'), ('ب', 'Persistent symptoms'),
-                     ('ب', 'Progressive, post-BD FEV1/FVC < 0.70'), ('ت', 'Tobacco / noxious exposure'),
-                     ('أ', 'Includes chronic bronchitis & emphysema'),
-                 ])]),
-            _ocq('l1_q2', 'Q2. Define emphysema.', 'Labib 53-Q #26',
-                 '<p><b>Permanent enlargement of airspaces</b> distal to terminal bronchioles with <b>alveolar wall destruction</b> (no obvious fibrosis). Loss of elastic recoil causes small airway collapse on expiration, <b>air trapping</b>, and <b>hyperinflation</b>.</p>'),
-            _ocq('l1_q3', 'Q3. Interpret PFTs and grade severity.', 'Labib 53-Q #47 & #48',
-                 '<p><b>Obstructive:</b> FEV1/FVC <b>0.41 (&lt; 0.70)</b>, irreversible. <b>Hyperinflation/air trapping:</b> TLC ↑ (<b>135%</b>), RV ↑↑ (<b>180%</b>). <b>Low DLCO (40%):</b> alveolar-capillary destruction (<b>emphysema</b>). <b>Severity:</b> <b>GOLD grade 3 (severe; FEV1 30–49%)</b>.</p>',
-                 [_m('أحمد لقى هاتف سريع', [
-                     ('أ', 'Obstructive: FEV1/FVC 0.41 (<0.70)'),
-                     ('ل', 'Low DLCO (40%) = emphysema'),
-                     ('هـ', 'Hyperinflation: TLC 135%, RV 180%'),
-                     ('س', 'Severity: GOLD 3 (FEV1 30–49%)'),
-                 ])]),
-            _ocq('l1_q4', 'Q4. Problem list (COPD).', 'Labib 53-Q #49 · PT11',
-                 '<p>Exertional dyspnea, ↓ exercise tolerance (deconditioning), fatigue · <b>Hyperinflation</b>, flattened diaphragm, ↑ WOB, accessory muscles · Abnormal breathing, <b>air trapping</b>, expiratory flow limitation · <b>Hypoxemia (SpO2 92%)</b>, V/Q mismatch, hypercapnia risk · Resp/limb weakness, weight loss, anxiety, poor ADL/QoL, exacerbation risk.</p>',
-                 [_m('دكتور هشام أكل هريسة ونام', [
-                     ('د', 'Dyspnea, ↓ tolerance & fatigue'),
-                     ('هـ', 'Hyperinflation & flattened diaphragm'),
-                     ('أ', 'Air trapping & flow limitation'),
-                     ('هـ', 'Hypoxemia (SpO2 92%) & V/Q mismatch'),
-                     ('و', 'Weakness, weight loss, anxiety & poor QoL'),
-                 ])]),
-            _ocq('l1_q5', 'Q5. Why does pursed-lip breathing relieve dyspnea?', 'Labib 53-Q #40',
-                 '<p>Prolongs expiration and creates <b>positive end-expiratory pressure (PEEP)</b> to splint small airways open, reducing <b>air trapping, hyperinflation, and RR</b>.</p>'),
-        ]),
-
-    _oc('lung_6', 2, 'lung', 'Lung Case 6', 'top4', 'أولوية قصوى #2',
-        'تطابق 4/4 بنفس ترتيب آخر أسئلة ملف 31 ديسمبر (Q28, Q52/Q29/Q31, Q53, Q50 & Q51) + ريتن PT11 #4! لو قسّم Q4 هيبقى 5 أسئلة بالظبط.',
-        'Lung Case 6 — Fever & Foul Sputum After Seizure (Lung Abscess, RUL Posterior)',
-        'Part I · 4 Qs (5 بـ Q50+Q51)',
-        'Mr. K, 52 y, heavy alcohol use, seizure 2 wks ago. Fever, foul blood-streaked sputum, right pleuritic pain. Poor dentition, dullness & bronchial breathing over right upper back. CXR: cavity with air-fluid level in posterior segment of RUL. On IV antibiotics.',
-        [
-            _ocq('l6_q1', 'Q1. Causes of suppurative lung diseases.', 'Labib 53-Q #28',
-                 '<p>Post-infectious (TB, measles, pertussis, pneumonia) · Genetic (CF, PCD, AAT) · Immunodeficiency/ABPA · Bronchial obstruction (tumor, FB) · Systemic (RA, IBD) · Idiopathic. <b>Abscess:</b> <b>aspiration</b> (alcohol, seizure, dysphagia, poor dentition — anaerobes). <b>Empyema:</b> pneumonia complication.</p>',
-                 [_m('باسم جاب إزازة بيبسي ساقعة إمبارح الصبح', [
-                     ('ب', 'Post-infectious (TB, pneumonia)'), ('ج', 'Genetic (CF, PCD, AAT)'),
-                     ('إ', 'Immunodeficiency / ABPA'), ('ب', 'Bronchial obstruction (tumor/FB)'),
-                     ('س', 'Systemic (RA, IBD)'), ('إ', 'Idiopathic'),
-                     ('أ', 'Aspiration → Abscess (anaerobes)'),
-                 ])]),
-            _ocq('l6_q2', 'Q2. Chest examination & expected findings here.', 'Labib 53-Q #52/#29/#31',
-                 '<p><b>Inspection:</b> pattern, rate, shape, clubbing → fever, tachypnea, ↓ R movement · <b>Palpation:</b> expansion, trachea, fremitus → ↓ R expansion, <b>↑ fremitus</b> · <b>Percussion:</b> <b>dull</b> over R upper zone · <b>Auscultation:</b> <b>bronchial breathing</b> &amp; coarse crackles (<b>amphoric</b> if large cavity).</p>',
-                 [_m('إبراهيم باع برتقال أصفر', [
-                     ('إ', 'Inspection: ↓ R movement, tachypnea'),
-                     ('ب', 'Palpation: ↓ expansion, ↑ fremitus'),
-                     ('ب', 'Percussion: dull over R upper zone'),
-                     ('أ', 'Auscultation: bronchial + coarse crackles'),
-                 ])]),
-            _ocq('l6_q3', 'Q3. Postural drainage position and timing.', 'Labib 53-Q #53',
-                 '<p><b>Posterior segment RUL:</b> Side-lying turned <b>45° toward prone</b>, affected (right) side <b>up</b>, <b>flat or head slightly raised</b> (no head-down tilt). Start <b>only after antibiotics/stabilization</b> (5–15 min + ACBT/huffing). Avoid percussion/vibration if active hemoptysis; monitor SpO2/HR.</p>',
-                 [_m('سالم رفع فوطة بعد أكل بسيط', [
-                     ('س', 'Side-lying 45° toward prone (R side UP)'),
-                     ('ف', 'Flat bed / head slightly raised (NO head-down)'),
-                     ('ب', 'After antibiotics / stabilization (5–15 min)'),
-                     ('أ', 'Avoid percussion if hemoptysis; monitor SpO2/HR'),
-                 ])]),
-            _ocq('l6_q4', 'Q4. Features & medical management of lung abscess.', 'Labib 53-Q #50 & #51',
-                 '<p><b>Features:</b> Fever, foul sputum, hemoptysis, pleuritic pain; <b>CXR:</b> cavity with <b>air-fluid level</b> (posterior upper / superior lower). <b>Treatment:</b> <b>Prolonged anaerobic antibiotics</b>, drainage, surgery if complicated.</p>',
-                 [_m('فادي فتح هدية باسم، أحمد دخل سيرك', [
-                     ('ف', 'Fever & Foul sputum'), ('هـ', 'Hemoptysis'),
-                     ('ب', 'Pleuritic pain'), ('أ', 'Antibiotics (anaerobic)'),
-                     ('د', 'Drainage'), ('س', 'Surgery if complicated'),
-                 ])]),
-        ]),
-
-    _oc('lung_2', 3, 'lung', 'Lung Case 2', 'top4', 'أولوية قصوى #3',
-        'تغطي أولوية سيف #3 كاملة (COPD Physical Therapy + Causes + Target SpO2 88–92% + ACT precautions) + Q25 وQ39.',
-        'Lung Case 2 — Chronic Bronchitis with Acute Exacerbation (Blue Bloater)',
-        'Part I · 4 Qs · أولوية سيف #3',
-        'Mr. S, 60 y, smoker (35 pack-years), chronic productive cough. Admitted with increased dyspnea, purulent sputum, wheeze, fever. Obese, cyanosed, ankle edema, raised JVP, coarse crackles, expiratory wheeze, SpO2 86%, RR 26/min. Started on controlled O2, bronchodilators, antibiotics.',
-        [
-            _ocq('l2_q1', 'Q1. Causes and risk factors of COPD.', 'Labib 53-Q #25 · PT10',
-                 '<p><b>Smoking (main)</b> &amp; second-hand smoke · Occupational dusts/fumes, biomass smoke, air pollution · <b>Alpha-1 antitrypsin deficiency</b> · Childhood resp. infections/prematurity · Asthma/airway hyperresponsiveness · Aging.</p>',
-                 [_m('سامي أكل كشري أول إمبارح', [
-                     ('س', 'Smoking (main) & second-hand'),
-                     ('أ', 'Air pollution / occupational dusts / biomass'),
-                     ('ك', 'Childhood infections / prematurity'),
-                     ('أ', 'Alpha-1 antitrypsin deficiency & Aging'),
-                     ('أ', 'Asthma / airway hyperresponsiveness'),
-                 ])]),
-            _ocq('l2_q2', 'Q2. Physical therapy management of COPD.', 'Seif #3 · PT10 · Labib #39',
-                 '<p><b>Goals:</b> ↓ dyspnea, clear secretions, ↑ tolerance/QoL. <b>Airway clearance:</b> ACBT, AD, huffing, PEP/O-PEP, modified PD (after BD). <b>Breathing:</b> PLB, diaphragmatic/paced, dyspnea positions. <b>Rehab (8–12 wks):</b> Aerobic (20–60 min, 3–5 d/wk, 60–80% peak / Borg 4–6), strength (1–3×8–12, 2–3 d/wk), IMT (30–50% MIP). <b>Safety:</b> <b>SpO2 ≥ 88%</b>; defer heavy training in exacerbation.</p>',
-                 [_m('أحمد بيصحى بدري ساعات', [
-                     ('أ', 'Airway clearance (ACBT, AD, PEP, mod PD)'),
-                     ('ب', 'Breathing re-ed (PLB, paced, positions)'),
-                     ('ب', 'Pulmonary rehab (8–12 wks: aerobic/strength/IMT)'),
-                     ('س', 'Safety (SpO2 ≥88%, monitor HR/BP/Borg)'),
-                 ])]),
-            _ocq('l2_q3', 'Q3. Oxygen target and why?', 'High-Yield MCQ',
-                 '<p><b>Target SpO2 88–92%</b> via controlled O2 (<b>Venturi 24–28%</b>). Likely <b>CO2 retainer</b>; high-flow O2 worsens V/Q mismatch, lowers ventilatory drive, and causes <b>hypercapnia/acidosis</b>. Monitor ABGs (NIV if needed).</p>'),
-            _ocq('l2_q4', 'Q4. Suitable airway clearance techniques and precautions.', 'Labib 53-Q #39',
-                 '<p><b>Suitable:</b> ACBT/huffing, AD, PEP/O-PEP, controlled cough, hydration/nebulizers beforehand. <b>Precautions:</b> Avoid <b>head-down tilt</b> (cor pulmonale, dyspnea, reflux); avoid percussion/vibration w/ hemoptysis, rib fracture, or osteoporosis; short sessions, monitor SpO2.</p>'),
-        ]),
-
-    _oc('cardiac_1', 4, 'cardiac', 'Cardiac Case 1', 'top4', 'أولوية قصوى #4',
-        'أقوى Case في Part II Cardiac (5 أسئلة فعلية!) — تغطي Stop Criteria (Q11) + 5 موانع Rehab (Q44 & PT10/11) + Inferior MI ECG + جدول Phase I.',
-        'Cardiac Case 1 — Acute Inferior MI (Phase I)',
-        'Part II · 5 Qs · أقوى Cardiac',
-        'Mr. A, 58 y, admitted 2 d ago with chest pain. ECG: ST elevation in II, III, aVF. Stable today: resting HR 74 bpm, BP 125/80 mmHg, SpO2 96%. Referred to PT.',
-        [
-            _ocq('c1_p1', 'Q1 & Q2. Phase, clues & duration.', 'Cardiac Table p.9',
-                 '<p><b>Phase I (acute, in-hospital).</b> Clues: day 2 in hospital, clinically stable, referred for early mobility. <b>Duration: 2–5 days.</b></p>'),
-            _ocq('c1_p2', 'Q3. FITT prescription & upper HR limit.', 'Cardiac Table p.9',
-                 '<div class="tbl-wrap"><table><thead><tr><th>Frequency</th><th>Intensity</th><th>Time</th><th>Type</th></tr></thead><tbody><tr><td>2–4 short sessions/day</td><td>HR rest + 20 bpm; RPE &lt; 13; 2–3 METs</td><td>5–15 min/session</td><td>PROM → active ankle → sitting → standing → ward walking → stairs</td></tr></tbody></table></div><p><b>Upper HR limit = 74 + 20 = 94 bpm.</b></p>'),
-            _ocq('c1_p3', 'Q4. ECG & coronary artery.', 'ECG Table p.8',
-                 '<p><b>ST elevation (&gt; 1 mm in ≥ 2 leads)</b> = acute MI (transmural injury). Leads <b>II, III, aVF = inferior wall → RCA</b>.</p>'),
-            _ocq('c1_p4', 'Q5. Action on chest pain/dizziness & stop criteria.', 'Labib 53-Q #11',
-                 '<p><b>Stop immediately, sit patient down, alert nurse/doctor.</b> Stop criteria: Chest pain, marked dyspnea, dizziness/pallor, new arrhythmia, <b>SBP drop &gt; 10 mmHg</b> w/ rising workload, <b>SpO2 &lt; 90%</b>.</p>',
-                 [_m('كريم داخ، دينا نامت ساعة سبعة', [
-                     ('ك', 'Chest pain'), ('د', 'Dyspnea (marked)'), ('د', 'Dizziness / pallor'),
-                     ('ن', 'New arrhythmia'), ('س', 'SBP drop >10 mmHg'), ('س', 'SpO2 <90%'),
-                 ])]),
-            _ocq('c1_p5', 'Q6. 5 contraindications to cardiac rehab.', 'Labib 53-Q #44 · PT10/11',
-                 '<p>(1) <b>Unstable angina</b> · (2) <b>Uncontrolled arrhythmias / AV block</b> · (3) <b>Resting SBP &gt; 200 or DBP &gt; 100 mmHg</b> · (4) <b>Moderate–severe aortic stenosis</b> · (5) <b>Acute systemic illness / fever</b>.</p>',
-                 [_m('أحمد أكل رنجة ساقعة إمبارح', [
-                     ('أ', 'Unstable angina'), ('أ', 'Uncontrolled arrhythmia / AV block'),
-                     ('ر', 'Resting BP >200/100 mmHg'), ('س', 'Severe aortic stenosis'),
-                     ('إ', 'Acute systemic illness / fever'),
-                 ])]),
-        ]),
-
-    # ==================== TIER B: BACKUP 4 (خطة تانية مرشحة بقوة) ====================
-    _oc('cardiac_4', 5, 'cardiac', 'Cardiac Case 4', 'backup4', 'خطة تانية #5',
-        'تغطي Karvonen + رفض التمرين (BP 205/105 + fever) + Q waves V1–V3 (LAD) + جدول ECG الـ 5 حالات بالكامل!',
-        'Cardiac Case 4 — Long-Term Maintenance Post-Anterior MI (Phase IV)',
-        'Part II · 6 Qs · Karvonen + ECG',
-        'Mr. D, 60 y, anterior MI 6 mo ago. Completed Phases I–III, trains independently. ECG: pathological Q waves V1–V3, normal ST. Resting HR 65 bpm. Today: BP 205/105 mmHg, fever 38.5°C.',
-        [
-            _ocq('c4_p1', 'Q1. Phase, clues & duration.', 'Cardiac Table p.9',
-                 '<p><b>Phase IV (maintenance).</b> Clues: completed I–III, independent. <b>Duration: Lifelong</b> (detraining starts in <b>2 wks</b>; 50% lost in <b>4–12 wks</b>).</p>'),
-            _ocq('c4_p2', 'Q2. FITT prescription & Karvonen HR range.', 'PT10 · Table p.9',
-                 '<div class="tbl-wrap"><table><thead><tr><th>Frequency</th><th>Intensity</th><th>Time</th><th>Type</th></tr></thead><tbody><tr><td>1/day, 3–4 d/wk</td><td>60–80% VO2max; 70–85% HRR; RPE 12–15</td><td>30–60 min continuous</td><td>Dancing, hill walking, resistance (independent)</td></tr></tbody></table></div><p>Max HR = 220 − 60 = <b>160</b>; HRR = 160 − 65 = <b>95</b> → Target (70–85%) = <b>132–146 bpm</b>.</p>'),
-            _ocq('c4_p3', 'Q3. Exercise today?', 'Labib 53-Q #44',
-                 '<p><b>No — postpone &amp; refer to doctor.</b> Both <b>BP 205/105 (&gt;200/100)</b> and <b>fever (acute illness)</b> are contraindications.</p>'),
-            _ocq('c4_p4', 'Q4. ECG meaning.', 'ECG Table p.8',
-                 '<p><b>Old / healed anterior MI (LAD territory, V1–V4).</b> ST/T normalized; Q waves persist permanently.</p>'),
-            _ocq('c4_p5', 'Q5. ECG changes summary.', 'ECG Table p.8',
-                 '<div class="tbl-wrap"><table><thead><tr><th>ECG Change</th><th>Meaning</th></tr></thead><tbody><tr><td><b>ST ↓ &lt; 2 mm</b></td><td>Mild–mod reversible ischemia</td></tr><tr><td><b>ST ↓ ≥ 2 mm</b></td><td>High-risk ischemia → STOP test</td></tr><tr><td><b>Peaked T → T inv.</b></td><td>Early ischemia / evolving MI</td></tr><tr><td><b>ST ↑ &gt; 1 mm (≥2 leads)</b></td><td>Acute MI (transmural injury)</td></tr><tr><td><b>Pathological Q</b></td><td>Old healed infarct (dead muscle)</td></tr></tbody></table></div>'),
-            _ocq('c4_p6', 'Q6. Intensity difference vs. Phase III.', 'Cardiac Table p.9',
-                 '<p><b>Phase III:</b> 60–70% max HR, RPE 12–13, 40–60% VO2max (supervised). <b>Phase IV:</b> 70–85% HRR, RPE 12–15, 60–80% VO2max (independent).</p>'),
-        ]),
-
-    _oc('lung_3', 6, 'lung', 'Lung Case 3', 'backup4', 'خطة تانية #6',
-        'تغطي أولوية سيف #1 (Muscles of inspiration & expiration) + Q21 وQ22 + Hoover\'s sign!',
-        "Lung Case 3 — Severe Hyperinflation & Muscles of Breathing (Hoover's Sign)",
-        'Part I · 4 Qs · أولوية سيف #1',
-        "Mrs. N, 68 y, severe COPD (GOLD 3). Elevated shoulders, neck muscle use, lower ribs move inward on inspiration (Hoover's sign). Relieved leaning forward. Flattened diaphragm on CXR.",
-        [
-            _ocq('l3_q1', 'Q1. Muscles of inspiration.', 'Labib 53-Q #21 · Seif #1',
-                 '<p><b>Quiet:</b> Diaphragm (~70%, <b>↑ vertical</b>) &amp; external intercostals (+ parasternal internal intercostals). <b>Accessory:</b> SCM, scalenes, upper trap, pecs major/minor, serratus ant., levator scapulae, serratus post. sup., erector spinae.</p>',
-                 [_m('سالم لبس بدلة دكتور إسلام أخيراً', [
-                     ('س', 'SCM, Scalenes & Serratus ant.'), ('ل', 'Levator scapulae'),
-                     ('ب', 'Pecs major/minor'), ('د', 'Diaphragm (~70%, ↑ vertical)'),
-                     ('إ', 'Ext. intercostals & Erector spinae'), ('أ', 'Upper trapezius'),
-                 ])]),
-            _ocq('l3_q2', 'Q2. Muscles of expiration.', 'Labib 53-Q #22 · Seif #1',
-                 '<p><b>Quiet:</b> Passive (elastic recoil). <b>Assisted:</b> Internal intercostals (interosseous), innermost intercostals, subcostales, transversus thoracis, serratus post. inf. <b>Forced:</b> Abdominals.</p>'),
-            _ocq('l3_q3', "Q3. Hoover's sign and why hyperinflation recruits accessory muscles.", 'New Case Fact',
-                 "<p><b>Hoover's sign:</b> Paradoxical <b>inward movement of lower costal margin</b> during inspiration. Flattened horizontal diaphragm loses its <b>zone of apposition</b> and pulls lower ribs inward → forces neck/shoulder accessory muscle use &amp; ↑ WOB.</p>"),
-            _ocq('l3_q4', 'Q4. Dyspnea-relieving positions and strategies.', 'PT10 · Seif #3',
-                 '<p><b>Forward-lean sitting</b> (arms on table/pillows), supported standing (wall/walker), high side-lying. Fixes shoulder girdle &amp; pushes diaphragm up (better length-tension). Combine w/ <b>PLB, paced breathing, energy conservation, fan, relaxation</b>.</p>'),
-        ]),
-
-    _oc('lung_8', 7, 'lung', 'Lung Case 8', 'backup4', 'خطة تانية #7',
-        'تغطي أولوية سيف #2 كاملة (أحجام وسعات الرئة بأرقام البالغين!) + Q23, Q24, Q27 + Chest expansion ≥ 2.5 cm.',
-        'Lung Case 8 — Severe Kyphoscoliosis (Extrinsic Restriction)',
-        'Part I · 4 Qs · أولوية سيف #2',
-        'Ms. S, 35 y, thoracic kyphoscoliosis (Cobb 85°). Dyspnea, rapid shallow breathing, low expansion, clear chest, SpO2 95% rest. PFTs: FVC 48%, FEV1 50%, ratio 0.86, TLC 52%, RV 70%, DLCO/VA normal.',
-        [
-            _ocq('l8_q1', 'Q1. Causes of restrictive lung disease.', 'Labib 53-Q #27',
-                 '<p><b>Intrinsic:</b> IPF, sarcoidosis, pneumoconiosis, HP, drug/radiation, CTD, ARDS, edema, resection. <b>Extrinsic — Chest wall:</b> kyphoscoliosis, obesity, AS, flail chest. <b>Pleura:</b> effusion, pneumothorax, thickening. <b>Neuromuscular:</b> GBS, MG, MD, ALS, SCI, diaphragm paralysis.</p>'),
-            _ocq('l8_q2', 'Q2. Lung volumes & capacities (adult values).', 'Labib 53-Q #23/#24 · Seif #2',
-                 '<p><b>Volumes:</b> TV ~500 · IRV ~3000 · ERV ~1100 · RV ~1200 mL. <b>Capacities:</b> IC (TV+IRV) ~3500 · <b>VC (IRV+TV+ERV) ~4600</b> · FRC (ERV+RV) ~2300 · <b>TLC (VC+RV) ~5800 mL</b>. (RV/FRC/TLC need plethysmography/gas dilution.) Restriction: all ↓. Obstruction: RV/FRC/TLC ↑.</p>',
-                 [_m('رامي أكل تفاح إمبارح، فادي فتح توكيل إلكترونيات', [
-                     ('ر', 'RV ~1200'), ('أ', 'ERV ~1100'), ('ت', 'TV ~500'), ('إ', 'IRV ~3000'),
-                     ('ف', 'FRC ~2300 (ERV+RV)'), ('ف', 'VC ~4600 (TV+IRV+ERV)'),
-                     ('ت', 'TLC ~5800 (VC+RV)'), ('إ', 'IC ~3500 (TV+IRV)'),
-                 ])]),
-            _ocq('l8_q3', 'Q3. Why is DLCO normal despite low TLC?', 'High-Yield MCQ',
-                 '<p>Lung parenchyma &amp; alveolar-capillary membrane are <b>intact</b>; restriction is <b>extrinsic</b> (deformed chest wall). Gas transfer per ventilated unit (<b>DLCO/VA</b>) is preserved.</p>'),
-            _ocq('l8_q4', 'Q4. Measuring chest expansion & normal values.', 'Oral/Practical',
-                 '<p>Tape measure at <b>axillary, nipple (4th ICS), and xiphoid</b> levels: max inspiration minus full expiration. <b>Normal: ≥ 2.5 cm</b> (often 3–5 cm lower zone). Hands palpate symmetry.</p>'),
-        ]),
-
-    _oc('lung_9', 8, 'lung', 'Lung Case 9', 'backup4', 'خطة تانية #8',
-        'تغطي أسئلة الكحة (Q35, Q36) وعلاج الـ Restrictive (Q41) + أرقام فشل التنفس الوشيك في Guillain-Barré.',
-        'Lung Case 9 — Ascending Weakness & Weak Cough (Guillain-Barré / Neuromuscular)',
-        'Part I · 4 Qs · Cough + Restrictive PT',
-        'Mr. O, 29 y, 75 kg, Guillain-Barré syndrome. Rapid shallow breathing, abdominal paradox supine, weak cough, wet chest, SpO2 92%. VC 1.1 L, MIP −25 cmH2O.',
-        [
-            _ocq('l9_q1', 'Q1. Cough steps & factors reducing effectiveness.', 'Labib 53-Q #35 & #36',
-                 '<p><b>Steps:</b> (1) Irritation (vagal) → (2) Deep insp. (85–90% TLC) → (3) Compression (glottis closed ~0.2 s) → (4) Explosive expulsion. <b>Decreased by:</b> weak insp/exp muscles, glottic incompetence, pain, airway collapse, thick secretions, low volumes, sedation, poor cooperation, obesity.</p>',
-                 [_m('إسلام شرب كركديه إمبارح', [
-                     ('إ', 'Irritation (vagal)'), ('ش', 'Inspiration (85–90% TLC)'),
-                     ('ك', 'Compression (glottis closed 0.2s)'), ('إ', 'Expulsion (explosive)'),
-                 ])]),
-            _ocq('l9_q2', 'Q2. PT management of restrictive lung disease.', 'Labib 53-Q #41',
-                 '<p><b>Assessment:</b> dyspnea, expansion, 6MWT+SpO2, MIP/MEP, VC, cough strength, posture. <b>Treatment:</b> deep breathing + hold, thoracic expansion, IS, IMT, chest wall mobility, rehab (8–12 wks, interval + O2). <b>Neuromuscular:</b> air stacking, assisted cough, early NIV. <b>Stop if SpO2 &lt;88%</b>, chest pain, severe dyspnea, dizziness.</p>'),
-            _ocq('l9_q3', 'Q3. Signs of impending ventilatory failure.', 'Critical Cutoffs',
-                 '<p><b>VC &lt; 20 mL/kg</b> (here 1.1 L ≈ 15 mL/kg) · <b>MIP weaker than −30 cmH2O</b> · rising PaCO2 · falling SpO2 · rapid shallow breathing · abdominal paradox · accessory use · <b>unable to count to 20</b> in one breath. → Urgent ICU/NIV alert.</p>',
-                 [_m('فادي ماشي بعربية سريعة رايحة إسكندرية كاملة', [
-                     ('ف', 'VC < 20 mL/kg'), ('م', 'MIP weaker than −30 cmH2O'),
-                     ('ب', 'PaCO2 rising'), ('س', 'SpO2 falling'),
-                     ('ر', 'Rapid shallow breathing'), ('أ', 'Abdominal paradox'),
-                     ('ك', 'Count < 20 in one breath'),
-                 ])]),
-            _ocq('l9_q4', 'Q4. Assisted cough techniques.', 'ICU / Neuro',
-                 '<p><b>Air stacking</b> (bag/glossopharyngeal) · <b>Manual assisted cough</b> (abdominal thrust timed w/ exp.) · Mechanical insufflation-exsufflation (cough assist) · Suction · Positioning/humidification · NIV.</p>'),
-        ]),
-
-    # ==================== TIER C: REST 8 (للاطلاع السريع والـ MCQ) ====================
-    _oc('lung_4', 9, 'lung', 'Lung Case 4', 'rest8', 'باقي الملف #9',
-        'تغطي تعريف Bronchiectasis وSuppurative (Q26, Q28) + Cole\'s vicious cycle + 3 أنواع و3 طبقات بلغم.',
-        'Lung Case 4 — Chronic Productive Cough Since Childhood (Bronchiectasis)',
-        'Part I · 5 Qs · Suppurative',
-        'Mrs. L, 45 y, childhood measles/pneumonia. Daily ~60 mL thick mucopurulent 3-layer sputum, blood-streaked, 3 infections/yr. Clubbing, coarse bibasal crackles changing with cough. HRCT: signet-ring sign & tram-tracks. FEV1/FVC 0.62.',
-        [
-            _ocq('l4_q1', 'Q1. Define bronchiectasis.', 'Labib 53-Q #26',
-                 '<p>Permanent abnormal bronchial dilatation with elastic/muscular wall destruction, chronic infection, and impaired mucociliary clearance. Diagnosed by <b>HRCT</b> (signet-ring &amp; tram-tracks).</p>'),
-            _ocq('l4_q2', 'Q2. Define suppurative lung disease.', 'Labib 53-Q #28',
-                 '<p>Chronic/recurrent airway, parenchymal, or pleural conditions w/ bacterial infection, excessive purulent sputum (pus), impaired clearance, and structural damage (bronchiectasis, CF, PCD, abscess, empyema). Mostly obstructive.</p>'),
-            _ocq('l4_q3', "Q3. Explain Cole's vicious cycle.", 'MCQ / Short Note',
-                 '<p>Initial insult → impaired clearance &amp; mucus stasis → bacterial colonization/infection → neutrophilic inflammation → airway wall damage → worse stasis. Break cycle w/ clearance, antibiotics, anti-inflammatories.</p>'),
-            _ocq('l4_q4', 'Q4. Problem list (suppurative lung disease).', 'Oral Review',
-                 '<p>Retained secretions/ineffective cough · recurrent infections &amp; hemoptysis · obstruction, dyspnea, hypoxemia · ↑ WOB, fatigue, ↓ tolerance · poor posture/thoracic mobility · low QoL &amp; need for daily self-care.</p>'),
-            _ocq('l4_q5', 'Q5. Morphological types & sputum findings.', 'High-Yield MCQ',
-                 '<p><b>Types:</b> <b>Cylindrical</b> (mildest) · <b>Varicose</b> (beaded) · <b>Cystic/saccular</b> (most severe). <b>Sputum:</b> copious green/yellow, <b>3 layers (froth, mucus, pus)</b>, blood-streaked/foul (anaerobes).</p>',
-                 [_m('كريم في سينما التلات', [
-                     ('ك', 'Cylindrical (mildest)'), ('ف', 'Varicose (beaded)'),
-                     ('س', 'Cystic / saccular (most severe)'), ('ت', 'Three-layer sputum (froth, mucus, pus)'),
-                 ])]),
-        ]),
-
-    _oc('lung_5', 10, 'lung', 'Lung Case 5', 'rest8', 'باقي الملف #10',
-        'تغطي Q38 (Huffing/ACBT) + Q39 (ACT list) + Cystic Fibrosis (Sweat Cl− > 60).',
-        'Lung Case 5 — Cystic Fibrosis Exacerbation',
-        'Part I · 4 Qs · ACBT + CF',
-        'Ali, 8 y, CF (F508del homozygous), Pseudomonas colonized. Thick sticky sputum, wet cough, increased purulence/dyspnea × 4 d, clubbing, poor growth, fatty stools, SpO2 93%. No hemoptysis or reflux.',
-        [
-            _ocq('l5_q1', 'Q1. PT management of suppurative lung disease.', 'Oral Review',
-                 '<p><b>Assessment:</b> sputum, dyspnea, SpO2, auscultation, spirometry, MIP/MEP, PCF, 6MWT, posture. <b>Tx:</b> ACTs (ACBT, PD, AD, PEP/O-PEP, perc/vib, HFCWO vest), nebulized saline/humidification first, exercise/rehab, thoracic mobility, daily self-care &amp; infection control. <b>Precautions:</b> hemoptysis, reflux, rib fracture, osteoporosis, bleeding.</p>'),
-            _ocq('l5_q2', 'Q2. List airway clearance techniques.', 'Labib 53-Q #39',
-                 '<p>ACBT, PD, percussion &amp; vibration/shaking, AD, PEP/O-PEP (Flutter, Acapella, bubble PEP), HFCWO vest, MI-E, controlled cough/huffing, hydration, pre-therapy BD.</p>'),
-            _ocq('l5_q3', 'Q3. Describe ACBT.', 'Labib 53-Q #38',
-                 '<p>Cyclic (10–30 min, 1–3×/day; end at <b>2 dry huffs</b>): (1) <b>Breathing control</b> (6–10 relaxed) → (2) <b>Thoracic expansion</b> (3–4 deep w/ 3-s hold) → (3) <b>Breathing control</b> → (4) <b>FET/huff</b> (1–2 open-glottis mid-to-low) + cough when central.</p>',
-                 [_m('باسم تاه براً فجأة', [
-                     ('ب', 'Breathing control (6–10)'), ('ت', 'Thoracic expansion (3–4 + 3s hold)'),
-                     ('ب', 'Breathing control'), ('ف', 'FET / huff (1–2 open-glottis)'),
-                 ])]),
-            _ocq('l5_q4', 'Q4. Pathophysiology & diagnosis of CF.', 'High-Yield MCQ',
-                 '<p>Autosomal recessive <b>CFTR mutation (F508del)</b> → defective Cl− → thick dehydrated mucus → chronic infection (<i>S. aureus, H. influenzae, Pseudomonas</i>) → bronchiectasis (+ pancreatic insufficiency, salty sweat, CF diabetes, male infertility). <b>Dx:</b> newborn screen, <b>sweat Cl− &gt; 60 mmol/L</b>, genotyping.</p>'),
-        ]),
-
-    _oc('lung_7', 11, 'lung', 'Lung Case 7', 'rest8', 'باقي الملف #11',
-        'تغطي Q27 (تعريف Restrictive + Intrinsic vs Extrinsic) وسبب هبوط SpO2 مع المجهود.',
-        'Lung Case 7 — Progressive Dry Cough & Breathlessness (Intrinsic Restriction / IPF)',
-        'Part I · 4 Qs · IPF / DLCO',
-        'Mr. Y, 63 y, 8 mo progressive dyspnea (mMRC 3) & dry cough. RR 24/min, rapid shallow breathing, reduced expansion, fine bibasilar Velcro crackles, clubbing. SpO2 94% rest → 85% after 2-min walk. HRCT: basal honeycombing. PFTs: FEV1 58%, FVC 55%, FEV1/FVC 0.87, TLC 60%, RV 64%, DLCO 38%.',
-        [
-            _ocq('l7_q1', 'Q1. Define restrictive lung disease.', 'Labib 53-Q #27',
-                 '<p>Disorders w/ reduced lung expansion &amp; volumes (<b>TLC &lt; 80% predicted</b>). FEV1 &amp; FVC drop proportionally → <b>FEV1/FVC normal or ↑</b>. Intrinsic (parenchymal) or extrinsic (chest wall, pleura, neuromuscular).</p>'),
-            _ocq('l7_q2', 'Q2. Problem list (restrictive lung disease).', 'Oral Review',
-                 '<p>Exertional dyspnea &amp; dry cough · rapid shallow breathing, low volumes/expansion · stiff lungs (↓ compliance), ↑ WOB · exertional hypoxemia (cor pulmonale risk) · deconditioning, fatigue, poor ADL/QoL.</p>'),
-            _ocq('l7_q3', 'Q3. Interpret PFTs (intrinsic vs. extrinsic).', 'Labib 53-Q #27',
-                 '<p><b>Restrictive:</b> TLC ↓ (60%), FVC/FEV1 ↓, ratio <b>0.87</b>, RV ↓. <b>Low DLCO (38%)</b> = <b>intrinsic parenchymal disease (UIP/IPF on HRCT)</b>.</p>'),
-            _ocq('l7_q4', 'Q4. Why does SpO2 drop on exertion?', 'Physiology MCQ',
-                 '<p>Thickened fibrotic membrane + ↓ capillary bed (low DLCO). On exertion, higher CO shortens <b>RBC capillary transit time</b> and lowers mixed venous O2 → <b>diffusion-limited hypoxemia</b> (+ V/Q mismatch).</p>'),
-        ]),
-
-    _oc('lung_10', 12, 'lung', 'Lung Case 10', 'rest8', 'باقي الملف #12',
-        'تغطي Pump handle (ribs 1–6) vs Bucket handle (ribs 7–10) + Forced Expiration (Q22) + Empyema post-chest drain.',
-        'Lung Case 10 — Pneumonia Complicated by Empyema',
-        'Part I · 4 Qs · Ribs + Drain',
-        'Mr. T, 40 y, RLL pneumonia 2 wks ago; now fever, right pleuritic pain, dyspnea. Reduced right expansion, stony dullness, reduced breath sounds right base. Pus on aspiration (low pH/glucose). Chest drain + IV antibiotics started; splints right side.',
-        [
-            _ocq('l10_q1', 'Q1. Pump handle & bucket handle movements.', 'High-Yield MCQ',
-                 '<p><b>Pump handle (ribs 1–6):</b> up/forward → <b>↑ AP diameter</b>. <b>Bucket handle (ribs 7–10):</b> up/out → <b>↑ transverse diameter</b>. Both limited here by pain and fluid.</p>'),
-            _ocq('l10_q2', 'Q2. Muscles of forced expiration.', 'Labib 53-Q #22',
-                 '<p><b>Abdominals (main):</b> rectus abdominis, ext./int. oblique, transversus abdominis. <b>Thoracic:</b> internal intercostals (interosseous), subcostales, transversus thoracis, serratus post. inf. <b>Accessory:</b> lat. dorsi, QL, iliocostalis lumborum.</p>',
-                 [_m('أحمد إتغدى لحمة، قعد إمبارح', [
-                     ('أ', 'Abdominals (RA, EO, IO, TrA)'),
-                     ('إ', 'Internal intercostals / subcostales / TT / SPI'),
-                     ('ل', 'Latissimus dorsi'), ('ق', 'Quadratus lumborum'),
-                     ('إ', 'Iliocostalis lumborum'),
-                 ])]),
-            _ocq('l10_q3', 'Q3. Empyema definition, features & management.', 'Oral Review',
-                 '<p><b>Pus in pleural space</b> (post-pneumonia). Features: fever, pleuritic pain, dullness, low pH/glucose pus. <b>Tx:</b> antibiotics, chest drain, VATS/decortication if needed. Sequel: <b>pleural thickening</b> (restrictive defect).</p>'),
-            _ocq('l10_q4', 'Q4. PT plan post-chest drain.', 'Practical / ICU',
-                 '<p>Restore expansion, prevent thickening/atelectasis, clear secretions. Deep breathing w/ hold, R thoracic expansion, IS, splinted cough/ACBT, upright/affected-side-up, shoulder/posture ex., early mobility. <b>Avoid percussion over drain; keep drain below chest level</b>; monitor SpO2, pain, output.</p>'),
-        ]),
-
-    _oc('cardiac_2', 13, 'cardiac', 'Cardiac Case 2', 'rest8', 'باقي الملف #13',
-        'Phase II (≤6 wks, RHR+20, ≈4 METs) + Stress Test Contraindications (BP >200/110) + ST↓ 1 mm.',
-        'Cardiac Case 2 — Post-CABG (Phase II)',
-        'Part II · 5 Qs · Phase II',
-        'Mrs. B, 62 y, CABG 12 d ago, discharged 1 wk ago, now outpatient. No chest pain; resting HR 80 bpm, BP stable.',
-        [
-            _ocq('c2_p1', 'Q1. Phase, clues & duration.', 'Cardiac Table p.9',
-                 '<p><b>Phase II (subacute outpatient).</b> Clues: discharged, early post-op, outpatient, monitored progression. <b>Duration: Up to 6 weeks.</b></p>'),
-            _ocq('c2_p2', 'Q2. FITT prescription & upper HR limit.', 'Cardiac Table p.9',
-                 '<div class="tbl-wrap"><table><thead><tr><th>Frequency</th><th>Intensity</th><th>Time</th><th>Type</th></tr></thead><tbody><tr><td>3–5 times/week</td><td>Rest HR + 20 bpm; ≈ 4 METs</td><td>5–30 min w/ rests (to 30)</td><td>Sit/stand, ROM, walking w/ rests; pulse &amp; RPE ed.</td></tr></tbody></table></div><p><b>Upper HR limit = 80 + 20 = 100 bpm.</b></p>'),
-            _ocq('c2_p3', 'Q3. Suitable exercise test & device.', 'Stress Testing',
-                 '<p><b>Low-level (submaximal) test</b> (safe ≥ 5 d post-event): <b>Naughton treadmill</b> (3 min/stage) or low-workload <b>cycle ergometer</b> (safer, cleaner ECG/BP). Monitor 12-lead ECG, HR, BP, SpO2, RPE, symptoms.</p>'),
-            _ocq('c2_p4', 'Q4. Asymptomatic 1 mm ST depression in V5–V6.', 'ECG Table p.8',
-                 '<p><b>Mild–moderate reversible ischemia (&lt; 2 mm)</b>; NOT a stop criterion alone — keep low workload, monitor closely, report to physician. (<b>≥ 2 mm</b> = high-risk → stop.)</p>'),
-            _ocq('c2_p5', 'Q5. Contraindications to exercise stress testing.', 'Labib 53-Q #44',
-                 '<p>Acute MI (2–3 d), unstable angina, uncontrolled arrhythmia/HF, high-grade AV block, severe AS / pulm HTN, acute PE/myocarditis/pericarditis/endocarditis/dissection, <b>resting BP &gt; 200/110</b>, uncontrolled DM, acute illness/fever.</p>'),
-        ]),
-
-    _oc('cardiac_3', 14, 'cardiac', 'Cardiac Case 3', 'rest8', 'باقي الملف #14',
-        'Phase III (6–12 wks, 60–70% MHR) + Bruce maximal test + 2.5 mm ST↓ STOP + Termination cutoffs.',
-        'Cardiac Case 3 — 8 Weeks Post-PCI (Phase III)',
-        'Part II · 5 Qs · Phase III',
-        'Mr. C, 52 y, PCI 8 wks ago. Completed Phase II; vitals stable with rising activity; asymptomatic. Resting HR 70 bpm.',
-        [
-            _ocq('c3_p1', 'Q1. Phase, clues & duration.', 'Cardiac Table p.9',
-                 '<p><b>Phase III (intensive outpatient).</b> Clues: stable vitals as activity rises, supervised gym training. <b>Duration: 6–12 weeks.</b></p>'),
-            _ocq('c3_p2', 'Q2. FITT prescription & target HR.', 'Cardiac Table p.9',
-                 '<div class="tbl-wrap"><table><thead><tr><th>Frequency</th><th>Intensity</th><th>Time</th><th>Type</th></tr></thead><tbody><tr><td>3–4 times/week</td><td>60–70% max HR; RPE 12–13; 40–60% VO2max</td><td>20–60 min (+ warm-up/cool-down)</td><td>Treadmill, bike, circuit, light res. + ed.</td></tr></tbody></table></div><p>Max HR = 220 − 52 = <b>168 bpm</b> → 60–70% = <b>101–118 bpm</b>.</p>'),
-            _ocq('c3_p3', 'Q3. Suitable exercise test protocol.', 'Stress Testing',
-                 '<p><b>Maximal symptom-limited test</b> (<b>Bruce treadmill</b> 3 min/stage or cycle ramp) to detect ischemia, measure METs, risk-stratify, and set intensity.</p>'),
-            _ocq('c3_p4', 'Q4. 2.5 mm ST depression at 8 METs (no pain).', 'ECG Table p.8',
-                 '<p><b>TERMINATE TEST (≥ 2 mm ST depression).</b> Indicates <b>high-risk ischemia</b>; needs closer supervision and physician review.</p>'),
-            _ocq('c3_p5', 'Q5. Exercise test termination criteria.', 'Labib 53-Q #11',
-                 '<p>Ischemic chest pain · <b>ST depression ≥ 2 mm</b> · complex ectopy / 2°–3° AV block · <b>SBP drop &gt; 20 mmHg</b> · <b>BP &gt; 250/120 mmHg</b> · <b>SpO2 ≤ 80%</b> w/ symptoms · pallor/dizziness/confusion · equipment failure or patient request.</p>'),
-        ]),
-
-    _oc('cardiac_5', 15, 'cardiac', 'Cardiac Case 5', 'rest8', 'باقي الملف #15',
-        'ملخص Stress Test: Significance + ST↓ + Modified Bruce + Absolute vs Relative Termination + Lifestyle.',
-        'Cardiac Case 5 — 55-Year-Old Hypertensive Smoker with Chest Discomfort',
-        'Part II · 5 Pts · Stress Test',
-        '55-year-old hypertensive smoker presenting with chest discomfort referred for diagnostic/prognostic exercise stress testing.',
-        [
-            _ocq('c5_p1', 'Q1. Significance of exercise stress testing.', 'Stress Testing',
-                 '<p><b>Diagnostic</b> (ischemia/CAD) · <b>Prognostic</b> (risk via METs/ST/HR/BP) · <b>Functional</b> (safe intensity). Positive submaximal test → refer to cardiology.</p>'),
-            _ocq('c5_p2', 'Q2. Meaning of ST depression.', 'ECG Table p.8',
-                 '<p>Horizontal / downsloping <b>≥ 1 mm</b> = <b>subendocardial ischemia</b> (O2 supply–demand mismatch).</p>'),
-            _ocq('c5_p3', 'Q3. Best testing device.', 'Stress Testing',
-                 '<p><b>Treadmill (modified Bruce</b> — higher peak VO2, more sensitive). <b>Cycle ergometer</b> if joint/balance/obesity limits walking.</p>'),
-            _ocq('c5_p4', 'Q4. Absolute vs. Relative termination criteria.', 'Labib 53-Q #11',
-                 '<p><b>Absolute:</b> SBP drop &gt;10 w/ ischemia · mod–severe angina · CNS symptoms · pallor/cyanosis · sustained VT · <b>ST ↑ &gt;1 mm</b> · monitor failure · patient request. <b>Relative:</b> <b>ST ↓ &gt;2 mm</b> · SBP drop w/o ischemia · fatigue/dyspnea · PVCs/SVT/block · <b>BP &gt;250/115</b> · BBB mimicking VT.</p>',
-                 [_m('سالم أكل سمك، باع ساعة إستيراد ماجد', [
-                     ('س', 'SBP drop >10 w/ ischemia'), ('أ', 'Angina (mod–severe)'),
-                     ('س', 'CNS symptoms'), ('ب', 'Pallor / cyanosis'),
-                     ('س', 'Sustained VT'), ('إ', 'ST ↑ >1 mm'),
-                     ('م', 'Monitor failure / request'),
-                 ], label='Absolute')]),
-            _ocq('c5_p5', 'Q5. Lifestyle modification targets.', 'Prevention',
-                 '<p>Stop smoking · <b>150 min/wk exercise</b> · <b>BMI &lt; 25</b> · DASH/Mediterranean diet · control BP/lipids/glucose · manage stress.</p>'),
-        ]),
-
-    _oc('cardiac_6', 16, 'cardiac', 'Cardiac Case 6', 'rest8', 'باقي الملف #16',
-        'اختبار المجهود لمريض COPD (Cycle ramp 5–10 W/min, Borg 3–5, stop SpO2 <85–88%, 5-group monitoring).',
-        'Cardiac Case 6 — 65-Year-Old Man with Severe Chronic Airflow Limitation',
-        'Part II · 2 Pts · CPET in COPD',
-        '65-year-old man with severe chronic airflow limitation referred for symptom-limited exercise testing and pulmonary rehab prescription.',
-        [
-            _ocq('c6_p1', 'Q1. Suitable exercise test, prep, intensity & stop rules.', 'Pulmonary Rehab',
-                 '<p><b>Test:</b> Symptom-limited, ECG-monitored, low start/small increments: <b>cycle ramp (5–10 W/min)</b> or slow <b>modified Naughton</b> (or 6MWT/shuttle). <b>Prep:</b> spirometry, ECG, SpO2, BD, O2 ready. <b>Intensity:</b> <b>Borg dyspnea 3–5</b> &amp; % peak work rate. <b>Stop:</b> SpO2 &lt;85–88%, severe dyspnea, chest pain, arrhythmia, BP drop, dizziness.</p>'),
-            _ocq('c6_p2', 'Q2. Five parameter groups to record.', 'CPET / Rehab',
-                 '<p><b>CV:</b> HR, ECG, BP · <b>Respiratory:</b> SpO2, RR, VE, FEV1/MVV, VO2 · <b>Symptoms:</b> Borg, RPE, pain · <b>Performance:</b> duration, METs/6MWT, stop reason · <b>Recovery:</b> HR, BP, SpO2 for <b>5–6 min</b>.</p>'),
-        ]),
-]
-
-
-# =============================================================================
 # 6. 36 HIGH-SPEED 3D FLIP FLASHCARDS
 # =============================================================================
 FLASHCARDS = [
@@ -2521,3 +1974,150 @@ FLASHCARDS = [
     ('f35', 'Vascular PT12', 'Perthes vs Trendelenburg vs Homan’s؟', ['Perthes = Deep venous patency (walk w/ tourniquet)', 'Trendelenburg = Superficial vs deep valves', 'Homan’s = calf pain (low specificity)'], 'كتاب PT12 ص94.'),
     ('f36', 'Vascular PT12', 'CVI Compression & Acute DVT rule؟', ['Compression stockings: 18–40 mmHg (check ABPI!)', 'Acute DVT: NO compression/massage/vigorous ex!'], 'كتاب PT12 ص95–96.'),
 ]
+
+
+# =============================================================================
+# 3C. BILINGUAL ARABIC + PHONETIC HOOKS FOR ALL 53 LABIB_53 QUESTIONS
+# =============================================================================
+_L53_AR_HOOKS = {
+    1: ('اوصف ألم الذبحة الصدرية ومكانه.', 'خلف عظمة القص ويسمّع للكتف والذراع الشمال والفك، ضاغط وتقيل مش شكة.'),
+    2: ('أنهي أوعية دموية مسؤولة عن الذبحة؟', 'الشرايين التاجية (ضيق جزئي بسبب تصلّب شرايين).'),
+    3: ('الذبحة المستقرة بتستمر قد إيه وإيه بيريّحها؟', '10–15 دقيقة وتروح بالراحة أو النيتريت تحت اللسان.'),
+    4: ('إيه فرق ألم الجلطة (MI) عن الذبحة؟', 'انسداد كامل >20 دقيقة لـ 6 ساعات، مش بيروح بالراحة/نيتريت، وST↑ + Q wave.'),
+    5: ('اذكر سبب غير قلبي وأسباب قلبية لألم الصدر.', 'غير قلبي: GERD ومريء ورئة — قلبي: أنجاينا، MI، التهاب تامور، وجلطة رئوية.'),
+    6: ('اذكر أعراض مريض القلب الشائعة.', 'نهجان، ألم صدر، خفقان، إجهاد، ورم رجلين، دوخة/إغماء، كحة بدم.'),
+    7: ('عرّف الـ Orthopnea والـ PND.', 'أورثوبنيا: نهجان لما ينام مفرود. PND: يصحى بعد ساعتين من النوم بنهجان شديد.'),
+    8: ('قارن بين هبوط القلب الشمال واليمين.', 'الشمال = احتقان رئوي (نهجان/PND/بلغم رغوي). اليمين = احتقان أوردة (ورم رجلين/كبد/استسقاء).'),
+    9: ('عرّف الخفقان (Palpitation) وأسبابه.', 'إحساس مزعج بنبض القلب نفسه — بسبب تسارع/بطء/أريزميا/ضيق صمام/قلق/أنيميا.'),
+    10: ('إيه علامات انخفاض ضخ القلب (Low COP)؟', 'مخ (دوخة)، قلب (ذبحة)، كلى (قلة بول)، بطن (إمساك/انتفاخ)، جلد (برد وشحوب وزرقان).'),
+    11: ('إمتى توقف التمرين لمريض القلب؟', 'ألم صدر، دوخة/زرقان، ST↓≥2 مم، هبوط ضغط >10–20، ضغط >220–250/110–120، أو SpO2 قليل.'),
+    12: ('سرعة نبض SA و AV ومين المنظّم الأساسي؟', 'SA = 60–100 (الأساسي)، AV = 40–60، البطين = 20–45.'),
+    13: ('إيه معنى موجات P و QRS و T؟', 'P = انقباض أذيني، QRS = انقباض بطيني، T = ارتخاء بطيني.'),
+    14: ('عرّف مسافة PR و QT.', 'PR (0.12–0.20 ث) تأخير العقدة AV. QT زمن انقباض وارتخاء البطين كله.'),
+    15: ('إزاي تعرف النظم المنتظم وتحسب النبض؟', 'R–R متساوي ← HR = 300 ÷ المربعات الكبيرة (أو 1500 ÷ الصغيرة).'),
+    16: ('فين مكان قطب V1؟', 'الرابع بين الضلوع يمين عظمة القص (V2 شماله).'),
+    17: ('قارن بين Median Sternotomy و Thoracotomy.', 'القص الوسطي للقلب المفتوح والصمامات؛ الجانبي للرئة والمريء.'),
+    18: ('اذكر مضاعفة رئوية وقلبية بعد القلب المفتوح.', 'رئوية: انكماش/ارتشاح/شلل حجاب حاجز. قلبية: أريزميا/هبوط مضخة.'),
+    19: ('إيه أهم احتياط بعد شق القص (6–8 أسابيع)؟', 'ممنوع شيل تقيل أو زق بإيد واحدة — واحضن مخدة وقت الكحة.'),
+    20: ('الرئة اليمين كام فص؟', '3 فصوص (علوي/أوسط/سفلي) والشمال فصين.'),
+    21: ('عضلات الشهيق وأي قطر يزوده الحجاب الحاجز؟', 'الأساسية: الحجاب الحاجز (يزوّد القطر الرأسي 75–80%) وExt. intercostals.'),
+    22: ('فرق الزفير الهادئ عن القسري؟', 'الهادئ سلبي بالارتداد المرن؛ القسري نشط بالبطن وInt. intercostals.'),
+    23: ('عرّف Tidal Volume و Residual Volume.', 'TV (~500 مل) النفس العادي. RV (~1200 مل) الهوا المتبقي بعد أقصى زفير.'),
+    24: ('اكتب معادلات VC و TLC.', 'VC = TV+IRV+ERV (~4600 مل) | TLC = VC+RV (~5800 مل).'),
+    25: ('عرّف الـ COPD وأهم سبب والعلامة المميزة.', 'ضيق مزمن غير قابل للعكس — سببه التدخين — العلامة FEV1/FVC < 0.70.'),
+    26: ('عرّف Emphysema و Bronchiectasis.', 'إيمفيزيما: تدمير جدران الحويصلات. برونكييكتاسيس: توسع دائم بالشعب مع صديد.'),
+    27: ('إيه اللي يميز المرض التقييدي ومثال؟', '↓ TLC و VC مع نسبة طبيعية/عالية (مثال: تليّف رئوي، انحناء ظهر، ارتشاح).'),
+    28: ('إيه المشكلة الأساسية في الرئة الصديدية وأسبابها؟', 'عدوى مدمّرة مع تكوين صديد وبلغم وحش (خراج، برونكييكتاسيس، CF، نيومونيا صديدية).'),
+    29: ('إيه اللي بيتشاف بالـ Inspection و Palpation؟', 'بالنظر: الشكل/النمط/الندبات. باللمس: القصبة الهوائية/التمدد/TVF.'),
+    30: ('شكل الصدر والقرع في Emphysema؟', 'صدر برميلي (Barrel) وقرع عالي الرنين (Hyperresonant).'),
+    31: ('الصوت المكتوم (Dull) بيدل على إيه؟', 'صلابة أو سائل مكان الهوا: التهاب/تصلّب، ارتشاح، خراج، أو انكماش.'),
+    32: ('أنهي صوت نفس طبيعي فوق الرئة؟', 'Vesicular (ناعم والشهيق أطول من الزفير).'),
+    33: ('البلغم الأصفر والصدئ (Rusty) بيدلوا على إيه؟', 'الأصفر/الأخضر = عدوى صديدية. الصدئ = التهاب رئوي (Pneumonia).'),
+    34: ('عرّف الـ Haemoptysis.', 'خروج دم بالكحة من تحت الأحبال الصوتية (المجرى التنفسي السفلي).'),
+    35: ('رتّب مراحل الكحة الـ 4 وأول خطوة.', 'تهيّج ← شهيق عميق (الأولى MCQ!) ← ضغط ← طرد.'),
+    36: ('إيه اللي يضعف أو يثبّط الكحة؟', 'إرادي (ألم/خوف/قلق) أو لا إرادي (شلل رباعي/غيبوبة/مهدئات/ETT).'),
+    37: ('أفضل وضعية للكحة الفعّالة؟', 'الجلوس المستقيم أو المايل لقدام شوية والقدمين ثابتتين.'),
+    38: ('إيه هو الـ Huffing (FET)؟', 'زفير قوي (هاا) ولسان المزمار مفتوح لتنظيف البلغم من غير قفل الشعب.'),
+    39: ('ادّي مثال لتقنية تنظيف مجرى الهوا.', 'Postural drainage، خبط/اهتزاز، ACBT وهَفّ، Autogenic، PEP.'),
+    40: ('أنهي تمرين تنفس يساعد مريض COPD وليه؟', 'Pursed-lip breathing — بيعمل PEEP يمنع انهيار الشعب ويقلل حبس الهوا.'),
+    41: ('أهم هدف علاج طبيعي للـ Restrictive؟', 'زيادة حجم وتمدد الرئة ومرونة القفص الصدري ومنع فقدان اللياقة.'),
+    42: ('إزاي تثبت نجاح التمرين في PAD لو ABI ثابت؟', 'زيادة المسافة بدون ألم (PFWD) وأقصى مسافة مشي (MWD).'),
+    43: ('ليه الألم لوحده مش آمن مع اعتلال أعصاب السكري؟', 'فقدان الإحساس بيخفي الألم → راقب النبض والضغط وRPE ولون الجلد.'),
+    44: ('إيه ضغط الراحة اللي يمنع بدء التمرين؟', 'Rehab: فوق 200/100 | Stress test: فوق 200/110 — ممنوع تبدأ.'),
+    45: ('تفسر ABI = 1.50 في مريض سكري قديم إزاي؟', 'شرايين متكلسة مش بتتضغط (>1.30) ← استخدم TBI أو Duplex US.'),
+    46: ('ليه ألم PAD بيزيد بالليل مع رفع الرجل ويرتاح بتنزيلها؟', 'الرفع يشيل الجاذبية فيقل الدم؛ تنزيلها يستفيد من الجاذبية ويزود التروية.'),
+    47: ('إزاي تأكد ضيق مجرى الهوا وتدرّج GOLD؟', 'FEV1/FVC < 0.70 بعد الموسّع | GOLD: 1≥80 · 2(50–79) · 3(30–49) · 4<30%.'),
+    48: ('إيه معنى TLC↑ و RV↑ مع DLCO↓؟', 'Emphysema (احتباس هوا + تدمير غشاء الحويصلات).'),
+    49: ('اكتب Problem list لمريض COPD.', 'نهجان، كحة ببلغم، أزيز، ضيق صدر، التهابات، إجهاد، صدر برميلي، ورم كاحل.'),
+    50: ('إيه مواصفات خراج الرئة؟', 'حرارة عالية، بلغم كريه غزير، كحة بدم، ألم بلوري، وتجويف بالأشعة.'),
+    51: ('إزاي بيتعالج خراج الرئة طبياً؟', 'مضادات حيوية ممتدة للاهوائيات + تصريف (وضعي/منظار) + رعاية داعمة.'),
+    52: ('نتائج فحص الصدر الـ 4 فوق الخراج؟', 'حركة أقل · TVF عالي · قرع مكتوم (Dull) · تنفس برونكيال وخرفشة.'),
+    53: ('إزاي وإمتى تصرّف الجزء الخلفي من RUL؟', 'نوم جانبي مايل 45° لبطنه (اليمين فوق) على سرير مسطح بعد المضادات والاستقرار.'),
+}
+
+_L53_PHONETIC = {
+    5: _m('جيرد وتراكيا وCA ← أنجاينا وMI وبيري وPE!', [
+        ('جيرد / إيسوفيجس', 'Esophageal pain (GERD)'), ('تراكيا / CA', 'Tracheitis & Lung CA'),
+        ('أنجاينا / أوورتيك', 'Angina & Aortic dissection'), ('MI (إم-آي)', 'Myocardial infarction (MI)'),
+        ('بيري / PE', 'Pericarditis & Pulmonary embolism'),
+    ], label='الرابط الصوتي'),
+    6: _m('ديسنيا ← بين وبَلبيتيشن ← هيموب وإيديما ← سينكوبي وفاتيج!', [
+        ('ديسنيا', 'Dyspnea (orthopnea / PND)'), ('بين وبَلبيتيشن', 'Chest pain & Palpitation'),
+        ('هيموب وإيديما', 'Hemoptysis & LL Edema'), ('سينكوبي', 'Syncope / dizziness'),
+        ('فاتيج', 'Fatigue (easy)'),
+    ], label='الرابط الصوتي'),
+    8: _m('ليفت = لانج (كفّ/ديسنيا/أورثو/PND/هيموب) ← رايت = رينال/ليفر/أسيتس/إيديما!', [
+        ('كفّ وديسنيا', 'Cough & Dyspnea'), ('أورثو و PND', 'Orthopnea & PND (~2h)'),
+        ('هيموب (رئة)', 'Hemoptysis / frothy sputum'),
+    ], label='Left HF — صوتي'),
+    10: _m('كيدني (أوليج) ← جي-آي (إمساك) ← سكين (بارد) ← برين (دوخة) ← هارت (أنجاينا)!', [
+        ('كيدني', 'Kidney (oliguria)'), ('جي-آي (GIT)', 'GIT (constipation/distention)'),
+        ('سكين (بارد)', 'Skin (cold, pallor, cyanosis)'), ('برين (دوخة)', 'Brain (dizziness/syncope)'),
+        ('هارت (أنجاينا)', 'Heart (angina/claudication)'),
+    ], label='الرابط الصوتي'),
+    11: _m('فاتيج ← BP >220–250 / دروب >10–20 ← ST↓≥2/VT ← أنجاينا ← ديزي/SpO2!', [
+        ('فاتيج / ريكويست', 'Fatigue / request'), ('BP / دروب', 'BP >220–250/110–120 or drop >10–20'),
+        ('ST↓≥2 / VT', 'ST ↓ ≥2 mm / VT / LBBB'), ('أنجاينا / بلوك', 'Angina & AV block'),
+        ('ديزي / SpO2', 'Dizziness, Dyspnea, Cyanosis, SpO2↓'), ('إيكويبمنت', 'Equipment failure'),
+    ], label='الرابط الصوتي'),
+    13: _m('بي = أتريال ← كيو-آر-إس = فينت-كونتراكت ← تي = فينت-ريلاكس!', [
+        ('P = أتريال', 'P = Atrial contraction'), ('QRS = كونتراكت', 'QRS = Ventricular contraction'),
+        ('T = ريلاكس', 'T = Ventricular relaxation'),
+    ], label='الرابط الصوتي'),
+    21: _m('ديافرام (70% فيرتيكال) + إكسترنال ← SCM وسكالين ← أبر-تراب وبيكس ← سيراتوس ولات!', [
+        ('ديافرام 70%', 'Diaphragm (↑ vertical)'), ('إكسترنال', 'External intercostals'),
+        ('SCM وسكالين', 'SCM & Scalenes'), ('تراب وبيكس', 'Upper trap & Pecs major/minor'),
+        ('سيراتوس ولات', 'Serratus anterior & Lat dorsi'),
+    ], label='الرابط الصوتي'),
+    28: _m('نيومونيا (صديد) ← لَنج-أبسِس ← برونكييكتاسيس ← CF (ميوكو)!', [
+        ('نيومونيا', 'Suppurative pneumonia'), ('لَنج-أبسِس', 'Lung abscess'),
+        ('برونكييكتاسيس', 'Saccular bronchiectasis'), ('CF (ميوكو)', 'Mucoviscidosis (CF)'),
+    ], label='الرابط الصوتي'),
+    29: _m('إنسبِكت (شيب/باترن/سكار) ← بالبِيت (تراكيا/تمدد/TVF)!', [
+        ('شيب وسكار', 'Shape, deformities & scars'), ('باترن / ريت', 'Breathing pattern & rate'),
+        ('تراكيا وتندِرنس', 'Tracheal position & tenderness'), ('تمدد و TVF', 'Thoracic expansion & TVF'),
+    ], label='الرابط الصوتي'),
+    35: _m('إيريتيشن ← إنسبيريشن (ديب = الأولى MCQ!) ← كومبريشن ← إكسبَلشن!', [
+        ('إيريتيشن', 'Irritation (vagal trigger)'), ('إنسبيريشن (1st!)', 'Inspiration (deep breath)'),
+        ('كومبريشن', 'Compression (glottis closes)'), ('إكسبَلشن', 'Expulsion (glottis opens)'),
+    ], label='الرابط الصوتي'),
+    49: _m('ديسنيا ← كفّ ← ويز/ويت ← فريكونت/فاتيج ← أنكل ← باريل!', [
+        ('ديسنيا', 'Progressive dyspnea'), ('كفّ / تايت', 'Productive cough & chest tightness'),
+        ('ويز / ويت', 'Wheezing & weight loss'), ('فريكونت / فاتيج', 'Frequent infections & fatigue'),
+        ('أنكل (كور)', 'Ankle swelling (cor pulmonale)'), ('باريل', 'Barrel chest'),
+    ], label='الرابط الصوتي'),
+    50: _m('فيفر ← فاول سبيوتم ← هيموب ← بلوريتك ← كافيتي إير-فلويد!', [
+        ('فيفر', 'High fever & rigors'), ('فاول سبيوتم', 'Copious fetid sputum'),
+        ('هيموب / أنيميا', 'Hemoptysis, anemia & weight loss'), ('بلوريتك', 'Pleuritic pain'),
+        ('كافيتي إير-فلويد', 'CXR cavity w/ air-fluid level'),
+    ], label='الرابط الصوتي'),
+    51: _m('أنتي-بيوتك (لاهوائي) ← درينِج ← سابورت / سيرجري!', [
+        ('أنتي-بيوتك', 'Prolonged anaerobic antibiotics'),
+        ('درينِج', 'Drainage (postural / bronchoscopic)'),
+        ('سابورت / سيرجري', 'Supportive care (± surgery if refractory)'),
+    ], label='الرابط الصوتي'),
+    52: _m('إنسبِكت (حركة ↓) ← بالبِيت (TVF ↑) ← بركاشن (دَل) ← أوسكالت (برونكيال)!', [
+        ('إنسبِكت (↓)', 'Inspection (↓ movement)'), ('بالبِيت (TVF↑)', 'Palpation (↑ TVF)'),
+        ('بركاشن (دَل)', 'Percussion (Dull)'), ('أوسكالت (برونكيال)', 'Auscultation (Bronchial + creps)'),
+    ], label='الرابط الصوتي'),
+    53: _m('سايد 45° برون (يمين فوق) ← فلات ← بعد أنتي-بيوتك ← بلاش لو هيموب!', [
+        ('سايد 45° برون', 'Side-lying 45° toward prone (R up)'),
+        ('فلات (بلاش داون)', 'Flat bed / head slightly raised'),
+        ('بعد أنتي-بيوتك', 'Start after antibiotics/stabilization'),
+        ('بلاش لو هيموب', 'Avoid perc/vib if active hemoptysis'),
+    ], label='الرابط الصوتي'),
+}
+
+for _item in LABIB_53:
+    _n = _item['num']
+    if _n in _L53_AR_HOOKS:
+        _item['q_ar'], _item['ans_ar'] = _L53_AR_HOOKS[_n]
+    if _n in _L53_PHONETIC:
+        if _n == 8:
+            _item['mnemonics'] = [_L53_PHONETIC[8], _m('رينال (أوليج) ← جي-آي ← ليفر (RUQ) ← أسيتس ← إيديما!', [
+                ('رينال', 'Renal (day oliguria)'), ('جي-آي', 'GIT (anorexia/N&V)'),
+                ('ليفر (RUQ)', 'Liver (tender RUQ)'), ('أسيتس', 'Ascites'),
+                ('إيديما', 'Bilateral pitting LL edema'),
+            ], label='Right HF — صوتي')]
+        else:
+            _item['mnemonics'] = [_L53_PHONETIC[_n]]

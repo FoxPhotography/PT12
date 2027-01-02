@@ -24,6 +24,7 @@ import BlurText from '../components/rb/BlurText';
 import CountUp from '../components/rb/CountUp';
 import SpotlightCard from '../components/rb/SpotlightCard';
 import Stack from '../components/rb/Stack';
+import CvpMemorizeStudio, { type StudioCase } from '../components/pt/CvpMemorizeStudio';
 import {
   SegmentedControl,
   TabPillBar,
@@ -49,8 +50,10 @@ interface LabibItem {
   sec: number;
   sec_title: string;
   q: string;
+  q_ar?: string;
+  ans_ar?: string;
   is_new: boolean;
-  is_seif_top5: boolean;
+  is_priority_top5: boolean;
   mnemonics: MnemBlock[];
   ans_html: string;
   tip?: string;
@@ -93,6 +96,8 @@ interface CaseQuestion {
   marks: number;
   ref: string;
   q: string;
+  q_ar?: string;
+  story_hook?: string;
   mnemonics: MnemBlock[];
   ans_html: string;
 }
@@ -102,6 +107,7 @@ interface CaseStudy {
   title: string;
   badge: string;
   vignette: string;
+  vignette_ar?: string;
   questions: CaseQuestion[];
 }
 
@@ -113,27 +119,7 @@ interface Flashcard {
   note: string;
 }
 
-interface OfficialCaseQ {
-  id: string;
-  q: string;
-  ref: string;
-  mnemonics: MnemBlock[];
-  ans_html: string;
-}
-
-interface OfficialCase {
-  id: string;
-  rank: number;
-  part: 'lung' | 'cardiac';
-  orig_label: string;
-  tier: 'top4' | 'backup4' | 'rest8';
-  tier_label: string;
-  overlap_note: string;
-  title: string;
-  badge: string;
-  vignette: string;
-  questions: OfficialCaseQ[];
-}
+type OfficialCase = StudioCase;
 
 interface RescueData {
   meta: {
@@ -244,7 +230,6 @@ export default function CvpFinalRescuePage({
   const [tab, setTab] = useState<CvpMainTab>(externalTab || 'cases16');
   const [query, setQuery] = useState('');
   const [alertOpen, setAlertOpen] = useState(true);
-  const [cardiacCheatOpen, setCardiacCheatOpen] = useState(true);
 
   const [store, setStore] = useState<PersistState>(() => readState());
   const [recallMode, setRecallMode] = useState(false);
@@ -253,7 +238,6 @@ export default function CvpFinalRescuePage({
   const [expandedOpts, setExpandedOpts] = useState<Record<string, boolean>>({});
   const [onlyWrong, setOnlyWrong] = useState(false);
 
-  const [c16Filter, setC16Filter] = useState('all');
   const [l53Filter, setL53Filter] = useState('all');
   const [predPart, setPredPart] = useState<'both' | 'mcq' | 'cases'>('both');
   const [wrFilter, setWrFilter] = useState('all');
@@ -349,6 +333,12 @@ export default function CvpFinalRescuePage({
       if (next[qid]) delete next[qid];
       else next[qid] = 1;
       return { ...prev, c16: next };
+    });
+
+  const markC16 = (qid: string) =>
+    setStore(prev => {
+      if (prev.c16[qid]) return prev;
+      return { ...prev, c16: { ...prev.c16, [qid]: 1 } };
     });
 
   const toggleL53 = (num: number) =>
@@ -543,41 +533,8 @@ export default function CvpFinalRescuePage({
   };
 
   // Filtered views
-  const filteredCases16 = data.officialCases16.filter(c => {
-    if (c16Filter === 'top4' && c.tier !== 'top4') return false;
-    if (c16Filter === 'backup4' && c.tier !== 'backup4') return false;
-    if (c16Filter === 'rest8' && c.tier !== 'rest8') return false;
-    if (c16Filter === 'lung' && c.part !== 'lung') return false;
-    if (c16Filter === 'cardiac' && c.part !== 'cardiac') return false;
-    if (c16Filter === 'unsaved' && c.questions.every(cq => store.c16[cq.id])) return false;
-    if (!qLower) return true;
-    const qsStr = c.questions
-      .map(
-        cq =>
-          `${cq.q} ${cq.ref} ${cq.ans_html} ${cq.mnemonics
-            .map(m => `${m.phrase} ${m.items.map(i => i.en).join(' ')}`)
-            .join(' ')}`
-      )
-      .join(' ');
-    return `${c.orig_label} ${c.title} ${c.overlap_note} ${c.vignette} ${qsStr}`
-      .toLowerCase()
-      .includes(qLower);
-  });
-
-  const cases16Grouped: { tier: OfficialCase['tier']; title: string; items: OfficialCase[] }[] = [];
-  const tierTitles: Record<OfficialCase['tier'], string> = {
-    top4: 'الأولوية القصوى — احفظهم صم للتقفيل (#1 – #4)',
-    backup4: 'خطة تانية — لو غيّر أو جاب Restrictive / Cardio (#5 – #8)',
-    rest8: 'باقي ملف الـ 16 Cases — للاطلاع السريع والـ MCQ (#9 – #16)',
-  };
-  for (const cs of filteredCases16) {
-    const last = cases16Grouped[cases16Grouped.length - 1];
-    if (last && last.tier === cs.tier) last.items.push(cs);
-    else cases16Grouped.push({ tier: cs.tier, title: tierTitles[cs.tier], items: [cs] });
-  }
-
   const filteredLabib = data.labib53.filter(x => {
-    if (l53Filter === 'seif' && !x.is_seif_top5) return false;
+    if (l53Filter === 'priority' && !x.is_priority_top5) return false;
     if (l53Filter === 's14' && (x.sec < 1 || x.sec > 4)) return false;
     if (l53Filter === 's58' && (x.sec < 5 || x.sec > 8)) return false;
     if (l53Filter === 's910' && x.sec < 9) return false;
@@ -665,7 +622,7 @@ export default function CvpFinalRescuePage({
             <div className="cvpr-status-pill">
               <span className="cvpr-dot" aria-hidden="true" />
               <ShinyText
-                text="تحديث 2 يناير · نزل ملف الـ 16 Cases الرسمي (د. محمود لبيب)"
+                text="استوديو الحفظ التفاعلي · 16 Case رسمية بالعربي والإنجليزي + تسميع بالكتابة"
                 color="#e8d2b5"
                 shineColor="#fff4de"
                 speed={4}
@@ -691,7 +648,7 @@ export default function CvpFinalRescuePage({
 
           <h1 className="cvpr-hero-title">
             <BlurText
-              text="خطة التقفيل — ملف الـ 16 Cases الرسمي + الـ 53 سؤال + نظام 80+2"
+              text="استوديو حفظ الباطنة — خطوة بخطوة + كاردات 3D + تسميع بالكتابة"
               trigger="load"
               animateBy="words"
               delay={22}
@@ -702,8 +659,7 @@ export default function CvpFinalRescuePage({
           </h1>
 
           <p className="cvpr-hero-sub">
-            نزل رسمياً ملف الـ <span className="cvpr-en">16 Cases</span> (<span className="cvpr-en">10 Lung + 6 Cardiac</span>) — مرتبينلك بالأولوية القصوى بمفاتيح الحفظ مع الـ{' '}
-            <span className="cvpr-en">53</span> سؤال و<span className="cvpr-en">{data.mcqs.length} MCQ</span>. معاد الامتحان: <b>الأحد 3 يناير · 10–12 ظ</b>.
+            كل حالة وسؤال ونقطة مشروحة <b>بالعربي والإنجليزي</b> مع <b>الرابط الصوتي</b> القريب من نطق الكلمة الإنجليزية، وكاردات <b>3D</b> وتسميع بالكتابة يصححلك فوراً! معاد الامتحان: <b>الأحد 3 يناير · 10–12 ظ</b>.
           </p>
 
           <div className="cvpr-kpi-grid">
@@ -793,7 +749,7 @@ export default function CvpFinalRescuePage({
           value={tab}
           onChange={id => changeTab(id as CvpMainTab)}
           items={[
-            { id: 'cases16', label: 'ملف الـ Cases (16)' },
+            { id: 'cases16', label: 'استوديو الـ Cases (16)' },
             { id: 'labib53', label: 'ملف د. لبيب (53)' },
             { id: 'predicted', label: 'الامتحان المتوقع (80+2)' },
             { id: 'written', label: 'المقالي (28)' },
@@ -828,7 +784,7 @@ export default function CvpFinalRescuePage({
         </div>
 
         <div className="cvpr-tool-actions">
-          {tab === 'cases16' || tab === 'labib53' || tab === 'written' ? (
+          {tab === 'labib53' || tab === 'written' ? (
             <SegmentedControl
               layoutId="cvprRecallSeg"
               subtle
@@ -880,236 +836,15 @@ export default function CvpFinalRescuePage({
 
       {/* 4. TAB CONTENT */}
       {tab === 'cases16' && (
-        <div className="cvpr-list">
-          <div className="cvpr-prog-wrap">
-            <span style={{ whiteSpace: 'nowrap' }}>
-              حفظت <span className="cvpr-en">{c16DoneCount} / {c16TotalQs}</span> سؤال في الـ 16 Cases
-            </span>
-            <div className="cvpr-prog-track">
-              <div
-                className="cvpr-prog-fill"
-                style={{
-                  width: `${c16TotalQs ? Math.round((c16DoneCount / c16TotalQs) * 100) : 0}%`,
-                }}
-              />
-            </div>
-            <span className="cvpr-en" style={{ color: 'var(--green)' }}>
-              {c16TotalQs ? Math.round((c16DoneCount / c16TotalQs) * 100) : 0}%
-            </span>
-          </div>
-
-          <div className="cvpr-subbar">
-            {[
-              { id: 'all', label: 'الكل (16)' },
-              { id: 'top4', label: 'الأولوية القصوى — للتقفيل (4)' },
-              { id: 'backup4', label: 'خطة تانية (4)' },
-              { id: 'rest8', label: 'باقي الملف (8)' },
-              { id: 'lung', label: 'Part I: Lung (10)' },
-              { id: 'cardiac', label: 'Part II: Cardiac (6)' },
-              { id: 'unsaved', label: 'لسه ما اتحفظش' },
-            ].map(f => (
-              <button
-                key={f.id}
-                type="button"
-                className={`cvpr-subpill${c16Filter === f.id ? ' is-active' : ''}`}
-                onClick={() => setC16Filter(f.id)}
-              >
-                {f.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="cvpr-panel" style={{ gap: 8 }}>
-            <button
-              type="button"
-              className="cvpr-alert-toggle"
-              onClick={() => setCardiacCheatOpen(o => !o)}
-              aria-expanded={cardiacCheatOpen}
-            >
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
-                <Stethoscope size={15} color="#c2d09f" />
-                <span>جدول د. لبيب الجامع: الـ 4 Phases + الـ ECG (يحل Cardiac 1–4 في 5 دقايق)</span>
-              </span>
-              <ChevronDown
-                size={16}
-                style={{
-                  transform: cardiacCheatOpen ? 'rotate(180deg)' : 'rotate(0)',
-                  transition: 'transform 0.2s ease',
-                }}
-              />
-            </button>
-            <AnimatePresence initial={false}>
-              {cardiacCheatOpen && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  exit={{ opacity: 0, height: 0 }}
-                  transition={{ duration: 0.2 }}
-                  style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column', gap: 10 }}
-                >
-                  <div className="cvpr-tbl-wrap">
-                    <table className="cvpr-table">
-                      <thead>
-                        <tr>
-                          {data.cardiacPhasesTable.headers.map((h, i) => (
-                            <th key={i}>{h}</th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {data.cardiacPhasesTable.rows.map((row, ri) => (
-                          <tr key={ri}>
-                            {row.map((cell, ci) => (
-                              <td
-                                key={ci}
-                                style={ci === 0 ? { fontWeight: 700, color: 'var(--beige)' } : undefined}
-                              >
-                                {cell}
-                              </td>
-                            ))}
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                  <div className="cvpr-tbl-wrap">
-                    <table className="cvpr-table">
-                      <thead>
-                        <tr>
-                          {data.ecgSummaryTable.headers.map((h, i) => (
-                            <th key={i}>{h}</th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {data.ecgSummaryTable.rows.map((row, ri) => (
-                          <tr key={ri}>
-                            {row.map((cell, ci) => (
-                              <td
-                                key={ci}
-                                style={ci === 0 ? { fontWeight: 700, color: 'var(--beige)' } : undefined}
-                              >
-                                {cell}
-                              </td>
-                            ))}
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                  <div className="cvpr-tip">
-                    <b>معادلات النبض السريعة:</b>{' '}
-                    <span className="cvpr-en">
-                      Phase I/II = RHR + 20 · Phase III = 60–70% × (220 − age) · Phase IV = RHR + (0.70–0.85) × (MHR − RHR)
-                    </span>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          {cases16Grouped.length === 0 ? (
-            <div className="cvpr-empty">مفيش Cases مطابقة للفلتر أو البحث ده.</div>
-          ) : (
-            cases16Grouped.map(grp => (
-              <div key={grp.tier} style={{ display: 'flex', flexDirection: 'column', gap: 11 }}>
-                <div className="cvpr-sec-banner cvpr-sec-banner-ar">
-                  <h3>{grp.title}</h3>
-                  <span
-                    className={`cvpr-pill ${
-                      grp.tier === 'top4'
-                        ? 'cvpr-pill-hot'
-                        : grp.tier === 'backup4'
-                          ? 'cvpr-pill-amber'
-                          : 'cvpr-pill-muted'
-                    }`}
-                  >
-                    {grp.items.length} Cases
-                  </span>
-                </div>
-                {grp.items.map(cs => {
-                  const tierPillCls =
-                    cs.tier === 'top4'
-                      ? 'cvpr-pill-hot'
-                      : cs.tier === 'backup4'
-                        ? 'cvpr-pill-amber'
-                        : 'cvpr-pill-muted';
-                  const doneInCase = cs.questions.filter(q => store.c16[q.id]).length;
-                  return (
-                    <div key={cs.id} className="cvpr-case-box">
-                      <div className="cvpr-card-head">
-                        <div className="cvpr-badges">
-                          <span className="cvpr-num">#{cs.rank}</span>
-                          <span className={`cvpr-pill ${tierPillCls}`}>{cs.tier_label}</span>
-                          <span className="cvpr-pill cvpr-pill-green">{cs.orig_label}</span>
-                          <span className="cvpr-pill cvpr-pill-muted">
-                            {doneInCase}/{cs.questions.length}
-                          </span>
-                        </div>
-                        <span className="cvpr-pill cvpr-pill-amber">{cs.badge}</span>
-                      </div>
-
-                      <b className="cvpr-q-en" style={{ color: 'var(--beige)', fontSize: 14.5 }}>
-                        {cs.title}
-                      </b>
-
-                      <div className="cvpr-overlap-note">{cs.overlap_note}</div>
-                      <div className="cvpr-case-vignette">{cs.vignette}</div>
-
-                      {cs.questions.map(cq => {
-                        const done = !!store.c16[cq.id];
-                        const isHidden = recallMode && !revealed[cq.id];
-                        return (
-                          <SpotlightCard
-                            key={cq.id}
-                            className={`cvpr-card${done ? ' is-done' : ''}`}
-                            spotlightColor={
-                              cs.tier === 'top4'
-                                ? 'rgba(240, 147, 127, 0.18)'
-                                : 'rgba(232, 210, 181, 0.14)'
-                            }
-                            intensity={0.1}
-                            borderGlow={0.32}
-                          >
-                            <div className="cvpr-card-head">
-                              <span className="cvpr-badges">
-                                <span className="cvpr-pill cvpr-pill-muted">{cq.ref}</span>
-                              </span>
-                              <CheckboxDoneChip
-                                checked={done}
-                                labelChecked="حفظته"
-                                labelUnchecked="حفظته"
-                                onToggle={() => toggleC16(cq.id)}
-                              />
-                            </div>
-                            <p className="cvpr-q-en">{cq.q}</p>
-                            {isHidden ? (
-                              <button
-                                type="button"
-                                className="cvpr-reveal-btn"
-                                onClick={() => setRevealed(p => ({ ...p, [cq.id]: true }))}
-                              >
-                                اكشف مفتاح الحفظ والإجابة الرسمية ↓
-                              </button>
-                            ) : (
-                              <>
-                                <MnemonicBlocks mnems={cq.mnemonics} />
-                                <div
-                                  className="cvpr-body"
-                                  dangerouslySetInnerHTML={{ __html: cq.ans_html }}
-                                />
-                              </>
-                            )}
-                          </SpotlightCard>
-                        );
-                      })}
-                    </div>
-                  );
-                })}
-              </div>
-            ))
-          )}
-        </div>
+        <CvpMemorizeStudio
+          cases={data.officialCases16}
+          cardiacPhasesTable={data.cardiacPhasesTable}
+          ecgSummaryTable={data.ecgSummaryTable}
+          mastered={store.c16}
+          onToggleMastered={toggleC16}
+          onMarkMastered={markC16}
+          searchQuery={query}
+        />
       )}
 
       {tab === 'labib53' && (
@@ -1132,7 +867,7 @@ export default function CvpFinalRescuePage({
           <div className="cvpr-subbar">
             {[
               { id: 'all', label: `الكل (${data.labib53.length})` },
-              { id: 'seif', label: `أولوية سيف الـ 5 (${data.stats.labib53Seif})` },
+              { id: 'priority', label: `أولويات د. لبيب الـ 5 (${data.stats.labib53Priority})` },
               { id: 's14', label: '1–4 القلب وECG (19)' },
               { id: 's58', label: '5–8 الرئة والكحة (22)' },
               { id: 's910', label: '9–10 PAD & Cases (12)' },
@@ -1166,7 +901,7 @@ export default function CvpFinalRescuePage({
                       key={item.num}
                       className={`cvpr-card${done ? ' is-done' : ''}`}
                       spotlightColor={
-                        item.is_seif_top5
+                        item.is_priority_top5
                           ? 'rgba(240, 147, 127, 0.2)'
                           : 'rgba(232, 210, 181, 0.16)'
                       }
@@ -1176,7 +911,7 @@ export default function CvpFinalRescuePage({
                       <div className="cvpr-card-head">
                         <div className="cvpr-badges">
                           <span className="cvpr-num">Q{item.num}</span>
-                          {item.is_seif_top5 && (
+                          {item.is_priority_top5 && (
                             <span className="cvpr-pill cvpr-pill-hot">أولوية قصوى</span>
                           )}
                           {item.is_new && (
@@ -1192,6 +927,7 @@ export default function CvpFinalRescuePage({
                       </div>
 
                       <p className="cvpr-q-en">{item.q}</p>
+                      {item.q_ar && <div className="cvps-q-ar">{item.q_ar}</div>}
 
                       {isHidden ? (
                         <button
@@ -1210,6 +946,7 @@ export default function CvpFinalRescuePage({
                             className="cvpr-body"
                             dangerouslySetInnerHTML={{ __html: item.ans_html }}
                           />
+                          {item.ans_ar && <div className="cvps-pt-ar" style={{ background: "rgba(194,208,159,0.08)", borderRadius: 8, padding: "6px 9px", borderRight: "3px solid var(--green)" }}>{item.ans_ar}</div>}
                           {item.tip && <div className="cvpr-tip">{item.tip}</div>}
                         </>
                       )}
@@ -1302,6 +1039,7 @@ export default function CvpFinalRescuePage({
                     <span className="cvpr-pill cvpr-pill-amber">{cs.badge}</span>
                   </div>
                   <div className="cvpr-case-vignette">{cs.vignette}</div>
+                  {cs.vignette_ar && <div className="cvps-vig-ar">{cs.vignette_ar}</div>}
                   {cs.questions.map(cq => {
                     const isHidden = recallMode && !revealed[cq.id];
                     return (
@@ -1313,6 +1051,7 @@ export default function CvpFinalRescuePage({
                           </span>
                         </div>
                         <p className="cvpr-q-en">{cq.q}</p>
+                        {cq.q_ar && <div className="cvps-q-ar">{cq.q_ar}</div>}
                         {isHidden ? (
                           <button
                             type="button"
@@ -1485,7 +1224,7 @@ export default function CvpFinalRescuePage({
                   </li>
                   <li>
                     <b>الخطة المختصرة لتقفيل الـ 20 درجة مقالي:</b> احفظ أولاً <b>4 Cases بس</b> (
-                    <span className="cvpr-en"><b>Lung 1</b></span> تطابق 5/5 · <span className="cvpr-en"><b>Lung 6</b></span> تطابق 4/4 · <span className="cvpr-en"><b>Lung 2</b></span> أولوية سيف COPD PT · <span className="cvpr-en"><b>Cardiac 1</b></span> Phase I MI) + <b>جدول الـ 4 Phases والـ ECG</b> — ده لوحده يضمنلك العمود الفقري لكل Part I وPart II!
+                    <span className="cvpr-en"><b>Lung 1</b></span> تطابق 5/5 · <span className="cvpr-en"><b>Lung 6</b></span> تطابق 4/4 · <span className="cvpr-en"><b>Lung 2</b></span> أولوية د. لبيب COPD PT · <span className="cvpr-en"><b>Cardiac 1</b></span> Phase I MI) + <b>جدول الـ 4 Phases والـ ECG</b> — ده لوحده يضمنلك العمود الفقري لكل Part I وPart II!
                   </li>
                   <li>
                     <b>لو عندك وقت زيادة:</b> راجع الـ 4 Cases بتوع الخطة التانية (<span className="cvpr-en">Cardiac 4 · Lung 3 · Lung 8 · Lung 9</span>) — وباقي ملف الـ 16 Cases و27 سؤال متبقين من الـ 53 تتذاكر سريع للـ <span className="cvpr-en">MCQ</span>.

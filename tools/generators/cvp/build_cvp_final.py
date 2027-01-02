@@ -10,6 +10,7 @@ and asserts zero fox- hits in search-index.json and catalog.ts.
 
 import json
 import os
+import re
 import sys
 
 sys.stdout.reconfigure(encoding='utf-8')
@@ -44,11 +45,11 @@ def update_search_index(stats):
         'id': target_id,
         'route': '/year-3/cvp/final',
         'courseName': 'Cardiovascular Pulmonary PT',
-        'examLabel': 'ملف الـ 16 Cases وبنك د. لبيب',
+        'examLabel': 'استوديو الحفظ التفاعلي وبنك د. لبيب',
         'year': 3,
         'kind': 'exam',
-        'title': f"باطنة علاج طبيعي — ملف الـ {stats['officialCases']} Cases الرسمي + {stats['labib53']} سؤال د. لبيب + 80 MCQ",
-        'snippet': 'تحديث 2 يناير: 16 Case رسمية مرتبة بالأولوية (Lung 1 & 6 أولوية قصوى) + جداول الـ 4 Phases والـ ECG + 53 سؤال + 115 MCQ + PDF للطباعة',
+        'title': f"باطنة علاج طبيعي — استوديو الحفظ ({stats['officialCases']} Case) + {stats['labib53']} سؤال + 80 MCQ",
+        'snippet': 'استوديو حفظ تفاعلي بالعربي والإنجليزي والروابط الصوتية + تسميع بالكتابة + 16 Case رسمية + 53 سؤال + 115 MCQ + PDF للطباعة',
     }
     assert 'تحليل دماغ' not in json.dumps(new_entry, ensure_ascii=False), 'Forbidden phrase found in search entry!'
 
@@ -93,7 +94,7 @@ def main():
     for c in cases:
         assert len(c.get('questions') or []) == 5, f"Case {c['id']} must have exactly 5 questions!"
 
-    # Validate Official Jan 2 16-Case File
+    # Validate Official Jan 2 16-Case File (bilingual + phonetic atomic schema)
     assert len(OFFICIAL_CASES_16) == 16, f'Expected 16 official cases, got {len(OFFICIAL_CASES_16)}'
     assert sum(1 for c in OFFICIAL_CASES_16 if c['tier'] == 'top4') == 4, 'Expected exactly 4 top4 cases!'
     assert sum(1 for c in OFFICIAL_CASES_16 if c['tier'] == 'backup4') == 4, 'Expected exactly 4 backup4 cases!'
@@ -102,11 +103,20 @@ def main():
     assert len(oc_ids) == len(set(oc_ids)), 'Duplicate official case id!'
     oc_qids = [cq['id'] for c in OFFICIAL_CASES_16 for cq in c['questions']]
     assert len(oc_qids) == len(set(oc_qids)), 'Duplicate official case question id!'
+    total_points = 0
     for c in OFFICIAL_CASES_16:
+        assert c.get('vignette_ar', '').strip(), f"Missing vignette_ar on {c['id']}"
         for cq in c['questions']:
-            for m in (cq.get('mnemonics') or []):
-                assert m.get('phrase', '').strip(), f"Empty mnemonic phrase on {cq['id']}"
-                assert len(m.get('items') or []) >= 3, f"Mnemonic needs >=3 mapped items on {cq['id']}"
+            assert cq.get('q_ar', '').strip(), f"Missing q_ar on {cq['id']}"
+            assert cq.get('story_hook', '').strip(), f"Missing story_hook on {cq['id']}"
+            pts = cq.get('points') or []
+            assert len(pts) >= 1, f"Missing atomic points on {cq['id']}"
+            total_points += len(pts)
+            for p in pts:
+                assert p.get('cue', '').strip(), f"Missing cue on {cq['id']}"
+                assert p.get('en', '').strip(), f"Missing en on {cq['id']}"
+                assert p.get('ar', '').strip(), f"Missing ar on {cq['id']}"
+                assert len(p.get('keywords') or []) >= 1, f"Missing keywords on {cq['id']}"
 
     # Validate Written & Tuhdidat
     wids = [w['id'] for w in WRITTEN_QUESTIONS]
@@ -132,7 +142,7 @@ def main():
     stats = {
         'labib53': len(LABIB_53),
         'labib53New': sum(1 for x in LABIB_53 if x['is_new']),
-        'labib53Seif': sum(1 for x in LABIB_53 if x['is_seif_top5']),
+        'labib53Priority': sum(1 for x in LABIB_53 if x['is_priority_top5']),
         'mcqs': len(mcqs),
         'pt11': sum(1 for m in mcqs if m['pt11']),
         'pt10': sum(1 for m in mcqs if m['pt10']),
@@ -147,6 +157,7 @@ def main():
         'predCaseQs': sum(len(c['questions']) for c in cases),
         'officialCases': len(OFFICIAL_CASES_16),
         'officialCaseQs': len(oc_qids),
+        'officialPoints': total_points,
         'top4Cases': sum(1 for c in OFFICIAL_CASES_16 if c['tier'] == 'top4'),
         'cards': len(FLASHCARDS),
         'tuhdidat': total_pts,
@@ -155,7 +166,7 @@ def main():
 
     payload = {
         'meta': {
-            'updatedAt': '2027-01-02T04:30:00+02:00',
+            'updatedAt': '2027-01-02T08:45:00+02:00',
             'examDate': 'الأحد 3 يناير 2027 · 10:00 ص – 12:00 ظ',
             'format': 'ورقي + بابل شيت · 80 MCQ (30 درجة) + 2 Case Studies × 5 أسئلة ريتن (20 درجة) = 50 درجة',
             'casesDropNote': 'نزل رسمياً ملف د. محمود لبيب (16 Case: 10 Lung + 6 Cardiac) الساعة 12:08 ص — والـ 2 Cases دول هما أعلى حالتين تطابقاً بالحرف مع Section 10 من ملف 31 ديسمبر (Lung Case 1 = 5/5 وLung Case 6 = 4/4)، ولو د. لبيب قسّمها Lung + Cardiac فـ Cardiac Case 1 (Phase I) جاهزة كأولوية قصوى في تاب ملف الـ 16 Cases.',
@@ -180,6 +191,8 @@ def main():
     assert 'تحشيش' not in raw_json, 'FORBIDDEN SLANG FOUND IN JSON payload!'
     assert 'تحليل دماغ' not in raw_json, 'Forbidden phrase found in JSON payload!'
     assert 'fox-' not in raw_json, 'PRIVACY FAIL: fox- found in CVP public JSON!'
+    assert not re.search(r'(?<![\u0600-\u06FF])سيف(?![\u0600-\u06FF])', raw_json), 'FORBIDDEN NAME سيف IN JSON!'
+    assert not re.search(r'\bseif\b', raw_json, re.I), 'FORBIDDEN NAME Seif IN JSON!'
 
     os.makedirs(os.path.dirname(OUT_JSON), exist_ok=True)
     with open(OUT_JSON, 'w', encoding='utf-8') as f:

@@ -9,6 +9,7 @@ Generates a print-engineered, ink-friendly A4 PDF booklet of ALL CVP Physical Th
 import html as html_lib
 import json
 import os
+import re
 import sys
 import tempfile
 
@@ -36,6 +37,18 @@ def esc(s):
     return html_lib.escape(str(s or ''), quote=True)
 
 
+def esc_cue(s):
+    """Isolate parenthetical English/numeric expressions and comparison ops inside RTL Arabic cues."""
+    parts = re.split(r'(\([^)]+\)|[<>≤≥][^\s،←]+)', str(s or ''))
+    out = []
+    for i, seg in enumerate(parts):
+        if i % 2 == 1:
+            out.append(f'<bdi dir="ltr" style="unicode-bidi:isolate;">{esc(seg)}</bdi>')
+        else:
+            out.append(esc(seg))
+    return ''.join(out)
+
+
 def render_mnems(mnems):
     if not mnems:
         return ''
@@ -43,14 +56,14 @@ def render_mnems(mnems):
     for m in mnems:
         lbl = f" · {esc(m['label'])}" if m.get('label') else ''
         chips = ''.join(
-            f'<span class="m-chip"><span class="m-ar">{esc(it["ar"])}</span>'
+            f'<span class="m-chip"><span class="m-ar">{esc_cue(it["ar"])}</span>'
             f'<bdi class="m-en" dir="ltr">{esc(it["en"])}</bdi></span>'
             for it in (m.get('items') or [])
         )
         blocks.append(
             f'<div class="mnem-box">'
             f'<div class="mnem-top"><span class="mnem-tag">مفتاح الحفظ{lbl}</span>'
-            f'<span class="mnem-phrase">«{esc(m["phrase"])}»</span></div>'
+            f'<span class="mnem-phrase">«{esc_cue(m["phrase"])}»</span></div>'
             f'<div class="mnem-chips">{chips}</div>'
             f'</div>'
         )
@@ -99,16 +112,48 @@ def build_html(data):
         _, t_cls = c16_tier_meta[cs['tier']]
         qs_html = []
         for cq in cs['questions']:
+            q_ar_html = f'<span class="q-ar">{esc(cq["q_ar"])}</span>' if cq.get('q_ar') else ''
+            pts = cq.get('points') or []
+            if cq.get('table_html'):
+                pts_html = (
+                    f'{cq["table_html"]}'
+                    + (
+                        '<ul class="pt-bilingual">'
+                        + ''.join(
+                            f'<li><span class="pt-cue-b">{esc_cue(p["cue"])}</span> '
+                            f'<bdi class="pt-en-b" dir="ltr">{esc(p["en"])}</bdi> '
+                            f'<span class="pt-ar-b">— {esc(p["ar"])}</span></li>'
+                            for p in pts
+                        )
+                        + '</ul>'
+                        if pts else ''
+                    )
+                )
+            elif pts:
+                pts_html = (
+                    '<ul class="pt-bilingual">'
+                    + ''.join(
+                        f'<li><span class="pt-cue-b">{esc_cue(p["cue"])}</span> '
+                        f'<bdi class="pt-en-b" dir="ltr">{esc(p["en"])}</bdi> '
+                        f'<span class="pt-ar-b">— {esc(p["ar"])}</span></li>'
+                        for p in pts
+                    )
+                    + '</ul>'
+                )
+            else:
+                pts_html = cq['ans_html']
             qs_html.append(
                 f'<div class="case-q">'
                 f'<div class="q-top"><div class="badges">'
                 f'<span class="tag-b tag-muted">{esc(cq["ref"])}</span>'
                 f'</div>'
-                f'<span class="q-text">{esc(cq["q"])}</span></div>'
+                f'<span class="q-text">{esc(cq["q"])}</span>'
+                f'{q_ar_html}</div>'
                 f'{render_mnems(cq.get("mnemonics"))}'
-                f'<div class="ans-body">{cq["ans_html"]}</div>'
+                f'<div class="ans-body">{pts_html}</div>'
                 f'</div>'
             )
+        vig_ar_html = f'<div class="case-vig-ar">{esc(cs["vignette_ar"])}</div>' if cs.get('vignette_ar') else ''
         p1_cases_parts.append(
             f'<div class="case-card">'
             f'<div class="case-hdr">'
@@ -117,6 +162,7 @@ def build_html(data):
             f'<span class="tag-b {t_cls}">{esc(cs["tier_label"])}</span></div>'
             f'<div class="overlap-line">{esc(cs["overlap_note"])}</div>'
             f'<div class="case-vig">{esc(cs["vignette"])}</div>'
+            f'{vig_ar_html}'
             f'{"".join(qs_html)}'
             f'</div>'
         )
@@ -131,17 +177,21 @@ def build_html(data):
             cur_sec = item['sec']
             p2_labib_parts.append(f'<div class="sec-hdr">{esc(item["sec_title"])}</div>')
         badges = [f'<span class="num-b">Q{item["num"]}</span>']
-        if item.get('is_seif_top5'):
+        if item.get('is_priority_top5'):
             badges.append('<span class="tag-b tag-hot">أولوية قصوى</span>')
         if item.get('is_new'):
             badges.append('<span class="tag-b tag-new">جديد / حرج</span>')
+        q_ar_html = f'<span class="q-ar">{esc(item["q_ar"])}</span>' if item.get('q_ar') else ''
+        ans_ar_html = f'<div class="ans-ar-line">{esc(item["ans_ar"])}</div>' if item.get('ans_ar') else ''
         tip_html = f'<div class="tip-line"><b>ملاحظة:</b> {esc(item["tip"])}</div>' if item.get('tip') else ''
         p2_labib_parts.append(
             f'<div class="q-card">'
             f'<div class="q-top"><div class="badges">{"".join(badges)}</div>'
-            f'<span class="q-text">{esc(item["q"])}</span></div>'
+            f'<span class="q-text">{esc(item["q"])}</span>'
+            f'{q_ar_html}</div>'
             f'{render_mnems(item.get("mnemonics"))}'
             f'<div class="ans-body">{item["ans_html"]}</div>'
+            f'{ans_ar_html}'
             f'{tip_html}'
             f'</div>'
         )
@@ -407,10 +457,44 @@ def build_html(data):
   }}
   .case-vig {{
     direction: ltr; text-align: left;
-    font-family: 'Inter', sans-serif; font-size: 7.5pt; line-height: 1.34;
+    font-family: 'Inter', sans-serif; font-size: 7.4pt; line-height: 1.33;
     background: #FAF7F2; border: 1px solid #DDD2C3; border-radius: 5px;
-    padding: 4px 7px; margin-bottom: 4px; color: #22231E;
+    padding: 3.5px 7px; margin-bottom: 2.5px; color: #22231E;
     break-after: avoid; page-break-after: avoid;
+  }}
+  .case-vig-ar {{
+    direction: rtl; text-align: right;
+    font-size: 7.1pt; line-height: 1.38; color: #4A3F32;
+    background: #F6F4EE; border: 1px solid #DED8C9; border-radius: 4px;
+    padding: 2.5px 6px; margin-bottom: 3.5px;
+    break-after: avoid; page-break-after: avoid;
+  }}
+  .q-ar {{
+    direction: rtl; text-align: right;
+    font-size: 7.3pt; font-weight: 700; color: #590907; line-height: 1.3;
+  }}
+  .pt-bilingual {{
+    direction: rtl; text-align: right;
+    list-style: none; padding: 0 !important; margin: 2.5px 0 0 !important;
+  }}
+  .pt-bilingual li {{
+    margin-bottom: 2px; font-size: 7.2pt; line-height: 1.36;
+    background: #FCFBF8; border: 1px solid #EAE3D8; border-radius: 4px; padding: 1.5px 5px;
+  }}
+  .pt-cue-b {{
+    display: inline-block; background: #6E140E; color: #FFFFFF;
+    font-weight: 800; font-size: 6.7pt; padding: 0 4px; border-radius: 3px; margin-left: 3px;
+  }}
+  .pt-en-b {{
+    direction: ltr; unicode-bidi: isolate;
+    font-family: 'Inter', sans-serif; font-weight: 700; color: #191A16;
+  }}
+  .pt-ar-b {{ color: #4C4940; font-weight: 600; }}
+  .ans-ar-line {{
+    direction: rtl; text-align: right;
+    font-size: 7.2pt; color: #3A3832; background: #F7F5EE;
+    border-right: 2.5px solid #5B6D3A; border-radius: 3px;
+    padding: 2px 6px; margin-top: 2.5px;
   }}
   .case-q {{
     border-top: 1px dashed #DFD4C6; padding-top: 3.5px; margin-top: 3.5px;
@@ -496,6 +580,8 @@ def build_html(data):
 """
     assert 'تحشيش' not in doc, 'FORBIDDEN SLANG FOUND IN PDF HTML!'
     assert 'fox-' not in doc, 'PRIVACY FAIL: fox- found in PDF HTML!'
+    assert not re.search(r'(?<![\u0600-\u06FF])سيف(?![\u0600-\u06FF])', doc), 'FORBIDDEN NAME سيف IN PDF HTML!'
+    assert not re.search(r'\bseif\b', doc, re.I), 'FORBIDDEN NAME Seif IN PDF HTML!'
     return doc
 
 

@@ -340,8 +340,8 @@ export const COURSE_CATALOG: CourseCatalogItem[] = [
         route: '/year-3/cvp/final',
         dataId: 'year-3__cvp__final',
         type: 'fin',
-        label: 'ملف الـ 16 Cases وبنك د. لبيب',
-        note: 'تحديث 2 يناير: نزل ملف د. لبيب الرسمي (16 Case مرتبة بالأولوية) + 53 سؤال بالزتونة + 80 MCQ (30 درجة) + 2 Cases (20 درجة) + PDF للطباعة',
+        label: 'استوديو الحفظ التفاعلي وبنك د. لبيب',
+        note: 'استوديو حفظ بالعربي والإنجليزي والروابط الصوتية + كاردات 3D + تسميع بالكتابة + 16 Case رسمية + 53 سؤال + 115 MCQ + PDF للطباعة',
       },
       {
         route: '/year-3/cvp/oral',
