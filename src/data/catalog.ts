@@ -341,7 +341,14 @@ export const COURSE_CATALOG: CourseCatalogItem[] = [
         dataId: 'year-3__cvp__final',
         type: 'fin',
         label: 'استوديو الحفظ التفاعلي وبنك د. لبيب',
-        note: 'استوديو حفظ بالعربي والإنجليزي والروابط الصوتية + كاردات 3D + تسميع بالكتابة + 16 Case رسمية + 53 سؤال + 115 MCQ + PDF للطباعة',
+        note: 'استوديو حفظ بالعربي والإنجليزي ومفاتيح حفظ سهلة + كاردات 3D + تسميع بالكتابة + 16 Case رسمية + 53 سؤال + 115 MCQ + PDF للطباعة',
+      },
+      {
+        route: '/year-3/cvp/simple',
+        dataId: 'year-3__cvp__simple',
+        type: 'fin',
+        label: 'النسخة المبسّطة (قراءة هادية)',
+        note: '16 Case + 53 سؤال + 80 MCQ بإجابات مختصرة تضمن الدرجة الكاملة وشرح عربي اختياري',
       },
       {
         route: '/year-3/cvp/oral',

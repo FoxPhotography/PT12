@@ -11,6 +11,7 @@ import { CURRENT_YEAR, findExamByRoute } from './data/catalog';
 const HomePage = lazy(() => import('./pages/HomePage'));
 const ExamPage = lazy(() => import('./pages/ExamPage'));
 const CvpFinalRescuePage = lazy(() => import('./pages/CvpFinalRescuePage'));
+const CvpSimplePage = lazy(() => import('./pages/CvpSimplePage'));
 
 function HtmlStripRedirect() {
   const { pathname, search } = useLocation();
@@ -41,7 +42,8 @@ export default function App() {
 
   const examMatch = useMemo(() => findExamByRoute(pathname), [pathname]);
   const isCvpFinal = pathname === '/year-3/cvp/final' || pathname === '/year-3/cvp/final/';
-  const isExamRoute = !!examMatch && !isCvpFinal;
+  const isCvpSimple = pathname === '/year-3/cvp/simple' || pathname === '/year-3/cvp/simple/';
+  const isExamRoute = !!examMatch && !isCvpFinal && !isCvpSimple;
 
   const activeYear: 1 | 2 | 3 | 4 | 5 = useMemo(() => {
     if (examMatch) return examMatch.course.year;
@@ -96,6 +98,17 @@ export default function App() {
           { id: 'menu', label: 'فهرس المواد', Icon: Layers, onClick: () => setMenuOpen(true) },
           { id: 'search', label: 'بحث', Icon: Search, onClick: () => setCmdOpen(true) },
         ];
+
+  if (isCvpSimple) {
+    return (
+      <Suspense fallback={<div style={{ padding: 48, textAlign: 'center', color: '#a19e96' }}>جاري التحميل...</div>}>
+        <Routes>
+          <Route path="/year-3/cvp/simple" element={<CvpSimplePage />} />
+          <Route path="*" element={<CvpSimplePage />} />
+        </Routes>
+      </Suspense>
+    );
+  }
 
   return (
     <>
